@@ -1,6 +1,6 @@
 # Is 45 A continuous on all four motors realistic at 36 x 36 mm?
 
-Status: first estimate, 2026-12-29. No parts are chosen, so every input is an assumption. Run `python heat.py` to repeat it.
+Status: design direction chosen by the owner on 2026-12-29, numbers are a first estimate. No parts are chosen, so every input is an assumption. Run `python heat.py` to repeat it.
 
 ## Answer
 A bare board probably can't do it. 45 A on all four needs a heatsink and strong airflow, low-resistance transistors and careful copper.
@@ -32,7 +32,14 @@ Real airflow is turbulent, which helps. Connectors, motor wires and hot spots ar
 ## Comparison
 The [MicoAir743V2 AIO](https://www.unmannedtechshop.co.uk/products/micoair743v2-aio-h743-flight-controller-45a-blheli_s-esc-3-6s) is sold as 45 A continuous on four channels at 36 x 36 x 8 mm and 10 g. The listing asks for good cooling but gives no air speed, temperature or time, so its rating can't be compared directly. Ours will state its test conditions.
 
-## Options
+## Decision
+Design for both uses with a removable heatsink. It keeps the thin, light board for normal flight and still allows 45 A continuous.
+- **Bare:** about 25 A continuous on all four, 45 A for about 10 s.
+- **Heatsink and strong airflow:** 45 A continuous on all four.
+
+The cost is layout freedom: the heatsink side must stay flat and clear.
+
+## Options considered
 1. 45 A on all four, with a heatsink and stated airflow.
 2. 45 A on all four for a short time, and a lower continuous figure, without a heatsink.
 3. A larger board with more copper and surface.

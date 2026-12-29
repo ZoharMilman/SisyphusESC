@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "4a883fb3cb882562cdb67cad97b6396c6aca8b5d",
+   "head": "17117f58d21bdce15ed5486e7850225b35e0628d",
    "dirty": false
   }
  },
@@ -1867,8 +1867,20 @@
    "date": "2026-12-29T14:03:40+00:00",
    "text": "USB-C is included for flashing and may be removed at G1 if space or cost needs it. Owner 2026-12-29: 'usb c could be skipped, but lets try with and remove if neede'",
    "by": "user",
-   "status": "active",
+   "status": "superseded",
    "gate": "G1"
+  },
+  {
+   "id": "D-0002",
+   "subject": "io.usb-c",
+   "date": "2026-12-29T14:04:49+00:00",
+   "text": "No USB-C on the board. An ST-Link on a PC loads and debugs the firmware. Owner 2026-12-29: 'no real use for the usbc, lets give it up'",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "supersedes": [
+    "D-0001"
+   ]
   }
  ],
  "documents": [
@@ -1916,17 +1928,17 @@
   {
    "path": ".pcba-workflow/views/gates.md",
    "sha256": "c57deb8e71f496c407b597c07e67774a3770ed6179aba9c95107396d7712430d",
-   "generated": "2026-12-29T14:04:33+00:00"
+   "generated": "2026-12-29T14:04:49+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
-   "sha256": "00101cc9be31b558f276900af10c58ab1bc34665ecb6ff1c722d8de72d9dcce8",
-   "generated": "2026-12-29T14:04:33+00:00"
+   "sha256": "43888ecad50b16f976061ab02be7df273a3e8308e1ec7015e1fb6c0b583ab2c0",
+   "generated": "2026-12-29T14:04:49+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "a340680138adc3e2181309397ccd3937a83c003b6eb0cfb8ca1b20458de5611c",
-   "generated": "2026-12-29T14:04:33+00:00"
+   "generated": "2026-12-29T14:04:49+00:00"
   }
  ],
  "archive": []

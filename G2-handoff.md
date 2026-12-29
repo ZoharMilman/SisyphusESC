@@ -95,6 +95,8 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - J3 pins 1 to 10 (ARK debug order): 3.3 V sense, SWDIO1, SWCLK1, SWDIO2, SWCLK2, SWDIO3, SWCLK3, SWDIO4, SWCLK4, GND.
 - Snap-off section for J3 with mouse bites. Only 3.3 V sense, SWD and GND cross it. 14 SWD, reset, 3.3 V and GND pads of 1.0 mm stay on the main board.
 - Capacitor bank (6 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.
+- Nets of the ceramics below 50 V: C25 to C36 gate-drive bootstrap, 12 V; C56 regulator VCC, about 3.3 V; C83 to C86 processor VDDA, 3.3 V; C79 to C82 processor VDD, 3.3 V; C57 and C58 the 3.3 V rail. None is on the battery. The driver supply (REG12) uses C37 to C40, 50 V.
+- 40 V transistors: 32 V is the measured pass limit (80 % of 40 V), 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.
 - CAN termination behind one solder bridge, open by default. No part.
 - Spare footprints without a part: Schottky per bootstrap, snubber at U17.
 - Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1k from 3.3 V gives 0.25 V.
@@ -137,7 +139,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109 · CL05B104KB54PNC (C307331)
 - C57,C58 · CL21A226MPQNNNE (C29277)
 - C79,C80,C81,C82 · CL05A475MP5NRNC (C23733)
-- C103 · 0402B472K500NT (C1538)
+- C103 · CC0603KRX7R9BB472 (C106218)
 - C104,C105 · CL05B103KB5NNNC (C15195)
 - R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 · FRC0402F4R70TS (C2909356)
 - R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24 · 0402WGF0000TCE (C17168)

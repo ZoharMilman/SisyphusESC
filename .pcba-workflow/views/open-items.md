@@ -4,16 +4,13 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | IN_PROGRESS | artifact:architecture |
-| G1 | IN_PROGRESS | check:active-parts-have-mpn-and-catalogue-id |
-| G1 | IN_PROGRESS | check:footprint-source-decided |
-| G1 | IN_PROGRESS | check:footprint-pads |
-| G1 | IN_PROGRESS | agent:parts-importer(batch) |
-| G1 | IN_PROGRESS | check:diagrams |
-| G1 | IN_PROGRESS | checkpoint:sourcing-1 |
-| G1 | IN_PROGRESS | checkpoint:SF1 |
-| G1 | IN_PROGRESS | agent:regulator-designer(architecture) |
-| G1 | IN_PROGRESS | approval:power-tree-approved |
+| G1 | BLOCKED | check:footprint-source-decided |
+| G1 | BLOCKED | check:footprint-pads |
+| G1 | BLOCKED | checkpoint:sourcing-1 |
+| G1 | BLOCKED | artifact:architecture |
+| G1 | BLOCKED | agent:parts-importer(batch) |
+| G1 | BLOCKED | agent:regulator-designer(architecture) |
+| G1 | BLOCKED | approval:power-tree-approved |
 | G2 | PENDING | check:rail-sim |
 | G2 | PENDING | check:erc-zero |
 | G2 | PENDING | check:symbol-fields-complete |
@@ -75,6 +72,7 @@ Generated.
 | G5 | PENDING | checkpoint:sourcing-4 |
 | G5 | PENDING | checkpoint:FW3 |
 | G5 | PENDING | unverifiable:gate-inputs |
+| G5 | PENDING | artifact:diagram-issue |
 | G5 | PENDING | artifact:prd-final |
 | G6 | PENDING | check:manifest-valid |
 | G6 | PENDING | check:gbrjob-check |
@@ -92,3 +90,4 @@ Generated.
 | G1 | USER_REVIEW | RV-0003: 4 open finding(s) |
 | G1 | USER_REVIEW | RV-0004: 4 open finding(s) |
 | G1 | USER_REVIEW | RV-0005: 4 open finding(s) |
+| sourcing-1 | BLOCKED | RV-0006: 5 open finding(s) |

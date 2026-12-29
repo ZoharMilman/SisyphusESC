@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "head": "36776cabd3ab767f72dbed22123dc5c0fa4ba934",
    "dirty": false
   }
  },
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "STALE",
+   "status": "PASS",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -85,25 +85,24 @@
     "E-0063",
     "E-0064",
     "E-0065",
-    "E-0066"
+    "E-0066",
+    "E-0067",
+    "E-0068"
    ],
-   "since": "2026-12-29T14:04:30+00:00",
+   "since": "2026-12-29T14:04:33+00:00",
    "approvals": [
-    "A-0001"
+    "A-0001",
+    "A-0002"
    ],
-   "tag": "sisyphus-A0-G0",
-   "inputs_digest": "2c4117cad7b15ef70a71a41f5ce6032329e786199a33ba47fe1335ee36f40280",
-   "commit": "6a2832cdf6b6c54159c1574d3204c58c57e6afb7",
+   "tag": "sisyphus-A0-G0.2",
+   "inputs_digest": "79e1e8fe4657899befbe9f1defced86ae5b5a74da4b23ec356f1901544d37a0a",
+   "commit": "36776cabd3ab767f72dbed22123dc5c0fa4ba934",
    "reopened": [
     {
      "date": "2026-12-29T14:04:30+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "7553c3efae175c7391d84aa508bd9c58679b3940"
     }
-   ],
-   "blocked_by": [
-    "artifact:prd-frozen",
-    "artifact:prd-review-doc"
    ]
   },
   "G1": {
@@ -1770,6 +1769,65 @@
     "name": "check",
     "pipeline_version": "2.2.0rc1"
    }
+  },
+  {
+   "id": "E-0067",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "36776cabd3ab767f72dbed22123dc5c0fa4ba934",
+   "dirty": false,
+   "date": "2026-12-29T14:04:32+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc1"
+   },
+   "item": "artifact:prd-frozen",
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "fb47b0fbe9a0399a810e4bd668c1c425dd228bc153a8162b73a865160ea1be8a"
+    }
+   ]
+  },
+  {
+   "id": "E-0068",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "36776cabd3ab767f72dbed22123dc5c0fa4ba934",
+   "dirty": false,
+   "date": "2026-12-29T14:04:32+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc1"
+   },
+   "item": "artifact:prd-review-doc",
+   "inputs": [
+    {
+     "path": "docs/SISYPHUS-A0-PRD-v1.0.pdf",
+     "view": "raw",
+     "sha256": "c1d291cc397488055735f3afcd7f90d6948401cf9619d47145b4997173248864"
+    },
+    {
+     "path": "PRD.md",
+     "view": "md:requirements",
+     "sha256": "040ef05a067a328f86fe7a31bce726537e77ea488d45e08e93cd447d899f284e"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "96cda5787e6ef9c04acb0f860cb75cdb93613615478a1147f7ed6d90f566a0a7"
+    },
+    {
+     "path": "requirements.json",
+     "view": "raw",
+     "sha256": "85e3e056676d857484ac28ccf2fca1437ee8ef27a84daf6c81e80c2594779888"
+    }
+   ]
   }
  ],
  "reviews": [],
@@ -1785,6 +1843,19 @@
    "evidence": [
     "E-0058",
     "E-0059"
+   ]
+  },
+  {
+   "id": "A-0002",
+   "what": "prd-approved",
+   "gate": "G0",
+   "by": "Krypton",
+   "date": "2026-12-29T14:04:32+00:00",
+   "statement": "actually you know what, im assuming ill use an stlink thats connectred to the pc ill uses, no real use for the usbc, lets give it up",
+   "corrections": "4S to 6S battery (12.0 to 25.2 V); SAFE-2 keeps the last command for 0.5 s, then stops; MicoAir board described as the inspiration; locking debug connector (IO-6) on a snap-off section (IO-7) with SWD pads on the main board; no USB-C (IO-3), firmware loads with an ST-Link",
+   "evidence": [
+    "E-0067",
+    "E-0068"
    ]
   }
  ],
@@ -1844,18 +1915,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "e69ab5c460c1fcd4263a830e02fdb890bc3720280cf82808c3e89b1874902d38",
-   "generated": "2026-12-29T14:04:31+00:00"
+   "sha256": "c57deb8e71f496c407b597c07e67774a3770ed6179aba9c95107396d7712430d",
+   "generated": "2026-12-29T14:04:33+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "00101cc9be31b558f276900af10c58ab1bc34665ecb6ff1c722d8de72d9dcce8",
-   "generated": "2026-12-29T14:04:31+00:00"
+   "generated": "2026-12-29T14:04:33+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "24b82ee4392f1f6e3441eabb77c01d321fac9e605e3fa1bfff57f965e00f540f",
-   "generated": "2026-12-29T14:04:31+00:00"
+   "sha256": "a340680138adc3e2181309397ccd3937a83c003b6eb0cfb8ca1b20458de5611c",
+   "generated": "2026-12-29T14:04:33+00:00"
   }
  ],
  "archive": []

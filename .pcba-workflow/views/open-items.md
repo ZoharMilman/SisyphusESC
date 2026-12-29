@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G0 | STALE | artifact:prd-frozen |
-| G0 | STALE | artifact:prd-review-doc |
 | G1 | PENDING | artifact:architecture |
 | G1 | PENDING | agent:regulator-designer(architecture) |
 | G1 | PENDING | check:active-parts-have-mpn-and-catalogue-id |

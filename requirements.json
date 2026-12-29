@@ -1,10 +1,10 @@
 {
-  "purpose": "A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one 6S battery. First run is prototypes. DRAFT, not approved. Out of scope: flight controller, motors, propellers, battery, enclosure.",
+  "purpose": "A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one 6S battery. It aims to beat the motor controller part of the MicoAir743V2 AIO. First run is prototypes. DRAFT, not approved. Out of scope: flight controller, motors, propellers, battery, enclosure.",
   "behavior": "At power-up all motor outputs stay off until valid commands arrive. Each motor starts, runs and stops on its own command. If commands stop, or a motor's current or the board temperature passes its limit, the affected outputs are reduced or switched off without disturbing the supply of the others. Limits and timing are open.",
-  "interfaces": "Battery input. Four three-phase motor outputs. CAN bus. USB-C for debug and flashing. Whether a DShot throttle input is also needed is open.",
+  "interfaces": "Battery input. Four three-phase motor outputs. DShot throttle input per motor (assumed main). CAN bus (assumed optional). USB-C for debug and flashing (undecided).",
   "requirements": [
     {"id": "PWR-1", "requirement": "Runs from a 6S lithium battery", "target": "All functions work from 18.0 V to 25.2 V at the battery input", "source": "brief:sisyphus_HLD.drawio supply label"},
-    {"id": "PWR-2", "kind": "load-current", "requirement": "Continuous current per motor", "target": "45 A average continuous, peak covered by PWR-6. Cooling in propeller airflow is assumed", "source": "brief:owner 2026-12-29, 45 A is continuous"},
+    {"id": "PWR-2", "kind": "load-current", "requirement": "Continuous current per motor", "target": "45 A average continuous, peak covered by PWR-6. Whether all four at once, and with which cooling, is undecided", "source": "brief:owner 2026-12-29, 45 A is continuous"},
     {"id": "PWR-3", "kind": "load-current", "requirement": "Battery current with all four motors loaded", "target": "180 A average, 220 A peak for 10 s", "source": "estimate:four times PWR-2 and PWR-6, worst case"},
     {"id": "PWR-4", "requirement": "Battery voltage and current are measured", "target": "Both readings are available to the firmware, accuracy open", "source": "brief:sisyphus_HLD.drawio sensing blocks"},
     {"id": "PWR-5", "requirement": "Logic supply is made on the board", "target": "3.3 V +/-5% over the whole PWR-1 range with all motors switching", "source": "allocation:3.3 V from HLD, tolerance chosen"},
@@ -12,12 +12,14 @@
     {"id": "SAFE-1", "requirement": "Outputs are off without a valid command", "target": "No motor turns during power-up, reset or flashing", "source": "allocation:propeller hazard"},
     {"id": "SAFE-2", "requirement": "Loss of command stops the motors", "target": "All outputs off within 0.5 s of the last valid command", "source": "allocation:propeller hazard, time to confirm"},
     {"id": "SAFE-3", "requirement": "Reversed battery connection is prevented", "target": "The battery connector cannot be mated the wrong way round", "source": "brief:commit 1ae93f1, asymmetrical connector"},
-    {"id": "SAFE-4", "requirement": "A shorted board does not stay connected to the battery", "target": "A fuse in the battery path opens on a board short, rating open", "source": "brief:sisyphus_HLD.drawio fuse block"},
+    {"id": "SAFE-4", "requirement": "A shorted board does not stay connected to the battery", "target": "Undecided: an on-board fuse as in the diagram, or none, because a blown fuse in flight stops all four motors", "source": "brief:sisyphus_HLD.drawio fuse block"},
     {"id": "SAFE-5", "requirement": "Supply spikes stay inside part ratings", "target": "Peak at the power transistors stays below 80% of their voltage rating at PWR-2 peak current", "source": "allocation:20% voltage margin"},
-    {"id": "IO-1", "requirement": "Speed range", "target": "Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical)", "source": "estimate:15000 rpm from brief, 14 poles assumed"},
-    {"id": "IO-2", "requirement": "CAN bus", "target": "Commands and readings pass over CAN with a flight controller, protocol open", "source": "brief:sisyphus_HLD.drawio CANBUS block"},
-    {"id": "IO-3", "requirement": "USB-C for debug and flashing", "target": "Firmware loads over USB-C without another programmer", "source": "brief:sisyphus_HLD.drawio USBC block"},
-    {"id": "IO-4", "requirement": "Controller is an STM32", "target": "Every motor-control processor on the board is an STM32. Undecided: one STM32 for all four motors (raised by the owner) or one per motor", "source": "brief:sisyphus_HLD.drawio STM32 block"},
-    {"id": "MECH-1", "requirement": "Fits common flight stacks", "target": "Four mounting holes on a 30.5 x 30.5 mm pattern", "source": "estimate:common size for 45 A boards"}
+    {"id": "IO-1", "requirement": "Speed range", "target": "Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical). Motor is a placeholder until tests", "source": "estimate:15000 rpm from brief, 14 poles assumed"},
+    {"id": "IO-2", "requirement": "CAN bus, optional", "target": "Commands and readings can pass over CAN with a flight controller", "source": "estimate:in HLD, optional is assumed"},
+    {"id": "IO-3", "requirement": "USB-C for debug and flashing", "target": "Undecided: firmware loads over USB-C, or through the flight controller as AM32 supports", "source": "brief:sisyphus_HLD.drawio USBC block"},
+    {"id": "IO-4", "requirement": "One STM32 per motor, running AM32", "target": "Four STM32 processors, each a type that AM32 supports, each driving one motor", "source": "brief:owner 2026-12-29, four chips"},
+    {"id": "IO-5", "requirement": "DShot throttle input per motor", "target": "DShot300 and DShot600 accepted on four inputs, with speed returned on the same wire", "source": "estimate:DShot as main throttle is assumed"},
+    {"id": "MECH-1", "requirement": "Mounting holes match the board it aims to beat", "target": "Four holes on a 25.5 x 25.5 mm pattern", "source": "brief:owner 2026-12-29, 25x25 like the MicoAir AIO"},
+    {"id": "MECH-2", "requirement": "Board outline", "target": "At most 36 x 36 mm, without heatsink and wires", "source": "estimate:size of the MicoAir743V2 AIO"}
   ]
 }

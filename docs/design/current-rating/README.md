@@ -1,0 +1,41 @@
+# Is 45 A continuous on all four motors realistic at 36 x 36 mm?
+
+Status: first estimate, 2026-12-29. No parts are chosen, so every input is an assumption. Run `python heat.py` to repeat it.
+
+## Answer
+A bare board probably can't do it. 45 A on all four needs a heatsink and strong airflow, low-resistance transistors and careful copper.
+
+```
+good: 5.4 W per motor, 22 W for four at 45 A, needs 3.2 K/W to air
+  bare board, 5 m/s air: 26 A on all four
+  bare board, 10 m/s air: 32 A on all four
+  bare board, 15 m/s air: 36 A on all four
+middle: 8.0 W per motor, 32 W for four at 45 A, needs 2.2 K/W to air
+  bare board, 5 m/s air: 21 A on all four
+  bare board, 10 m/s air: 25 A on all four
+  bare board, 15 m/s air: 28 A on all four
+poor: 14.5 W per motor, 58 W for four at 45 A, needs 1.2 K/W to air
+  bare board, 5 m/s air: 13 A on all four
+  bare board, 10 m/s air: 16 A on all four
+  bare board, 15 m/s air: 19 A on all four
+5 Ah battery at 180 A lasts 100 s
+```
+
+## Why
+- **Heat grows with current squared.** Going from 25 A to 45 A gives about 3 times the resistive heat.
+- **A small board has little surface.** Both faces together are 26 cm2, which is all the air can cool.
+- **Lower resistance helps directly.** In six-step drive the motor current always passes through two transistors in series.
+
+## What the estimate leaves out
+Real airflow is turbulent, which helps. Connectors, motor wires and hot spots are ignored. Heat from transistor body diodes and gate drive is ignored, which makes the estimate slightly optimistic.
+
+## Comparison
+The [MicoAir743V2 AIO](https://www.unmannedtechshop.co.uk/products/micoair743v2-aio-h743-flight-controller-45a-blheli_s-esc-3-6s) is sold as 45 A continuous on four channels at 36 x 36 x 8 mm and 10 g. The listing asks for good cooling but gives no air speed, temperature or time, so its rating can't be compared directly. Ours will state its test conditions.
+
+## Options
+1. 45 A on all four, with a heatsink and stated airflow.
+2. 45 A on all four for a short time, and a lower continuous figure, without a heatsink.
+3. A larger board with more copper and surface.
+
+## How it will be settled
+Repeat with real part data when parts are selected, then measure board temperature under load on the first prototypes.

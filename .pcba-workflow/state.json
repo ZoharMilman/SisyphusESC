@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
-   "dirty": true
+   "head": "bb5c1ec2b7da891149444759de45fbed2099e89e",
+   "dirty": false
   }
  },
  "pipeline": {
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "STALE",
+   "status": "IN_PROGRESS",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -94,12 +94,15 @@
     "E-0077",
     "E-0078",
     "E-0079",
-    "E-0080"
+    "E-0080",
+    "E-0081",
+    "E-0082"
    ],
-   "since": "2026-12-29T14:42:55+00:00",
+   "since": "2026-12-29T14:43:57+00:00",
    "approvals": [
     "A-0001",
-    "A-0002"
+    "A-0002",
+    "A-0003"
    ],
    "tag": "sisyphus-A0-G0.2",
    "inputs_digest": "79e1e8fe4657899befbe9f1defced86ae5b5a74da4b23ec356f1901544d37a0a",
@@ -115,10 +118,6 @@
      "cause": "input views changed since the evidence",
      "from_commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8"
     }
-   ],
-   "blocked_by": [
-    "artifact:prd-frozen",
-    "artifact:prd-review-doc"
    ]
   },
   "G1": {
@@ -2156,6 +2155,65 @@
     "name": "check",
     "pipeline_version": "2.2.0rc1"
    }
+  },
+  {
+   "id": "E-0081",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "bb5c1ec2b7da891149444759de45fbed2099e89e",
+   "dirty": false,
+   "date": "2026-12-29T14:43:57+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc1"
+   },
+   "item": "artifact:prd-frozen",
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "0e965367944a61f3602728df2c38fbe357f6bae585bdf1607836ec2098e6c72d"
+    }
+   ]
+  },
+  {
+   "id": "E-0082",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "bb5c1ec2b7da891149444759de45fbed2099e89e",
+   "dirty": false,
+   "date": "2026-12-29T14:43:57+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc1"
+   },
+   "item": "artifact:prd-review-doc",
+   "inputs": [
+    {
+     "path": "docs/SISYPHUS-A0-PRD-v1.0.pdf",
+     "view": "raw",
+     "sha256": "c1d291cc397488055735f3afcd7f90d6948401cf9619d47145b4997173248864"
+    },
+    {
+     "path": "PRD.md",
+     "view": "md:requirements",
+     "sha256": "7692015b4a8262bc4ac18f5980a3a7f90175be6d2d285190b5d30552dba16184"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "1660dca345cc14bc2495a117782e2d91b7917ec39e8550c969c426b0ac76fc09"
+    },
+    {
+     "path": "requirements.json",
+     "view": "raw",
+     "sha256": "7370687f847266ed8967a85b4f638d5e5f86d47bff5d35d357e948b945ff99b8"
+    }
+   ]
   }
  ],
  "reviews": [
@@ -2236,6 +2294,19 @@
     "E-0067",
     "E-0068"
    ]
+  },
+  {
+   "id": "A-0003",
+   "what": "prd-approved",
+   "gate": "G0",
+   "by": "Krypton",
+   "date": "2026-12-29T14:43:57+00:00",
+   "statement": "Chose 'Approve the changes' on the card 'Approve the changed requirements: 45 x 45 mm, and 15 A without a heatsink?'",
+   "corrections": "MECH-2 at most 45 x 45 mm; PWR-2 45 A in the motor wires with heatsink, 10 m/s at the fins, 30 C air; PWR-6 bare board 15 A continuous, 30 A for 10 s from 60 C or cooler",
+   "evidence": [
+    "E-0081",
+    "E-0082"
+   ]
   }
  ],
  "waivers": [],
@@ -2315,18 +2386,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "4501abad52ddcf55f5a3dc4e879c599c47ec8ecdafa4dbb1beb41e1dea4ba941",
-   "generated": "2026-12-29T14:42:56+00:00"
+   "sha256": "8b3787c59b3c81100e4ea594ad6b5fb826804b15ef3318a7172206305d895578",
+   "generated": "2026-12-29T14:43:58+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "3da42505155f1df617ab02a9a0b2813326231410f7eaa787e5285343983a1b36",
-   "generated": "2026-12-29T14:42:56+00:00"
+   "generated": "2026-12-29T14:43:58+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "217a59195a9147273366251e2468c593820bbe9d4cb74f0c7e3fbcccf155b2f2",
-   "generated": "2026-12-29T14:42:56+00:00"
+   "sha256": "25d3a9f21f64cb22d9dbcc8e14ef41e106a714180d33f06be7a1bcd89ee345ac",
+   "generated": "2026-12-29T14:43:58+00:00"
   }
  ],
  "archive": []

@@ -2,7 +2,7 @@
 <!-- Generated from requirements.json -->
 
 ## Goal and scope
-A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one 6S battery. It aims to beat the motor controller part of the MicoAir743V2 AIO. First run is prototypes. Out of scope: flight controller, motors, propellers, battery, enclosure.
+A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one battery of 4 to 6 cells in series (4S to 6S). It aims to beat the motor controller part of the MicoAir743V2 AIO. First run is prototypes. Out of scope: flight controller, motors, propellers, battery, enclosure.
 
 ## Operating behavior
 At power-up all motor outputs stay off until valid commands arrive. Each motor starts, runs and stops on its own command. If commands stop, or a motor's current or the board temperature passes its limit, the affected outputs are reduced or switched off without disturbing the supply of the others. Limits and timing are open.
@@ -14,7 +14,7 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 
 | ID | Requirement | Target |
 |---|---|---|
-| PWR-1 | Runs from a 6S lithium battery [brief:sisyphus_HLD.drawio supply label] | All functions work from 18.0 V to 25.2 V at the battery input SPEC |
+| PWR-1 | Runs from a 4S, 5S or 6S lithium battery [brief:owner 2026-12-29, 4-6S] | All functions work from 12.0 V to 25.2 V at the battery input, with no change to the board between batteries SPEC |
 | PWR-2 | Continuous current per motor, heatsink fitted [brief:owner 2026-12-29, 45 A continuous] | 45 A average continuous on all four motors at once, heatsink fitted, strong airflow. Air speed and temperature limits to be stated from tests SPEC |
 | PWR-3 | Battery current with all four motors loaded, heatsink fitted [estimate:four times PWR-2 and PWR-7, worst case] | 180 A average, 220 A peak for 10 s ASSUMPTION |
 | PWR-4 | Battery voltage and current are measured [brief:sisyphus_HLD.drawio sensing blocks] | Both readings are available to the firmware, accuracy open SPEC |
@@ -24,7 +24,7 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 
 | ID | Requirement | Target |
 |---|---|---|
-| IO-1 | Speed range [estimate:15000 rpm from brief, 14 poles assumed] | Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical). Motor is a placeholder until tests ASSUMPTION |
+| IO-1 | Speed range [estimate:15000 rpm from brief, 14 poles assumed] | Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical). Reaching that speed also needs a motor suited to the battery voltage. Motor is a placeholder until tests ASSUMPTION |
 | IO-2 | CAN bus as a second way to command and read the controllers [brief:owner 2026-12-29, DShot main and CAN included] | All four motors accept commands and return readings over one CAN bus. The board also works with CAN unconnected SPEC |
 | IO-3 | Firmware loading without USB on the board [estimate:proposed, replaces USB-C in the HLD] | First load over programming pads for each STM32, later updates through the flight controller. No USB-C connector ASSUMPTION |
 | IO-4 | One STM32 per motor, running AM32 [brief:owner 2026-12-29, four chips] | Four STM32 processors, each driving one motor, each a type that has CAN and an AM32 version with CAN SPEC |
@@ -33,7 +33,7 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 | ID | Requirement | Target |
 |---|---|---|
 | SAFE-1 | Outputs are off without a valid command [allocation:propeller hazard] | No motor turns during power-up, reset or flashing TARGET |
-| SAFE-2 | Loss of command stops the motors [allocation:propeller hazard, time to confirm] | All outputs off within 0.5 s of the last valid command TARGET |
+| SAFE-2 | Loss of command: ride through short dropouts, then stop [allocation:AM32 main.c signal timeout, stock behaviour] | A dropout shorter than 0.5 s keeps the last command. After 0.5 s without a valid command all outputs are off TARGET |
 | SAFE-3 | Reversed battery connection is prevented [brief:commit 1ae93f1, asymmetrical connector] | The battery connector cannot be mated the wrong way round SPEC |
 | SAFE-4 | Battery short protection is outside the board [estimate:proposed, replaces the fuse in the HLD] | No fuse on the board. Bench tests use a fuse in the battery lead. A leg with both transistors failed short is not disconnected in flight ASSUMPTION |
 | SAFE-5 | Supply spikes stay inside part ratings [allocation:20% voltage margin] | Peak at the power transistors stays below 80% of their voltage rating at the PWR-7 peak current TARGET |

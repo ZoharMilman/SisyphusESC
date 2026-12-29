@@ -14,10 +14,6 @@ Generated.
 | G1 | IN_PROGRESS | checkpoint:sourcing-1 |
 | G1 | IN_PROGRESS | checkpoint:SF1 |
 | G1 | IN_PROGRESS | approval:power-tree-approved |
-| G1 | IN_PROGRESS | electrical:max_voltage_V |
-| G1 | IN_PROGRESS | load-current:PWR-3 |
-| G1 | IN_PROGRESS | load-current:PWR-6 |
-| G1 | IN_PROGRESS | load-current:PWR-7 |
 | G2 | PENDING | check:rail-sim |
 | G2 | PENDING | check:erc-zero |
 | G2 | PENDING | check:symbol-fields-complete |

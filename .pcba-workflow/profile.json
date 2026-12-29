@@ -22,7 +22,7 @@
   "impedance_control": false
  },
  "electrical": {
-  "max_voltage_V": null,
+  "max_voltage_V": 32.0,
   "max_current_A": 180.0,
   "battery": true,
   "mains": false,
@@ -32,7 +32,24 @@
   "motor_drive": true,
   "thermal_critical": true,
   "wired_interface": true,
-  "external_cable": true
+  "external_cable": true,
+  "resolved_loads": {
+   "PWR-3": {
+    "average_A": 180.0,
+    "peak_A": 220.0,
+    "basis": "docs/design/motor-stage/README.md: four times the motor-wire current near full duty, upper bound"
+   },
+   "PWR-6": {
+    "average_A": 25.0,
+    "peak_A": 45.0,
+    "basis": "docs/design/motor-stage/README.md: motor-wire current, design limit from the requirement, heat to be confirmed by the thermal design"
+   },
+   "PWR-7": {
+    "average_A": 45.0,
+    "peak_A": 55.0,
+    "basis": "docs/design/motor-stage/README.md: motor-wire current, design limit from the requirement"
+   }
+  }
  },
  "firmware": {
   "present": true

@@ -1,0 +1,115 @@
+{
+ "schema": "pcbp-state-1",
+ "project": {
+  "id": "sisyphus",
+  "rev": "A0",
+  "repo": {
+   "kind": "git",
+   "head": "cc8938df1a46a6278e8f8a65987f9ba82e45694d",
+   "dirty": true
+  }
+ },
+ "pipeline": {
+  "version": "2.2.0rc1"
+ },
+ "profile": {
+  "path": ".pcba-workflow/profile.json",
+  "sha256": "28662ed20f53e6eaa8fae644c231098f3385fdc5da0fed74fca2d1e11e21375d",
+  "overrides": []
+ },
+ "gates": {
+  "G0": {
+   "status": "PENDING"
+  },
+  "G1": {
+   "status": "PENDING"
+  },
+  "G2": {
+   "status": "PENDING"
+  },
+  "G3": {
+   "status": "PENDING"
+  },
+  "G4": {
+   "status": "PENDING"
+  },
+  "G5": {
+   "status": "PENDING"
+  },
+  "G6": {
+   "status": "PENDING"
+  },
+  "G7": {
+   "status": "PENDING"
+  },
+  "G8": {
+   "status": "PENDING"
+  }
+ },
+ "checkpoints": {
+  "SF1": {
+   "status": "PENDING",
+   "gate": "G1",
+   "track": "SAFETY"
+  },
+  "SF2": {
+   "status": "PENDING",
+   "gate": "G2",
+   "track": "SAFETY"
+  },
+  "SF3": {
+   "status": "PENDING",
+   "gate": "G4",
+   "track": "SAFETY"
+  },
+  "SF4": {
+   "status": "PENDING",
+   "gate": "G7",
+   "track": "SAFETY"
+  },
+  "sourcing-1": {
+   "status": "PENDING",
+   "gate": "G1",
+   "track": "fab"
+  },
+  "sourcing-2": {
+   "status": "PENDING",
+   "gate": "G2",
+   "track": "fab"
+  },
+  "sourcing-3": {
+   "status": "PENDING",
+   "gate": "G4",
+   "track": "fab"
+  },
+  "sourcing-4": {
+   "status": "PENDING",
+   "gate": "G5",
+   "track": "fab"
+  }
+ },
+ "evidence": [],
+ "reviews": [],
+ "approvals": [],
+ "waivers": [],
+ "decisions": [],
+ "documents": [],
+ "views": [
+  {
+   "path": ".pcba-workflow/views/gates.md",
+   "sha256": "1f513c8061f12517d9ac29f25959fd4771bd499f43654458d01a9d0748cb91ea",
+   "generated": "2026-12-29T10:10:52+00:00"
+  },
+  {
+   "path": ".pcba-workflow/views/decisions.md",
+   "sha256": "3b1a6c692e2f220e42bbb0edb42b44bd001c8cbb76f5ea29dded4e48d797e9c5",
+   "generated": "2026-12-29T10:10:52+00:00"
+  },
+  {
+   "path": ".pcba-workflow/views/open-items.md",
+   "sha256": "6bf0ab08b2993208973fef4a2e51c71e91cedc09458e7f0a6a50dc4f89bfabed",
+   "generated": "2026-12-29T10:10:52+00:00"
+  }
+ ],
+ "archive": []
+}

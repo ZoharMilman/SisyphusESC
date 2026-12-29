@@ -1,0 +1,66 @@
+{
+ "schema": "pcbp-profile-1",
+ "project": {
+  "id": "sisyphus",
+  "name": "Sisyphus",
+  "rev": "A0"
+ },
+ "pipeline": {
+  "version": "2.2.0rc1"
+ },
+ "fab": {
+  "module": "jlcpcb-pcba",
+  "pcb_qty": 5,
+  "assembled_qty": 5,
+  "sides": "both"
+ },
+ "board": {
+  "layers": 6,
+  "thickness_mm": 1.6,
+  "copper_outer_oz": 2.0,
+  "copper_inner_oz": null,
+  "impedance_control": false
+ },
+ "electrical": {
+  "max_voltage_V": null,
+  "max_current_A": 180.0,
+  "battery": true,
+  "mains": false,
+  "switching_regulators": true,
+  "high_speed": [],
+  "rf": false
+ },
+ "firmware": {
+  "present": true
+ },
+ "mechanical": {
+  "enclosure": "none",
+  "outline_mode": "auto-square",
+  "corner_radius_mm": 3.0,
+  "mounting_holes": 4,
+  "mounting_screw": "M3",
+  "compactness": "compact",
+  "placement_sides": "both-allowed"
+ },
+ "assembly": {
+  "tht_parts": false
+ },
+ "risk": {
+  "class": "prototype"
+ },
+ "toolchain": {
+  "kicad": "10.0"
+ },
+ "checks": {
+  "prd_structure": true
+ },
+ "publish": {
+  "boardrepo": {
+   "enabled": false
+  }
+ },
+ "review": {
+  "owner": "Krypton",
+  "outside_gates": []
+ }
+}

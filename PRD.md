@@ -1,0 +1,47 @@
+# Sisyphus - Rev A0
+<!-- Generated from requirements.json -->
+
+## Goal and scope
+A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one 6S battery. It aims to beat the motor controller part of the MicoAir743V2 AIO. First run is prototypes. DRAFT, not approved. Out of scope: flight controller, motors, propellers, battery, enclosure.
+
+## Operating behavior
+At power-up all motor outputs stay off until valid commands arrive. Each motor starts, runs and stops on its own command. If commands stop, or a motor's current or the board temperature passes its limit, the affected outputs are reduced or switched off without disturbing the supply of the others. Limits and timing are open.
+
+## Interfaces
+Battery input. Four three-phase motor outputs. DShot throttle input per motor (main). CAN bus (option, fitted on the board). Programming pads for each STM32.
+
+## Requirements
+
+| ID | Requirement | Target |
+|---|---|---|
+| PWR-1 | Runs from a 6S lithium battery [brief:sisyphus_HLD.drawio supply label] | All functions work from 18.0 V to 25.2 V at the battery input SPEC |
+| PWR-2 | Continuous current per motor, heatsink fitted [brief:owner 2026-12-29, 45 A continuous] | 45 A average continuous on all four motors at once, heatsink fitted, strong airflow. Air speed and temperature limits to be stated from tests SPEC |
+| PWR-3 | Battery current with all four motors loaded, heatsink fitted [estimate:four times PWR-2 and PWR-7, worst case] | 180 A average, 220 A peak for 10 s ASSUMPTION |
+| PWR-4 | Battery voltage and current are measured [brief:sisyphus_HLD.drawio sensing blocks] | Both readings are available to the firmware, accuracy open SPEC |
+| PWR-5 | Logic supply is made on the board [allocation:3.3 V from HLD, tolerance chosen] | 3.3 V +/-5% over the whole PWR-1 range with all motors switching TARGET |
+| PWR-6 | Current per motor, bare board [estimate:docs/design/current-rating, assumed parts] | 25 A average continuous on all four motors at once, 45 A peak for 10 s, in 10 m/s air ASSUMPTION |
+| PWR-7 | Short peak current per motor, heatsink fitted [estimate:peak and duration assumed, not confirmed] | 45 A average, 55 A peak for 10 s ASSUMPTION |
+
+| ID | Requirement | Target |
+|---|---|---|
+| IO-1 | Speed range [estimate:15000 rpm from brief, 14 poles assumed] | Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical). Motor is a placeholder until tests ASSUMPTION |
+| IO-2 | CAN bus as a second way to command and read the controllers [brief:owner 2026-12-29, DShot main and CAN included] | All four motors accept commands and return readings over one CAN bus. The board also works with CAN unconnected SPEC |
+| IO-3 | Firmware loading without USB on the board [estimate:proposed, replaces USB-C in the HLD] | First load over programming pads for each STM32, later updates through the flight controller. No USB-C connector ASSUMPTION |
+| IO-4 | One STM32 per motor, running AM32 [brief:owner 2026-12-29, four chips] | Four STM32 processors, each driving one motor, each a type that has CAN and an AM32 version with CAN SPEC |
+| IO-5 | DShot throttle input per motor [brief:owner 2026-12-29, DShot main and CAN included] | DShot300 and DShot600 accepted on four inputs, with speed returned on the same wire SPEC |
+
+| ID | Requirement | Target |
+|---|---|---|
+| SAFE-1 | Outputs are off without a valid command [allocation:propeller hazard] | No motor turns during power-up, reset or flashing TARGET |
+| SAFE-2 | Loss of command stops the motors [allocation:propeller hazard, time to confirm] | All outputs off within 0.5 s of the last valid command TARGET |
+| SAFE-3 | Reversed battery connection is prevented [brief:commit 1ae93f1, asymmetrical connector] | The battery connector cannot be mated the wrong way round SPEC |
+| SAFE-4 | Battery short protection is outside the board [estimate:proposed, replaces the fuse in the HLD] | No fuse on the board. Bench tests use a fuse in the battery lead. A leg with both transistors failed short is not disconnected in flight ASSUMPTION |
+| SAFE-5 | Supply spikes stay inside part ratings [allocation:20% voltage margin] | Peak at the power transistors stays below 80% of their voltage rating at the PWR-7 peak current TARGET |
+| SAFE-6 | Hardware stops a short circuit in one motor stage [allocation:AM32 current limit is slow software] | With an output shorted, or one transistor of a leg failed short, the stage switches off without firmware before the remaining transistors are damaged. The other three motors keep running. Time limit set from the transistor data at part selection TARGET |
+| SAFE-7 | Per-motor current limit is switched on [allocation:AM32 main.c, limits.current] | Each controller is delivered with the AM32 current limit set. It is off when the setting is 0 TARGET |
+
+| ID | Requirement | Target |
+|---|---|---|
+| MECH-1 | Mounting holes match the board it aims to beat [brief:owner 2026-12-29, 25x25 like the MicoAir AIO] | Four holes on a 25.5 x 25.5 mm pattern SPEC |
+| MECH-2 | Board outline [estimate:size of the MicoAir743V2 AIO] | At most 36 x 36 mm, without heatsink and wires ASSUMPTION |
+| MECH-3 | Removable heatsink [brief:owner 2026-12-29, removable heatsink] | A flat heatsink clamps onto the power transistors and can be removed. Its side stays flat and clear, and the board works without it SPEC |

@@ -4,10 +4,9 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G0 | BLOCKED | check:project-rules-match-fab |
-| G0 | BLOCKED | artifact:prd-frozen |
-| G0 | BLOCKED | artifact:prd-review-doc |
-| G0 | BLOCKED | approval:prd-approved |
+| G0 | IN_PROGRESS | artifact:prd-frozen |
+| G0 | IN_PROGRESS | artifact:prd-review-doc |
+| G0 | IN_PROGRESS | approval:prd-approved |
 | G1 | PENDING | artifact:architecture |
 | G1 | PENDING | agent:regulator-designer(architecture) |
 | G1 | PENDING | check:active-parts-have-mpn-and-catalogue-id |

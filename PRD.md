@@ -30,6 +30,7 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 | IO-4 | One STM32 per motor, running AM32 [brief:owner 2026-12-29, four chips] | Four STM32 processors, each driving one motor, each a type that has CAN and an AM32 version with CAN SPEC |
 | IO-5 | DShot throttle input per motor [brief:owner 2026-12-29, DShot main and CAN included] | DShot300 and DShot600 accepted on four inputs, with speed returned on the same wire SPEC |
 | IO-6 | Locking connector for programming and debugging [brief:owner 2026-12-29, must lock on] | An ST-Link reaches each of the four STM32s over SWD through a connector whose plug latches and does not come out when the cable is pulled lightly. Test pads alone are not enough SPEC |
+| IO-7 | Debug connector sits on a section that can be snapped off [brief:owner 2026-12-29, tear-off suggested] | The board works the same before and after the section is removed. Small SWD pads for each STM32 stay on the main board. No battery voltage crosses the break line SPEC |
 
 | ID | Requirement | Target |
 |---|---|---|
@@ -44,5 +45,5 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 | ID | Requirement | Target |
 |---|---|---|
 | MECH-1 | Mounting holes match the board that inspired it [brief:owner 2026-12-29, 25x25 like the MicoAir AIO] | Four holes on a 25.5 x 25.5 mm pattern SPEC |
-| MECH-2 | Board outline [estimate:size of the MicoAir743V2 AIO] | At most 36 x 36 mm, without heatsink and wires ASSUMPTION |
+| MECH-2 | Board outline [estimate:size of the MicoAir743V2 AIO] | At most 36 x 36 mm after the debug section is snapped off, without heatsink and wires ASSUMPTION |
 | MECH-3 | Removable heatsink [brief:owner 2026-12-29, removable heatsink] | A flat heatsink clamps onto the power transistors and can be removed. Its side stays flat and clear, and the board works without it SPEC |

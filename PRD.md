@@ -2,7 +2,7 @@
 <!-- Generated from requirements.json -->
 
 ## Goal and scope
-A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one battery of 4 to 6 cells in series (4S to 6S). It aims to beat the motor controller part of the MicoAir743V2 AIO. First run is prototypes. Out of scope: flight controller, motors, propellers, battery, enclosure.
+A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one battery of 4 to 6 cells in series (4S to 6S). It is heavily inspired by the motor controller part of the MicoAir743V2 AIO. First run is prototypes. Out of scope: flight controller, motors, propellers, battery, enclosure.
 
 ## Operating behavior
 At power-up all motor outputs stay off until valid commands arrive. Each motor starts, runs and stops on its own command. If commands stop, or a motor's current or the board temperature passes its limit, the affected outputs are reduced or switched off without disturbing the supply of the others. Limits and timing are open.
@@ -42,6 +42,6 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 
 | ID | Requirement | Target |
 |---|---|---|
-| MECH-1 | Mounting holes match the board it aims to beat [brief:owner 2026-12-29, 25x25 like the MicoAir AIO] | Four holes on a 25.5 x 25.5 mm pattern SPEC |
+| MECH-1 | Mounting holes match the board that inspired it [brief:owner 2026-12-29, 25x25 like the MicoAir AIO] | Four holes on a 25.5 x 25.5 mm pattern SPEC |
 | MECH-2 | Board outline [estimate:size of the MicoAir743V2 AIO] | At most 36 x 36 mm, without heatsink and wires ASSUMPTION |
 | MECH-3 | Removable heatsink [brief:owner 2026-12-29, removable heatsink] | A flat heatsink clamps onto the power transistors and can be removed. Its side stays flat and clear, and the board works without it SPEC |

@@ -27,10 +27,12 @@
   "battery": true,
   "mains": false,
   "switching_regulators": true,
-  "high_speed": [
-   "usb2"
-  ],
-  "rf": false
+  "high_speed": [],
+  "rf": false,
+  "motor_drive": true,
+  "thermal_critical": true,
+  "wired_interface": true,
+  "external_cable": true
  },
  "firmware": {
   "present": true

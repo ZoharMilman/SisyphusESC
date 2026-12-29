@@ -8,7 +8,7 @@ A 4-in-1 brushless motor controller for a quadcopter: one board that drives four
 At power-up all motor outputs stay off until valid commands arrive. Each motor starts, runs and stops on its own command. If commands stop, or a motor's current or the board temperature passes its limit, the affected outputs are reduced or switched off without disturbing the supply of the others. Limits and timing are open.
 
 ## Interfaces
-Battery input. Four three-phase motor outputs. DShot throttle input per motor (main). CAN bus (option, fitted on the board). One locking connector for programming and debugging all four STM32s. USB-C for flashing.
+Battery input. Four three-phase motor outputs. DShot throttle input per motor (main). CAN bus (option, fitted on the board). One locking connector for programming and debugging all four STM32s.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 |---|---|---|
 | IO-1 | Speed range [estimate:15000 rpm from brief, 14 poles assumed] | Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical). Reaching that speed also needs a motor suited to the battery voltage. Motor is a placeholder until tests ASSUMPTION |
 | IO-2 | CAN bus as a second way to command and read the controllers [brief:owner 2026-12-29, DShot main and CAN included] | All four motors accept commands and return readings over one CAN bus. The board also works with CAN unconnected SPEC |
-| IO-3 | USB-C for flashing [brief:owner 2026-12-29, keep USB-C] | Firmware on each of the four STM32s can be updated from a computer through one USB-C connector on the main board. The first load uses the IO-6 connector. Updates through the flight controller also work SPEC |
+| IO-3 | Firmware loading without USB on the board [brief:owner 2026-12-29, ST-Link instead of USB-C] | First load with an ST-Link on a PC over the IO-6 connector. Later updates over the same connector or through the flight controller. No USB-C connector SPEC |
 | IO-4 | One STM32 per motor, running AM32 [brief:owner 2026-12-29, four chips] | Four STM32 processors, each driving one motor, each a type that has CAN and an AM32 version with CAN SPEC |
 | IO-5 | DShot throttle input per motor [brief:owner 2026-12-29, DShot main and CAN included] | DShot300 and DShot600 accepted on four inputs, with speed returned on the same wire SPEC |
 | IO-6 | Locking connector for programming and debugging [brief:owner 2026-12-29, must lock on] | An ST-Link reaches each of the four STM32s over SWD through a connector whose plug latches and does not come out when the cable is pulled lightly. Test pads alone are not enough SPEC |
@@ -34,7 +34,7 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 
 | ID | Requirement | Target |
 |---|---|---|
-| SAFE-1 | Outputs are off without a valid command [allocation:propeller hazard] | No motor turns during power-up, reset or flashing, with the battery, USB or both connected TARGET |
+| SAFE-1 | Outputs are off without a valid command [allocation:propeller hazard] | No motor turns during power-up, reset or flashing TARGET |
 | SAFE-2 | Loss of command: ride through short dropouts, then stop [allocation:AM32 main.c signal timeout, stock behaviour] | A dropout shorter than 0.5 s keeps the last command. After 0.5 s without a valid command all outputs are off TARGET |
 | SAFE-3 | Reversed battery connection is prevented [brief:commit 1ae93f1, asymmetrical connector] | The battery connector cannot be mated the wrong way round SPEC |
 | SAFE-4 | Battery short protection is outside the board [brief:owner 2026-12-29, no fuse on the board] | No fuse on the board. Bench tests use a fuse in the battery lead. A leg with both transistors failed short is not disconnected in flight SPEC |

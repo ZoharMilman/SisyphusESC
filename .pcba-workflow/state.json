@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "08c21e6866ab9efa3bd7aae3b1f77054364c1128",
-   "dirty": false
+   "head": "0c797157d3b81bd41f114c081fad0db8cac6187a",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -114,7 +114,6 @@
    "status": "IN_PROGRESS",
    "blocked_by": [
     "artifact:architecture",
-    "agent:regulator-designer(architecture)",
     "check:active-parts-have-mpn-and-catalogue-id",
     "check:footprint-source-decided",
     "check:footprint-pads",
@@ -122,11 +121,15 @@
     "check:diagrams",
     "checkpoint:sourcing-1",
     "checkpoint:SF1",
+    "agent:regulator-designer(architecture)",
     "approval:power-tree-approved"
    ],
    "evidence": [
     "E-0069",
-    "E-0070"
+    "E-0070",
+    "E-0071",
+    "E-0072",
+    "E-0073"
    ],
    "since": "2026-12-29T14:17:38+00:00"
   },
@@ -1898,6 +1901,100 @@
     "model": "claude-opus-5-6"
    },
    "review": "RV-0002"
+  },
+  {
+   "id": "E-0071",
+   "gate": "G1",
+   "item": "agent:emc-designer(architecture)",
+   "result": "USER_REVIEW",
+   "command": "pcbp review save emc.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-29-work-emc-designer-RV-0003.json",
+    "sha256": "c39f9cdf0288263b9aca23c9bf9940ce8b14cee379cd96bae2fd0cd8d356ad34"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/emc.md",
+     "sha256": "aac2b573b56bd349cc675dab996be943cf354c1ec4401529b8419c3cfcc620e0"
+    },
+    {
+     "path": "docs/design/noise/README.md",
+     "sha256": "34e12c2c0aae66fca14f5e21d1110d706eb3bb4bcb0899bd6aa16c36bbac5e45"
+    }
+   ],
+   "date": "2026-12-29T14:11:28+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-emc-designer",
+    "pipeline_version": "2.2.0rc1",
+    "model": "claude-opus-5-6"
+   },
+   "review": "RV-0003"
+  },
+  {
+   "id": "E-0072",
+   "gate": "G1",
+   "item": "agent:thermal-designer(architecture)",
+   "result": "USER_REVIEW",
+   "command": "pcbp review save thermal.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-29-work-thermal-designer-RV-0004.json",
+    "sha256": "be5ddfafc0ffbcb4d53e4b1088fe8b6e0dfbe9c4250306c0cdc0fb7bf7cdca54"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/thermal.md",
+     "sha256": "80d8a61db8be51bccd4b90ad3f6f54d98f3a9a630e12d68fc27461420cf7f6a9"
+    },
+    {
+     "path": "docs/design/heat-path/README.md",
+     "sha256": "5405285dfc948d4d5f35f58c9aa7608b8c252c99e855cd68ca78e95554ec921a"
+    },
+    {
+     "path": "docs/design/heat-path/heat_path.py",
+     "sha256": "923010008c9681d1894a86933639aa028ad9f598251a24842c85168f99d08a10"
+    }
+   ],
+   "date": "2026-12-29T14:27:56+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-thermal-designer",
+    "pipeline_version": "2.2.0rc1",
+    "model": "claude-opus-5-6"
+   },
+   "review": "RV-0004"
+  },
+  {
+   "id": "E-0073",
+   "gate": "G1",
+   "item": "agent:regulator-designer(architecture)",
+   "result": "USER_REVIEW",
+   "command": "pcbp review save regulator.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-29-work-regulator-designer-RV-0005.json",
+    "sha256": "9f5834ba1b3cd964c631245da82333bda3698c1f1516c9075651c79d487fd3f4"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/power-design.md",
+     "sha256": "86f0728ebaf0b87f3771624b7f94fdf499ace19578e20e55de66220982259c33"
+    },
+    {
+     "path": "docs/design/power/README.md",
+     "sha256": "b0e9b11be8160db0bb4e62dace2040503e1d488d2cb738f1a9f3382a2a7979b3"
+    }
+   ],
+   "date": "2026-12-29T14:27:14+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-dc-regulator-designer",
+    "pipeline_version": "2.2.0rc1",
+    "model": "claude-opus-5-6"
+   },
+   "review": "RV-0005"
   }
  ],
  "reviews": [
@@ -1920,6 +2017,36 @@
    "verdict": "USER_REVIEW",
    "file": ".pcba-workflow/reviews/G1/2026-12-29-work-wired-designer-RV-0002.json",
    "open_findings": 3
+  },
+  {
+   "id": "RV-0003",
+   "kind": "other",
+   "agent": "emc-designer",
+   "gate": "G1",
+   "date": "2026-12-29T14:11:28+00:00",
+   "verdict": "USER_REVIEW",
+   "file": ".pcba-workflow/reviews/G1/2026-12-29-work-emc-designer-RV-0003.json",
+   "open_findings": 4
+  },
+  {
+   "id": "RV-0004",
+   "kind": "other",
+   "agent": "thermal-designer",
+   "gate": "G1",
+   "date": "2026-12-29T14:27:56+00:00",
+   "verdict": "USER_REVIEW",
+   "file": ".pcba-workflow/reviews/G1/2026-12-29-work-thermal-designer-RV-0004.json",
+   "open_findings": 4
+  },
+  {
+   "id": "RV-0005",
+   "kind": "other",
+   "agent": "regulator-designer",
+   "gate": "G1",
+   "date": "2026-12-29T14:27:14+00:00",
+   "verdict": "USER_REVIEW",
+   "file": ".pcba-workflow/reviews/G1/2026-12-29-work-regulator-designer-RV-0005.json",
+   "open_findings": 4
   }
  ],
  "approvals": [
@@ -2018,18 +2145,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "5c3c7a43293266ed0df6b82316ce604c3555927c5f30a2a7f44f93edaf1c30c8",
-   "generated": "2026-12-29T14:18:19+00:00"
+   "sha256": "d69af17eee51d38263068d16377d9d2f47864f7b7b8e114d6624795d590f3f83",
+   "generated": "2026-12-29T14:28:13+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "43888ecad50b16f976061ab02be7df273a3e8308e1ec7015e1fb6c0b583ab2c0",
-   "generated": "2026-12-29T14:18:19+00:00"
+   "generated": "2026-12-29T14:28:13+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "6d4b4f7d9465a868d4352068673948d0a13cc7dc46b7fdd0be33047d5f26f6f8",
-   "generated": "2026-12-29T14:18:19+00:00"
+   "sha256": "25d3a9f21f64cb22d9dbcc8e14ef41e106a714180d33f06be7a1bcd89ee345ac",
+   "generated": "2026-12-29T14:28:13+00:00"
   }
  ],
  "archive": []

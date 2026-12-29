@@ -78,3 +78,6 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:17:38+00:00", "event": "status", "item": "G1", "from": "PENDING", "to": "IN_PROGRESS"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:17:38+00:00", "event": "review-save", "id": "RV-0001", "kind": "work", "agent": "motor-drive-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0069"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:17:38+00:00", "event": "review-save", "id": "RV-0002", "kind": "work", "agent": "wired-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0070"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:28:12+00:00", "event": "review-save", "id": "RV-0003", "kind": "work", "agent": "emc-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0071"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:28:13+00:00", "event": "review-save", "id": "RV-0004", "kind": "work", "agent": "thermal-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0072"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:28:13+00:00", "event": "review-save", "id": "RV-0005", "kind": "work", "agent": "regulator-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0073"}

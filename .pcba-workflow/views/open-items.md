@@ -5,7 +5,6 @@ Generated.
 | Where | Status | What |
 |---|---|---|
 | G1 | IN_PROGRESS | artifact:architecture |
-| G1 | IN_PROGRESS | agent:regulator-designer(architecture) |
 | G1 | IN_PROGRESS | check:active-parts-have-mpn-and-catalogue-id |
 | G1 | IN_PROGRESS | check:footprint-source-decided |
 | G1 | IN_PROGRESS | check:footprint-pads |
@@ -13,6 +12,7 @@ Generated.
 | G1 | IN_PROGRESS | check:diagrams |
 | G1 | IN_PROGRESS | checkpoint:sourcing-1 |
 | G1 | IN_PROGRESS | checkpoint:SF1 |
+| G1 | IN_PROGRESS | agent:regulator-designer(architecture) |
 | G1 | IN_PROGRESS | approval:power-tree-approved |
 | G2 | PENDING | check:rail-sim |
 | G2 | PENDING | check:erc-zero |
@@ -89,3 +89,6 @@ Generated.
 | G8 | PENDING | approval:retro-branch-merged |
 | G1 | USER_REVIEW | RV-0001: 4 open finding(s) |
 | G1 | USER_REVIEW | RV-0002: 3 open finding(s) |
+| G1 | USER_REVIEW | RV-0003: 4 open finding(s) |
+| G1 | USER_REVIEW | RV-0004: 4 open finding(s) |
+| G1 | USER_REVIEW | RV-0005: 4 open finding(s) |

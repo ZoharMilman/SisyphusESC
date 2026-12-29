@@ -1,0 +1,284 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "thermal-designer",
+ "gate": "G1",
+ "scope": "architecture",
+ "date": "2026-12-29T14:27:56+00:00",
+ "by": {
+  "name": "pcb-thermal-designer",
+  "model": "claude-opus-5-6",
+  "pipeline_version": "2.2.0rc1"
+ },
+ "verdict": "NEEDS_DECISION",
+ "summary": "All results calculated or estimated, none measured. Phase current, four motors, 42x42 mm, 2 oz inner, 48 kHz, 30 C air, limits 125 C junction and 100 C board.\nPWR-2: with a 40x40x18 mm pin-fin sink that also touches 4 cm2 of GND copper, at 10 m/s: 39/50/65 A unfavourable/expected/favourable. 45 A holds as expected, not proven. Fails at 5 m/s, no margin at 40 C air.\nPWR-6 fails: bare 11/16/27 A, not 25 A. 45 A lasts 5/7/13 s from 45 C. Proposed: 15 A continuous, 30 A for 10 s from 60 C or less.\nPWR-7: 55 A for 10 s after steady 45 A misses the board limit by 2 C in the expected case.\nLimit is the board at the processors, not the transistor. With a sink on packages only, the hottest spot is the board near the battery pads (112 C).\nInner copper: 2 oz 50 A, 1 oz 45 A without margin, 0.5 oz 39 A.",
+ "knowledge_read": [
+  "thermal/heatsink-path",
+  "thermal/heatsink-path.deep",
+  "thermal/rating-test",
+  "copper/thermal-pads",
+  "motor-drive/power-stage"
+ ],
+ "knowledge_gaps": [
+  "thermal/heatsink-path calls the pad a small part of the path. With 12 packages of about 22 mm2 contact it is 5 K/W each and an insulating sheet makes the design fail",
+  "No rule that plane and battery-pad loss needs its own path to the heatsink",
+  "No rule for processor temperature grade as the board temperature limit",
+  "No data on air speed inside a drone frame",
+  "No guidance on pad compression, stop height and board bow"
+ ],
+ "files_changed": [
+  {
+   "path": ".pcba-workflow/design/thermal.md",
+   "sha256_after": "80d8a61db8be51bccd4b90ad3f6f54d98f3a9a630e12d68fc27461420cf7f6a9",
+   "how": "Write"
+  },
+  {
+   "path": "docs/design/heat-path/README.md",
+   "sha256_after": "5405285dfc948d4d5f35f58c9aa7608b8c252c99e855cd68ca78e95554ec921a",
+   "how": "Write"
+  },
+  {
+   "path": "docs/design/heat-path/heat_path.py",
+   "sha256_after": "923010008c9681d1894a86933639aa028ad9f598251a24842c85168f99d08a10",
+   "how": "Write"
+  }
+ ],
+ "commands": [
+  "pcbp knowledge show thermal/heatsink-path --deep",
+  "pcbp knowledge show thermal/rating-test",
+  "pcbp knowledge show copper/thermal-pads",
+  "pcbp knowledge show motor-drive/power-stage",
+  "pcbp search --help",
+  "pcbp width --help",
+  "pcbp search STM32G431CB --attrs",
+  "pcbp search HoLSX2512 --attrs",
+  "pcbp search 'NTC 10k 0402 B3950' --limit 6 --attrs",
+  "pcbp datasheet C19270873 (UNKNOWN: host refused)",
+  "pcbp knowledge show motor-drive/am32-hardware (existence only, not read)"
+ ],
+ "checks": [
+  {
+   "check": "heat_path.py",
+   "result": "runs in about 35 to 40 s; reproduces 11.4 W per motor of motor_stage.py"
+  },
+  {
+   "check": "air model against TI TIDA-01485",
+   "result": "37 W/m2K calculated; 20 to 54 from the test, depending on where its loss was made. Plausible, wide band"
+  },
+  {
+   "check": "processor for 125 C",
+   "result": "STM32G431CBU3 C1341834 and CBT3 C2970482 have 0 stock"
+  },
+  {
+   "check": "work.schema.json",
+   "result": "PASS, jsonschema"
+  }
+ ],
+ "decisions_needed": [
+  {
+   "subject": "power.rating-bare",
+   "question": "25 A continuous and 45 A for 10 s without heatsink do not hold. Which bare-board rating (10 m/s, 30 C air)?",
+   "options": [
+    "15 A continuous, 30 A for 10 s from a board at 60 C or less",
+    "Keep 25 A as a goal: needs 24 kHz switching, better air and luck, 21 A expected at 24 kHz"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "power.rating-heatsink",
+   "question": "May PWR-2 state its conditions: 45 A motor-wire current on all four, 18 mm heatsink, 10 m/s at the fins, 30 C air, board 100 C or less?",
+   "options": [
+    "Yes, and keep 55 A for 10 s as a goal to test",
+    "State a safe 35 to 39 A until the first boards are measured"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "mech.heatsink",
+   "question": "Is a 40 x 40 x 18 mm heatsink of about 20 g with open air at its fins acceptable?",
+   "options": [
+    "Yes, 18 mm",
+    "15 mm, with only 4 C left at 10 m/s"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "pcb.inner-copper",
+   "question": "Which inner copper?",
+   "options": [
+    "2 oz, or 8 layers with six 1 oz inner layers if refused",
+    "1 oz for first tests, no 45 A promise"
+   ],
+   "recommended": 0
+  }
+ ],
+ "reviews_requested": [
+  {
+   "agent": "circuit-reviewer",
+   "scope": "architecture: loss split, 100 C board limit, temperature limit behaviour of AM32"
+  },
+  {
+   "agent": "motor-drive-designer",
+   "scope": "24 kHz against 48 kHz at top speed; 4 cm2 of GND copper on the heatsink side against the 150 mm2 of parts moved there"
+  },
+  {
+   "agent": "emc-designer",
+   "scope": "second heatsink contact over GND copper; pad capacitance about 5 to 6 pF per package at relative permittivity 8"
+  }
+ ],
+ "constraints": [
+  "[SPEC] Heatsink side: nothing under the sink higher than the 1.05 mm packages",
+  "[SPEC] Heatsink top metal contact insulated, 500 V or more, ohmmeter test after each fitting",
+  "[SPEC] Screw stops set the pad thickness: 1.80 +/-0.05 mm for the 1.0 mm pad"
+ ],
+ "routing_constraints": [
+  {
+   "id": "TH-01",
+   "kind": "plane",
+   "applies_to": [
+    "In1-In4"
+   ],
+   "rule": "Finished inner copper, or six inner layers of 1 oz",
+   "value": 2,
+   "unit": "oz",
+   "source": "heat_path.py section 4",
+   "confidence": "calculated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-02",
+   "kind": "plane",
+   "applies_to": [
+    "VBAT pads",
+    "GND pads"
+   ],
+   "rule": "Pours on L1 and L6 around the battery pads, stitched to inner layers, no neck; at least",
+   "value": 10,
+   "unit": "mm",
+   "source": "heat_path.py section 4",
+   "confidence": "estimated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-03",
+   "kind": "keepout",
+   "applies_to": [
+    "heatsink outline on L1"
+   ],
+   "rule": "Height of any part other than the packages, and only outside both pads; at most",
+   "value": 0.85,
+   "unit": "mm",
+   "source": "package 1.05 mm, TI section 9",
+   "confidence": "estimated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-04",
+   "kind": "plane",
+   "applies_to": [
+    "GND on L1 under the second pad"
+   ],
+   "rule": "Masked GND copper free of parts, 9 or more vias per cm2; at least",
+   "value": 4,
+   "unit": "cm2",
+   "source": "heat_path.py section 1",
+   "confidence": "calculated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-05",
+   "kind": "via-array",
+   "applies_to": [
+    "VIN and PGND copper of each half bridge"
+   ],
+   "rule": "0.3 mm vias to the planes per net and package, at least",
+   "value": 8,
+   "unit": "vias",
+   "source": "copper/thermal-pads",
+   "confidence": "estimated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-06",
+   "kind": "keepout",
+   "applies_to": [
+    "mounting holes"
+   ],
+   "rule": "Free of parts and foreign copper on both sides, diameter",
+   "value": 6.5,
+   "unit": "mm",
+   "source": "emc N-25",
+   "confidence": "estimated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-07",
+   "kind": "part-freedom",
+   "applies_to": [
+    "NTC per motor"
+   ],
+   "rule": "On GND copper beside the middle package, 5 mm or more from shunt and battery pads; distance at most",
+   "value": 5,
+   "unit": "mm",
+   "source": "thermal/rating-test rule 4",
+   "confidence": "estimated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-08",
+   "kind": "width-current",
+   "applies_to": [
+    "PHASE_A",
+    "PHASE_B",
+    "PHASE_C"
+   ],
+   "rule": "Copper resistance of two phases in series per motor, hot, at most",
+   "value": 0.5,
+   "unit": "mohm",
+   "source": "heat_path.py input",
+   "confidence": "estimated",
+   "owner": "thermal-designer"
+  },
+  {
+   "id": "TH-09",
+   "kind": "keep-away",
+   "applies_to": [
+    "processors",
+    "oscillators",
+    "electrolytics"
+   ],
+   "rule": "Not opposite the bridge packages where space allows, not beside the battery pads",
+   "value": null,
+   "unit": "",
+   "source": "100 C board limit",
+   "confidence": "estimated",
+   "owner": "thermal-designer"
+  }
+ ],
+ "tbd_measure": [
+  "Air speed at bare board and fins on the real frame",
+  "K/W of one stage on direct current, stop at 110 C",
+  "Bare rating 10/15/20/25 A until under 1 K per minute",
+  "Time to 100 C board at 30 and 45 A from 45 and 60 C",
+  "Heatsink rating 25/35/45 A for 5 minutes, then 55 A for 10 s, on a bench supply or battery bank",
+  "Pad print at 12 places, pad thickness, board bow",
+  "Voltage drop of planes and battery pads at 180 A",
+  "NTC offset to the hottest transistor, still and moving air"
+ ],
+ "unverified": [
+  "Datasheets read through a page-reading tool; curves and drawings not readable",
+  "Air speed at the board: unknown, 10 m/s is an assumption",
+  "Contact area 22 mm2 per package (15 to 30): estimate, exposed metal size not read",
+  "Junction to board path beyond TI's 1.1 K/W: estimate",
+  "Heatsink above 3 m/s: square-root extrapolation; 40 mm catalogue rows not clearly labelled; mounting factor 1.25 estimate",
+  "0.5 mm pad value scaled from the 1.0 mm value",
+  "Tflex HD90000 breakdown voltage: not listed",
+  "Pad compression, clamp force and stop height: estimates",
+  "Phase copper 0.5 mohm and pad spreading geometry: estimates, no layout yet",
+  "Processor junction limit 105 C from a datasheet copy; its suffix 6 mapping not seen, JLCPCB lists 85 C ambient",
+  "Shunt C19270873 temperature rise: datasheet refused; only 0.4 W against a 6 W listing",
+  "Ambient temperature of the TI tests: assumed 25 C",
+  "Laminate glass transition of the ordered stackup: not confirmed",
+  "Battery connector for 180 A continuous: not chosen",
+  "Motor-wire heat: ignored"
+ ]
+}

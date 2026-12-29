@@ -1,0 +1,265 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "regulator-designer",
+ "gate": "G1",
+ "scope": "architecture",
+ "date": "2026-12-29T14:27:14+00:00",
+ "by": {
+  "name": "pcb-dc-regulator-designer",
+  "model": "claude-opus-5-6",
+  "pipeline_version": "2.2.0rc1"
+ },
+ "verdict": "NEEDS_DECISION",
+ "summary": "One LMR36506RRPER buck (65 V, 0.6 A, 1 MHz) makes 3.3 V directly from the battery for the whole board; 0.26 A average, 0.39 A worst single fault.\nThe 310 mA peak in wired.md is not realistic: about 120 mA without processors (one shared bus load).\n60 V Schottky, 2.2 ohm and 10 uF hold 3.3 V for at least 117 us (estimated capacitance) against a 6.65 us fault.\nOne shared rail can stop all four motors; accepted because a quadcopter falls with one motor lost.\nBus: 6 x 470 uF 35 V polymer for 23 A ripple. One can would dissipate 8.5 W. Pre-charge connector against the spark. No clamp diode.\nSpace budget conflict: supply, CAN, clocks and connectors need about 414 mm2, 210 were planned; control side about 95 % full at 42 x 42 mm.\nNone of the three 65 V parts was in stock at DigiKey; JLCPCB has 2506 of the chosen one.",
+ "knowledge_read": [
+  "power/input-filter",
+  "power/ldo-use",
+  "power/output-capacitors",
+  "power/hot-loop",
+  "power/inductor-saturation",
+  "protection/tvs-clamp",
+  "protection/connector-ratings",
+  "protection/reverse-polarity",
+  "motor-drive/bus-transients"
+ ],
+ "knowledge_gaps": [
+  "No rule for sharing PWM ripple between ceramics and a polymer bank: motor-drive/bus-transients rule 1 gives it to the ceramics, which the impedances here contradict",
+  "No guidance on hold-up behind a diode during bus dips",
+  "No guidance on battery connector ratings above 100 A or pre-charge",
+  "Brief ids not opened: copper/*, grounding/plane-splits, power/compensation, protection/fault-current-path, sensing/* (needed at G2 or G3)",
+  "ti.com and datasheet.lcsc.com are refused by the proxy: datasheets read through web fetch, no curves or drawings"
+ ],
+ "files_changed": [
+  {
+   "path": ".pcba-workflow/power-design.md",
+   "sha256_after": "86f0728ebaf0b87f3771624b7f94fdf499ace19578e20e55de66220982259c33",
+   "how": "Write"
+  },
+  {
+   "path": "docs/design/power/README.md",
+   "sha256_after": "b0e9b11be8160db0bb4e62dace2040503e1d488d2cb738f1a9f3382a2a7979b3",
+   "how": "Write"
+  }
+ ],
+ "commands": [
+  "pcbp knowledge show <9 ids listed>",
+  "pcbp search <regulator, capacitor, diode, inductor and TVS keywords>",
+  "pcbp stock C2870127 C2866484 C22439294 C22427653 C1850367 C19078014 C18208843 C6723000 C2071721 C5219316 --json",
+  "pcbp datasheet C22439294 (UNKNOWN: host refused)",
+  "pcbp stock C46550433 C46550434 C46550472 C2691847 C5449000 C116099 C29277 C406217 C22439294 C18208843 --need 60 --refresh",
+  "pcbp stock C2071721 C780769 C2870127 C116099",
+  "pcbp stock C2870127 C167837 C116099 C5449000 C14663 C29277 C46550433 --need 60 --refresh"
+ ],
+ "checks": [
+  {
+   "check": "stock, need 60 each",
+   "result": "PASS",
+   "output": "C2870127 2506, C167837 8179, C116099 86407, C5449000 127667, C14663 43647432 (Basic), C29277 159413, C46550433 37062"
+  },
+  {
+   "check": "lesson L-0002, western distributor",
+   "result": "NOT MET",
+   "output": "DigiKey 2026-12-29: 0 of LMR36506RRPER, LMR51606YFDBVR and TPSM365R6V3RDNR; Mouser not checked"
+  },
+  {
+   "check": "ripple, plug-in and hold-up calculation (scratch script, not kept in the project)",
+   "result": "numbers in power-design.md sections 3 and 6"
+  }
+ ],
+ "decisions_needed": [
+  {
+   "subject": "power.tree",
+   "question": "Approve one 3.3 V regulator for the whole board?",
+   "options": [
+    "Yes: one LMR36506RRPER from the battery, with diode and hold-up capacitor",
+    "TPSM365R6V3 module: about 7 mm2 smaller, about 4 USD more",
+    "Four separate supplies: about 240 mm2 more, no gain in flight"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "power.bus-bank",
+   "question": "How many 470 uF 35 V polymer capacitors at the battery pads?",
+   "options": [
+    "Six on a small extra board: near the rating at the worst throttle",
+    "Four: inside the rating up to about 57 % throttle",
+    "Eight: always inside the rating"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "power.battery-connector",
+   "question": "Which battery connection, given that no connector read here carries 180 A continuously?",
+   "options": [
+    "Connector with built-in pre-charge resistor (AS150U class), and total current limited to its rating",
+    "Plain connector or soldered leads: more current possible, strong spark at plug-in"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "power.surge-clamp",
+   "question": "Leave out a clamp diode on the battery input?",
+   "options": [
+    "Yes, rely on the capacitor bank and gentle braking, then measure",
+    "Fit SMDJ26A: clamps only at about 39 to 45 V, about 60 mm2"
+   ],
+   "recommended": 0
+  }
+ ],
+ "reviews_requested": [
+  {
+   "agent": "sourcing-reviewer",
+   "scope": "LMR36506RRPER, bank capacitor and inductor; stock at a second western distributor"
+  },
+  {
+   "agent": "circuit-reviewer",
+   "scope": "architecture: ride-through, shared rail, bank ripple, no clamp diode"
+  },
+  {
+   "agent": "pcb-diagrams",
+   "scope": "power architecture"
+  },
+  {
+   "agent": "motor-drive-designer",
+   "scope": "STDRIVE101 VS limits (10 V/us, not below bridge voltage) during a bus dip; bank of six; space budget"
+  }
+ ],
+ "constraints": [
+  "[SPEC] P-01 100 nF at VIN and GND pins, same layer, loop under 3 mm, 10 uF directly behind",
+  "[SPEC] P-02 Switch copper on L6 only, minimal, 5 mm from oscillators, CAN and signal connector",
+  "[SPEC] P-03 Diode and 2.2 ohm next to the 10 uF; battery tap at the bank",
+  "[SPEC] P-04 Divider at the FB pin, sense at the output capacitor",
+  "[SPEC] P-05 3.3 V pour or 1 mm track, drop below 30 mV at 0.4 A",
+  "[SPEC] P-06 Regulator on the control side in the coolest corner, not above a transistor",
+  "[SPEC] P-07 3.3 V ceramics 3 mm or more from board edge, screw holes and break line",
+  "[SPEC] P-08 Bank: equal path length per can, legs 10 mm or less"
+ ],
+ "routing_constraints": [
+  {
+   "id": "REG-HOTLOOP",
+   "kind": "hot-loop",
+   "applies_to": [
+    "regulator VIN",
+    "GND"
+   ],
+   "rule": "100 nF at the pins on the same layer, no via in the loop",
+   "value": 3,
+   "unit": "mm",
+   "source": "LMR36506 layout section and power/hot-loop",
+   "confidence": "stated",
+   "owner": "regulator-designer"
+  },
+  {
+   "id": "REG-SW",
+   "kind": "sw-node",
+   "applies_to": [
+    "regulator SW"
+   ],
+   "rule": "L6 only, inductor pad plus the needed width",
+   "value": null,
+   "unit": "",
+   "source": "power/hot-loop",
+   "confidence": "stated",
+   "owner": "regulator-designer"
+  },
+  {
+   "id": "REG-SW-KEEPAWAY",
+   "kind": "keep-away",
+   "applies_to": [
+    "regulator SW",
+    "oscillators",
+    "CAN",
+    "signal connector"
+   ],
+   "rule": "Distance from switch copper and inductor",
+   "value": 5,
+   "unit": "mm",
+   "source": "emc.md N-23",
+   "confidence": "estimated",
+   "owner": "regulator-designer"
+  },
+  {
+   "id": "REG-3V3",
+   "kind": "width-current",
+   "applies_to": [
+    "+3V3"
+   ],
+   "rule": "Pour or 1 mm track",
+   "value": {
+    "current_A": 0.4,
+    "max_drop_mV": 30
+   },
+   "unit": "",
+   "source": "load table, power-design.md section 1",
+   "confidence": "calculated",
+   "owner": "regulator-designer"
+  },
+  {
+   "id": "REG-FB",
+   "kind": "keep-away",
+   "applies_to": [
+    "regulator FB"
+   ],
+   "rule": "Divider at the pin, sense at the output capacitor, away from SW",
+   "value": null,
+   "unit": "",
+   "source": "LMR36506 layout section",
+   "confidence": "stated",
+   "owner": "regulator-designer"
+  }
+ ],
+ "parts_to_import": [
+  {
+   "lcsc": "C2870127",
+   "why": "3.3 V buck, after approval"
+  },
+  {
+   "lcsc": "C167837",
+   "why": "15 uH inductor"
+  },
+  {
+   "lcsc": "C116099",
+   "why": "60 V Schottky, hold-up"
+  },
+  {
+   "lcsc": "C5449000",
+   "why": "10 uF 50 V hold-up capacitor"
+  },
+  {
+   "lcsc": "C14663",
+   "why": "100 nF 50 V"
+  },
+  {
+   "lcsc": "C29277",
+   "why": "22 uF output capacitor"
+  },
+  {
+   "lcsc": "C46550433",
+   "why": "470 uF 35 V bank capacitor, on the extra board"
+  }
+ ],
+ "tbd_measure": [
+  "3.3 V current idle, flying, busy CAN; limit 0.4 A",
+  "3.3 V during a provoked short in one stage at 12.0 V; limit 3.135 V, no reset",
+  "3.3 V ripple with four motors; limit 30 mV peak to peak (estimate)",
+  "Regulator and inductor temperature beside the hot transistors",
+  "Bus at plug-in with 200 mm lead and bank; limit 32 V",
+  "Bus at a full-speed stop at 25.2 V; limit 32 V",
+  "Temperature of each bank capacitor at 83 % duty, four motors; limit 105 C",
+  "Restart after a slow ramp and after a 1 s interruption"
+ ],
+ "unverified": [
+  "Processor current 40 mA each: estimate from motor-drive.md, ST table not readable",
+  "Real capacitance at voltage: 10 uF taken as 5 uF at 12 V and 3.5 uF at 25 V, eight bus ceramics plus bridge ceramics as 30 uF: estimates",
+  "Bank capacitor 16 mohm and 3.8 A, inductor Isat, diode surge: distributor listings",
+  "Regulator efficiency 78 % and temperature rise: estimates",
+  "LMR36506 +/-1.5 % is stated for the fixed 3.3 V version; assumed for the adjustable one",
+  "LMR51606: upper limit of the shortest on-time not found (only 80 ns typical)",
+  "Battery, lead and plug resistance 15-30 mohm (to 50 mohm for braking), lead 0.3-0.7 uH, braking current: estimates",
+  "XT90-S and AS150U current from one shop page; pre-charge resistor 5.6 ohm assumed",
+  "40 V transistor breakdown level during a fault",
+  "Block areas and control-side fill about 95 %: estimates",
+  "2.2 ohm surge-proof 1206 resistor: no part chosen",
+  "AM32 bootloader not searched for brown-out settings"
+ ]
+}

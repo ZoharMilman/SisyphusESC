@@ -1,0 +1,409 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "emc-designer",
+ "gate": "G1",
+ "scope": "architecture",
+ "date": "2026-12-29T14:11:28+00:00",
+ "by": {
+  "name": "pcb-emc-designer",
+  "model": "claude-opus-5-6"
+ },
+ "verdict": "NEEDS_DECISION",
+ "summary": "Trigger: motor drive, switching supplies and external cables (profile); no formal EMC limit. One unsplit ground. 6 layers are enough for noise, with 2 oz inner copper because of 180 A (0.5 oz loses about 16 W in one battery plane, calculated). Transistors on L1 facing away from the flight controller, control parts on L6. Voltage edge 30-60 ns, first build 50 ns. Three bus capacitor groups, bulk 470 uF or more at the battery pads. Heatsink insulated and joined to GND by 10 nF || 1 Mohm at two places. External compass at 150 mm or more. 25 layout rules. Nothing measured.",
+ "files_changed": [
+  {
+   "path": ".pcba-workflow/design/emc.md",
+   "sha256_after": "aac2b573b56bd349cc675dab996be943cf354c1ec4401529b8419c3cfcc620e0"
+  },
+  {
+   "path": "docs/design/noise/README.md",
+   "sha256_after": "34e12c2c0aae66fca14f5e21d1110d706eb3bb4bcb0899bd6aa16c36bbac5e45"
+  }
+ ],
+ "commands": [
+  "pcbp knowledge show <id> (ids in knowledge_read; --deep tried for the nine brief ids)",
+  "pcbp knowledge list",
+  "pcbp width --current 45 --rise 30 --copper-um 70",
+  "pcbp width --current 45 --rise 30 --copper-um 15.2 --internal"
+ ],
+ "decisions_needed": [
+  {
+   "subject": "board.inner-copper",
+   "question": "Inner copper weight for the 6-layer board? Fab pages conflict on availability; price unknown.",
+   "options": [
+    "2 oz inner, confirm with a fab quote; 8 layers as fallback",
+    "1 oz inner, about 8 W in the battery plane at 180 A"
+   ]
+  },
+  {
+   "subject": "board.orientation",
+   "question": "Which side faces the flight controller?",
+   "options": [
+    "Control side; transistors and heatsink face away",
+    "Transistor side; heatsink between the boards, more coupling"
+   ]
+  },
+  {
+   "subject": "mechanical.heatsink-bond",
+   "question": "How is the heatsink tied electrically?",
+   "options": [
+    "Insulated, 10 nF || 1 Mohm to GND at two places",
+    "Insulated, direct to GND",
+    "Insulated, floating"
+   ]
+  },
+  {
+   "subject": "system.compass",
+   "question": "Is an external compass on a mast accepted as an installation rule?",
+   "options": [
+    "Yes, 150 mm or more from board and battery leads",
+    "No compass-based flight modes"
+   ]
+  }
+ ],
+ "constraints": [
+  "N-01: One ground net. No second ground net, net tie or ferrite in ground: 0 splits",
+  "N-02: L2 and L5: only GND copper, no tracks. No slot from merged via holes under a half bridge, driver, sense or data track: 0 tracks; longest slot 3 mm",
+  "N-03: Phase copper on L1. On L3, L4 and L6 only near its motor pad: within 8 mm of the board edge at that pad",
+  "N-04: Divided back-EMF, shunt amplifier, crystal, ADC, DShot, CAN: L6 only, above L5 ground: 0 mm on L1, L3, L4 (short via stubs excepted)",
+  "N-05: A sensitive track that changes ground plane has a GND via beside the signal via: 1.27 mm centre to centre",
+  "N-06: Edge ceramic per half bridge, on L1, from high-side drain to low-side **source** (before any shunt): 1 or more each, 12 in total; 2 mm pad to pad",
+  "N-07: Loop inductance: capacitor, both transistors and copper: 3 nH total, copper part 1 nH",
+  "N-08: Local ceramics of each motor stage: distance to its bridges: 8 mm",
+  "N-09: Bulk capacitor at the battery pads: value; lead legs; series resistance: 470 uF or more; 10 mm or less; `ESR + battery + lead resistance >= sqrt(L_lead / C)` (39 mohm at 0.7 uH, 470 uF)",
+  "N-10: Phase voltage edge, 10-90 %: 30-60 ns, first build 50 ns, never under 20 ns",
+  "N-11: Current edge, normal and after a fault: `t_i[ns] >= L[nH] * I[A] / (0.8*V_rating - V_bus - V_ripple)`",
+  "N-12: Gate resistor at each gate; empty R-C snubber place across each low-side transistor, L1: 24 resistors, 12 snubber places",
+  "N-13: Shunt: two sense tracks from the inside of the shunt pads, run as a pair to one amplifier: 0.3 mm gap or less, length difference 2 mm or less, on L4 or L6",
+  "N-14: The three divider grounds of a motor and its processor's analog ground meet L5 together: within 3 mm",
+  "N-15: Gap from the N-04 signals to phase, gate, bootstrap or buck switch copper on the same layer: 3 mm; crystal 5 mm",
+  "N-16: Back-EMF filter time constant, `t_edge` from N-10: from `3 * t_edge` to 1.6 us (1 degree at 1750 Hz), aim 0.5 us; same for all phases",
+  "N-17: Heatsink insulated from every transistor and from copper. Side parts lower than the transistors: pad rated 500 V or more, 0.2 mm or thicker; parts 0.2 mm or more below the transistor top",
+  "N-18: `HEATSINK` net to GND at two opposite places; clearance of that net to all others: each 10 nF, 100 V, in parallel with 1 Mohm; 0.5 mm",
+  "N-19: Motor leads: three wires of one motor together: bundled over the full length; 20 mm or more from antenna, GPS and receiver cables",
+  "N-20: Battery leads: length battery to board; spacing: 200 mm or less; touching or twisted",
+  "N-21: Compass used in flight: external, distance to board and battery leads: 150 mm or more",
+  "N-22: Stack: transistor side away from the flight controller; gap board to board; air over the tallest part: 6 mm or more; 2 mm or more",
+  "N-23: Buck on L6: distance of its switch node and inductor to crystal, CAN and signal connector: 5 mm",
+  "N-24: Signal connector on the edge opposite the battery pads, GND pins beside the data pins: 20 mm or more from the battery pads; 2 GND pins",
+  "N-25: Mounting holes: no copper of another net under screw head or washer, on any outer layer: 6.5 mm diameter"
+ ],
+ "routing_constraints": [
+  {
+   "id": "N-01",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "One ground net. No second ground net, net tie or ferrite in ground. Limit: 0 splits. Check: G2 netlist",
+   "source": "`calc` section 3",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-02",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "L2 and L5: only GND copper, no tracks. No slot from merged via holes under a half bridge, driver, sense or data track. Limit: 0 tracks; longest slot 3 mm. Check: G4 board",
+   "source": "plane: TI [12] 1.2; slot length `est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-03",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Phase copper on L1. On L3, L4 and L6 only near its motor pad. Limit: within 8 mm of the board edge at that pad. Check: G4 board",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-04",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Divided back-EMF, shunt amplifier, crystal, ADC, DShot, CAN: L6 only, above L5 ground. Limit: 0 mm on L1, L3, L4 (short via stubs excepted). Check: G4 board",
+   "source": "section 3",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-05",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "A sensitive track that changes ground plane has a GND via beside the signal via. Limit: 1.27 mm centre to centre. Check: G4 board",
+   "source": "`est`, common practice",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-06",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Edge ceramic per half bridge, on L1, from high-side drain to low-side **source** (before any shunt). Limit: 1 or more each, 12 in total; 2 mm pad to pad. Check: G3 placement",
+   "source": "tight loop: Allegro [13] p. 3; distance `est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-07",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Loop inductance: capacitor, both transistors and copper. Limit: 3 nH total, copper part 1 nH. Check: G3 calculation, G7 ringing",
+   "source": "`calc` section 4",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-08",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Local ceramics of each motor stage: distance to its bridges. Limit: 8 mm. Check: G3 placement",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-09",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Bulk capacitor at the battery pads: value; lead legs; series resistance. Limit: 470 uF or more; 10 mm or less; `ESR + battery + lead resistance >= sqrt(L_lead / C)` (39 mohm at 0.7 uH, 470 uF). Check: G2, G3, G7",
+   "source": "`calc` section 5",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-10",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Phase voltage edge, 10-90 %. Limit: 30-60 ns, first build 50 ns, never under 20 ns. Check: G2 calculation, G7 scope",
+   "source": "`calc` section 4",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-11",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Current edge, normal and after a fault. Limit: `t_i[ns] >= L[nH] * I[A] / (0.8*V_rating - V_bus - V_ripple)`. Check: G2 calculation",
+   "source": "`calc`, SAFE-5",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-12",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Gate resistor at each gate; empty R-C snubber place across each low-side transistor, L1. Limit: 24 resistors, 12 snubber places. Check: G2 netlist",
+   "source": "snubber: Allegro [13] p. 2",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-13",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Shunt: two sense tracks from the inside of the shunt pads, run as a pair to one amplifier. Limit: 0.3 mm gap or less, length difference 2 mm or less, on L4 or L6. Check: G4 board",
+   "source": "pair: TI [12] 7.5; numbers `est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-14",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "The three divider grounds of a motor and its processor's analog ground meet L5 together. Limit: within 3 mm. Check: G4 board",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-15",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Gap from the N-04 signals to phase, gate, bootstrap or buck switch copper on the same layer. Limit: 3 mm; crystal 5 mm. Check: G3, G4",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-16",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Back-EMF filter time constant, `t_edge` from N-10. Limit: from `3 * t_edge` to 1.6 us (1 degree at 1750 Hz), aim 0.5 us; same for all phases. Check: G2 calculation",
+   "source": "`calc`; [1], [2]",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-17",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Heatsink insulated from every transistor and from copper. Side parts lower than the transistors. Limit: pad rated 500 V or more, 0.2 mm or thicker; parts 0.2 mm or more below the transistor top. Check: G3 heights, G7",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-18",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "`HEATSINK` net to GND at two opposite places; clearance of that net to all others. Limit: each 10 nF, 100 V, in parallel with 1 Mohm; 0.5 mm. Check: G2, G4",
+   "source": "`calc` section 6",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-19",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Motor leads: three wires of one motor together. Limit: bundled over the full length; 20 mm or more from antenna, GPS and receiver cables. Check: G7 build",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-20",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Battery leads: length battery to board; spacing. Limit: 200 mm or less; touching or twisted. Check: G7 build",
+   "source": "`est`, [8]",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-21",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Compass used in flight: external, distance to board and battery leads. Limit: 150 mm or more. Check: G7 compass test under 30 %",
+   "source": "`calc` section 8, [9]",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-22",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Stack: transistor side away from the flight controller; gap board to board; air over the tallest part. Limit: 6 mm or more; 2 mm or more. Check: G3 3D view, G7",
+   "source": "[11], `est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-23",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Buck on L6: distance of its switch node and inductor to crystal, CAN and signal connector. Limit: 5 mm. Check: G2, G3",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-24",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Signal connector on the edge opposite the battery pads, GND pins beside the data pins. Limit: 20 mm or more from the battery pads; 2 GND pins. Check: G2, G3",
+   "source": "`est`",
+   "owner": "emc-designer"
+  },
+  {
+   "id": "N-25",
+   "kind": "other",
+   "applies_to": [
+    "to be named at G2/G3, no schematic yet"
+   ],
+   "rule": "Mounting holes: no copper of another net under screw head or washer, on any outer layer. Limit: 6.5 mm diameter. Check: G4 board",
+   "source": "`est`, M3 washer to be confirmed",
+   "owner": "emc-designer"
+  }
+ ],
+ "tbd_measure": [
+  "Edge times, spike, ringing",
+  "Bus ripple and lead resonance with real leads",
+  "Braking peak",
+  "Back-EMF zero crossings with four motors",
+  "Link errors under load",
+  "Compass and gyro disturbance",
+  "Heatsink insulation"
+ ],
+ "unverified": [
+  "All values marked est in design/emc.md section 9",
+  "2 oz inner copper: capability page allows, order FAQ denies for 6 layers; not confirmed in the order form",
+  "Stackup JLC061622-1080: third-party copy of fab data, May 2025",
+  "Loop 3 nH and 1.5 nF: estimate",
+  "Bus lead 0.7 uH: pipeline knowledge starting value",
+  "10 A motor ripple on top of 55 A: estimate",
+  "Web documents read through a page-reading tool, not page by page",
+  "Frame material, flight controller model, buck frequency: UNKNOWN"
+ ],
+ "knowledge_read": [
+  "emc/emission-sources",
+  "emc/cable-filtering",
+  "emc/immunity-esd",
+  "grounding/chassis-shield",
+  "grounding/plane-splits",
+  "grounding/return-paths",
+  "motor-drive/bus-transients",
+  "motor-drive/gate-drive",
+  "motor-drive/sensing",
+  "motor-drive/power-stage",
+  "motor-drive/fault-shutdown",
+  "power/hot-loop",
+  "power/input-filter",
+  "protection/tvs-clamp",
+  "ic-support/decoupling"
+ ],
+ "knowledge_gaps": [
+  "Heatsink over switching transistors: grounded, floating or R-C bond",
+  "Compass and gyro distance to high-current boards",
+  "Lead and bus capacitor resonance near the PWM frequency",
+  "Plane loss at more than 100 A versus inner copper weight",
+  "Fab 6-layer inner copper availability (conflicting pages)"
+ ],
+ "parts_to_import": [],
+ "reviews_requested": [
+  {
+   "agent": "motor-drive-designer",
+   "scope": "N-06 to N-12, N-16"
+  },
+  {
+   "agent": "thermal-designer",
+   "scope": "plane loss in section 3"
+  },
+  {
+   "agent": "regulator-designer",
+   "scope": "N-23 and bus resonance"
+  },
+  {
+   "agent": "wired-designer",
+   "scope": "N-24"
+  },
+  {
+   "agent": "layout-reviewer",
+   "scope": "at G3"
+  }
+ ]
+}

@@ -1,1 +1,2 @@
 {"schema": "pcbp-lesson-inbox-1", "id": "I-0001", "date": "2026-12-29T14:04:30+00:00", "gate": "G0", "trigger": "reopen", "tags": ["docs"], "what": "", "evidence": ["G0 PASS -> STALE: input views changed since the evidence"], "proposed": "check", "by": {"kind": "script", "name": "pcbp"}}
+{"schema": "pcbp-lesson-inbox-1", "id": "I-0002", "date": "2026-12-29T14:52:30+00:00", "gate": "sourcing-1", "trigger": "blocked-twice", "tags": ["sourcing"], "what": "", "evidence": ["sourcing:F-02", "RV-0007"], "proposed": "check", "by": {"kind": "script", "name": "pcbp"}}

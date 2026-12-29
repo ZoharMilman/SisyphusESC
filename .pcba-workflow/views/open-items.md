@@ -8,7 +8,9 @@ Generated.
 | G1 | BLOCKED | check:footprint-pads |
 | G1 | BLOCKED | checkpoint:sourcing-1 |
 | G1 | BLOCKED | artifact:architecture |
+| G1 | BLOCKED | check:active-parts-have-mpn-and-catalogue-id |
 | G1 | BLOCKED | agent:parts-importer(batch) |
+| G1 | BLOCKED | check:diagrams |
 | G1 | BLOCKED | agent:regulator-designer(architecture) |
 | G1 | BLOCKED | approval:power-tree-approved |
 | G2 | PENDING | check:rail-sim |
@@ -91,3 +93,4 @@ Generated.
 | G1 | USER_REVIEW | RV-0004: 4 open finding(s) |
 | G1 | USER_REVIEW | RV-0005: 4 open finding(s) |
 | sourcing-1 | BLOCKED | RV-0006: 5 open finding(s) |
+| sourcing-1 | BLOCKED | RV-0007: 4 open finding(s) |

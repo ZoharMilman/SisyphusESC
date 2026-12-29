@@ -12,7 +12,7 @@ Basis for each value: **[src]** read for this work (list at the end), **[calc]**
 | Clock, one per processor | 8 MHz CMOS oscillator SX1M8.000M10F30TNN, 2016 size, 1.62-3.63 V, C2901607 | 12057 | Extended |
 | CAN transceiver, one per processor | TCAN3413DRBR, SON-8 3 x 3 mm, C22445415 | 7613 | Extended |
 | CAN protection | PESD2CANFD27V-TR, SOT-23, C552488 | 2107 | Extended |
-| CAN termination | 2 x 60.4 ohm 1 % 0603 C23090, 4.7 nF C1538, solder bridge, default open | 291588 / 575590 | Extended / Basic |
+| CAN termination | 2 x 60.4 ohm 1 % 0603 C23090, 4.7 nF C106218 (0603), solder bridge, default open | 291588 / 1969017 | Extended |
 | CAN connector | JST SM04B-GHS-TB(LF)(SN), C189895 | 107026 | Extended |
 | Flight controller connector | JST SM08B-SRSS-TB(LF)(SN), C160407 | 49787 | Extended |
 | DShot, telemetry and current protection | 2 x TPD4E05U06DQAR, C138714 | 81771 | Extended |

@@ -96,7 +96,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - Snap-off section for J3 with mouse bites. Only 3.3 V sense, SWD and GND cross it. 14 SWD, reset, 3.3 V and GND pads of 1.0 mm stay on the main board.
 - Capacitor bank (6 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.
 - Nets of the ceramics below 50 V: C25 to C36 gate-drive bootstrap, 12 V; C56 regulator VCC, about 3.3 V; C83 to C86 processor VDDA, 3.3 V; C79 to C82 processor VDD, 3.3 V; C57 and C58 the 3.3 V rail. None is on the battery. The driver supply (REG12) uses C37 to C40, 50 V.
-- 40 V transistors: 32 V is the measured pass limit (80 % of 40 V), 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.
+- 40 V transistors: 32 V (80 % of 40 V) is the limit the bench test must stay below, 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.
 - CAN termination behind one solder bridge, open by default. No part.
 - Spare footprints without a part: Schottky per bootstrap, snubber at U17.
 - Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1k from 3.3 V gives 0.25 V.

@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "fb97b76304cd6a03187959c8b6526b4947ea14f3",
-   "dirty": false
+   "head": "430bd80d9498b61ef9fda912ca77bc6bcf68590c",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -134,7 +134,9 @@
     "check:footprint-pads",
     "checkpoint:sourcing-1",
     "artifact:architecture",
+    "check:active-parts-have-mpn-and-catalogue-id",
     "agent:parts-importer(batch)",
+    "check:diagrams",
     "agent:regulator-designer(architecture)",
     "approval:power-tree-approved"
    ],
@@ -2580,6 +2582,60 @@
     "model": "claude-haiku-5-5"
    },
    "review": "RV-0006"
+  },
+  {
+   "id": "E-0096",
+   "gate": "sourcing-1",
+   "item": "review:sourcing",
+   "result": "BLOCKED",
+   "command": "pcbp review save sourcing2.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-29-sourcing-RV-0007.json",
+    "sha256": "59972040b53cd0158db2ccbb00052f600261b52f6467bee1a9bfe4d1219e0fba"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "92a5b3f2bf54f78e389c70e2219a4fbb345ada64d89e3f89172420559cc09f20"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "6ba7093d166a51bc830c944a9445fad42403cfb0ee064bbc9ce1e61385328bd3"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "1660dca345cc14bc2495a117782e2d91b7917ec39e8550c969c426b0ac76fc09"
+    },
+    {
+     "path": ".pcba-workflow/design/wired.md",
+     "view": "raw",
+     "sha256": "9aa4d33d9e136c290ad7b52f8786ecb1fc24c1160847e2f3b08c11dd75a06f17"
+    },
+    {
+     "path": ".pcba-workflow/design/motor-drive.md",
+     "view": "raw",
+     "sha256": "d9829cb1e302fb039039990408924b1b50bccd5f6f6d37b10df5bb5448003bde"
+    },
+    {
+     "path": ".pcba-workflow/power-design.md",
+     "view": "raw",
+     "sha256": "07658dc742316e8c316106784ebf52918c33c381562ef138b94e32802d008921"
+    }
+   ],
+   "commit": "430bd80d9498b61ef9fda912ca77bc6bcf68590c",
+   "dirty": true,
+   "date": "2026-12-29T14:52:00+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "jlcpcb-sourcing-reviewer",
+    "pipeline_version": "2.2.0rc1",
+    "model": "claude-haiku-5-5"
+   },
+   "review": "RV-0007"
   }
  ],
  "reviews": [
@@ -2643,6 +2699,17 @@
    "file": ".pcba-workflow/reviews/G1/2026-12-29-sourcing-RV-0006.json",
    "summary": ".pcba-workflow/reviews/G1/2026-12-29-sourcing-RV-0006.md",
    "open_findings": 5
+  },
+  {
+   "id": "RV-0007",
+   "kind": "sourcing",
+   "gate": "sourcing-1",
+   "date": "2026-12-29T14:52:00+00:00",
+   "verdict": "BLOCKED",
+   "agent": "sourcing-reviewer",
+   "file": ".pcba-workflow/reviews/G1/2026-12-29-sourcing-RV-0007.json",
+   "summary": ".pcba-workflow/reviews/G1/2026-12-29-sourcing-RV-0007.md",
+   "open_findings": 4
   }
  ],
  "approvals": [
@@ -2763,18 +2830,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "08bbae6dfa1961a82c16e5dfcd67672ac095a51688d5e5a3aba86328b55113ff",
-   "generated": "2026-12-29T14:50:23+00:00"
+   "sha256": "90dbfa5b6f3094b132e56e73087121e8cf1d87f4cb9281cafdf35c02766db7fa",
+   "generated": "2026-12-29T14:52:30+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "3da42505155f1df617ab02a9a0b2813326231410f7eaa787e5285343983a1b36",
-   "generated": "2026-12-29T14:50:23+00:00"
+   "generated": "2026-12-29T14:52:30+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "4701616e5f9995db4420c9e18c3c967c8614b1537cdabe710f7cf2d8a17c6359",
-   "generated": "2026-12-29T14:50:23+00:00"
+   "sha256": "f90b6b7fc52645a081a077d634bef99bffb4997cf117e0da2a5626d20e568df6",
+   "generated": "2026-12-29T14:52:30+00:00"
   }
  ],
  "archive": []

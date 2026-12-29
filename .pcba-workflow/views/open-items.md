@@ -65,6 +65,8 @@ Generated.
 | G4 | PENDING | check:test-access |
 | G4 | PENDING | check:board-heat |
 | G4 | PENDING | check:ir-drop |
+| G4 | PENDING | check:stackup-impedance |
+| G4 | PENDING | check:diff-pairs |
 | G4 | PENDING | check:route-length |
 | G4 | PENDING | check:plane-breakup |
 | G4 | PENDING | agent:layout-reviewer(freeze) |

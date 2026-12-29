@@ -5,7 +5,6 @@ Generated.
 | Where | Status | What |
 |---|---|---|
 | G0 | IN_PROGRESS | artifact:prd-frozen |
-| G0 | IN_PROGRESS | artifact:prd-review-doc |
 | G0 | IN_PROGRESS | approval:prd-approved |
 | G1 | PENDING | artifact:architecture |
 | G1 | PENDING | agent:regulator-designer(architecture) |
@@ -82,6 +81,7 @@ Generated.
 | G5 | PENDING | checkpoint:sourcing-4 |
 | G5 | PENDING | checkpoint:FW3 |
 | G5 | PENDING | unverifiable:gate-inputs |
+| G5 | PENDING | artifact:prd-final |
 | G6 | PENDING | check:manifest-valid |
 | G6 | PENDING | check:gbrjob-check |
 | G6 | PENDING | check:cpl-check |

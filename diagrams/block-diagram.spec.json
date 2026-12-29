@@ -1,0 +1,253 @@
+{
+  "title": "Block Diagram",
+  "nodes": [
+    {
+      "id": "bat",
+      "lines": [
+        "Battery",
+        "4S to 6S, 12.0 to 25.2 V"
+      ],
+      "kind": "external",
+      "column": 0
+    },
+    {
+      "id": "fc",
+      "lines": [
+        "Flight controller plug",
+        "J1, 8-pin JST SH",
+        "protectors D3 D4, fuse F1 on battery pin"
+      ],
+      "kind": "connector",
+      "column": 0,
+      "refs": [
+        "J1",
+        "D3",
+        "D4",
+        "F1"
+      ]
+    },
+    {
+      "id": "can",
+      "lines": [
+        "CAN plug",
+        "J2, 4-pin JST GH, protector D2",
+        "120 ohm end resistor behind a solder bridge"
+      ],
+      "kind": "connector",
+      "column": 0,
+      "refs": [
+        "J2",
+        "D2",
+        "R129",
+        "R130",
+        "C103"
+      ]
+    },
+    {
+      "id": "dbg",
+      "lines": [
+        "Debug plug on snap-off section",
+        "J3, 10-pin latching JST GH",
+        "SWD pads stay on the main board"
+      ],
+      "kind": "connector",
+      "column": 0,
+      "refs": [
+        "J3"
+      ]
+    },
+    {
+      "id": "trx",
+      "lines": [
+        "4 CAN transceivers",
+        "TCAN3413, one per processor"
+      ],
+      "kind": "part",
+      "column": 1,
+      "refs": [
+        "U13",
+        "U14",
+        "U15",
+        "U16"
+      ]
+    },
+    {
+      "id": "mcu",
+      "lines": [
+        "4 processors, one per motor",
+        "STM32G431CBU6 with AM32",
+        "own 8 MHz oscillator each"
+      ],
+      "kind": "part",
+      "column": 2,
+      "refs": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "Y1",
+        "Y2",
+        "Y3",
+        "Y4"
+      ]
+    },
+    {
+      "id": "drv",
+      "lines": [
+        "4 gate drivers",
+        "STDRIVE101",
+        "short-circuit shutdown without firmware"
+      ],
+      "kind": "part",
+      "column": 3,
+      "refs": [
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ]
+    },
+    {
+      "id": "br",
+      "lines": [
+        "4 power stages",
+        "3 x CSD88584Q5DC each, 40 V",
+        "heatsink side"
+      ],
+      "kind": "part",
+      "column": 4,
+      "refs": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q11",
+        "Q12"
+      ]
+    },
+    {
+      "id": "cs",
+      "lines": [
+        "Current sensing",
+        "0.2 mohm shunt and INA186A3 per motor"
+      ],
+      "kind": "part",
+      "column": 4,
+      "refs": [
+        "RS1",
+        "RS2",
+        "RS3",
+        "RS4",
+        "U9",
+        "U10",
+        "U11",
+        "U12"
+      ]
+    },
+    {
+      "id": "m",
+      "lines": [
+        "4 motors",
+        "three wires each",
+        "45 A with heatsink, 15 A bare (calculated)"
+      ],
+      "kind": "external",
+      "column": 5
+    }
+  ],
+  "edges": [
+    {
+      "from": "fc",
+      "to": "mcu",
+      "label": "DShot M1 to M4, both ways",
+      "kind": "signal"
+    },
+    {
+      "from": "mcu",
+      "to": "fc",
+      "label": "telemetry",
+      "kind": "signal"
+    },
+    {
+      "from": "cs",
+      "to": "fc",
+      "label": "average current",
+      "kind": "signal"
+    },
+    {
+      "from": "can",
+      "to": "trx",
+      "label": "CAN 1 Mbit/s",
+      "kind": "signal"
+    },
+    {
+      "from": "trx",
+      "to": "mcu",
+      "label": "CAN RX and TX",
+      "kind": "signal"
+    },
+    {
+      "from": "dbg",
+      "to": "mcu",
+      "label": "SWD, 4 separate pairs",
+      "kind": "signal"
+    },
+    {
+      "from": "mcu",
+      "to": "drv",
+      "label": "6 gate commands per motor",
+      "kind": "ctrl"
+    },
+    {
+      "from": "drv",
+      "to": "br",
+      "label": "gate drive",
+      "kind": "power"
+    },
+    {
+      "from": "br",
+      "to": "m",
+      "label": "phases A, B, C",
+      "kind": "power"
+    },
+    {
+      "from": "br",
+      "to": "mcu",
+      "label": "phase voltages, temperature",
+      "kind": "signal"
+    },
+    {
+      "from": "br",
+      "to": "cs",
+      "label": "return current",
+      "kind": "power"
+    },
+    {
+      "from": "cs",
+      "to": "mcu",
+      "label": "20 mV/A",
+      "kind": "signal"
+    },
+    {
+      "from": "bat",
+      "to": "br",
+      "label": "up to 180 A",
+      "kind": "power"
+    }
+  ],
+  "notes": [
+    "One board, at most 45 x 45 mm, 6 layers, holes 25.5 x 25.5 mm.",
+    "Power stages on the heatsink side, everything else on the control side.",
+    "All ratings are calculated. Nothing is measured yet."
+  ],
+  "revision": "A0",
+  "sources": {
+    "G1.json": "ac6d34389ded119f90ca96013a02915763fa293c95c45693c64b639d2156766a"
+  }
+}

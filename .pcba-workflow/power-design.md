@@ -247,6 +247,9 @@ The whole 3.3 V block goes on the control board. Diode, resistor and 10 uF sit b
 3. Battery connector with pre-charge resistor, and the current limit that follows from it.
 4. No clamp diode.
 
+## Protection
+Hazard list and protection for every case: [design/hazards.md](design/hazards.md).
+
 ## Not known
 Processor current table, real capacitance of the ceramics at voltage, braking current, battery and lead resistance, breakdown voltage of the transistors, ripple rating of the cans from a datasheet (listing only), pre-charge resistor values, part number of the 2.2 ohm resistor.
 

@@ -1,0 +1,145 @@
+{
+  "title": "Board Logic",
+  "nodes": [
+    {
+      "id": "off",
+      "lines": [
+        "Outputs off",
+        "power-up, reset, flashing",
+        "driver inputs pulled low"
+      ],
+      "kind": "part",
+      "column": 0
+    },
+    {
+      "id": "arm",
+      "lines": [
+        "Arming",
+        "valid signal and about 1 s of zero throttle"
+      ],
+      "kind": "part",
+      "column": 1
+    },
+    {
+      "id": "run",
+      "lines": [
+        "Running",
+        "DShot or CAN, one at a time"
+      ],
+      "kind": "part",
+      "column": 2
+    },
+    {
+      "id": "hold",
+      "lines": [
+        "Short signal loss",
+        "last command kept, under 0.5 s"
+      ],
+      "kind": "part",
+      "column": 3
+    },
+    {
+      "id": "red",
+      "lines": [
+        "Reduced power",
+        "current or temperature limit of AM32, must be switched on"
+      ],
+      "kind": "part",
+      "column": 3
+    },
+    {
+      "id": "short",
+      "lines": [
+        "Short-circuit latch",
+        "driver switches that motor off, 7 us at most",
+        "other three keep running"
+      ],
+      "kind": "part",
+      "column": 3
+    },
+    {
+      "id": "stop",
+      "lines": [
+        "Motor off in flight",
+        "rearms only after 1 s of zero throttle"
+      ],
+      "kind": "part",
+      "column": 4
+    }
+  ],
+  "edges": [
+    {
+      "from": "off",
+      "to": "arm",
+      "label": "3.3 V up, clock runs",
+      "kind": "ctrl"
+    },
+    {
+      "from": "arm",
+      "to": "run",
+      "label": "throttle above zero",
+      "kind": "ctrl"
+    },
+    {
+      "from": "run",
+      "to": "hold",
+      "label": "no signal",
+      "kind": "ctrl"
+    },
+    {
+      "from": "hold",
+      "to": "run",
+      "label": "signal back",
+      "kind": "ctrl"
+    },
+    {
+      "from": "hold",
+      "to": "stop",
+      "label": "0.5 s without signal",
+      "kind": "ctrl"
+    },
+    {
+      "from": "run",
+      "to": "red",
+      "label": "over limit",
+      "kind": "ctrl"
+    },
+    {
+      "from": "red",
+      "to": "run",
+      "label": "below limit",
+      "kind": "ctrl"
+    },
+    {
+      "from": "run",
+      "to": "short",
+      "label": "drain voltage too high",
+      "kind": "ctrl"
+    },
+    {
+      "from": "short",
+      "to": "stop",
+      "label": "latched",
+      "kind": "ctrl"
+    },
+    {
+      "from": "run",
+      "to": "stop",
+      "label": "3.3 V lost",
+      "kind": "ctrl"
+    },
+    {
+      "from": "stop",
+      "to": "arm",
+      "label": "zero throttle",
+      "kind": "ctrl"
+    }
+  ],
+  "notes": [
+    "Whether the remaining transistors survive a short is not proven. Bench test with a fused supply (SAFE-6)."
+  ],
+  "revision": "A0",
+  "sources": {
+    "G1.json": "ac6d34389ded119f90ca96013a02915763fa293c95c45693c64b639d2156766a"
+  }
+}

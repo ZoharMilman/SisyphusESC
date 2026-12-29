@@ -1,0 +1,25 @@
+# Hazards and protection (SF1)
+
+Gate G1, 2026-12-29. Voltage: battery up to 25.2 V, design limit 32 V at the transistors. No mains. The main dangers are stored energy, very high current, heat and propellers, not electric shock. Nothing is measured yet. Details: `power-design.md`, `motor-drive.md`, `thermal.md`, `wired.md`.
+
+| ID | Hazard | Protection | What remains | Proof |
+|---|---|---|---|---|
+| H-01 | A motor starts unexpectedly and the propeller injures someone | Outputs off at power-up, reset and flashing (SAFE-1). Arming needs about 1 s of zero throttle | Firmware error | Bench without propellers. All work on the bench without propellers |
+| H-02 | Signal lost in flight | Last command for 0.5 s, then off (SAFE-2) | The drone falls | Pull the signal on the bench |
+| H-03 | Battery connected the wrong way round | Connector cannot be mated reversed (SAFE-3) | Wires soldered wrongly: board destroyed, fire possible. No electronic protection | Check polarity with a meter before the first plug-in |
+| H-04 | Short in the battery path or two failed transistors in one leg | None on the board (SAFE-4, owner decision). Fused supply on the bench | In flight: fire possible, all motors stop | Fused first power-up |
+| H-05 | Short in one motor stage | Driver switches off by itself in 7 us at most (SAFE-6) | Survival of the other transistors is not proven | Provoked short, fused, stage by stage |
+| H-06 | Overload of a motor | AM32 current limit, must be switched on (SAFE-7) | Slow, 50 ms or more | Read the setting back, stall test |
+| H-07 | Overheating | Temperature reading per motor and AM32 limit. The limit cuts throttle hard, so an earlier warning is needed | Drone drops when the limit acts | Heat tests, 100 C board limit |
+| H-08 | Heatsink or board burns skin | Marking and instructions. Heatsink near 70 C at 45 A, board up to 100 C | Touching right after a run | Temperature measurement |
+| H-09 | Voltage spike at plug-in | Capacitor bank always fitted, plug with pre-charge resistor | Without the bank the ceramics can reach 41 to 47 V | Scope at plug-in, limit 32 V |
+| H-10 | Voltage rises when motors brake | Gentle braking, bank, connector that stays closed. No clamp diode, it would act too late | Connector opens while braking | Scope at a full-speed stop, limit 32 V |
+| H-11 | Capacitor bank overheats | Six cans. Rated current is passed by 8 % at the worst throttle | 45 A at half duty on a test stand is not covered | Can temperature, limit 105 C |
+| H-12 | Heatsink touches live metal | Insulating pad and solid stops. Transistor tops count as live | Damaged pad | Resistance heatsink to battery and phases before each power-up |
+| H-13 | Battery voltage on the flight controller plug | Fuse F1, 1 A 63 V | Wrong pin order destroys the flight controller | Check the pin order with a meter |
+| H-14 | Static discharge at plugs | D2 to D4 and the ratings of the CAN chips | SWD pads have only 100 ohm | Visual and function test |
+| H-15 | Power fed back through signal wires | 100 ohm in series, no 5 V, debug 3.3 V only as level sense behind 120 ohm | A clone programmer that supplies 3.3 V | Voltage on 3.3 V with only one side powered, limit 0.3 V |
+| H-16 | The shared 3.3 V supply fails | None. All motors stop | The drone falls, as with any one motor lost | Supply tests |
+| H-17 | PC connected while motors run | Laptop on battery or USB isolator | Ground current through the PC | Instruction |
+
+Open for the owner: H-04 was decided at the requirements. H-10 (no clamp diode) and H-16 (one supply) are part of the power tree approval.

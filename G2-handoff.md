@@ -1,0 +1,154 @@
+# G2 schematic handoff
+
+Generated from G1.json. Use the sourcing lock for exact footprints.
+
+## Architecture
+- bat · Battery / 4S to 6S, 12.0 to 25.2 V
+- fc · Flight controller plug / J1, 8-pin JST SH / protectors D3 D4, fuse F1 on battery pin
+- can · CAN plug / J2, 4-pin JST GH, protector D2 / 120 ohm end resistor behind a solder bridge
+- dbg · Debug plug on snap-off section / J3, 10-pin latching JST GH / SWD pads stay on the main board
+- trx · 4 CAN transceivers / TCAN3413, one per processor
+- mcu · 4 processors, one per motor / STM32G431CBU6 with AM32 / own 8 MHz oscillator each
+- drv · 4 gate drivers / STDRIVE101 / short-circuit shutdown without firmware
+- br · 4 power stages / 3 x CSD88584Q5DC each, 40 V / heatsink side
+- cs · Current sensing / 0.2 mohm shunt and INA186A3 per motor
+- m · 4 motors / three wires each / 45 A with heatsink, 15 A bare (calculated)
+- fc → mcu DShot M1 to M4, both ways
+- mcu → fc telemetry
+- cs → fc average current
+- can → trx CAN 1 Mbit/s
+- trx → mcu CAN RX and TX
+- dbg → mcu SWD, 4 separate pairs
+- mcu → drv 6 gate commands per motor
+- drv → br gate drive
+- br → m phases A, B, C
+- br → mcu phase voltages, temperature
+- br → cs return current
+- cs → mcu 20 mV/A
+- bat → br up to 180 A
+- One board, at most 45 x 45 mm, 6 layers, holes 25.5 x 25.5 mm.
+- Power stages on the heatsink side, everything else on the control side.
+- All ratings are calculated. Nothing is measured yet.
+
+## Power
+- bat · Battery / 12.0 to 25.2 V / no fuse on the board (SAFE-4)
+- plug · Battery plug with pre-charge resistor / not on the board / shop rating 70 A continuous (AS150U)
+- bank · Capacitor bank, 6 x 470 uF 35 V / PA35V470M10X12, C46550433 / on a small separate board at the battery pads / never power the board without it
+- vb · VBAT rail / 180 A average, 220 A for 10 s / spikes must stay below 32 V / C45 to C52 on the board
+- stg · 4 power stages / CSD88584Q5DC C2683056 / 10 to 13 W per motor at 45 A
+- drv · 4 gate drivers / STDRIVE101 C2969847 / each makes its own 12 V gate supply
+- hold · Diode, 2.2 ohm, 10 uF / D1 R127 C53 / carries 3.3 V for 117 us or more / a fault lasts 7 us at most
+- buck · 3.3 V regulator / LMR36506 C2870127, 65 V, 0.6 A / 0.26 A average, 0.39 A worst single fault
+- r33 · 3.3 V rail / 3.24 to 3.39 V / one supply for all four motors
+- mcu · 4 processors / 160 mA (estimate)
+- osc · 4 oscillators / 40 mA
+- trx · 4 CAN transceivers / 33 to 60 mA
+- amp · Amplifiers, pull-ups / 3 mA
+- dbg · Debug plug, level sense only / 120 ohm in series
+- fc · Flight controller battery pin / through fuse F1, 1 A 63 V
+- bat → plug up to 180 A
+- plug → bank VBAT
+- bank → vb VBAT
+- vb → stg VBAT
+- vb → drv VBAT
+- vb → hold VBAT
+- vb → fc VBAT
+- hold → buck VBAT less diode
+- buck → r33 3.3 V
+- r33 → mcu 3.3 V
+- r33 → osc 3.3 V
+- r33 → trx 3.3 V
+- r33 → amp 3.3 V
+- r33 → dbg 3.3 V
+- No clamp diode: at 40 V transistors it would act too late (39 to 45 V).
+- If the 3.3 V supply fails, all four motors stop. A quadcopter falls with any one motor lost.
+- No battery plug found so far carries 180 A continuously.
+
+## Logic
+- off · Outputs off / power-up, reset, flashing / driver inputs pulled low
+- arm · Arming / valid signal and about 1 s of zero throttle
+- run · Running / DShot or CAN, one at a time
+- hold · Short signal loss / last command kept, under 0.5 s
+- red · Reduced power / current or temperature limit of AM32, must be switched on
+- short · Short-circuit latch / driver switches that motor off, 7 us at most / other three keep running
+- stop · Motor off in flight / rearms only after 1 s of zero throttle
+- off → arm 3.3 V up, clock runs
+- arm → run throttle above zero
+- run → hold no signal
+- hold → run signal back
+- hold → stop 0.5 s without signal
+- run → red over limit
+- red → run below limit
+- run → short drain voltage too high
+- short → stop latched
+- run → stop 3.3 V lost
+- stop → arm zero throttle
+- Whether the remaining transistors survive a short is not proven. Bench test with a fused supply (SAFE-6).
+
+## Constraints
+- Board at most 45 x 45 mm, four holes on 25.5 x 25.5 mm. Layers: L1 transistors, L2 ground, L3 battery, L4 ground fill and gate, L5 ground, L6 control. 2 oz outer; 2 oz inner wanted, fab availability and price open.
+- Heatsink touches the twelve Q packages and about 4 cm2 of ground copper, insulated, 1.0 mm pad, solid stops. No parts in that area. C104, C105, R131 and R132 tie it to ground.
+- Pin map: .pcba-workflow/design/motor-drive.md, group G4_E on UFQFPN48. QFP48 numbers differ.
+- J1 pins 1 to 8 (Betaflight order): battery through F1, GND, current, telemetry, M1, M2, M3, M4. Check against the flight controller before plugging in; the ARK order differs.
+- J1 current pin: average of the four amplifier outputs through R121 to R124, 5 mV per ampere of total current.
+- J2 pins 1 to 4 (Pixhawk/DroneCAN order): not connected, CANH, CANL, GND.
+- J3 pins 1 to 10 (ARK debug order): 3.3 V sense, SWDIO1, SWCLK1, SWDIO2, SWCLK2, SWDIO3, SWCLK3, SWDIO4, SWCLK4, GND.
+- Snap-off section for J3 with mouse bites. Only 3.3 V sense, SWD and GND cross it. 14 SWD, reset, 3.3 V and GND pads of 1.0 mm stay on the main board.
+- Capacitor bank (6 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.
+- CAN termination behind one solder bridge, open by default. No part.
+- Spare footprints without a part: Schottky per bootstrap, snubber at U17.
+- Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1k from 3.3 V gives 0.25 V.
+- First values for resistors and capacitors around U5 to U8, U9 to U12 and U17 are checked against the datasheets at G2.
+- AM32: own target with 0.2 mohm x 100 V/V, external 8 MHz clock, current limit on, input type automatic or DShot, temperature limit above normal operation.
+- Counted part by part, the control side and spare room need about 1355 of 1384 mm2 at 45 x 45 mm: about 30 mm2 spare, estimate. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
+
+## Evidence
+- PRD.md, D-0002 (no USB-C), D-0003 (outline), A-0003
+- power-design.md and docs/design/power/README.md (RV-0005)
+- .pcba-workflow/design/motor-drive.md and docs/design/motor-stage/README.md (RV-0001)
+- .pcba-workflow/design/wired.md (RV-0002): connector pinouts and sources
+- .pcba-workflow/design/emc.md (RV-0003)
+- .pcba-workflow/design/thermal.md and docs/design/heat-path/README.md (RV-0004)
+- Stock, class and prices: pcbp stock, 2026-12-29
+
+## Parts
+- U1,U2,U3,U4 · STM32G431CBU6 (C529356)
+- U5,U6,U7,U8 · STDRIVE101 (C2969847)
+- U9,U10,U11,U12 · INA186A3IDCKR (C2058245)
+- U13,U14,U15,U16 · TCAN3413DRBR (C22445415)
+- U17 · LMR36506RRPER (C2870127)
+- Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12 · CSD88584Q5DC (C2683056)
+- RS1,RS2,RS3,RS4 · HoLSX2512-6W-0.2mR-1% (C19270873)
+- Y1,Y2,Y3,Y4 · SX1M8.000M10F30TNN (C2901607)
+- D1 · DS16W (C116099)
+- D2 · PESD2CANFD27V-TR (C552488)
+- D3,D4 · TPD4E05U06DQAR (C138714)
+- L1 · FNR4020S150MT (C167837)
+- F1 · 12H1100C (C182308)
+- J1 · SM08B-SRSS-TB(LF)(SN) (C160407)
+- J2 · SM04B-GHS-TB(LF)(SN) (C189895)
+- J3 · SM10B-GHS-TB (C2683602)
+- RN1,RN2,RN3,RN4 · 4D02WGJ0101TCE (C48442)
+- RT1,RT2,RT3,RT4 · HNTC0402-103F3380FB (C49247681)
+- C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C41,C42,C43,C44,C54 · CC0603KRX7R9BB104 (C14663)
+- C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C37,C38,C39,C40 · CL10A105KB8NNNC (C15849)
+- C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C56,C83,C84,C85,C86 · CL05A105KA5NQNC (C52923)
+- C45,C46,C47,C48,C49,C50,C51,C52,C53 · TCC1206X7R106K500HT (C5449000)
+- C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109 · CL05B104KB54PNC (C307331)
+- C57,C58 · CL21A226MPQNNNE (C29277)
+- C79,C80,C81,C82 · CL05A475MP5NRNC (C23733)
+- C103 · 0402B472K500NT (C1538)
+- C104,C105 · CL05B103KB5NNNC (C15195)
+- R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 · FRC0402F4R70TS (C2909356)
+- R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24 · 0402WGF0000TCE (C17168)
+- R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88,R125 · 0402WGF1003TCE (C25741)
+- R49,R50,R51,R52,R53,R54,R55,R56,R57,R58,R59,R60 · 0402WGF2002TCE (C25765)
+- R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72 · 0402WGF2001TCE (C4109)
+- R73,R74,R75,R76,R77,R78,R79,R80,R81,R82,R83,R84,R89,R90,R91,R92,R101,R102,R103,R104,R105,R106,R107,R108,R117,R118,R119,R120,R121,R122,R123,R124 · 0402WGF1002TCE (C25744)
+- R93,R94,R95,R96 · 0402WGF1202TCE (C25752)
+- R97,R98,R99,R100,R109,R110,R111,R112,R113,R114,R115,R116 · 0402WGF1001TCE (C11702)
+- R126 · 0402WGF4322TCE (C25894)
+- R127 · FRC1206F2R20TS (C2907376)
+- R128 · 0603WAF1200T5E (C22787)
+- R129,R130 · 0603WAF604JT5E (C23090)
+- R131,R132 · 0402WGF1004TCE (C26083)

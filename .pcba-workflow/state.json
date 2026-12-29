@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "head": "1b02eca2e579d5b255559353c98d9cd24b62bb08",
    "dirty": false
   }
  },
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "IN_PROGRESS",
+   "status": "PASS",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -105,15 +105,15 @@
     "E-0088",
     "E-0089"
    ],
-   "since": "2026-12-29T14:43:57+00:00",
+   "since": "2026-12-29T14:44:10+00:00",
    "approvals": [
     "A-0001",
     "A-0002",
     "A-0003"
    ],
-   "tag": "sisyphus-A0-G0.2",
-   "inputs_digest": "79e1e8fe4657899befbe9f1defced86ae5b5a74da4b23ec356f1901544d37a0a",
-   "commit": "36776cabd3ab767f72dbed22123dc5c0fa4ba934",
+   "tag": "sisyphus-A0-G0.3",
+   "inputs_digest": "2bfaabd708549b3e229ea7488538cd3074680d205af98caf02607c1a02b30e20",
+   "commit": "1b02eca2e579d5b255559353c98d9cd24b62bb08",
    "reopened": [
     {
      "date": "2026-12-29T14:04:30+00:00",
@@ -2543,18 +2543,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "5b08f29f5ec4e9ea0a59512dfbc0ff23e18f9995329b1994f3454681e3a97766",
-   "generated": "2026-12-29T14:44:09+00:00"
+   "sha256": "73a9247dc9864ef3514c7fda6302d803b51ec78ad6e59ea3b94fd6639af34ac1",
+   "generated": "2026-12-29T14:44:10+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "3da42505155f1df617ab02a9a0b2813326231410f7eaa787e5285343983a1b36",
-   "generated": "2026-12-29T14:44:09+00:00"
+   "generated": "2026-12-29T14:44:10+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "25d3a9f21f64cb22d9dbcc8e14ef41e106a714180d33f06be7a1bcd89ee345ac",
-   "generated": "2026-12-29T14:44:09+00:00"
+   "generated": "2026-12-29T14:44:10+00:00"
   }
  ],
  "archive": []

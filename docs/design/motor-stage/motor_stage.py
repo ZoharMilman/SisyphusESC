@@ -124,6 +124,14 @@ def area():
     print("\nChosen parts, side by side: heatsink side has transistors and their ceramics")
     for x in (36, 40, 42, 44):
         print(f"  {x} x {x}: heatsink side {top/free(x):.0%}, other side {bot/free(x):.0%}")
+    # Update after the link, supply and heat designs
+    low, high = bot + 204 - 40, bot + 204   # supply, CAN, clock, connectors: 414, not 210 mm2
+    contact = 400                           # ground copper the heatsink must touch
+    print(f"\nUpdate: other side needs {low:.0f} to {high:.0f} mm2, heatsink contact takes {contact} mm2")
+    for x in (36, 42, 43, 44, 45, 46):
+        spare = FILL * (free(x) - contact) - top   # room for low parts on the heatsink side
+        room = FILL * free(x) + spare
+        print(f"  {x} x {x}: room {room:5.0f} mm2, left over {room-high:5.0f} to {room-low:5.0f}")
 
 
 def bus():

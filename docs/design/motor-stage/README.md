@@ -3,7 +3,7 @@
 Status: proposal for the architecture gate, 2026-12-29. Loss and area figures are calculated, nothing is measured. Repeat them with `python motor_stage.py`.
 
 ## Answer
-**It does not fit on 36 x 36 mm.** The heatsink side is fine. The other side would need 126 % of its free area. A board of about 42 x 42 mm with the same hole pattern is the smallest size I would start with.
+**It does not fit on 36 x 36 mm.** The heatsink side is fine. The other side would need 126 % of its free area. The later update below puts the smallest sensible size at about 45 x 45 mm with the same hole pattern.
 
 The proposed stage for each motor:
 
@@ -40,9 +40,23 @@ Parts should take at most about 70 % of the free area, or there is no room for t
 No combination fits at 36 x 36 mm. At 42 x 42 mm the lower side is still at 82 %, so about 150 mm2 of low parts must move to the heatsink side, outside the area the heatsink touches.
 
 **What would work instead**
-1. **About 42 x 42 mm, one board (recommended).** The 25.5 mm holes stay. It costs 3 mm on each edge.
+1. **One larger board (recommended).** First set at 42 x 42 mm, now 45 x 45 mm, see the update below. The 25.5 mm holes stay. It costs 4.5 mm on each edge.
 2. **Two stacked boards of 36 x 36 mm.** Power on one, processors on the other. It keeps the outline but adds height, a board-to-board connector and a second board to order.
 3. **Fewer functions at 36 x 36 mm,** for example smaller processors without CAN and drivers without short-circuit shutdown. That breaks IO-2 and SAFE-6.
+
+### Update after the supply and heat designs: 45 x 45 mm
+The numbers above were too optimistic in two places:
+- Supply, CAN, clock and connectors need about 414 mm2, not 210.
+- The heatsink must also touch about 400 mm2 of bare ground copper ([heat path](../heat-path/README.md)). No parts can sit there.
+
+| Board | Room for the parts left after the transistors | Needed | Result |
+|---|---|---|---|
+| 42 x 42 mm | 1027 mm2 | 1247 to 1287 mm2 | Does not fit |
+| 44 x 44 mm | 1263 mm2 | same | Only just |
+| **45 x 45 mm** | **1384 mm2** | same | **Fits, about 100 mm2 spare** |
+
+This uses the same 70 % limit. The heat figures were calculated for 42 x 42 mm, so they should be slightly better here.
+Two stacked 36 x 36 mm boards have no room for the 400 mm2 contact beside the transistors, so 45 A is in doubt there.
 
 ## Heat
 Heat per motor in watts, with a full 6S battery and hot transistors. It includes driver, current resistor and an estimated 0.5 mohm of copper.

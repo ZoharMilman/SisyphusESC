@@ -8,6 +8,7 @@ Generated.
 | G1 | BLOCKED | check:footprint-pads |
 | G1 | BLOCKED | checkpoint:sourcing-1 |
 | G1 | BLOCKED | artifact:architecture |
+| G1 | BLOCKED | check:active-parts-have-mpn-and-catalogue-id |
 | G1 | BLOCKED | agent:parts-importer(batch) |
 | G1 | BLOCKED | check:diagrams |
 | G1 | BLOCKED | agent:regulator-designer(architecture) |

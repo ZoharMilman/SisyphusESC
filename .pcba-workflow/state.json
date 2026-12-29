@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "966a9dac68c7a5ea0d4962883af827a043b8a7c0",
+   "head": "07e3e6e8307f4244426127ca20a6b22882ba719d",
    "dirty": false
   }
  },
@@ -134,6 +134,7 @@
     "check:footprint-pads",
     "checkpoint:sourcing-1",
     "artifact:architecture",
+    "check:active-parts-have-mpn-and-catalogue-id",
     "agent:parts-importer(batch)",
     "check:diagrams",
     "agent:regulator-designer(architecture)",
@@ -2914,18 +2915,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "b761f68e03df98daae13ed4334bb9534faac40b19eea6f60c5ea0fbff751052e",
-   "generated": "2026-12-29T20:47:21+00:00"
+   "sha256": "55c0cd620942a7d819cc092414b9e88d7f82ab9c58c81413de70644a6d0d52fd",
+   "generated": "2026-12-29T21:42:16+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "3da42505155f1df617ab02a9a0b2813326231410f7eaa787e5285343983a1b36",
-   "generated": "2026-12-29T20:47:21+00:00"
+   "generated": "2026-12-29T21:42:16+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "9e565e79f1ce56a476a9da34aa73e907f1d5014eeb6c0e9c91cdd6c81d427f7a",
-   "generated": "2026-12-29T20:47:21+00:00"
+   "sha256": "f90b6b7fc52645a081a077d634bef99bffb4997cf117e0da2a5626d20e568df6",
+   "generated": "2026-12-29T21:42:16+00:00"
   }
  ],
  "archive": []

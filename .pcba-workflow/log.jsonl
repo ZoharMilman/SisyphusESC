@@ -1,1 +1,10 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T10:10:52+00:00", "event": "init", "id": "sisyphus", "rev": "A0"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:53+00:00", "event": "status", "item": "G0", "from": "PENDING", "to": "IN_PROGRESS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:53+00:00", "event": "evidence", "id": "E-0001", "gate": "G0", "item": "check:profile-valid", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:54+00:00", "event": "evidence", "id": "E-0002", "gate": "G0", "item": "check:open-questions-closed", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:54+00:00", "event": "evidence", "id": "E-0003", "gate": "G0", "item": "check:fab-module-exists", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:54+00:00", "event": "evidence", "id": "E-0004", "gate": "G0", "item": "check:prd-structure", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:54+00:00", "event": "status", "item": "G0", "from": "IN_PROGRESS", "to": "BLOCKED"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:54+00:00", "event": "evidence", "id": "E-0005", "gate": "G0", "item": "check:project-rules-match-fab", "result": "FAIL"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:54+00:00", "event": "evidence", "id": "E-0006", "gate": "G0", "item": "check:project-repo-initialised", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T10:10:55+00:00", "event": "evidence", "id": "E-0007", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}

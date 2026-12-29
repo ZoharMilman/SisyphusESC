@@ -1,26 +1,10 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.0")
-	(uuid "418f8305-a72b-4b71-adc7-a9892f4b62be")
-	(paper "A4")
+	(generator_version "10.0")
+	(uuid "5fa4c99b-7e38-4fb0-b17a-1e375e21dcfa")
+	(paper "A3")
+	(title_block (title "Sisyphus") (rev "A0"))
 	(lib_symbols)
-	(rectangle
-		(start 54.61 90.17)
-		(end 54.61 90.17)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid b75b9b32-1290-4262-a882-b3a938af4f0c)
-	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
-	)
-	(embedded_fonts no)
+	(sheet_instances (path "/" (page "1")))
 )

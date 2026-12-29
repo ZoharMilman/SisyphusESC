@@ -30,7 +30,7 @@ poor: 14.5 W per motor, 58 W for four at 45 A, needs 1.2 K/W to air
 Real airflow is turbulent, which helps. Connectors, motor wires and hot spots are ignored. Heat from transistor body diodes and gate drive is ignored, which makes the estimate slightly optimistic.
 
 ## Comparison
-The [MicoAir743V2 AIO](https://www.unmannedtechshop.co.uk/products/micoair743v2-aio-h743-flight-controller-45a-blheli_s-esc-3-6s) is sold as 45 A continuous on four channels at 36 x 36 x 8 mm and 10 g. The listing asks for good cooling but gives no air speed, temperature or time, so its rating can't be compared directly. Ours will state its test conditions.
+The [MicoAir743V2 AIO manual](https://micoair.com/en/docs/flight-controller/micoair743-aio-series/micoair743v2-aio-45a-manual) (read 2026-12-29) claims 45 A continuous on four channels at 36 x 36 x 8 mm and 10 g. It says the rating depends on propeller airflow, ambient temperature and cooling, and gives no numbers for them, so it can't be compared directly. Ours will state its test conditions.
 
 ## Decision
 Design for both uses with a removable heatsink. It keeps the thin, light board for normal flight and still allows 45 A continuous.

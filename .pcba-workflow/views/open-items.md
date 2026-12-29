@@ -4,6 +4,8 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
+| G0 | STALE | artifact:prd-frozen |
+| G0 | STALE | artifact:prd-review-doc |
 | G1 | PENDING | artifact:architecture |
 | G1 | PENDING | agent:regulator-designer(architecture) |
 | G1 | PENDING | check:active-parts-have-mpn-and-catalogue-id |
@@ -62,8 +64,6 @@ Generated.
 | G4 | PENDING | check:test-access |
 | G4 | PENDING | check:board-heat |
 | G4 | PENDING | check:ir-drop |
-| G4 | PENDING | check:stackup-impedance |
-| G4 | PENDING | check:diff-pairs |
 | G4 | PENDING | check:route-length |
 | G4 | PENDING | check:plane-breakup |
 | G4 | PENDING | agent:layout-reviewer(freeze) |

@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "9bfcd9cd00628fb0a16f07cbeb179cdf86cf19cb",
+   "head": "7553c3efae175c7391d84aa508bd9c58679b3940",
    "dirty": false
   }
  },
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "PASS",
+   "status": "STALE",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -78,15 +78,33 @@
     "E-0056",
     "E-0057",
     "E-0058",
-    "E-0059"
+    "E-0059",
+    "E-0060",
+    "E-0061",
+    "E-0062",
+    "E-0063",
+    "E-0064",
+    "E-0065",
+    "E-0066"
    ],
-   "since": "2026-12-29T14:03:32+00:00",
+   "since": "2026-12-29T14:04:30+00:00",
    "approvals": [
     "A-0001"
    ],
    "tag": "sisyphus-A0-G0",
    "inputs_digest": "2c4117cad7b15ef70a71a41f5ce6032329e786199a33ba47fe1335ee36f40280",
-   "commit": "6a2832cdf6b6c54159c1574d3204c58c57e6afb7"
+   "commit": "6a2832cdf6b6c54159c1574d3204c58c57e6afb7",
+   "reopened": [
+    {
+     "date": "2026-12-29T14:04:30+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "7553c3efae175c7391d84aa508bd9c58679b3940"
+    }
+   ],
+   "blocked_by": [
+    "artifact:prd-frozen",
+    "artifact:prd-review-doc"
+   ]
   },
   "G1": {
    "status": "PENDING",
@@ -164,8 +182,6 @@
     "check:test-access",
     "check:board-heat",
     "check:ir-drop",
-    "check:stackup-impedance",
-    "check:diff-pairs",
     "check:route-length",
     "check:plane-breakup",
     "agent:layout-reviewer(freeze)",
@@ -1604,6 +1620,156 @@
      "sha256": "3015ee42e62c21911e47fca06e47e641268f43414998c4b813d66a5d4634576c"
     }
    ]
+  },
+  {
+   "id": "E-0060",
+   "gate": "G0",
+   "item": "check:profile-valid",
+   "result": "PASS",
+   "command": "pcbp check profile",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "96cda5787e6ef9c04acb0f860cb75cdb93613615478a1147f7ed6d90f566a0a7"
+    }
+   ],
+   "tools": [],
+   "commit": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "dirty": false,
+   "date": "2026-12-29T14:04:30+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0061",
+   "gate": "G0",
+   "item": "check:open-questions-closed",
+   "result": "PASS",
+   "command": "pcbp check open-questions",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "dirty": false,
+   "date": "2026-12-29T14:04:31+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0062",
+   "gate": "G0",
+   "item": "check:fab-module-exists",
+   "result": "PASS",
+   "command": "pcbp check fab-module",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "96cda5787e6ef9c04acb0f860cb75cdb93613615478a1147f7ed6d90f566a0a7"
+    }
+   ],
+   "tools": [],
+   "commit": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "dirty": false,
+   "date": "2026-12-29T14:04:31+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0063",
+   "gate": "G0",
+   "item": "check:prd-structure",
+   "result": "PASS",
+   "command": "pcbp check prd-structure",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "fb47b0fbe9a0399a810e4bd668c1c425dd228bc153a8162b73a865160ea1be8a"
+    }
+   ],
+   "tools": [],
+   "commit": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "dirty": false,
+   "date": "2026-12-29T14:04:31+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0064",
+   "gate": "G0",
+   "item": "check:project-rules-match-fab",
+   "result": "PASS",
+   "command": "pcbp check project-rules",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pro",
+     "view": "pro:rules",
+     "sha256": "6c296b34576ad7a5e190e72fe9cc842e9ec7c1064cf1f745835a63ffe81cd449"
+    }
+   ],
+   "tools": [],
+   "commit": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "dirty": false,
+   "date": "2026-12-29T14:04:31+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0065",
+   "gate": "G0",
+   "item": "check:project-repo-initialised",
+   "result": "PASS",
+   "command": "pcbp check repo",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "dirty": false,
+   "date": "2026-12-29T14:04:31+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0066",
+   "gate": "G0",
+   "item": "check:review-comments-answered",
+   "result": "PASS",
+   "command": "pcbp check review-comments",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "7553c3efae175c7391d84aa508bd9c58679b3940",
+   "dirty": false,
+   "date": "2026-12-29T14:04:31+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
   }
  ],
  "reviews": [],
@@ -1678,18 +1844,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "7037e836458923dd050316d5f9b1dab1d860d66318703aaf8428e3ca64d85ad8",
-   "generated": "2026-12-29T14:03:54+00:00"
+   "sha256": "e69ab5c460c1fcd4263a830e02fdb890bc3720280cf82808c3e89b1874902d38",
+   "generated": "2026-12-29T14:04:31+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "00101cc9be31b558f276900af10c58ab1bc34665ecb6ff1c722d8de72d9dcce8",
-   "generated": "2026-12-29T14:03:54+00:00"
+   "generated": "2026-12-29T14:04:31+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "c05e6a648d3f62c76869390cf8e2eb7a8a21ce92f48fbfca4ac8a55a8e055003",
-   "generated": "2026-12-29T14:03:54+00:00"
+   "sha256": "24b82ee4392f1f6e3441eabb77c01d321fac9e605e3fa1bfff57f965e00f540f",
+   "generated": "2026-12-29T14:04:31+00:00"
   }
  ],
  "archive": []

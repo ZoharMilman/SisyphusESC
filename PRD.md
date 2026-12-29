@@ -2,7 +2,7 @@
 <!-- Generated from requirements.json -->
 
 ## Goal and scope
-A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one 6S battery. It aims to beat the motor controller part of the MicoAir743V2 AIO. First run is prototypes. DRAFT, not approved. Out of scope: flight controller, motors, propellers, battery, enclosure.
+A 4-in-1 brushless motor controller for a quadcopter: one board that drives four three-phase motors from one 6S battery. It aims to beat the motor controller part of the MicoAir743V2 AIO. First run is prototypes. Out of scope: flight controller, motors, propellers, battery, enclosure.
 
 ## Operating behavior
 At power-up all motor outputs stay off until valid commands arrive. Each motor starts, runs and stops on its own command. If commands stop, or a motor's current or the board temperature passes its limit, the affected outputs are reduced or switched off without disturbing the supply of the others. Limits and timing are open.

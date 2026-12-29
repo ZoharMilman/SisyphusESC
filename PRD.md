@@ -8,7 +8,7 @@ A 4-in-1 brushless motor controller for a quadcopter: one board that drives four
 At power-up all motor outputs stay off until valid commands arrive. Each motor starts, runs and stops on its own command. If commands stop, or a motor's current or the board temperature passes its limit, the affected outputs are reduced or switched off without disturbing the supply of the others. Limits and timing are open.
 
 ## Interfaces
-Battery input. Four three-phase motor outputs. DShot throttle input per motor (main). CAN bus (option, fitted on the board). Programming pads for each STM32.
+Battery input. Four three-phase motor outputs. DShot throttle input per motor (main). CAN bus (option, fitted on the board). One locking connector for programming and debugging all four STM32s.
 
 ## Requirements
 
@@ -26,9 +26,10 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 |---|---|---|
 | IO-1 | Speed range [estimate:15000 rpm from brief, 14 poles assumed] | Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical). Reaching that speed also needs a motor suited to the battery voltage. Motor is a placeholder until tests ASSUMPTION |
 | IO-2 | CAN bus as a second way to command and read the controllers [brief:owner 2026-12-29, DShot main and CAN included] | All four motors accept commands and return readings over one CAN bus. The board also works with CAN unconnected SPEC |
-| IO-3 | Firmware loading without USB on the board [estimate:proposed, replaces USB-C in the HLD] | First load over programming pads for each STM32, later updates through the flight controller. No USB-C connector ASSUMPTION |
+| IO-3 | Firmware loading without USB on the board [estimate:proposed, replaces USB-C in the HLD] | First load over the IO-6 connector, later updates through the flight controller. No USB-C connector ASSUMPTION |
 | IO-4 | One STM32 per motor, running AM32 [brief:owner 2026-12-29, four chips] | Four STM32 processors, each driving one motor, each a type that has CAN and an AM32 version with CAN SPEC |
 | IO-5 | DShot throttle input per motor [brief:owner 2026-12-29, DShot main and CAN included] | DShot300 and DShot600 accepted on four inputs, with speed returned on the same wire SPEC |
+| IO-6 | Locking connector for programming and debugging [brief:owner 2026-12-29, must lock on] | An ST-Link reaches each of the four STM32s over SWD through a connector whose plug latches and does not come out when the cable is pulled lightly. Test pads alone are not enough SPEC |
 
 | ID | Requirement | Target |
 |---|---|---|

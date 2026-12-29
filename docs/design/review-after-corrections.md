@@ -12,7 +12,7 @@
 | Finding | Change |
 |---|---|
 | The gate driver's supply had 1 uF. ST's own example uses 4.7 uF plus 100 nF. With 1 uF its 12 V could collapse at power-up | Changed to 4.7 uF plus 100 nF |
-| Five ceramic values were of a type rated to 85 C. The board may reach 100 C | Changed to types rated to 105 or 125 C, same sizes |
+| Four ceramic values were of a type rated to 85 C. The board may reach 100 C | Changed to types rated to 105 or 125 C, same sizes |
 | The noise plan asks for 12 empty places for ringing dampers. They were missing from the parts notes and the space count | Added. The space count is now 36 mm2 short at 45 x 45 mm. 46 x 46 mm leaves 89 mm2 |
 | AM32 limits battery current. At half throttle a 45 A limit lets about 90 A into the motor wires, close to where a hot gate driver can trip by itself (about 100 A). A trip stops the motor in flight | Our firmware version must divide by the throttle. No test above 20 A before that |
 | AM32 has no temperature table for our sensor and resistor | Goes into our firmware version |

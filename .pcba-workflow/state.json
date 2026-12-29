@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "0c797157d3b81bd41f114c081fad0db8cac6187a",
+   "head": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
    "dirty": true
   }
  },
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "PASS",
+   "status": "STALE",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -87,9 +87,16 @@
     "E-0065",
     "E-0066",
     "E-0067",
-    "E-0068"
+    "E-0068",
+    "E-0074",
+    "E-0075",
+    "E-0076",
+    "E-0077",
+    "E-0078",
+    "E-0079",
+    "E-0080"
    ],
-   "since": "2026-12-29T14:04:33+00:00",
+   "since": "2026-12-29T14:42:55+00:00",
    "approvals": [
     "A-0001",
     "A-0002"
@@ -102,11 +109,15 @@
      "date": "2026-12-29T14:04:30+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "7553c3efae175c7391d84aa508bd9c58679b3940"
+    },
+    {
+     "date": "2026-12-29T14:42:55+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8"
     }
    ],
-   "recheck": [
-    "check:profile-valid",
-    "check:fab-module-exists",
+   "blocked_by": [
+    "artifact:prd-frozen",
     "artifact:prd-review-doc"
    ]
   },
@@ -1995,6 +2006,156 @@
     "model": "claude-opus-5-6"
    },
    "review": "RV-0005"
+  },
+  {
+   "id": "E-0074",
+   "gate": "G0",
+   "item": "check:profile-valid",
+   "result": "PASS",
+   "command": "pcbp check profile",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "1660dca345cc14bc2495a117782e2d91b7917ec39e8550c969c426b0ac76fc09"
+    }
+   ],
+   "tools": [],
+   "commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
+   "dirty": true,
+   "date": "2026-12-29T14:42:55+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0075",
+   "gate": "G0",
+   "item": "check:open-questions-closed",
+   "result": "PASS",
+   "command": "pcbp check open-questions",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
+   "dirty": true,
+   "date": "2026-12-29T14:42:55+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0076",
+   "gate": "G0",
+   "item": "check:fab-module-exists",
+   "result": "PASS",
+   "command": "pcbp check fab-module",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "1660dca345cc14bc2495a117782e2d91b7917ec39e8550c969c426b0ac76fc09"
+    }
+   ],
+   "tools": [],
+   "commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
+   "dirty": true,
+   "date": "2026-12-29T14:42:55+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0077",
+   "gate": "G0",
+   "item": "check:prd-structure",
+   "result": "PASS",
+   "command": "pcbp check prd-structure",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "0e965367944a61f3602728df2c38fbe357f6bae585bdf1607836ec2098e6c72d"
+    }
+   ],
+   "tools": [],
+   "commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
+   "dirty": true,
+   "date": "2026-12-29T14:42:55+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0078",
+   "gate": "G0",
+   "item": "check:project-rules-match-fab",
+   "result": "PASS",
+   "command": "pcbp check project-rules",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pro",
+     "view": "pro:rules",
+     "sha256": "6c296b34576ad7a5e190e72fe9cc842e9ec7c1064cf1f745835a63ffe81cd449"
+    }
+   ],
+   "tools": [],
+   "commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
+   "dirty": true,
+   "date": "2026-12-29T14:42:56+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0079",
+   "gate": "G0",
+   "item": "check:project-repo-initialised",
+   "result": "PASS",
+   "command": "pcbp check repo",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
+   "dirty": true,
+   "date": "2026-12-29T14:42:56+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0080",
+   "gate": "G0",
+   "item": "check:review-comments-answered",
+   "result": "PASS",
+   "command": "pcbp check review-comments",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "614312d5ec39d3d751841f4199fd2eaecf5466a8",
+   "dirty": true,
+   "date": "2026-12-29T14:42:56+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
   }
  ],
  "reviews": [
@@ -2099,6 +2260,15 @@
    "supersedes": [
     "D-0001"
    ]
+  },
+  {
+   "id": "D-0003",
+   "subject": "board.outline",
+   "date": "2026-12-29T14:42:54+00:00",
+   "text": "One board, at most 45 x 45 mm, 25.5 mm holes. Owner 2026-12-29 chose 'One board, about 45 x 45 mm' on the decision card",
+   "by": "user",
+   "status": "active",
+   "gate": "G0"
   }
  ],
  "documents": [
@@ -2145,18 +2315,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "d69af17eee51d38263068d16377d9d2f47864f7b7b8e114d6624795d590f3f83",
-   "generated": "2026-12-29T14:28:13+00:00"
+   "sha256": "4501abad52ddcf55f5a3dc4e879c599c47ec8ecdafa4dbb1beb41e1dea4ba941",
+   "generated": "2026-12-29T14:42:56+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
-   "sha256": "43888ecad50b16f976061ab02be7df273a3e8308e1ec7015e1fb6c0b583ab2c0",
-   "generated": "2026-12-29T14:28:13+00:00"
+   "sha256": "3da42505155f1df617ab02a9a0b2813326231410f7eaa787e5285343983a1b36",
+   "generated": "2026-12-29T14:42:56+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "25d3a9f21f64cb22d9dbcc8e14ef41e106a714180d33f06be7a1bcd89ee345ac",
-   "generated": "2026-12-29T14:28:13+00:00"
+   "sha256": "217a59195a9147273366251e2468c593820bbe9d4cb74f0c7e3fbcccf155b2f2",
+   "generated": "2026-12-29T14:42:56+00:00"
   }
  ],
  "archive": []

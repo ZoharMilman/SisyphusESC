@@ -4,6 +4,8 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
+| G0 | STALE | artifact:prd-frozen |
+| G0 | STALE | artifact:prd-review-doc |
 | G1 | IN_PROGRESS | artifact:architecture |
 | G1 | IN_PROGRESS | check:active-parts-have-mpn-and-catalogue-id |
 | G1 | IN_PROGRESS | check:footprint-source-decided |

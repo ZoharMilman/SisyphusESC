@@ -81,3 +81,12 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:28:12+00:00", "event": "review-save", "id": "RV-0003", "kind": "work", "agent": "emc-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0071"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:28:13+00:00", "event": "review-save", "id": "RV-0004", "kind": "work", "agent": "thermal-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0072"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:28:13+00:00", "event": "review-save", "id": "RV-0005", "kind": "work", "agent": "regulator-designer", "verdict": "NEEDS_DECISION", "evidence": "E-0073"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:54+00:00", "event": "decide", "id": "D-0003", "subject": "board.outline", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:55+00:00", "event": "status", "item": "G0", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:55+00:00", "event": "evidence", "id": "E-0074", "gate": "G0", "item": "check:profile-valid", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:55+00:00", "event": "evidence", "id": "E-0075", "gate": "G0", "item": "check:open-questions-closed", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:55+00:00", "event": "evidence", "id": "E-0076", "gate": "G0", "item": "check:fab-module-exists", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:56+00:00", "event": "evidence", "id": "E-0077", "gate": "G0", "item": "check:prd-structure", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:56+00:00", "event": "evidence", "id": "E-0078", "gate": "G0", "item": "check:project-rules-match-fab", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:56+00:00", "event": "evidence", "id": "E-0079", "gate": "G0", "item": "check:project-repo-initialised", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:42:56+00:00", "event": "evidence", "id": "E-0080", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}

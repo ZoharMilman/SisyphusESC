@@ -23,6 +23,8 @@ I recommend these numbers instead of the present ones:
 
 "10 m/s" means air at the board, not flying speed. In the middle of a frame it can be much less. This is the biggest unknown.
 
+**At 45 x 45 mm** (size chosen 2026-12-29), 10 m/s, 30 °C air, 1.0 mm pad, almost nothing changes: 39 / **49** / 64 A with heatsink and 12 / **17** / 29 A bare. Bare for 10 s from 60 °C: 28 / **33** / 45 A. The 55 A peak still misses by about 3 °C as expected.
+
 ## Which limits I used
 - **Transistor:** 125 °C inside. TI recommends this as the operating maximum. 150 °C is the point of damage.
 - **Board: 100 °C.** This is the stricter one. The processors are listed for 85 °C surroundings and, in this version, 105 °C inside. They sit on the same hot board, and the 125 °C version has no stock.

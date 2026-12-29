@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "bb5c1ec2b7da891149444759de45fbed2099e89e",
+   "head": "c7a364b38373e7f0c099b405dafd896d15dce730",
    "dirty": false
   }
  },
@@ -96,7 +96,14 @@
     "E-0079",
     "E-0080",
     "E-0081",
-    "E-0082"
+    "E-0082",
+    "E-0083",
+    "E-0084",
+    "E-0085",
+    "E-0086",
+    "E-0087",
+    "E-0088",
+    "E-0089"
    ],
    "since": "2026-12-29T14:43:57+00:00",
    "approvals": [
@@ -2214,6 +2221,156 @@
      "sha256": "7370687f847266ed8967a85b4f638d5e5f86d47bff5d35d357e948b945ff99b8"
     }
    ]
+  },
+  {
+   "id": "E-0083",
+   "gate": "G0",
+   "item": "check:profile-valid",
+   "result": "PASS",
+   "command": "pcbp check profile",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "1660dca345cc14bc2495a117782e2d91b7917ec39e8550c969c426b0ac76fc09"
+    }
+   ],
+   "tools": [],
+   "commit": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "dirty": false,
+   "date": "2026-12-29T14:44:07+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0084",
+   "gate": "G0",
+   "item": "check:open-questions-closed",
+   "result": "PASS",
+   "command": "pcbp check open-questions",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "dirty": false,
+   "date": "2026-12-29T14:44:08+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0085",
+   "gate": "G0",
+   "item": "check:fab-module-exists",
+   "result": "PASS",
+   "command": "pcbp check fab-module",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "1660dca345cc14bc2495a117782e2d91b7917ec39e8550c969c426b0ac76fc09"
+    }
+   ],
+   "tools": [],
+   "commit": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "dirty": false,
+   "date": "2026-12-29T14:44:08+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0086",
+   "gate": "G0",
+   "item": "check:prd-structure",
+   "result": "PASS",
+   "command": "pcbp check prd-structure",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "0e965367944a61f3602728df2c38fbe357f6bae585bdf1607836ec2098e6c72d"
+    }
+   ],
+   "tools": [],
+   "commit": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "dirty": false,
+   "date": "2026-12-29T14:44:08+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0087",
+   "gate": "G0",
+   "item": "check:project-rules-match-fab",
+   "result": "PASS",
+   "command": "pcbp check project-rules",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pro",
+     "view": "pro:rules",
+     "sha256": "6c296b34576ad7a5e190e72fe9cc842e9ec7c1064cf1f745835a63ffe81cd449"
+    }
+   ],
+   "tools": [],
+   "commit": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "dirty": false,
+   "date": "2026-12-29T14:44:08+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0088",
+   "gate": "G0",
+   "item": "check:project-repo-initialised",
+   "result": "PASS",
+   "command": "pcbp check repo",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "dirty": false,
+   "date": "2026-12-29T14:44:08+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0089",
+   "gate": "G0",
+   "item": "check:review-comments-answered",
+   "result": "PASS",
+   "command": "pcbp check review-comments",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "c7a364b38373e7f0c099b405dafd896d15dce730",
+   "dirty": false,
+   "date": "2026-12-29T14:44:09+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
   }
  ],
  "reviews": [
@@ -2386,18 +2543,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "8b3787c59b3c81100e4ea594ad6b5fb826804b15ef3318a7172206305d895578",
-   "generated": "2026-12-29T14:43:58+00:00"
+   "sha256": "5b08f29f5ec4e9ea0a59512dfbc0ff23e18f9995329b1994f3454681e3a97766",
+   "generated": "2026-12-29T14:44:09+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "3da42505155f1df617ab02a9a0b2813326231410f7eaa787e5285343983a1b36",
-   "generated": "2026-12-29T14:43:58+00:00"
+   "generated": "2026-12-29T14:44:09+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "25d3a9f21f64cb22d9dbcc8e14ef41e106a714180d33f06be7a1bcd89ee345ac",
-   "generated": "2026-12-29T14:43:58+00:00"
+   "generated": "2026-12-29T14:44:09+00:00"
   }
  ],
  "archive": []

@@ -92,3 +92,10 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:42:56+00:00", "event": "evidence", "id": "E-0080", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:43:57+00:00", "event": "status", "item": "G0", "from": "STALE", "to": "IN_PROGRESS"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:43:57+00:00", "event": "approve", "id": "A-0003", "what": "prd-approved", "gate": "G0"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:44:07+00:00", "event": "evidence", "id": "E-0083", "gate": "G0", "item": "check:profile-valid", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:44:08+00:00", "event": "evidence", "id": "E-0084", "gate": "G0", "item": "check:open-questions-closed", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:44:08+00:00", "event": "evidence", "id": "E-0085", "gate": "G0", "item": "check:fab-module-exists", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:44:08+00:00", "event": "evidence", "id": "E-0086", "gate": "G0", "item": "check:prd-structure", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:44:08+00:00", "event": "evidence", "id": "E-0087", "gate": "G0", "item": "check:project-rules-match-fab", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:44:08+00:00", "event": "evidence", "id": "E-0088", "gate": "G0", "item": "check:project-repo-initialised", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:44:09+00:00", "event": "evidence", "id": "E-0089", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}

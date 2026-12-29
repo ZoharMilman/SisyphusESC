@@ -4,10 +4,11 @@
   "interfaces": "Battery input. Four three-phase motor outputs. CAN bus. USB-C for debug and flashing. Whether a DShot throttle input is also needed is open.",
   "requirements": [
     {"id": "PWR-1", "requirement": "Runs from a 6S lithium battery", "target": "All functions work from 18.0 V to 25.2 V at the battery input", "source": "brief:sisyphus_HLD.drawio supply label"},
-    {"id": "PWR-2", "kind": "load-current", "requirement": "Current per motor", "target": "45 A average, 55 A peak for 10 s, in propeller airflow", "source": "estimate:45 A from brief, continuous and peak are assumed"},
-    {"id": "PWR-3", "kind": "load-current", "requirement": "Battery current with all four motors loaded", "target": "180 A average, 220 A peak for 10 s", "source": "estimate:four times PWR-2, worst case"},
+    {"id": "PWR-2", "kind": "load-current", "requirement": "Continuous current per motor", "target": "45 A average continuous, peak covered by PWR-6. Cooling in propeller airflow is assumed", "source": "brief:owner 2026-12-29, 45 A is continuous"},
+    {"id": "PWR-3", "kind": "load-current", "requirement": "Battery current with all four motors loaded", "target": "180 A average, 220 A peak for 10 s", "source": "estimate:four times PWR-2 and PWR-6, worst case"},
     {"id": "PWR-4", "requirement": "Battery voltage and current are measured", "target": "Both readings are available to the firmware, accuracy open", "source": "brief:sisyphus_HLD.drawio sensing blocks"},
     {"id": "PWR-5", "requirement": "Logic supply is made on the board", "target": "3.3 V +/-5% over the whole PWR-1 range with all motors switching", "source": "allocation:3.3 V from HLD, tolerance chosen"},
+    {"id": "PWR-6", "kind": "load-current", "requirement": "Short peak current per motor", "target": "45 A average, 55 A peak for 10 s", "source": "estimate:peak and duration assumed, not confirmed"},
     {"id": "SAFE-1", "requirement": "Outputs are off without a valid command", "target": "No motor turns during power-up, reset or flashing", "source": "allocation:propeller hazard"},
     {"id": "SAFE-2", "requirement": "Loss of command stops the motors", "target": "All outputs off within 0.5 s of the last valid command", "source": "allocation:propeller hazard, time to confirm"},
     {"id": "SAFE-3", "requirement": "Reversed battery connection is prevented", "target": "The battery connector cannot be mated the wrong way round", "source": "brief:commit 1ae93f1, asymmetrical connector"},
@@ -16,7 +17,7 @@
     {"id": "IO-1", "requirement": "Speed range", "target": "Each motor output holds closed-loop commutation at 15000 rpm with a 14-pole motor (1750 Hz electrical)", "source": "estimate:15000 rpm from brief, 14 poles assumed"},
     {"id": "IO-2", "requirement": "CAN bus", "target": "Commands and readings pass over CAN with a flight controller, protocol open", "source": "brief:sisyphus_HLD.drawio CANBUS block"},
     {"id": "IO-3", "requirement": "USB-C for debug and flashing", "target": "Firmware loads over USB-C without another programmer", "source": "brief:sisyphus_HLD.drawio USBC block"},
-    {"id": "IO-4", "requirement": "Controller is an STM32", "target": "Every motor-control processor on the board is an STM32, number open", "source": "brief:sisyphus_HLD.drawio STM32 block"},
+    {"id": "IO-4", "requirement": "Controller is an STM32", "target": "Every motor-control processor on the board is an STM32. Undecided: one STM32 for all four motors (raised by the owner) or one per motor", "source": "brief:sisyphus_HLD.drawio STM32 block"},
     {"id": "MECH-1", "requirement": "Fits common flight stacks", "target": "Four mounting holes on a 30.5 x 30.5 mm pattern", "source": "estimate:common size for 45 A boards"}
   ]
 }

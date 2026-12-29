@@ -91,19 +91,22 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - Pin map: .pcba-workflow/design/motor-drive.md, group G4_E on UFQFPN48. QFP48 numbers differ.
 - J1 pins 1 to 8 (Betaflight order): battery through F1, GND, current, telemetry, M1, M2, M3, M4. Check against the flight controller before plugging in; the ARK order differs.
 - J1 current pin: average of the four amplifier outputs through R121 to R124, 5 mV per ampere of total current.
-- Current reading: R133 to R136 with C110 to C113 filter each amplifier output over about 1 ms, because AM32 does not sample in step with the PWM. The reading is battery current (phase current times duty). AM32 limits on it without dividing by duty: decide the firmware change before the first motor test.
+- Current reading: R133 to R136 with C110 to C113 filter each amplifier output over about 1 ms, because AM32 does not sample in step with the PWM. The reading is battery current (phase current times duty). AM32 limits on it without dividing by duty, so at half throttle a 45 A limit allows about 90 A in the wires, close to the lowest hot trip point of the driver (about 100 A). A false trip stops a motor in flight. Our AM32 target must divide the reading by duty. No motor test above 20 A before that.
 - J2 pins 1 to 4 (Pixhawk/DroneCAN order): not connected, CANH, CANL, GND.
 - J3 pins 1 to 10 (ARK debug order): 3.3 V sense, SWDIO1, SWCLK1, SWDIO2, SWCLK2, SWDIO3, SWCLK3, SWDIO4, SWCLK4, GND.
 - Snap-off section for J3 with mouse bites. Only 3.3 V sense, SWD and GND cross it. 14 SWD, reset, 3.3 V and GND pads of 1.0 mm stay on the main board.
 - Capacitor bank (6 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.
-- Nets of the ceramics below 50 V: C25 to C36 gate-drive bootstrap, 12 V; C56 regulator VCC, about 3.3 V; C83 to C86 processor VDDA, 3.3 V; C79 to C82 processor VDD, 3.3 V; C57 and C58 the 3.3 V rail. None is on the battery. The driver supply (REG12) uses C37 to C40, 50 V.
+- Nets of the ceramics below 50 V: C25 to C36 gate-drive bootstrap, 12 V; C56 regulator VCC, about 3.3 V; C83 to C86 processor VDDA, 3.3 V; C79 to C82 processor VDD, 3.3 V; C57 and C58 the 3.3 V rail. None is on the battery. The driver supply (REG12, 12 V) uses C37 to C40, 4.7 uF 25 V as in ST's table 10, each with 100 nF (C114 to C117).
 - 40 V transistors: 32 V (80 % of 40 V) is the limit the bench test must stay below, 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.
 - CAN termination behind one solder bridge, open by default. No part.
-- Spare footprints without a part: Schottky per bootstrap, snubber at U17.
+- Spare footprints without a part: a resistor and capacitor in 0402 across each of the twelve low-side transistors, on L1 (emc.md N-12); Schottky per bootstrap; snubber at U17.
 - Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1k from 3.3 V gives 0.25 V.
 - First values for resistors and capacitors around U5 to U8, U9 to U12 and U17 are checked against the datasheets at G2.
+- Temperature: ceramics are X7R or X6S (105 C or more) because the board may reach 100 C; no X5R. Y1 to Y4 and U1 to U4 are listed for 85 C surroundings, J1 for 85 C: coolest places, measure there.
+- PWM at least 48 kHz at top speed: 24 kHz gives only 2.3 periods per step at 15000 rpm.
+- AM32: own thermistor table for 10k B3380 with a 10k pull-up. None of the existing tables was made for this pair.
 - AM32: own target with 0.2 mohm x 100 V/V, external 8 MHz clock, current limit on, input type automatic or DShot, temperature limit above normal operation.
-- Counted part by part, the control side and spare room need about 1370 of 1384 mm2 at 45 x 45 mm: about 15 mm2 spare, estimate. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
+- Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. 45 x 45 mm offers 1384 mm2 (36 short), 46 x 46 mm offers 1509 mm2 (89 spare). Estimate, at 70 % fill. Size decision open. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
 
 ## Evidence
 - PRD.md, D-0002 (no USB-C), D-0003 (outline), A-0003
@@ -134,12 +137,13 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - RN1,RN2,RN3,RN4 · 4D02WGJ0101TCE (C48442)
 - RT1,RT2,RT3,RT4 · HNTC0402-103F3380FB (C49247681)
 - C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C41,C42,C43,C44,C54 · CC0603KRX7R9BB104 (C14663)
-- C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C37,C38,C39,C40 · CL10A105KB8NNNC (C15849)
-- C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C56,C83,C84,C85,C86 · CL05A105KA5NQNC (C52923)
+- C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24 · CC0603KRX7R9BB105 (C559769)
+- C37,C38,C39,C40 · GRM188C81E475KE11D (C417145)
+- C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C56,C83,C84,C85,C86 · CL05X105KA5NQNC (C307454)
 - C45,C46,C47,C48,C49,C50,C51,C52,C53 · TCC1206X7R106K500HT (C5449000)
-- C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109,C110,C111,C112,C113 · CL05B104KB54PNC (C307331)
-- C57,C58 · CL21A226MPQNNNE (C29277)
-- C79,C80,C81,C82 · CL05A475MP5NRNC (C23733)
+- C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C117 · CL05B104KB54PNC (C307331)
+- C57,C58 · GRM21BZ71A226ME15L (C907991)
+- C79,C80,C81,C82 · CL05X475MQ5NUWC (C16193117)
 - C103 · CC0603KRX7R9BB472 (C106218)
 - C104,C105 · CL05B103KB5NNNC (C15195)
 - R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12 · FRC0402F4R70TS (C2909356)

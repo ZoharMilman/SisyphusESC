@@ -55,6 +55,8 @@ The numbers above were too optimistic in two places:
 | 44 x 44 mm | 1263 mm2 | same | Only just |
 | **45 x 45 mm** | **1384 mm2** | same | **Fits, about 100 mm2 spare** |
 
+**Counted part by part later the same day**, with filters and places for ringing dampers: 1420 mm2 needed. 45 x 45 mm is 36 mm2 short, 46 x 46 mm has 89 mm2 to spare ([second review](../review-after-corrections.md)).
+
 This uses the same 70 % limit. The heat figures were calculated for 42 x 42 mm, so they should be slightly better here.
 Two stacked 36 x 36 mm boards have no room for the 400 mm2 contact beside the transistors, so 45 A is in doubt there.
 

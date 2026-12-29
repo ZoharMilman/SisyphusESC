@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "c2eca2cf1330071a8e9ceb3fb29f008d7f975472",
-   "dirty": false
+   "head": "506a9b040f22f14ec8bda8e0b7f4e56d3e7ff5cf",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -106,7 +106,7 @@
    ]
   },
   "G1": {
-   "status": "PENDING",
+   "status": "IN_PROGRESS",
    "blocked_by": [
     "artifact:architecture",
     "agent:regulator-designer(architecture)",
@@ -122,7 +122,12 @@
     "load-current:PWR-3",
     "load-current:PWR-6",
     "load-current:PWR-7"
-   ]
+   ],
+   "evidence": [
+    "E-0069",
+    "E-0070"
+   ],
+   "since": "2026-12-29T14:17:38+00:00"
   },
   "G2": {
    "status": "PENDING",
@@ -1828,9 +1833,94 @@
      "sha256": "85e3e056676d857484ac28ccf2fca1437ee8ef27a84daf6c81e80c2594779888"
     }
    ]
+  },
+  {
+   "id": "E-0069",
+   "gate": "G1",
+   "item": "agent:motor-drive-designer(architecture)",
+   "result": "USER_REVIEW",
+   "command": "pcbp review save motor-drive.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-29-work-motor-drive-designer-RV-0001.json",
+    "sha256": "43492fc46f99963d211252214178b345d6e38b7d4ea9d21e821b0b72465e382c"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/motor-drive.md",
+     "sha256": "d9829cb1e302fb039039990408924b1b50bccd5f6f6d37b10df5bb5448003bde"
+    },
+    {
+     "path": "docs/design/motor-stage/README.md",
+     "sha256": "7fb95ae9e8eaa3c83e16e1b9e79c3f92d0243d67ba67531a30c88539ab46efbe"
+    },
+    {
+     "path": "docs/design/motor-stage/motor_stage.py",
+     "sha256": "0d2173e5dc64a612e982fecc897a8dd56bf0bd063d8aa07b592b974e5c19f148"
+    }
+   ],
+   "date": "2026-12-29T14:17:14+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-motor-drive-designer",
+    "pipeline_version": "2.2.0rc1",
+    "model": "claude-opus-5-6"
+   },
+   "review": "RV-0001"
+  },
+  {
+   "id": "E-0070",
+   "gate": "G1",
+   "item": "agent:wired-designer(architecture)",
+   "result": "USER_REVIEW",
+   "command": "pcbp review save wired.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-29-work-wired-designer-RV-0002.json",
+    "sha256": "28507ac7885c8752015fc401519c27985f057c5218d18bab46c520661092ade1"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/wired.md",
+     "sha256": "9aa4d33d9e136c290ad7b52f8786ecb1fc24c1160847e2f3b08c11dd75a06f17"
+    },
+    {
+     "path": "docs/design/links/README.md",
+     "sha256": "5a05c84b6f31bc0a5df481d0c9713f7a20bfdf76b1e4362fb178221a0a0ac124"
+    }
+   ],
+   "date": "2026-12-29T14:15:57+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-wired-designer",
+    "pipeline_version": "2.2.0rc1",
+    "model": "claude-opus-5-6"
+   },
+   "review": "RV-0002"
   }
  ],
- "reviews": [],
+ "reviews": [
+  {
+   "id": "RV-0001",
+   "kind": "other",
+   "agent": "motor-drive-designer",
+   "gate": "G1",
+   "date": "2026-12-29T14:17:14+00:00",
+   "verdict": "USER_REVIEW",
+   "file": ".pcba-workflow/reviews/G1/2026-12-29-work-motor-drive-designer-RV-0001.json",
+   "open_findings": 4
+  },
+  {
+   "id": "RV-0002",
+   "kind": "other",
+   "agent": "wired-designer",
+   "gate": "G1",
+   "date": "2026-12-29T14:15:57+00:00",
+   "verdict": "USER_REVIEW",
+   "file": ".pcba-workflow/reviews/G1/2026-12-29-work-wired-designer-RV-0002.json",
+   "open_findings": 3
+  }
+ ],
  "approvals": [
   {
    "id": "A-0001",
@@ -1927,18 +2017,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "c57deb8e71f496c407b597c07e67774a3770ed6179aba9c95107396d7712430d",
-   "generated": "2026-12-29T14:04:52+00:00"
+   "sha256": "5c3c7a43293266ed0df6b82316ce604c3555927c5f30a2a7f44f93edaf1c30c8",
+   "generated": "2026-12-29T14:17:38+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "43888ecad50b16f976061ab02be7df273a3e8308e1ec7015e1fb6c0b583ab2c0",
-   "generated": "2026-12-29T14:04:52+00:00"
+   "generated": "2026-12-29T14:17:38+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "a340680138adc3e2181309397ccd3937a83c003b6eb0cfb8ca1b20458de5611c",
-   "generated": "2026-12-29T14:04:52+00:00"
+   "sha256": "7c52cd50cb4067009bd14f8415a82670e3afdcea5f1c46b35d07ba83cd8236c6",
+   "generated": "2026-12-29T14:17:38+00:00"
   }
  ],
  "archive": []

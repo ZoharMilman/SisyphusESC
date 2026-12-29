@@ -1,0 +1,257 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "motor-drive-designer",
+ "gate": "G1",
+ "scope": "architecture",
+ "date": "2026-12-29T14:17:14+00:00",
+ "by": {
+  "name": "pcb-motor-drive-designer",
+  "model": "claude-opus-5-6",
+  "pipeline_version": "2.2.0rc1"
+ },
+ "verdict": "NEEDS_DECISION",
+ "summary": "Motor stage per motor: 3x CSD88584Q5DC (40 V half bridge), STDRIVE101 driver, 0.2 mohm shunt with INA186A3, STM32G431CBU6 in AM32 group G4_E.\nIt does not fit on 36x36 mm: the non-heatsink side needs 126 % of its free area (budget partly estimated). About 42x42 mm with the same holes is recommended.\nHeat per motor at 24/48 kHz, hot: 3.9/5.7 W at 25 A, 10.1/13.1 W at 45 A, 14.2/17.9 W at 55 A.\n40 V class is conditional: the peak must be measured below 32 V, braking is the risk. The 60 V sister part has no stock.\nSAFE-6: the driver latches off within 6.45 us plus 0.2 us without firmware. Survival of the remaining transistors is not proven.\nBus ripple current at part throttle is not yet covered by a capacitor set.",
+ "knowledge_read": [
+  "motor-drive/am32-hardware",
+  "motor-drive/am32-hardware.deep",
+  "motor-drive/bus-transients",
+  "motor-drive/fault-shutdown",
+  "motor-drive/gate-drive",
+  "motor-drive/power-stage",
+  "motor-drive/sensing",
+  "copper/current-width",
+  "copper/shunts-terminals",
+  "copper/thermal-pads",
+  "copper/vias-current",
+  "placement/switch-pairs",
+  "sensing/kelvin-shunt",
+  "thermal/heatsink-path",
+  "thermal/heatsink-path.deep",
+  "thermal/rating-test",
+  "protection/tvs-clamp",
+  "protection/fault-current-path",
+  "wired/dshot"
+ ],
+ "knowledge_gaps": [
+  "power/hot-loop and sensing/adc-chain from the brief were not opened",
+  "No guidance on how full a board side may be before routing fails",
+  "No guidance on short-circuit survival of low-resistance MOSFETs during a 4 to 6 us driver delay",
+  "No list of gate drivers compared by latch, threshold tolerance and minimum threshold",
+  "pcbp datasheet fails: datasheet.lcsc.com is refused by the proxy; datasheets were read through web fetch, which cannot read curves or drawings"
+ ],
+ "files_changed": [
+  {
+   "path": ".pcba-workflow/design/motor-drive.md",
+   "sha256_after": "d9829cb1e302fb039039990408924b1b50bccd5f6f6d37b10df5bb5448003bde",
+   "how": "Write"
+  },
+  {
+   "path": "docs/design/motor-stage/README.md",
+   "sha256_after": "7fb95ae9e8eaa3c83e16e1b9e79c3f92d0243d67ba67531a30c88539ab46efbe",
+   "how": "Write"
+  },
+  {
+   "path": "docs/design/motor-stage/motor_stage.py",
+   "sha256_after": "0d2173e5dc64a612e982fecc897a8dd56bf0bd063d8aa07b592b974e5c19f148",
+   "how": "Write"
+  }
+ ],
+ "commands": [
+  "pcbp knowledge show <19 ids listed>",
+  "pcbp stock --help, pcbp search --help",
+  "pcbp search <MOSFET, driver, processor, amplifier, shunt, capacitor and oscillator keywords>",
+  "pcbp datasheet C2683056 C701782 C701783 C3289346 C20191645 C5218865 C529356 C2969847 C7434864 (all UNKNOWN: host refused)",
+  "pcbp stock C2683056 C2969847 C529356 C2058245 C19270873 C701783 --refresh",
+  "pcbp stock C2683056 C2969847 C529356 C2058245 C19270873 --need 60"
+ ],
+ "checks": [
+  {
+   "check": "stock, need 60 each",
+   "result": "PASS",
+   "output": "C2683056 823, C2969847 286, C529356 4458, C2058245 2850, C19270873 3609, all Extended"
+  },
+  {
+   "check": "motor_stage.py",
+   "result": "runs; one-half-bridge check 3.0 W against 3.5 W in the TI datasheet"
+  },
+  {
+   "check": "AM32 pin group against ST pin data",
+   "result": "all G4_E pins exist on UFQFPN48; UFQFPN32 has TIM1_CH3N only on PF0",
+   "output": "AM32 commit c2e7fd7, STM32_open_pin_data"
+  }
+ ],
+ "decisions_needed": [
+  {
+   "subject": "mech.outline",
+   "question": "The motor stage does not fit on 36 x 36 mm. Which way out?",
+   "options": [
+    "One board of about 42 x 42 mm, same 25.5 mm holes",
+    "Two stacked 36 x 36 mm boards, power and control",
+    "Stay at 36 x 36 mm and drop functions such as CAN or short-circuit shutdown"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "power.current-meaning",
+   "question": "Is 45 A continuous the current in the motor wires, or the battery current per motor at any throttle?",
+   "options": [
+    "Motor wire (phase) current, equal to battery current only near full throttle",
+    "Battery current at any throttle: needs a much larger stage"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "motor.fet-voltage",
+   "question": "Accept 40 V transistors on condition that the measured peak, braking included, stays below 32 V?",
+   "options": [
+    "Yes, 40 V, with the big capacitor and gentle braking until tested",
+    "60 V parts: about 50 % more heat at 45 A and 24 kHz, and no stock today"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "safe.short-circuit-target",
+   "question": "SAFE-6 asks that the remaining transistors survive a short. No compared driver proves this on paper. How should the requirement read?",
+   "options": [
+    "Keep SAFE-6 and settle it by a bench test on the first prototype",
+    "Change it: the stage switches off within 7 us and the other three motors run on, but transistors in the faulty stage may be lost"
+   ],
+   "recommended": 0
+  }
+ ],
+ "reviews_requested": [
+  {
+   "agent": "circuit-reviewer",
+   "scope": "architecture: driver threshold and fault table, 40 V margin, G4_E pin map"
+  },
+  {
+   "agent": "thermal-designer",
+   "scope": "redo the 25 A bare and 45 A heatsink budgets with the losses here"
+  }
+ ],
+ "constraints": [
+  "[SPEC] Heatsink side: nothing taller than the 1.05 mm bridge packages under the heatsink. Insulating pad, top metal treated as live",
+  "[SPEC] Shunt outside the fast loop, four-wire sense tracks to the INA186",
+  "[SPEC] Repeat one proven motor stage four times"
+ ],
+ "routing_constraints": [
+  {
+   "id": "MD-BRIDGE-HOTLOOP",
+   "kind": "hot-loop",
+   "applies_to": [
+    "VBAT",
+    "low-side source of each half bridge"
+   ],
+   "rule": "Half-bridge ceramics on the same side, directly at VIN pad and PGND pins",
+   "value": null,
+   "unit": "mm",
+   "source": "CSD88584Q5DC layout section; distance to be set at G2",
+   "confidence": "stated",
+   "owner": "motor-drive-designer"
+  },
+  {
+   "id": "MD-BUS-CURRENT",
+   "kind": "width-current",
+   "applies_to": [
+    "VBAT",
+    "GND"
+   ],
+   "rule": "Planes and pours sized for 180 A continuous, 220 A for 10 s, no shared neck between motors",
+   "value": 180,
+   "unit": "A",
+   "source": "PWR-3",
+   "confidence": "stated",
+   "owner": "motor-drive-designer"
+  },
+  {
+   "id": "MD-PHASE-CURRENT",
+   "kind": "width-current",
+   "applies_to": [
+    "PHASE_A",
+    "PHASE_B",
+    "PHASE_C"
+   ],
+   "rule": "Each phase path for 45 A continuous, 55 A for 10 s",
+   "value": 45,
+   "unit": "A",
+   "source": "PWR-2, PWR-7",
+   "confidence": "stated",
+   "owner": "motor-drive-designer"
+  },
+  {
+   "id": "MD-SHUNT-KELVIN",
+   "kind": "net-tie",
+   "applies_to": [
+    "shunts"
+   ],
+   "rule": "Sense tracks start at the inner edge of the shunt pads and carry no load current",
+   "value": null,
+   "unit": "",
+   "source": "sensing/kelvin-shunt",
+   "confidence": "stated",
+   "owner": "motor-drive-designer"
+  },
+  {
+   "id": "MD-BEMF-KEEPAWAY",
+   "kind": "keep-away",
+   "applies_to": [
+    "phase sense tracks"
+   ],
+   "rule": "Taken at the motor pad, dividers at the processor, plane between them and phase copper",
+   "value": null,
+   "unit": "",
+   "source": "motor-drive/sensing",
+   "confidence": "stated",
+   "owner": "motor-drive-designer"
+  }
+ ],
+ "parts_to_import": [
+  {
+   "lcsc": "C2683056",
+   "why": "half bridge, 3 per motor"
+  },
+  {
+   "lcsc": "C2969847",
+   "why": "gate driver with latched drain-source monitor"
+  },
+  {
+   "lcsc": "C529356",
+   "why": "processor, AM32 group G4_E"
+  },
+  {
+   "lcsc": "C2058245",
+   "why": "current amplifier, 100 V/V"
+  },
+  {
+   "lcsc": "C19270873",
+   "why": "shunt candidate, datasheet not read yet"
+  }
+ ],
+ "tbd_measure": [
+  "Bus and drain-source peak: half throttle, full throttle, full-speed stop with braking, 6S full; limit 32 V",
+  "Short-circuit shutdown: time and peak current, from a small fused supply upward; limit 400 A pulse rating",
+  "Gate-source waveforms and dead time at both gates, hot",
+  "Switch-node undershoot at the driver OUT pin; limit -2 V",
+  "REG12 and start-up at 12.0 V battery",
+  "False trips of the short-circuit monitor at 55 A peak and hard acceleration",
+  "Zero-crossing detection at 15000 rpm for the chosen PWM setting",
+  "Capacitor temperature and ripple at 80 to 85 % duty"
+ ],
+ "unverified": [
+  "Hot resistance factor 1.45: estimate, curves not readable",
+  "Gate edge model with 0.5 A average current: estimate, script is 15 % below the TI test point",
+  "Copper resistance 0.5 mohm per motor: estimate",
+  "Areas for holes, wire pads, supply, connectors and the 70 % fill limit: estimates",
+  "Package outlines beyond body size, and all land patterns: drawings not readable",
+  "Electrical potential of the CSD88584Q5DC top metal: not stated by TI",
+  "Safe operating area of CSD88584Q5DC for 3 to 7 us pulses: not readable",
+  "STDRIVE101 threshold tolerance at 0.25 V: interpolated",
+  "STDRIVE101 REG12 dropout at 12.0 V and passive gate pull-down: not stated",
+  "Shunt C19270873: values from the JLCPCB listing only",
+  "Battery and lead resistance 20 mohm, lead inductance 0.7 to 1 uH: estimates",
+  "Processor supply current of 40 mA: estimate",
+  "44.5 V braking measurement and FD6288 features: from project knowledge files, source not opened",
+  "Second source at a Western distributor: not checked",
+  "Bus capacitor set for the ripple current: not solved"
+ ]
+}

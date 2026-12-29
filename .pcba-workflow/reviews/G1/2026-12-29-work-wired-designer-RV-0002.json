@@ -1,0 +1,270 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "wired-designer",
+ "gate": "G1",
+ "scope": "architecture",
+ "date": "2026-12-29T14:15:57+00:00",
+ "by": {
+  "name": "pcb-wired-designer",
+  "model": "claude-opus-5-6"
+ },
+ "verdict": "NEEDS_DECISION",
+ "summary": "One CAN bus, one TCAN3413 per STM32, one open-by-default split termination, 4-pin GH. AM32 bit timing allows 0.39 % clock error per node; the internal oscillator reaches 1.75 % (0-85 C), so each STM32 gets an 8 MHz oscillator on PF0. That rules out 32-pin packages (PF0 is their only TIM1_CH3N pin) and points to STM32G431CBU6, AM32 group E. DShot: direct to PB4 with 100 ohm and ESD part, no external pulls, SH 8-pin. Debug: latching JST GH 10-pin on the snap-off section, resistors on the main board, pads remain. Area about 565 mm2 including processors. Custom AM32 target and bootloader needed. Full PDFs could not be downloaded, so several values are from text extracts.",
+ "knowledge_read": [
+  "wired/can-bus",
+  "wired/dshot",
+  "protection/connector-ratings",
+  "motor-drive/am32-hardware.deep",
+  "grounding/return-paths",
+  "ic-support/pullups-buses",
+  "protection/tvs-clamp"
+ ],
+ "knowledge_gaps": [
+  "wired/dshot: bootloader pin test and the effect of an external pull-up are missing",
+  "motor-drive/am32-hardware: PA9/PA10 control 5.1 kohm pull-downs on PB6/PB4 until firmware disables them",
+  "motor-drive/am32-hardware: CAN builds default to CAN input and ignore DShot; bootloader stays when sibling CAN frames are seen",
+  "motor-drive/am32-hardware: PF0 is the only CH3N pin on 32 pins, but 48 pins also offer PB1, PB9, PB15",
+  "No topic on snap-off sections with tracks across the break",
+  "No topic on flight controller connector pin orders"
+ ],
+ "files_changed": [
+  {
+   "path": ".pcba-workflow/design/wired.md",
+   "sha256_after": "9aa4d33d9e136c290ad7b52f8786ecb1fc24c1160847e2f3b08c11dd75a06f17",
+   "how": "Write"
+  },
+  {
+   "path": "docs/design/links/README.md",
+   "sha256_after": "5a05c84b6f31bc0a5df481d0c9713f7a20bfdf76b1e4362fb178221a0a0ac124",
+   "how": "Write"
+  }
+ ],
+ "commands": [
+  "pcbp knowledge show <each id in knowledge_read>",
+  "pcbp datasheet C529356 (failed: host refused by proxy; run in a temporary project copy)",
+  "pcbp stock C529356 C529355 C529358 C22445415 C35926232 C130128 C12084 C2682774 C2901607 C552488 C138714 C160407 C189895 C2683602 C48442 C22787 C23090 C1538 C25076 C563982 --need 20 --json"
+ ],
+ "checks": [
+  {
+   "check": "stock",
+   "result": "see output",
+   "output": "/tmp/w/wired/stock.json"
+  },
+  {
+   "check": "can-clock-budget",
+   "result": "internal oscillator FAIL, external 8 MHz PASS (calculated)",
+   "output": "/tmp/w/wired/calc.py"
+  }
+ ],
+ "decisions_needed": [
+  {
+   "subject": "io.fc-pinout",
+   "question": "Pin order of the 8-pin flight controller connector?",
+   "options": [
+    "Betaflight order: battery, GND, current, telemetry, M1-M4",
+    "ARK order: battery, current, telemetry, M1-M4, GND"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "io.fc-battery-pin",
+   "question": "Battery pin on the flight controller connector? A short in the thin cable is not limited, and the owner chose no fuse on the board.",
+   "options": [
+    "Fit it with a small fuse for this pin only",
+    "Leave the pin empty, power the flight controller separately",
+    "Fit it without a fuse"
+   ],
+   "recommended": 0
+  },
+  {
+   "subject": "mcu.package-clock",
+   "question": "48-pin STM32G431 with an 8 MHz oscillator each? (motor-drive-designer to confirm the pin group)",
+   "options": [
+    "Yes, UFQFPN48, group E, oscillator per processor",
+    "UFQFPN48 with crystals of 10-12 pF load",
+    "32-pin on the internal clock: 106 mm2 smaller, CAN out of budget on paper"
+   ],
+   "recommended": 0
+  }
+ ],
+ "reviews_requested": [
+  {
+   "agent": "motor-drive-designer",
+   "scope": "confirm pin group E on 48 pins, gate pull-downs on PA9 and PA10"
+  },
+  {
+   "agent": "regulator-designer",
+   "scope": "3.3 V load: 100 mA average, 310 mA peak upper bound, processors excluded; no 5 V needed"
+  }
+ ],
+ "constraints": [
+  "[SPEC] connectors at the board edge on the control side, up to 4.25 mm high",
+  "[SPEC] only 3.3 V sense, GND and SWD cross the break line",
+  "[SPEC] no external pull resistor on DShot lines",
+  "[SPEC] PA9 and PA10 held low during reset and bootloader"
+ ],
+ "routing_constraints": [
+  {
+   "id": "W-01",
+   "kind": "diff-pair",
+   "applies_to": [
+    "CANH",
+    "CANL"
+   ],
+   "rule": "Pair past all four transceivers, branch 5 mm or less, over unbroken ground",
+   "source": "estimate from DroneCAN 0.3 m branch limit",
+   "confidence": "estimated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-02",
+   "kind": "part-group",
+   "applies_to": [
+    "ESD parts",
+    "connectors"
+   ],
+   "rule": "Protector within 5 mm of its connector, track through its pad, ground via at the pad",
+   "source": "engineering rule",
+   "confidence": "estimated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-03",
+   "kind": "keep-away",
+   "applies_to": [
+    "CAN",
+    "DShot",
+    "SWD",
+    "8 MHz clock"
+   ],
+   "rule": "3 mm or more from phase, gate and boost copper on the same layer",
+   "source": "same as EMC rule N-15",
+   "confidence": "estimated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-04",
+   "kind": "part-group",
+   "applies_to": [
+    "oscillators",
+    "PF0"
+   ],
+   "rule": "Oscillator within 5 mm of PF0 and 5 mm from phase and gate copper",
+   "source": "estimate, matches EMC rule N-15",
+   "confidence": "estimated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-05",
+   "kind": "part-group",
+   "applies_to": [
+    "DShot resistor array"
+   ],
+   "rule": "Beside the connector, after the protector",
+   "source": "wired.md section 5",
+   "confidence": "estimated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-06",
+   "kind": "part-group",
+   "applies_to": [
+    "SWD arrays",
+    "3.3 V sense resistor"
+   ],
+   "rule": "On the main board, before the break line",
+   "source": "calculated short current 27.5 mA",
+   "confidence": "calculated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-07",
+   "kind": "keepout",
+   "applies_to": [
+    "break line"
+   ],
+   "rule": "Copper 0.4 mm from mouse-bite holes, no ceramic capacitor within 3 mm",
+   "source": "estimate, confirm with fab",
+   "confidence": "estimated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-08",
+   "kind": "other",
+   "applies_to": [
+    "break line"
+   ],
+   "rule": "Only 3.3 V sense, GND and SWD cross",
+   "source": "IO-7",
+   "confidence": "stated",
+   "owner": "wired-designer"
+  },
+  {
+   "id": "W-09",
+   "kind": "part-freedom",
+   "applies_to": [
+    "connectors"
+   ],
+   "rule": "Board edge, control side, not the heatsink side",
+   "source": "MECH-3",
+   "confidence": "stated",
+   "owner": "wired-designer"
+  }
+ ],
+ "tbd_measure": [
+  "CAN error counters hot and cold with motors running",
+  "8 MHz clock error over temperature",
+  "DShot600 pulse widths and return frame with all motors running",
+  "Boot in all orders of power, DShot and CAN, including staggered processors",
+  "3.3 V rail lift with only the flight controller or ST-Link powered",
+  "Isolation at the broken edge"
+ ],
+ "unverified": [
+  "STM32G431 HSI16 values: from an ST forum thread quoting datasheet Rev 2, not the current table",
+  "STM32G431 pin voltage limits with supply off, and PB4 pin type",
+  "STM32G4 oscillator gm limit 1.5 mA/V: from memory; crystal C0 7 pF assumed",
+  "MicoAir ESC connector order: only in an image",
+  "Betaflight order: from a flight controller page claiming the standard",
+  "PESD2CANFD27V clamp voltage and capacitance not read",
+  "Oscillator, crystal and connector dimensions from part listings",
+  "JST GH header: listing gives 4.13 and 4.25 mm without saying which is height",
+  "STLINK T_VCC input current not stated",
+  "Tracks across a mouse-bite bridge: fab confirmation",
+  "All areas are estimates",
+  "Western distributor stock not checked"
+ ],
+ "parts_to_import": [
+  {
+   "lcsc": "C22445415",
+   "why": "CAN transceiver"
+  },
+  {
+   "lcsc": "C2901607",
+   "why": "8 MHz oscillator"
+  },
+  {
+   "lcsc": "C552488",
+   "why": "CAN protection"
+  },
+  {
+   "lcsc": "C189895",
+   "why": "CAN connector"
+  },
+  {
+   "lcsc": "C160407",
+   "why": "flight controller connector"
+  },
+  {
+   "lcsc": "C138714",
+   "why": "signal protection"
+  },
+  {
+   "lcsc": "C48442",
+   "why": "100 ohm arrays"
+  },
+  {
+   "lcsc": "C2683602",
+   "why": "debug connector"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+# Motor drive architecture (G1)
+
+2026-12-29. Owner-readable report, sources and script: `docs/design/motor-stage/`. Nothing here is measured.
+
+## Assumptions to confirm
+- **PWR-2 current meaning.** PWR-3 (180 A = 4 x 45 A) reads as battery current. This note uses 45 A **phase** current, which equals battery current only near full duty. At half duty, 45 A from the battery would be 90 A in the motor, and this stage does not support that.
+- Motor inductance, lead length, braking setting and battery resistance are UNKNOWN.
+
+## Choice per motor (x4)
+| Block | Part | JLCPCB stock | Class |
+|---|---|---|---|
+| Bridge | 3 x CSD88584Q5DC, C2683056 | 823 (12 per board) | Extended |
+| Driver | STDRIVE101, C2969847 | 286 (4 per board) | Extended |
+| Shunt | 0.2 mohm 2512, candidate HoLSX2512-6W-0.2mR-1%, C19270873 | 3609 | Extended |
+| Amplifier | INA186A3IDCKR (100 V/V), C2058245 | 2850 | Extended |
+| Processor | STM32G431CBU6, C529356 | 4458 | Extended |
+
+LCSC price of the bridge: about 4 to 5 USD each, so roughly 50 USD per board. It dominates the cost of this block.
+
+Stock lesson L-0002 (also at a Western distributor) was not checked.
+
+## Drive method
+Six-step, sensorless, AM32 at commit c2e7fd7, complementary PWM on. Complementary PWM must stay on: without it the current flows through a diode.
+
+- **PWM:** 15000 rpm with 7 pole pairs is 10500 steps/s, 95 us each. That is 2.3 PWM periods per step at 24 kHz and 4.6 at 48 kHz. `variable_pwm = 2` in `main.c` ties the frequency to speed: about 47 kHz at this step time (calculated). Budget heat at 48 kHz, select the setting on the bench.
+- **Dead time:** `DEAD_TIME 80` = 500 ns at 160 MHz. STDRIVE101 adds none in INH/INL mode, but blocks both outputs high together (sections 5.3, table 7). Verify at both gates.
+
+## Pin map: AM32 hardware group G4_E, UFQFPN48
+Group from `Inc/targets.h` (`HARDWARE_GROUP_G4_E`, example target `TEST_ST_01_G431_CAN`). Pin numbers from ST's `STM32G431C(6-8-B)Ux.xml`. **The LQFP48 numbers differ** for many pins from 16 onward.
+
+| Function | Port | UFQFPN48 pin | Goes to |
+|---|---|---|---|
+| Phase A high / low | PA10 / PB15 | 32 / 28 | INH1 / INL1 |
+| Phase B high / low | PA9 / PB14 | 31 / 27 | INH2 / INL2 |
+| Phase C high / low | PA8 / PB13 | 30 / 26 | INH3 / INL3 |
+| Back-EMF A / B / C | PA5 / PA4 / PA0 | 13 / 12 / 8 | Phase dividers |
+| Neutral, both pins | PA1 and PA3 | 9 and 11 | Star of the three dividers |
+| Bus voltage | PA6 (ADC2 channel 3) | 14 | 100k / 10k, `TARGET_VOLTAGE_DIVIDER 110` |
+| Current | PA7 (ADC2 channel 4) | 15 | INA186 output |
+| Thermistor | PB1 (ADC1 channel 12) | 18 | One per motor, beside the bridge |
+| Throttle | PB4 (TIM3 channel 1) | 42 | DShot |
+| CAN RX / TX | PA11 / PA12 | 33 / 34 | Transceiver |
+| Clock | PF0 / PF1 | 5 / 6 | 8 MHz crystal, or oscillator into PF0 |
+| SWDIO / SWCLK | PA13 / PA14 | 36 / 37 | Debug connector and pads |
+| Reset | PG10-NRST | 7 | Debug connector and pads |
+| BOOT0 | PB8 | 46 | Pull-down. The group also defines it as LED strip data: leave that unused |
+| Serial telemetry | PB6 | 44 | Test pad |
+| RPM pulse | PB5 | 43 | Leave open |
+| Driver fault | PB3 | 41 | nFAULT with pull-up and test pad. Firmware ignores it |
+
+- **New target block needed:** name, node name, `CURRENT_OFFSET 0`, `MILLIVOLT_PER_AMP 20` (0.2 mohm x 100 V/V), divider 110, NTC table, dead time, clock mode. The pins themselves are an existing group, so this is not a port.
+- **Why not 32 pins:** its only CH3N output is PF0 (pin 2), which is also the clock input. Neither a crystal nor an oscillator can be used.
+- **WLCSP49** (3.3 x 3.1 mm) offers every pin above, but JLCPCB stock is 0 and the ball pitch is 0.4 mm.
+- **LQFP48** is in stock (5449) but larger over its leads.
+- **Clock options for the wired designer:** `USE_HSE_BYPASS` in `peripherals.c` accepts an external oscillator, so one 8 MHz oscillator could feed all four PF0 pins. Against it: firmware waits for the clock without a timeout, so one failed oscillator stops all four motors. Four crystals keep the motors independent.
+
+## Driver settings
+- **Gate supply:** REG12 is 12 V only for a battery above 15 V (table 2). Dropout at 12.0 V is not stated. The bridge is specified down to 4.5 V gate voltage (1.5 mohm maximum) and the lockout releases at 5.5 V, so the transistors never switch below a gate voltage they are specified for. Measure REG12 at 12.0 V.
+- **Gate load:** 13 mA at 48 kHz of 50 mA allowed. Driver heat about 0.33 W plus 0.04 W idle at 25.2 V.
+- **Gate resistors:** a position at all six gates. TI recommends 4.7 to 10 ohm at the high gate and a direct connection at the low gate: start there, 0 ohm fitted low.
+- **Bootstrap:** 1 uF. Droop 0.18 V at 1750 Hz electrical (137 nC, 225 uA, 190 us). At low speed and full duty about 20 ms pass before lockout. The internal diode is 100 to 240 ohm: keep an unfitted position for a Schottky.
+- **Off state:** all inputs low for 300 to 1200 us is standby, outputs low. Inputs have 132 to 275 kohm pull-downs. Passive gate pull-down without supply is not described: add gate-source resistors unless ST's documents show one.
+- **SCREF:** start at 0.25 V. **Above 2.9 V the monitor is off**, so the divider must fail low.
+- **OUT limit -2 V** (table 1) is tight against switch-node undershoot. DRV8323H allows -5 V. This is the main weakness of the chosen driver besides its threshold tolerance.
+- **Current amplifier:** inputs -0.3 V absolute. Use 1 kohm in each input as its datasheet suggests for negative spikes.
+- **Ground:** driver ground at the low-side source, before the shunt. The shunt stays outside the fast loop. The high-side monitor measures from the VS pin, so connect VS near the bridge drains.
+
+## Fault table
+| Fault | Who stops it | Trip current | Time to off | Other motors |
+|---|---|---|---|---|
+| Phase to phase, phase to ground or battery | Driver, drain-source monitor | At 0.25 V: about 100 A hot, 530 A cold (interpolated tolerance) | 2.75 to 6.45 us plus 0.2 us | Run on, own gate supply |
+| One transistor failed short, opposite one switches on | Same | Same threshold, very fast rise | Same, then latched | Run on if the shared 3.3 V rides through the bus dip |
+| Driver supply too low | Driver lockout, 5.5 V | - | Not read | Run on |
+| Locked rotor | AM32 after repeated 22.5 ms timeouts, only if `stuck_rotor_protection` is set | - | About 0.25 s | Run on |
+| Overload | AM32 current limit, 50 ms mean, only if set (SAFE-7) | Set per motor | 50 ms or more | Run on |
+| Two transistors of a leg, or a bus capacitor, failed short | **Nobody on the board** (SAFE-4) | Battery limit | - | All stop |
+
+No processor pin is in the shutdown path. The latch opens only when all six inputs are low long enough. AM32 does that in `allOff()`, for example after its timeout count, when throttle goes to zero or when the signal is lost.
+
+**SAFE-6 is only half shown.** Switch-off without firmware: yes, by datasheet. Survival of the other transistors: UNVERIFIED. At 0.2 uH the current rises 126 A/us and can pass the 400 A pulse rating during the delay. No readable safe-operating-area value was found for these pulses.
+
+## Bus
+- 80 % of 40 V is 32 V: 6.8 V above 25.2 V. Lead energy at 220 A needs 87 to 124 uF for 0.7 to 1 uH.
+- Per half bridge: 100 nF plus 1 uF, 50 V, 0603, same side. Bus: 8 x 10 uF 50 V 1206. Off-board: at least 470 uF 35 V polymer on short legs.
+- Ripple: 22.5 A RMS for one motor at 45 A and half duty. Propeller estimate 11.6 A per motor, 23 A for four. **Open:** no capacitor set has been shown to carry it.
+- CSD88584Q5DC top metal: TI does not state its potential. Treat it as live and insulate the heatsink.
+
+## Hand-offs
+- **Thermal:** heat per motor at 24 / 48 kHz: 25 A 3.9 / 5.7 W, 45 A 10.1 / 13.1 W, 55 A 14.2 / 17.9 W. Of the 13.1 W: bridge 11.4, driver 0.3, shunt 0.4, copper 1.0 (estimate). Package 2.1 K/W to the top, 1.1 K/W to the VIN pad, 1.05 mm high, junction limit 150 °C. Bare-board 25 A needs a new check at 16 to 23 W.
+- **Regulator:** four processors with amplifier and pull-ups on 3.3 V, about 40 mA each (estimate). The drivers need no board supply. The 3.3 V input must ride through a bus dip when one stage shorts.
+- **Wired:** 48-pin package, clock on PF0/PF1, throttle PB4, CAN PA11/PA12, SWD PA13/PA14 plus reset. BOOT0 is not needed on the connector.
+- **EMC:** switching 24 to 48 kHz (up to about 90 kHz with automatic frequency), voltage edges about 80 ns (estimate).
+- **Main:** outline decision. Stackup: 2 oz outer and at least 1 oz inner copper for 180 A. Standard 0.5 oz inner layers are too thin to plan with.

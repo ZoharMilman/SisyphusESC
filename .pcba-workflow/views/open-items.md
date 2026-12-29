@@ -4,20 +4,20 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | PENDING | artifact:architecture |
-| G1 | PENDING | agent:regulator-designer(architecture) |
-| G1 | PENDING | check:active-parts-have-mpn-and-catalogue-id |
-| G1 | PENDING | check:footprint-source-decided |
-| G1 | PENDING | check:footprint-pads |
-| G1 | PENDING | agent:parts-importer(batch) |
-| G1 | PENDING | check:diagrams |
-| G1 | PENDING | checkpoint:sourcing-1 |
-| G1 | PENDING | checkpoint:SF1 |
-| G1 | PENDING | approval:power-tree-approved |
-| G1 | PENDING | electrical:max_voltage_V |
-| G1 | PENDING | load-current:PWR-3 |
-| G1 | PENDING | load-current:PWR-6 |
-| G1 | PENDING | load-current:PWR-7 |
+| G1 | IN_PROGRESS | artifact:architecture |
+| G1 | IN_PROGRESS | agent:regulator-designer(architecture) |
+| G1 | IN_PROGRESS | check:active-parts-have-mpn-and-catalogue-id |
+| G1 | IN_PROGRESS | check:footprint-source-decided |
+| G1 | IN_PROGRESS | check:footprint-pads |
+| G1 | IN_PROGRESS | agent:parts-importer(batch) |
+| G1 | IN_PROGRESS | check:diagrams |
+| G1 | IN_PROGRESS | checkpoint:sourcing-1 |
+| G1 | IN_PROGRESS | checkpoint:SF1 |
+| G1 | IN_PROGRESS | approval:power-tree-approved |
+| G1 | IN_PROGRESS | electrical:max_voltage_V |
+| G1 | IN_PROGRESS | load-current:PWR-3 |
+| G1 | IN_PROGRESS | load-current:PWR-6 |
+| G1 | IN_PROGRESS | load-current:PWR-7 |
 | G2 | PENDING | check:rail-sim |
 | G2 | PENDING | check:erc-zero |
 | G2 | PENDING | check:symbol-fields-complete |
@@ -91,3 +91,5 @@ Generated.
 | G7 | PENDING | approval:bringup-failures-decided |
 | G8 | PENDING | check:lesson-inbox-triaged |
 | G8 | PENDING | approval:retro-branch-merged |
+| G1 | USER_REVIEW | RV-0001: 4 open finding(s) |
+| G1 | USER_REVIEW | RV-0002: 3 open finding(s) |

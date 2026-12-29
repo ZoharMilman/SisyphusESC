@@ -25,3 +25,10 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T10:12:25+00:00", "event": "evidence", "id": "E-0021", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T10:12:27+00:00", "event": "doc", "id": "SISYPHUS-A0-PRD", "version": "1.0"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T10:12:27+00:00", "event": "evidence", "id": "E-0022", "gate": "G0", "item": "artifact:prd-review-doc", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T11:09:33+00:00", "event": "evidence", "id": "E-0023", "gate": "G0", "item": "check:profile-valid", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T11:09:33+00:00", "event": "evidence", "id": "E-0024", "gate": "G0", "item": "check:open-questions-closed", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T11:09:34+00:00", "event": "evidence", "id": "E-0025", "gate": "G0", "item": "check:fab-module-exists", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T11:09:34+00:00", "event": "evidence", "id": "E-0026", "gate": "G0", "item": "check:prd-structure", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T11:09:34+00:00", "event": "evidence", "id": "E-0027", "gate": "G0", "item": "check:project-rules-match-fab", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T11:09:34+00:00", "event": "evidence", "id": "E-0028", "gate": "G0", "item": "check:project-repo-initialised", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T11:09:34+00:00", "event": "evidence", "id": "E-0029", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}

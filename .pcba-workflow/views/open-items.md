@@ -5,6 +5,7 @@ Generated.
 | Where | Status | What |
 |---|---|---|
 | G0 | IN_PROGRESS | artifact:prd-frozen |
+| G0 | IN_PROGRESS | artifact:prd-review-doc |
 | G0 | IN_PROGRESS | approval:prd-approved |
 | G1 | PENDING | artifact:architecture |
 | G1 | PENDING | agent:regulator-designer(architecture) |

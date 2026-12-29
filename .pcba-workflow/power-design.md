@@ -157,7 +157,7 @@ Frequency calculation, 30 uF ceramics, lead 0.5 uH and 20 mohm, worst of 24 and 
 | **6** | 24.7 A | 4.1 A | 0.27 W | 8 % above rating at the single worst point (74-90 % duty) |
 | 8 | 24.8 A | 3.1 A | 0.15 W | Fully inside |
 
-**Proposal: 6 cans, 2820 uF,** on a small separate board or bus bars at the battery pads, legs 10 mm or less, all with equal path length. 8 if they should be inside the rating everywhere. The 1000 uF version carries only 4.1 A, so more microfarads do not help: the number of cans counts. **Not covered:** 45 A at half duty on all four motors, for example on a test stand. That needs 12 cans or a time limit.
+**Proposal: 6 cans, 2820 uF,** on a small separate board or bus bars at the battery pads, legs 10 mm or less, all with equal path length. 8 if they should be inside the rating everywhere. The load cut alone needs 733 uF at 0.7 uH or 1047 uF at 1 uH, so one can fails there too: 32.2 to 33.6 V without lead resistance. Four cans give up to 29.7 V. The 1000 uF version carries only 4.1 A, so more microfarads do not help: the number of cans counts. **Not covered:** 45 A at half duty on all four motors, for example on a test stand. That needs 12 cans or a time limit.
 
 Bus ripple with 4 to 6 cans: 0.09 to 0.13 V RMS for four motors, inside the 1 V limit in emc.md.
 
@@ -187,7 +187,7 @@ Battery 25.2 V, lead 0.3-0.7 uH, 15-30 mohm (`calc`, `est` inputs):
 | Starts to conduct | 28.9-31.9 V at 1 mA [10] | - |
 | Hot (100 °C), 35 A | about 39 V (`calc`) | - |
 | Hot, 71 A | about 45 V (`calc`) | - |
-| Lead energy, 220 A stopped, 0.7 uH | not needed | 25.6 V |
+| Load cut, 220 A, 0.7 uH, battery connected | not needed | 27.0-28.3 V (corrected 2026-12-29; 1 uH: up to 29.0 V) |
 | Braking, 100 A back into 15-50 mohm | hardly conducts | 26.7-30.2 V |
 | Lead opens while braking | overheats: 6.5 W continuous [10] | voltage rises without limit |
 | Fails | usually shorts the battery, no fuse on the board | - |

@@ -9,11 +9,11 @@ Gate G1, 2026-12-29. Voltage: battery up to 25.2 V, design limit 32 V at the tra
 | H-03 | Battery connected the wrong way round | Connector cannot be mated reversed (SAFE-3) | Wires soldered wrongly: board destroyed, fire possible. No electronic protection | Check polarity with a meter before the first plug-in |
 | H-04 | Short in the battery path or two failed transistors in one leg | None on the board (SAFE-4, owner decision). Fused supply on the bench | In flight: fire possible, all motors stop | Fused first power-up |
 | H-05 | Short in one motor stage | Driver switches off by itself in 7 us at most (SAFE-6) | Survival of the other transistors is not proven | Provoked short, fused, stage by stage |
-| H-06 | Overload of a motor | AM32 current limit, must be switched on (SAFE-7) | Slow, 50 ms or more | Read the setting back, stall test |
+| H-06 | Overload of a motor | AM32 current limit, must be switched on (SAFE-7) | Slow, 50 ms or more. It acts on battery current, so at half throttle the motor wires can carry twice the set value | Read the setting back, stall test, measure wire current at half throttle |
 | H-07 | Overheating | Temperature reading per motor and AM32 limit. The limit cuts throttle hard, so an earlier warning is needed | Drone drops when the limit acts | Heat tests, 100 C board limit |
 | H-08 | Heatsink or board burns skin | Marking and instructions. Heatsink near 70 C at 45 A, board up to 100 C | Touching right after a run | Temperature measurement |
 | H-09 | Voltage spike at plug-in | Capacitor bank always fitted, plug with pre-charge resistor | Without the bank the ceramics can reach 41 to 47 V | Scope at plug-in, limit 32 V |
-| H-10 | Voltage rises when motors brake | Gentle braking, bank, connector that stays closed. No clamp diode, it would act too late | Connector opens while braking | Scope at a full-speed stop, limit 32 V |
+| H-10 | Voltage rises when motors brake | Gentle braking, bank, connector that stays closed. No clamp diode, it would act too late | Connector opens while braking | Scope at a full-speed stop and at a sudden throttle cut, limit 32 V |
 | H-11 | Capacitor bank overheats | Six cans. Rated current is passed by 8 % at the worst throttle | 45 A at half duty on a test stand is not covered | Can temperature, limit 105 C |
 | H-12 | Heatsink touches live metal | Insulating pad and solid stops. Transistor tops count as live | Damaged pad | Resistance heatsink to battery and phases before each power-up |
 | H-13 | Battery voltage on the flight controller plug | Fuse F1, 1 A 63 V | Wrong pin order destroys the flight controller | Check the pin order with a meter |

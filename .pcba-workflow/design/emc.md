@@ -162,7 +162,7 @@ IDs `N-01` to `N-25` ("N" for noise) are stable. "Review" means by eye on the re
 | N-06 | Edge ceramic per half bridge, on L1, from high-side drain to low-side **source** (before any shunt) | 1 or more each, 12 in total; 2 mm pad to pad | G3 placement | tight loop: Allegro [13] p. 3; distance `est` |
 | N-07 | Loop inductance: capacitor, both transistors and copper | 3 nH total, copper part 1 nH | G3 calculation, G7 ringing | `calc` section 4 |
 | N-08 | Local ceramics of each motor stage: distance to its bridges | 8 mm | G3 placement | `est` |
-| N-09 | Bulk capacitor at the battery pads: value; lead legs; series resistance | 470 uF or more; 10 mm or less; `ESR + battery + lead resistance >= sqrt(L_lead / C)` (39 mohm at 0.7 uH, 470 uF) | G2, G3, G7 | `calc` section 5 |
+| N-09 | Bulk capacitor at the battery pads: value; lead legs; series resistance | 2820 uF proposed (power-design.md), 470 uF alone fails the load cut; 10 mm or less; `ESR + battery + lead resistance >= sqrt(L_lead / C)` (39 mohm at 0.7 uH, 470 uF) | G2, G3, G7 | `calc` section 5 |
 | N-10 | Phase voltage edge, 10-90 % | 30-60 ns, first build 50 ns, never under 20 ns | G2 calculation, G7 scope | `calc` section 4 |
 | N-11 | Current edge, normal and after a fault | `t_i[ns] >= L[nH] * I[A] / (0.8*V_rating - V_bus - V_ripple)` | G2 calculation | `calc`, SAFE-5 |
 | N-12 | Gate resistor at each gate; empty R-C snubber place across each low-side transistor, L1 | 24 resistors, 12 snubber places | G2 netlist | snubber: Allegro [13] p. 2 |

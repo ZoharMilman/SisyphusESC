@@ -43,7 +43,7 @@ This also affects the transistor choice. With 40 V transistors only about 6 V is
 ### Three kinds of capacitors
 1. **Small ceramics within 2 mm of each transistor pair** for the fast edge.
 2. **Larger ceramics around each motor stage** for part of the ripple.
-3. **A big capacitor, at least 470 uF, on legs of at most 10 mm at the battery pads.**
+3. **The capacitor bank (six 470 uF, one alone is not enough) on legs of at most 10 mm at the battery pads.**
 
 The big one is not optional. Ceramics alone and the battery wires can resonate near 30 kHz, inside the switching range. The big capacitor lowers that frequency and damps it.
 

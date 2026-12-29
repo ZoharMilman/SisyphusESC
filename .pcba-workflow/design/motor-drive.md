@@ -63,6 +63,9 @@ Group from `Inc/targets.h` (`HARDWARE_GROUP_G4_E`, example target `TEST_ST_01_G4
 - **SCREF:** start at 0.25 V. **Above 2.9 V the monitor is off**, so the divider must fail low.
 - **OUT limit -2 V** (table 1) is tight against switch-node undershoot. DRV8323H allows -5 V. This is the main weakness of the chosen driver besides its threshold tolerance.
 - **Current amplifier:** inputs -0.3 V absolute. Use 1 kohm in each input as its datasheet suggests for negative spikes.
+- **What the shunt reading means.** One common shunt per motor carries phase current only during the on-time. Averaged over whole PWM periods the reading is phase current times duty, which is the battery current of that motor. Shunt heat uses RMS current, phase current times the square root of duty; the 0.4 W in this note is the full-duty upper bound.
+- **Output filter:** AM32 starts its samples by software, not from the PWM timer. So R133 to R136 (10k) and C110 to C113 (100 nF) filter each amplifier output over about 1 ms, 24 PWM periods at 24 kHz.
+- **AM32 current limit works on battery current.** `main.c` lines 1615 and 2343 use the reading without dividing by duty. A limit of 45 A at half duty would allow about 90 A in the motor wires. Open: divide by duty in our AM32 target, or set a lower limit. Test on the bench.
 - **Ground:** driver ground at the low-side source, before the shunt. The shunt stays outside the fast loop. The high-side monitor measures from the VS pin, so connect VS near the bridge drains.
 
 ## Fault table
@@ -80,8 +83,8 @@ No processor pin is in the shutdown path. The latch opens only when all six inpu
 **SAFE-6 is only half shown.** Switch-off without firmware: yes, by datasheet. Survival of the other transistors: UNVERIFIED. At 0.2 uH the current rises 126 A/us and can pass the 400 A pulse rating during the delay. No readable safe-operating-area value was found for these pulses.
 
 ## Bus
-- 80 % of 40 V is 32 V: 6.8 V above 25.2 V. Lead energy at 220 A needs 87 to 124 uF for 0.7 to 1 uH.
-- Per half bridge: 100 nF plus 1 uF, 50 V, 0603, same side. Bus: 8 x 10 uF 50 V 1206. Off-board: at least 470 uF 35 V polymer on short legs.
+- 80 % of 40 V is 32 V: 6.8 V above 25.2 V. Load cut with the battery still connected: `C >= L * I^2 / (Vpeak - Vbus)^2`. At 220 A that is 733 to 1047 uF for 0.7 to 1 uH, before capacitor resistance. Corrected 2026-12-29: the earlier 87 to 124 uF used the difference of the squared voltages, which ignores the battery feeding in during the swing.
+- Per half bridge: 100 nF plus 1 uF, 50 V, 0603, same side. Bus: 8 x 10 uF 50 V 1206. Off-board: polymer bank per power-design.md, 6 x 470 uF. One 470 uF can is not enough for the load cut.
 - Ripple: 22.5 A RMS for one motor at 45 A and half duty. Propeller estimate 11.6 A per motor, 23 A for four. **Open:** no capacitor set has been shown to carry it.
 - CSD88584Q5DC top metal: TI does not state its potential. Treat it as live and insulate the heatsink.
 

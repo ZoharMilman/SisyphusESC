@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "e82a5d610372a51fb7db8ab16aadf9b32f0e2f6c",
+   "head": "0fe563b7c53ad64e6b399db9ef56fd2b0ce55b42",
    "dirty": true
   }
  },
@@ -134,7 +134,6 @@
     "check:footprint-pads",
     "checkpoint:sourcing-1",
     "artifact:architecture",
-    "check:active-parts-have-mpn-and-catalogue-id",
     "agent:parts-importer(batch)",
     "check:diagrams",
     "agent:regulator-designer(architecture)",
@@ -150,7 +149,8 @@
     "E-0091",
     "E-0092",
     "E-0093",
-    "E-0097"
+    "E-0097",
+    "E-0099"
    ],
    "since": "2026-12-29T14:46:57+00:00"
   },
@@ -2674,6 +2674,52 @@
     "name": "claude",
     "pipeline_version": "2.2.0rc1"
    }
+  },
+  {
+   "id": "E-0098",
+   "gate": "SF1",
+   "item": "artifact:hazard-list-and-protection",
+   "result": "PASS",
+   "command": "pcbp gate record SF1 artifact:hazard-list-and-protection",
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/hazards.md",
+     "view": "raw",
+     "sha256": "70d553e15d08062b6bd7c884b02fe848f050da134da0033fca098c4c03f5f856"
+    }
+   ],
+   "commit": "0fe563b7c53ad64e6b399db9ef56fd2b0ce55b42",
+   "dirty": true,
+   "date": "2026-12-29T20:36:10+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc1"
+   }
+  },
+  {
+   "id": "E-0099",
+   "gate": "G1",
+   "item": "check:active-parts-have-mpn-and-catalogue-id",
+   "result": "PASS",
+   "command": "pcbp check active-parts-have-mpn-and-catalogue-id",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "2d666710ffa2ee06b790bca147d1be8e524a24c24b7225e2fc88d88883472052"
+    }
+   ],
+   "tools": [],
+   "commit": "0fe563b7c53ad64e6b399db9ef56fd2b0ce55b42",
+   "dirty": true,
+   "date": "2026-12-29T20:36:10+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc1"
+   }
   }
  ],
  "reviews": [
@@ -2868,18 +2914,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "90dbfa5b6f3094b132e56e73087121e8cf1d87f4cb9281cafdf35c02766db7fa",
-   "generated": "2026-12-29T14:52:30+00:00"
+   "sha256": "b761f68e03df98daae13ed4334bb9534faac40b19eea6f60c5ea0fbff751052e",
+   "generated": "2026-12-29T20:36:11+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "3da42505155f1df617ab02a9a0b2813326231410f7eaa787e5285343983a1b36",
-   "generated": "2026-12-29T14:52:30+00:00"
+   "generated": "2026-12-29T20:36:11+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "f90b6b7fc52645a081a077d634bef99bffb4997cf117e0da2a5626d20e568df6",
-   "generated": "2026-12-29T14:52:30+00:00"
+   "sha256": "9e565e79f1ce56a476a9da34aa73e907f1d5014eeb6c0e9c91cdd6c81d427f7a",
+   "generated": "2026-12-29T20:36:11+00:00"
   }
  ],
  "archive": []

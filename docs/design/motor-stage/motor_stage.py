@@ -144,7 +144,7 @@ def bus():
     for v in (40, 60):
         print(f"{v} V transistor: 80 % limit {0.8*v:.0f} V, {0.8*v-V:.1f} V above a full 6S battery")
     for l, i, vp in ((0.7e-6, 220, 32), (1.0e-6, 220, 32)):
-        print(f"Lead energy, {l*1e6:.1f} uH and {i} A, peak {vp} V: {l*i*i/(vp**2-V**2)*1e6:.0f} uF")
+        print(f"Lead energy, {l*1e6:.1f} uH and {i} A, peak {vp} V: {l*i*i/(vp-V)**2*1e6:.0f} uF, battery still connected, no resistance")
     print(f"100 A braking current into 20 mohm of battery and leads: +{100*0.02:.1f} V (estimate)")
 
 

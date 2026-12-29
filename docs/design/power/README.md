@@ -58,6 +58,8 @@ The motor stages take current in pulses. The capacitors deliver the pulses, and 
 
 Each is 10 mm wide and 12.5 mm tall and costs about 0.30 USD. They do not fit on the board, so they sit on a small extra board right at the battery pads. Buying larger values does not help: the number of capacitors counts.
 
+**A sudden throttle cut** needs them as well: the current in the battery wires pushes the voltage up. With six capacitors it peaks near 28 to 29 V, with only one at 32 to 34 V, above our 32 V limit.
+
 ## Plugging in the battery
 - **Without the big capacitors:** the voltage can swing up to 41-47 V. That can destroy the 40 V transistors. Never power the board without them.
 - **With them:** at most 28 V, but 600 to 1000 A for an instant. That is the spark that eats connectors.

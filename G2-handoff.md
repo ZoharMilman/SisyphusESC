@@ -91,6 +91,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - Pin map: .pcba-workflow/design/motor-drive.md, group G4_E on UFQFPN48. QFP48 numbers differ.
 - J1 pins 1 to 8 (Betaflight order): battery through F1, GND, current, telemetry, M1, M2, M3, M4. Check against the flight controller before plugging in; the ARK order differs.
 - J1 current pin: average of the four amplifier outputs through R121 to R124, 5 mV per ampere of total current.
+- Current reading: R133 to R136 with C110 to C113 filter each amplifier output over about 1 ms, because AM32 does not sample in step with the PWM. The reading is battery current (phase current times duty). AM32 limits on it without dividing by duty: decide the firmware change before the first motor test.
 - J2 pins 1 to 4 (Pixhawk/DroneCAN order): not connected, CANH, CANL, GND.
 - J3 pins 1 to 10 (ARK debug order): 3.3 V sense, SWDIO1, SWCLK1, SWDIO2, SWCLK2, SWDIO3, SWCLK3, SWDIO4, SWCLK4, GND.
 - Snap-off section for J3 with mouse bites. Only 3.3 V sense, SWD and GND cross it. 14 SWD, reset, 3.3 V and GND pads of 1.0 mm stay on the main board.
@@ -102,7 +103,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1k from 3.3 V gives 0.25 V.
 - First values for resistors and capacitors around U5 to U8, U9 to U12 and U17 are checked against the datasheets at G2.
 - AM32: own target with 0.2 mohm x 100 V/V, external 8 MHz clock, current limit on, input type automatic or DShot, temperature limit above normal operation.
-- Counted part by part, the control side and spare room need about 1355 of 1384 mm2 at 45 x 45 mm: about 30 mm2 spare, estimate. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
+- Counted part by part, the control side and spare room need about 1370 of 1384 mm2 at 45 x 45 mm: about 15 mm2 spare, estimate. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
 
 ## Evidence
 - PRD.md, D-0002 (no USB-C), D-0003 (outline), A-0003
@@ -136,7 +137,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C37,C38,C39,C40 · CL10A105KB8NNNC (C15849)
 - C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C56,C83,C84,C85,C86 · CL05A105KA5NQNC (C52923)
 - C45,C46,C47,C48,C49,C50,C51,C52,C53 · TCC1206X7R106K500HT (C5449000)
-- C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109 · CL05B104KB54PNC (C307331)
+- C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109,C110,C111,C112,C113 · CL05B104KB54PNC (C307331)
 - C57,C58 · CL21A226MPQNNNE (C29277)
 - C79,C80,C81,C82 · CL05A475MP5NRNC (C23733)
 - C103 · CC0603KRX7R9BB472 (C106218)
@@ -146,7 +147,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88,R125 · 0402WGF1003TCE (C25741)
 - R49,R50,R51,R52,R53,R54,R55,R56,R57,R58,R59,R60 · 0402WGF2002TCE (C25765)
 - R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72 · 0402WGF2001TCE (C4109)
-- R73,R74,R75,R76,R77,R78,R79,R80,R81,R82,R83,R84,R89,R90,R91,R92,R101,R102,R103,R104,R105,R106,R107,R108,R117,R118,R119,R120,R121,R122,R123,R124 · 0402WGF1002TCE (C25744)
+- R73,R74,R75,R76,R77,R78,R79,R80,R81,R82,R83,R84,R89,R90,R91,R92,R101,R102,R103,R104,R105,R106,R107,R108,R117,R118,R119,R120,R121,R122,R123,R124,R133,R134,R135,R136 · 0402WGF1002TCE (C25744)
 - R93,R94,R95,R96 · 0402WGF1202TCE (C25752)
 - R97,R98,R99,R100,R109,R110,R111,R112,R113,R114,R115,R116 · 0402WGF1001TCE (C11702)
 - R126 · 0402WGF4322TCE (C25894)

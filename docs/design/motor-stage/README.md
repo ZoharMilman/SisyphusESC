@@ -110,9 +110,18 @@ After a trip, that motor stays off until AM32 drops all six signals for about a 
 ## Capacitors
 - **At each double transistor:** two small 50 V ceramics on the same side, as close as possible.
 - **On the bus:** eight 10 uF 50 V ceramics.
-- **At the battery pads:** 470 uF or more, 35 V, low-resistance polymer type, soldered outside the board outline. It is not in the area budget.
+- **At the battery pads:** six 470 uF, 35 V, low-resistance polymer capacitors ([power report](../power/README.md)), soldered outside the board outline. It is not in the area budget.
 
-The open question is ripple current. One motor at 45 A and half throttle needs 22.5 A of ripple, four need about 45 A. With real propellers current falls with throttle, and the estimate is about 23 A for four. A single capacitor probably cannot carry that. It must be settled in the schematic stage.
+**Sudden throttle cut (corrected 2026-12-29).** The current in the battery wires cannot stop at once and pushes the voltage up while the battery still feeds in. Staying below 32 V at 220 A takes 733 uF for 0.7 uH of wire and 1047 uF for 1 uH. An earlier version said 87 to 124 uF, which was wrong. Six capacitors give at most about 29 V, one alone 32 to 34 V.
+
+The second question was ripple current. One motor at 45 A and half throttle needs 22.5 A of ripple, four need about 45 A. With real propellers current falls with throttle, and the estimate is about 23 A for four. A single capacitor cannot carry that. The power report settles it with six.
+
+## What the current reading means
+The resistor sits in the common return of one motor stage. Current flows there only while the transistors are switched on. The average reading is therefore **battery current**, not motor-wire current. At half throttle the wires carry about twice the reading.
+
+AM32 uses this average for its current limit without correcting it. A limit of 45 A at half throttle would allow about 90 A in the wires. We must change that in our firmware version or set the limit lower, and test it.
+
+AM32 also does not sample in step with the switching, so each amplifier output gets a filter of about 1 ms.
 
 ## Words used here
 - **Gate driver:** the chip that switches the transistors quickly and safely.

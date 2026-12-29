@@ -110,3 +110,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:50:23+00:00", "event": "status", "item": "sourcing-1", "from": "PENDING", "to": "BLOCKED"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:50:23+00:00", "event": "review-save", "id": "RV-0006", "kind": "sourcing", "gate": "sourcing-1", "verdict": "BLOCKED", "evidence": "E-0095"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:52:31+00:00", "event": "review-save", "id": "RV-0007", "kind": "sourcing", "gate": "sourcing-1", "verdict": "BLOCKED", "evidence": "E-0096"}
+{"schema": "pcbp-log-1", "date": "2026-12-29T14:52:32+00:00", "event": "diagram-issue", "gate": "G1", "evidence": "E-0097"}

@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "430bd80d9498b61ef9fda912ca77bc6bcf68590c",
+   "head": "e82a5d610372a51fb7db8ab16aadf9b32f0e2f6c",
    "dirty": true
   }
  },
@@ -149,7 +149,8 @@
     "E-0090",
     "E-0091",
     "E-0092",
-    "E-0093"
+    "E-0093",
+    "E-0097"
    ],
    "since": "2026-12-29T14:46:57+00:00"
   },
@@ -2636,6 +2637,43 @@
     "model": "claude-haiku-5-5"
    },
    "review": "RV-0007"
+  },
+  {
+   "id": "E-0097",
+   "gate": "G1",
+   "item": "artifact:diagram-issue",
+   "result": "INFO",
+   "inputs": [
+    {
+     "path": "diagrams/G1.review.json",
+     "view": "raw",
+     "sha256": "d5b5c346a0d4a6ba94b30d79ffaf63496219130a75145c3503ea1b587f748469"
+    },
+    {
+     "path": "diagrams/block-diagram.drawio",
+     "view": "raw",
+     "sha256": "02ef73e2cec56a9f02405a05a88bfb35204f6ca6de8bcf1387d6f17ef18ca1a6"
+    },
+    {
+     "path": "diagrams/power-architecture.drawio",
+     "view": "raw",
+     "sha256": "c67db9dd08b33f8a932b94c181f4f67ce01247446fe41cf90d538df0c40d8c2c"
+    },
+    {
+     "path": "diagrams/board-logic.drawio",
+     "view": "raw",
+     "sha256": "3c317a748f9cca2182a53a69e5ee0937bbc8570b0c4d9ae25102193c21d821af"
+    }
+   ],
+   "command": "pcbp doc g1",
+   "commit": "e82a5d610372a51fb7db8ab16aadf9b32f0e2f6c",
+   "dirty": true,
+   "date": "2026-12-29T14:52:32+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc1"
+   }
   }
  ],
  "reviews": [

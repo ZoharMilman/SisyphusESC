@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "1d3ed7575f675d83fdfb61b4068dfa3f7b19b760",
+   "head": "7bfb472377d30351b7771b7fa1c1b20314a7a59b",
    "dirty": false
   }
  },
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "STALE",
+   "status": "PASS",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -110,17 +110,20 @@
     "E-0103",
     "E-0104",
     "E-0105",
-    "E-0106"
+    "E-0106",
+    "E-0107",
+    "E-0108"
    ],
-   "since": "2026-12-30T14:23:45+00:00",
+   "since": "2026-12-30T14:23:47+00:00",
    "approvals": [
     "A-0001",
     "A-0002",
-    "A-0003"
+    "A-0003",
+    "A-0004"
    ],
-   "tag": "sisyphus-A0-G0.3",
-   "inputs_digest": "2bfaabd708549b3e229ea7488538cd3074680d205af98caf02607c1a02b30e20",
-   "commit": "1b02eca2e579d5b255559353c98d9cd24b62bb08",
+   "tag": "sisyphus-A0-G0.4",
+   "inputs_digest": "f70a3ecac9637e7b1bf6ab49df7cb66d55e5b4d82e2026ff42cdc9267934f7bf",
+   "commit": "7bfb472377d30351b7771b7fa1c1b20314a7a59b",
    "reopened": [
     {
      "date": "2026-12-29T14:04:30+00:00",
@@ -137,10 +140,6 @@
      "cause": "input views changed since the evidence",
      "from_commit": "1d3ed7575f675d83fdfb61b4068dfa3f7b19b760"
     }
-   ],
-   "blocked_by": [
-    "artifact:prd-frozen",
-    "artifact:prd-review-doc"
    ]
   },
   "G1": {
@@ -2897,6 +2896,65 @@
     "name": "check",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0107",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "7bfb472377d30351b7771b7fa1c1b20314a7a59b",
+   "dirty": false,
+   "date": "2026-12-30T14:23:46+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "item": "artifact:prd-frozen",
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "b991f46329842a0cbcfe22e804a3bdec12584768be11fbde15192b94abd8e347"
+    }
+   ]
+  },
+  {
+   "id": "E-0108",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "7bfb472377d30351b7771b7fa1c1b20314a7a59b",
+   "dirty": false,
+   "date": "2026-12-30T14:23:46+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "item": "artifact:prd-review-doc",
+   "inputs": [
+    {
+     "path": "docs/SISYPHUS-A0-PRD-v1.0.pdf",
+     "view": "raw",
+     "sha256": "c1d291cc397488055735f3afcd7f90d6948401cf9619d47145b4997173248864"
+    },
+    {
+     "path": "PRD.md",
+     "view": "md:requirements",
+     "sha256": "28ef33734427acd401a325fada2f8df58f3aea2e181e5e2f76cbf531162efdec"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "0321574d9952b8891b2d05a458c6052ab4a65f498a4d102a92158d93d71b13f6"
+    },
+    {
+     "path": "requirements.json",
+     "view": "raw",
+     "sha256": "91c9427462101f39595752ccf3e92d8d3c9c08cf20d6522ad74c407550b5df85"
+    }
+   ]
   }
  ],
  "reviews": [
@@ -3012,6 +3070,19 @@
     "E-0081",
     "E-0082"
    ]
+  },
+  {
+   "id": "A-0004",
+   "what": "prd-approved",
+   "gate": "G0",
+   "by": "Krypton",
+   "date": "2026-12-30T14:23:46+00:00",
+   "statement": "looks good. i approve",
+   "corrections": "25 A continuous and 45 A for 5 s per motor with heatsink (PWR-2, PWR-7); 100 A battery current, 180 A peak (PWR-3); board limit 100 C added to PWR-2 and PWR-6; outline at most 43 x 43 mm (MECH-2)",
+   "evidence": [
+    "E-0107",
+    "E-0108"
+   ]
   }
  ],
  "waivers": [],
@@ -3103,18 +3174,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "e36422a4d0306c0af5cad50b2b154fb7c618481bd97334ca610574d2bac0c78f",
-   "generated": "2026-12-30T14:23:46+00:00"
+   "sha256": "e7d33fabb245b14be0f8cc0dc536a7ac8c86790ebb0d221eeaf48ce3378a58b7",
+   "generated": "2026-12-30T14:23:47+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "aa78e49eeded51493dbd0158b32aa1d0479c7bdbdc584592bc32b171cf6f7704",
-   "generated": "2026-12-30T14:23:46+00:00"
+   "generated": "2026-12-30T14:23:47+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "56bf1c0f4fe24e2b595e64040d00d11db072ce18cc3ad8d8573f6537dc14c186",
-   "generated": "2026-12-30T14:23:46+00:00"
+   "sha256": "074565dc9ee03ff95f25939c9a6cbad1041190ba7950a4c5fb14da08a1068150",
+   "generated": "2026-12-30T14:23:47+00:00"
   }
  ],
  "archive": []

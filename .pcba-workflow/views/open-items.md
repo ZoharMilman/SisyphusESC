@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G0 | STALE | artifact:prd-frozen |
-| G0 | STALE | artifact:prd-review-doc |
 | G1 | BLOCKED | check:footprint-source-decided |
 | G1 | BLOCKED | check:footprint-pads |
 | G1 | BLOCKED | checkpoint:sourcing-1 |

@@ -1,0 +1,197 @@
+{
+ "schema": "pcbp-cost-summary-1",
+ "partial": true,
+ "total": {
+  "input": 0,
+  "output": 0,
+  "cache_write": 0,
+  "cache_read": 0,
+  "requests": 0,
+  "work_s": 0.0,
+  "agent_s": 0.0,
+  "script_s": 14.3,
+  "wait_s": 0.0,
+  "owner_s": 0.0,
+  "runs": 17,
+  "retries": 0
+ },
+ "by_gate": {
+  "G0": {
+   "input": 0,
+   "output": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "requests": 0,
+   "work_s": 0.0,
+   "agent_s": 0.0,
+   "script_s": 1.5,
+   "wait_s": 0.0,
+   "owner_s": 0.0,
+   "runs": 2,
+   "retries": 0
+  },
+  "G1": {
+   "input": 0,
+   "output": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "requests": 0,
+   "work_s": 0.0,
+   "agent_s": 0.0,
+   "script_s": 12.9,
+   "wait_s": 0.0,
+   "owner_s": 0.0,
+   "runs": 15,
+   "retries": 0
+  }
+ },
+ "by_agent": {
+  "scripts": {
+   "input": 0,
+   "output": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "requests": 0,
+   "work_s": 0.0,
+   "agent_s": 0.0,
+   "script_s": 14.3,
+   "wait_s": 0.0,
+   "owner_s": 0.0,
+   "runs": 17,
+   "retries": 0
+  }
+ },
+ "by_cause": {
+  "script: first run": {
+   "input": 0,
+   "output": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "requests": 0,
+   "work_s": 0.0,
+   "agent_s": 0.0,
+   "script_s": 4.1,
+   "wait_s": 0.0,
+   "owner_s": 0.0,
+   "runs": 7,
+   "retries": 0
+  },
+  "script: repeat": {
+   "input": 0,
+   "output": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "requests": 0,
+   "work_s": 0.0,
+   "agent_s": 0.0,
+   "script_s": 10.3,
+   "wait_s": 0.0,
+   "owner_s": 0.0,
+   "runs": 10,
+   "retries": 0
+  }
+ },
+ "by_model": {},
+ "computers": {
+  "721923b9": {
+   "date": "2026-12-30T14:23:47+00:00",
+   "tokens_known": false,
+   "partial": true,
+   "gaps": [
+    "1 session(s) could not be found on this PC, so their tokens are missing"
+   ],
+   "total": {
+    "input": 0,
+    "output": 0,
+    "cache_write": 0,
+    "cache_read": 0,
+    "requests": 0,
+    "work_s": 0.0,
+    "agent_s": 0.0,
+    "script_s": 14.3,
+    "wait_s": 0.0,
+    "owner_s": 0.0,
+    "runs": 17,
+    "retries": 0
+   },
+   "by_gate": {
+    "G0": {
+     "input": 0,
+     "output": 0,
+     "cache_write": 0,
+     "cache_read": 0,
+     "requests": 0,
+     "work_s": 0.0,
+     "agent_s": 0.0,
+     "script_s": 1.5,
+     "wait_s": 0.0,
+     "owner_s": 0.0,
+     "runs": 2,
+     "retries": 0
+    },
+    "G1": {
+     "input": 0,
+     "output": 0,
+     "cache_write": 0,
+     "cache_read": 0,
+     "requests": 0,
+     "work_s": 0.0,
+     "agent_s": 0.0,
+     "script_s": 12.9,
+     "wait_s": 0.0,
+     "owner_s": 0.0,
+     "runs": 15,
+     "retries": 0
+    }
+   },
+   "by_agent": {
+    "scripts": {
+     "input": 0,
+     "output": 0,
+     "cache_write": 0,
+     "cache_read": 0,
+     "requests": 0,
+     "work_s": 0.0,
+     "agent_s": 0.0,
+     "script_s": 14.3,
+     "wait_s": 0.0,
+     "owner_s": 0.0,
+     "runs": 17,
+     "retries": 0
+    }
+   },
+   "by_cause": {
+    "script: first run": {
+     "input": 0,
+     "output": 0,
+     "cache_write": 0,
+     "cache_read": 0,
+     "requests": 0,
+     "work_s": 0.0,
+     "agent_s": 0.0,
+     "script_s": 4.1,
+     "wait_s": 0.0,
+     "owner_s": 0.0,
+     "runs": 7,
+     "retries": 0
+    },
+    "script: repeat": {
+     "input": 0,
+     "output": 0,
+     "cache_write": 0,
+     "cache_read": 0,
+     "requests": 0,
+     "work_s": 0.0,
+     "agent_s": 0.0,
+     "script_s": 10.3,
+     "wait_s": 0.0,
+     "owner_s": 0.0,
+     "runs": 10,
+     "retries": 0
+    }
+   },
+   "by_model": {},
+   "owner_corrected": []
+  }
+ }
+}

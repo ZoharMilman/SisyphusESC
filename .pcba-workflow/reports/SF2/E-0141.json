@@ -1,0 +1,40 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check ratings",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "67 rated part(s) on clamped nets, 0 too low",
+ "counts": {
+  "error": 0,
+  "warn": 1,
+  "info": 0
+ },
+ "findings": [
+  {
+   "id": "ratings.unrated",
+   "severity": "warn",
+   "message": "1 part(s) on a clamped net have no rating in ratings.json: J16",
+   "refs": [
+    "J16"
+   ]
+  }
+ ],
+ "data": {},
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/ratings.json",
+   "view": "raw",
+   "sha256": "28ba7f19821ad3f2da2c8a7acc5e455c792b7b808e1f68f0d2607c1ccebb64ae"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:interface",
+   "sha256": "42194ecd924e603582f0db779d57e6a88fe1814b22ce9c87f717252d382dd343"
+  }
+ ],
+ "outputs": [],
+ "tools": [],
+ "started": "2026-12-30T16:00:05+00:00",
+ "duration_s": 0.01
+}

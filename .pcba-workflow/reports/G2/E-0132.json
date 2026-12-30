@@ -1,0 +1,101 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check rail-sim",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "ngspice transient: 3 rails, 12041 samples",
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 0
+ },
+ "findings": [],
+ "data": {
+  "rails": {
+   "+BATT": {
+    "first_valid_s": 0.00021037403594553243,
+    "stable_s": 0.00021037403594553243,
+    "settled_min_V": 11.996835782513017,
+    "peak_V": 12.257058817119864,
+    "final_V": 11.997127164647289
+   },
+   "/Battery input and 3.3 V supply/BUCK_IN": {
+    "first_valid_s": 0.00020938728384489716,
+    "stable_s": 0.00020938728384489716,
+    "settled_min_V": 11.262761326093171,
+    "peak_V": 12.004034253242866,
+    "final_V": 11.3659428647164
+   },
+   "+3V3": {
+    "first_valid_s": 0.004561678889103018,
+    "stable_s": 0.004561678889103018,
+    "settled_min_V": 3.2409732913110822,
+    "peak_V": 3.2689804183899986,
+    "final_V": 3.2650573619393954,
+    "enabled_s": 0.00014500654519129813
+   }
+  }
+ },
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/rail-sim.json",
+   "view": "raw",
+   "sha256": "81110b8711f6e09f2d772fc51f00eb33113608a5976cb43b08a70d726774ef9f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "raw",
+   "sha256": "f99cb8cfc29d1bd8f70c376838c42da66eacee5aca53c8429511252665e4287b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/profile.json",
+   "view": "raw",
+   "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor1.kicad_sch",
+   "view": "raw",
+   "sha256": "5aed64413b403d83778dfc3f164a37ea1dd3192365607105bb6b856d69d5e759"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor2.kicad_sch",
+   "view": "raw",
+   "sha256": "12c743af99abc76698092bf3e820817ffe6a5050db249033bcbc7bdf937d50d2"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor3.kicad_sch",
+   "view": "raw",
+   "sha256": "f5243fd81625beba16cd1c4d9719197af6dd3d36a112fbe3d6c96e6a069e92e0"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor4.kicad_sch",
+   "view": "raw",
+   "sha256": "fb7fc4431f5d73b190bbf059a2e6ebe481659b1705532c9a086e99fb742300df"
+  },
+  {
+   "path": "/home/user/SisyphusESC/power.kicad_sch",
+   "view": "raw",
+   "sha256": "1bfc6322e78905ec93e69639329817d17f5304827f16db6cf1bb611c9ac96e3f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/links.kicad_sch",
+   "view": "raw",
+   "sha256": "d68f86cb44d8e71f422a76c18131e0a6adc50b3f3bfbeda03a6afdaae2ec208d"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:interface",
+   "sha256": "42194ecd924e603582f0db779d57e6a88fe1814b22ce9c87f717252d382dd343"
+  }
+ ],
+ "outputs": [],
+ "tools": [
+  {
+   "name": "ngspice (KiCad bundle)",
+   "version": "sha256:e69c2f217188e6ec8537b48983492950022e85a4c4adbd72a4faf4060445e3a2"
+  }
+ ],
+ "started": "2026-12-30T15:59:08+00:00",
+ "duration_s": 0.95
+}

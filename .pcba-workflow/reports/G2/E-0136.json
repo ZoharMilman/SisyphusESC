@@ -1,0 +1,268 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check footprint-pads",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "307 footprint(s) checked against their terminal count, 0 mismatch(es)",
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 0
+ },
+ "findings": [],
+ "data": {
+  "checked": 307
+ },
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/state.json",
+   "view": "decision:.land",
+   "sha256": "ad207d710d31bb1d3041586ab68e4582e951d89c395356460f4b16ed52015523"
+  },
+  {
+   "path": "/home/user/SisyphusESC/fp-lib-table",
+   "view": "raw",
+   "sha256": "5e177c0b721231184b8106d1c935c6a6158ef75b0bd86a6c03f1c96ef8ae2e4c"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/LMR36506RRPER_C2870127.kicad_mod",
+   "view": "raw",
+   "sha256": "85e2e17562ebaa86d58c381b85760b09b5d969a7bb7490de74cc1a09ba96f70a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod",
+   "view": "raw",
+   "sha256": "bb08fc1bcd264565321f7604285725f7a0add7438ef58230ace745f24d44e3a6"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod",
+   "view": "raw",
+   "sha256": "1c963e3815e851a470cb4da79be527da66ede0380482ca59a49c15d24fda2c1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/0451001_MRL_C3099.kicad_mod",
+   "view": "raw",
+   "sha256": "7d103ccd937cc62b98c47fa77339771327079d98a14547503e78bab2dde69f0a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+   "view": "raw",
+   "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+   "view": "raw",
+   "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod",
+   "view": "raw",
+   "sha256": "8047e979e3f712f2cb9b62ca463ebc93e97046450e3eede16810aba76e2dfc6c"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SM10B-GHS-TB_C2683602.kicad_mod",
+   "view": "raw",
+   "sha256": "5b93a0d49911477701cfb2e91955ed9467c657638f2fda5726d517cf53417681"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:pads",
+   "sha256": "259f77823a7b2119553576d38bd7b6a6381b4f5a410687c5be4c9fba5536f2a6"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor1.kicad_sch",
+   "view": "sch:pads",
+   "sha256": "fbae3101fac2fa817a28127943bc599161948a87b0b2f146993b8b449e7179b2"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor2.kicad_sch",
+   "view": "sch:pads",
+   "sha256": "ea5858c9b2b6347ad5e7e58d485f6b1c47a344b28a59c40dcbd439b1aa9fd9e3"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor3.kicad_sch",
+   "view": "sch:pads",
+   "sha256": "280932d5aaf41fe6301dc490d2f95c8ac89d647485649c0e132a551389cb0693"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor4.kicad_sch",
+   "view": "sch:pads",
+   "sha256": "a9c19b75d8722cbf459e4e10b513f28e1fcec668a1ea8db30468bfe3185a3b92"
+  },
+  {
+   "path": "/home/user/SisyphusESC/power.kicad_sch",
+   "view": "sch:pads",
+   "sha256": "6d28c40694286ea595fc4108e5b06c59c92d6739e26ba7a073ad4770a29f958d"
+  },
+  {
+   "path": "/home/user/SisyphusESC/links.kicad_sch",
+   "view": "sch:pads",
+   "sha256": "886da054ac20d8c539ed3d952b9ab8631347af5278842429d85baf60ef7bcb60"
+  }
+ ],
+ "outputs": [],
+ "tools": [],
+ "started": "2026-12-30T15:59:37+00:00",
+ "duration_s": 0.87
+}

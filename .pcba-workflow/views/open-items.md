@@ -4,23 +4,13 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G0 | STALE | check:profile-valid |
-| G0 | STALE | check:fab-module-exists |
 | G0 | STALE | artifact:prd-review-doc |
-| G2 | PENDING | check:rail-sim |
-| G2 | PENDING | check:erc-zero |
-| G2 | PENDING | check:symbol-fields-complete |
-| G2 | PENDING | check:fiducials-and-holes-in-schematic |
-| G2 | PENDING | check:footprint-pads |
-| G2 | PENDING | check:connector-polarity-decided |
-| G2 | PENDING | check:diagrams |
-| G2 | PENDING | agent:regulator-designer(schematic) |
-| G2 | PENDING | agent:circuit-reviewer(full) |
-| G2 | PENDING | agent:schematic-humanizer(full) |
-| G2 | PENDING | check:humanization-closeout |
-| G2 | PENDING | checkpoint:sourcing-2 |
-| G2 | PENDING | checkpoint:FW1 |
-| G2 | PENDING | checkpoint:SF2 |
+| G2 | BLOCKED | check:diagrams |
+| G2 | BLOCKED | agent:regulator-designer(schematic) |
+| G2 | BLOCKED | agent:circuit-reviewer(full) |
+| G2 | BLOCKED | agent:schematic-humanizer(full) |
+| G2 | BLOCKED | check:humanization-closeout |
+| G2 | BLOCKED | checkpoint:sourcing-2 |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |
 | G3 | PENDING | check:fiducials-and-holes-in-schematic |

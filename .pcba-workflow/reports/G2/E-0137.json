@@ -1,0 +1,54 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check polarity-decided",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "19 connector(s) checked",
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 0
+ },
+ "findings": [],
+ "data": {
+  "connectors": [
+   "J1",
+   "J10",
+   "J11",
+   "J12",
+   "J13",
+   "J14",
+   "J15",
+   "J16",
+   "J17",
+   "J18",
+   "J19",
+   "J2",
+   "J3",
+   "J4",
+   "J5",
+   "J6",
+   "J7",
+   "J8",
+   "J9"
+  ],
+  "missing": []
+ },
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/state.json",
+   "view": "decision:.polarity",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:interface",
+   "sha256": "42194ecd924e603582f0db779d57e6a88fe1814b22ce9c87f717252d382dd343"
+  }
+ ],
+ "outputs": [],
+ "tools": [],
+ "started": "2026-12-30T15:59:43+00:00",
+ "duration_s": 0.01
+}

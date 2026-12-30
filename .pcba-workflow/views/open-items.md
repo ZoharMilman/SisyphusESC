@@ -4,6 +4,8 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
+| G0 | STALE | artifact:prd-frozen |
+| G0 | STALE | artifact:prd-review-doc |
 | G1 | BLOCKED | check:footprint-source-decided |
 | G1 | BLOCKED | check:footprint-pads |
 | G1 | BLOCKED | checkpoint:sourcing-1 |
@@ -11,6 +13,7 @@ Generated.
 | G1 | BLOCKED | check:active-parts-have-mpn-and-catalogue-id |
 | G1 | BLOCKED | agent:parts-importer(batch) |
 | G1 | BLOCKED | check:diagrams |
+| G1 | BLOCKED | checkpoint:SF1 |
 | G1 | BLOCKED | agent:regulator-designer(architecture) |
 | G1 | BLOCKED | approval:power-tree-approved |
 | G2 | PENDING | check:rail-sim |

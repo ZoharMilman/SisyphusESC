@@ -114,3 +114,12 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T20:36:10+00:00", "event": "evidence", "id": "E-0098", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T20:36:10+00:00", "event": "evidence", "id": "E-0099", "gate": "G1", "item": "check:active-parts-have-mpn-and-catalogue-id", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:23:44+00:00", "event": "decide", "id": "D-0004", "subject": "board.outline", "status": "active", "supersedes": ["D-0003"]}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:45+00:00", "event": "status", "item": "SF1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:45+00:00", "event": "status", "item": "G0", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:45+00:00", "event": "evidence", "id": "E-0100", "gate": "G0", "item": "check:profile-valid", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:45+00:00", "event": "evidence", "id": "E-0101", "gate": "G0", "item": "check:open-questions-closed", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:45+00:00", "event": "evidence", "id": "E-0102", "gate": "G0", "item": "check:fab-module-exists", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:45+00:00", "event": "evidence", "id": "E-0103", "gate": "G0", "item": "check:prd-structure", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:45+00:00", "event": "evidence", "id": "E-0104", "gate": "G0", "item": "check:project-rules-match-fab", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:46+00:00", "event": "evidence", "id": "E-0105", "gate": "G0", "item": "check:project-repo-initialised", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:46+00:00", "event": "evidence", "id": "E-0106", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}

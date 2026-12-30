@@ -69,7 +69,8 @@
      "U14",
      "U15",
      "U16"
-    ]
+    ],
+    "schematic_title": "Clock and CAN"
    },
    {
     "id": "mcu",
@@ -89,7 +90,8 @@
      "Y2",
      "Y3",
      "Y4"
-    ]
+    ],
+    "schematic_title": "Processor"
    },
    {
     "id": "drv",
@@ -105,7 +107,8 @@
      "U6",
      "U7",
      "U8"
-    ]
+    ],
+    "schematic_title": "Gate driver"
    },
    {
     "id": "br",
@@ -129,7 +132,8 @@
      "Q10",
      "Q11",
      "Q12"
-    ]
+    ],
+    "schematic_title": "Power stage"
    },
    {
     "id": "cs",

@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "bfb8672336384fcee87c4d5d1af87585313eada0",
+   "head": "84d9c9481d8d9087223a4c925261b4bab7e35975",
    "dirty": false
   }
  },
@@ -3481,6 +3481,134 @@
    "by": "user",
    "status": "active",
    "gate": "G1"
+  },
+  {
+   "id": "D-0008",
+   "subject": "U1.land",
+   "date": "2026-12-30T14:37:39+00:00",
+   "text": "48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U1",
+     "lib_id_endswith": "STM32G431CBU6_C529356"
+    }
+   ]
+  },
+  {
+   "id": "D-0009",
+   "subject": "U2.land",
+   "date": "2026-12-30T14:37:39+00:00",
+   "text": "48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U2",
+     "lib_id_endswith": "STM32G431CBU6_C529356"
+    }
+   ]
+  },
+  {
+   "id": "D-0010",
+   "subject": "U3.land",
+   "date": "2026-12-30T14:37:39+00:00",
+   "text": "48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U3",
+     "lib_id_endswith": "STM32G431CBU6_C529356"
+    }
+   ]
+  },
+  {
+   "id": "D-0011",
+   "subject": "U4.land",
+   "date": "2026-12-30T14:37:40+00:00",
+   "text": "48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U4",
+     "lib_id_endswith": "STM32G431CBU6_C529356"
+    }
+   ]
+  },
+  {
+   "id": "D-0012",
+   "subject": "U5.land",
+   "date": "2026-12-30T14:37:40+00:00",
+   "text": "24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U5",
+     "lib_id_endswith": "STDRIVE101_C2969847"
+    }
+   ]
+  },
+  {
+   "id": "D-0013",
+   "subject": "U6.land",
+   "date": "2026-12-30T14:37:40+00:00",
+   "text": "24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U6",
+     "lib_id_endswith": "STDRIVE101_C2969847"
+    }
+   ]
+  },
+  {
+   "id": "D-0014",
+   "subject": "U7.land",
+   "date": "2026-12-30T14:37:41+00:00",
+   "text": "24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U7",
+     "lib_id_endswith": "STDRIVE101_C2969847"
+    }
+   ]
+  },
+  {
+   "id": "D-0015",
+   "subject": "U8.land",
+   "date": "2026-12-30T14:37:41+00:00",
+   "text": "24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "pcb-footprint",
+     "ref": "U8",
+     "lib_id_endswith": "STDRIVE101_C2969847"
+    }
+   ]
   }
  ],
  "documents": [

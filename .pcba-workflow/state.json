@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "665b5fd4abc9749e6d48f15944e615e1302daccb",
+   "head": "b81a3958df3172a286f95cc09be1ee32963612e7",
    "dirty": false
   }
  },
@@ -148,7 +148,11 @@
     "check:footprint-source-decided",
     "check:footprint-pads",
     "checkpoint:sourcing-1",
+    "artifact:architecture",
+    "approval:power-tree-approved",
+    "check:active-parts-have-mpn-and-catalogue-id",
     "agent:parts-importer(batch)",
+    "check:diagrams",
     "checkpoint:SF1",
     "agent:regulator-designer(architecture)"
    ],
@@ -3326,6 +3330,15 @@
    "by": "user",
    "status": "active",
    "gate": "G1"
+  },
+  {
+   "id": "D-0007",
+   "subject": "power.fc-pin-fuse",
+   "date": "2026-12-30T14:27:04+00:00",
+   "text": "F1 (1 A) sits only in the thin battery pin of the flight controller plug. SAFE-4 is about the main battery path, which stays without a fuse. Shown in the drawing the owner approved on 2026-12-30",
+   "by": "user",
+   "status": "active",
+   "gate": "G1"
   }
  ],
  "documents": [
@@ -3372,18 +3385,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "23ce916828ab74230b103e0cba231ec038f28e0068cf69230e3e6a6db04e4c3b",
-   "generated": "2026-12-30T14:24:03+00:00"
+   "sha256": "3f23ade8ef7d9f4d6ba7a8da75a5a256c78e9cf654e27bd9ba157ccf163deb80",
+   "generated": "2026-12-30T14:27:05+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
-   "sha256": "9ecc6f01c12907d9a1b992b0156e6aff1b6df6edba278def6f7d6e107eaf137d",
-   "generated": "2026-12-30T14:24:03+00:00"
+   "sha256": "7a391f9b896b28904b858702f2fd811906c406a21edf36180ce7e43c39564410",
+   "generated": "2026-12-30T14:27:05+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "8818826393de85091383d751ee3ec852d02c140515404d7977ce1ee286a2ad13",
-   "generated": "2026-12-30T14:24:03+00:00"
+   "sha256": "26d39500393b4f878be740c5ed6830501ea0f44c0c2f5798b22acff5b51e76d9",
+   "generated": "2026-12-30T14:27:05+00:00"
   }
  ],
  "archive": []

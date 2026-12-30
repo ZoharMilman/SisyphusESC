@@ -5,7 +5,7 @@ refs,value,manufacturer,mpn,lcsc,package,footprint,footprint_source
 "U13,U14,U15,U16",CAN transceiver,Texas Instruments,TCAN3413DRBR,C22445415,SON-8-EP(3x3),sisyphus:TCAN3413DRBR_C22445415,easyeda
 U17,3.3 V step-down regulator,Texas Instruments,LMR36506RRPER,C2870127,VQFN-9(2x2),sisyphus:LMR36506RRPER_C2870127,easyeda
 "Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12",40 V half bridge,Texas Instruments,CSD88584Q5DC,C2683056,"SMD-29P,6x5mm",sisyphus:CSD88584Q5DC_C2683056,easyeda
-"RS1,RS2,RS3,RS4",0.2 mohm 1 % 6 W shunt,Milliohm,HoLSX2512-6W-0.2mR-1%,C19270873,2512,sisyphus:HoLSX2512-6W-0_2mR-1%_C19270873,easyeda
+"RS1,RS2,RS3,RS4",0.2 mohm 1 % 6 W shunt,Milliohm,HoLSX2512-6W-0.2mR-1%,C19270873,2512,sisyphus:HoLSX2512-6W-0_2mR_C19270873,easyeda
 "Y1,Y2,Y3,Y4",8 MHz oscillator,Shenzhen SCTF Elec,SX1M8.000M10F30TNN,C2901607,SMD2016-4P,sisyphus:SX1M8_000M10F30TNN_C2901607,easyeda
 D1,60 V 1 A Schottky,Shandong Jingdao Microelectronics,DS16W,C116099,SOD-123F,Diode_SMD:D_SOD-123F,kicad-std
 D2,CAN surge protector 27 V,Nexperia,PESD2CANFD27V-TR,C552488,SOT23,Package_TO_SOT_SMD:SOT-23,kicad-std

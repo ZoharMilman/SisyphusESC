@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "1ce7e02fa10a75885f3a2ef2b244392cbfc06559",
+   "head": "665b5fd4abc9749e6d48f15944e615e1302daccb",
    "dirty": false
   }
  },
@@ -3373,17 +3373,17 @@
   {
    "path": ".pcba-workflow/views/gates.md",
    "sha256": "23ce916828ab74230b103e0cba231ec038f28e0068cf69230e3e6a6db04e4c3b",
-   "generated": "2026-12-30T14:24:00+00:00"
+   "generated": "2026-12-30T14:24:03+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "9ecc6f01c12907d9a1b992b0156e6aff1b6df6edba278def6f7d6e107eaf137d",
-   "generated": "2026-12-30T14:24:00+00:00"
+   "generated": "2026-12-30T14:24:03+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "8818826393de85091383d751ee3ec852d02c140515404d7977ce1ee286a2ad13",
-   "generated": "2026-12-30T14:24:00+00:00"
+   "generated": "2026-12-30T14:24:03+00:00"
   }
  ],
  "archive": []

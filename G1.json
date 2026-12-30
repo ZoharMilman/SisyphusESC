@@ -772,7 +772,7 @@
    "mpn": "HoLSX2512-6W-0.2mR-1%",
    "lcsc": "C19270873",
    "package": "2512",
-   "footprint": "sisyphus:HoLSX2512-6W-0_2mR-1%_C19270873",
+   "footprint": "sisyphus:HoLSX2512-6W-0_2mR_C19270873",
    "footprint_source": "easyeda"
   },
   {

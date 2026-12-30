@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "09c97eca517c17586a734e2844da5bb8f1ccd6b1",
-   "dirty": true
+   "head": "1ce7e02fa10a75885f3a2ef2b244392cbfc06559",
+   "dirty": false
   }
  },
  "pipeline": {
@@ -148,13 +148,9 @@
     "check:footprint-source-decided",
     "check:footprint-pads",
     "checkpoint:sourcing-1",
-    "artifact:architecture",
-    "check:active-parts-have-mpn-and-catalogue-id",
     "agent:parts-importer(batch)",
-    "check:diagrams",
     "checkpoint:SF1",
-    "agent:regulator-designer(architecture)",
-    "approval:power-tree-approved"
+    "agent:regulator-designer(architecture)"
    ],
    "evidence": [
     "E-0069",
@@ -167,9 +163,17 @@
     "E-0092",
     "E-0093",
     "E-0097",
-    "E-0099"
+    "E-0099",
+    "E-0109",
+    "E-0110",
+    "E-0111",
+    "E-0112",
+    "E-0113"
    ],
-   "since": "2026-12-29T14:46:57+00:00"
+   "since": "2026-12-29T14:46:57+00:00",
+   "approvals": [
+    "A-0005"
+   ]
   },
   "G2": {
    "status": "PENDING",
@@ -2955,6 +2959,169 @@
      "sha256": "91c9427462101f39595752ccf3e92d8d3c9c08cf20d6522ad74c407550b5df85"
     }
    ]
+  },
+  {
+   "id": "E-0109",
+   "gate": "G1",
+   "item": "artifact:architecture",
+   "result": "PASS",
+   "inputs": [
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "83aff0b2070e0fce770c8cd1d079347070433015d4986ee538f4b7c85ad30062"
+    },
+    {
+     "path": "G2-handoff.md",
+     "view": "raw",
+     "sha256": "e4f334af236159249f73e6537184c4d9b86a612192bff7fd76be394f1ed276e9"
+    },
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "0e6518f336951f7949213e0a1cd2b7fef18fb07ce39a24c918afb2a8cbb2870f"
+    }
+   ],
+   "command": "pcbp approve power-tree-approved --gate G1",
+   "commit": "1ce7e02fa10a75885f3a2ef2b244392cbfc06559",
+   "dirty": false,
+   "date": "2026-12-30T14:23:59+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0110",
+   "gate": "G1",
+   "item": "check:active-parts-have-mpn-and-catalogue-id",
+   "result": "PASS",
+   "command": "pcbp check parts-ids",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "0e6518f336951f7949213e0a1cd2b7fef18fb07ce39a24c918afb2a8cbb2870f"
+    }
+   ],
+   "tools": [],
+   "commit": "1ce7e02fa10a75885f3a2ef2b244392cbfc06559",
+   "dirty": false,
+   "date": "2026-12-30T14:23:59+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0111",
+   "gate": "G1",
+   "item": "check:footprint-source-decided",
+   "result": "FAIL",
+   "command": "pcbp check footprint-source",
+   "exit_code": 1,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "0e6518f336951f7949213e0a1cd2b7fef18fb07ce39a24c918afb2a8cbb2870f"
+    }
+   ],
+   "tools": [],
+   "commit": "1ce7e02fa10a75885f3a2ef2b244392cbfc06559",
+   "dirty": false,
+   "date": "2026-12-30T14:23:59+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0112",
+   "gate": "G1",
+   "item": "check:footprint-pads",
+   "result": "FAIL",
+   "command": "pcbp check footprint-pads",
+   "exit_code": 1,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/state.json",
+     "view": "decision:.land",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "fp-lib-table",
+     "view": "raw",
+     "sha256": "5e177c0b721231184b8106d1c935c6a6158ef75b0bd86a6c03f1c96ef8ae2e4c"
+    },
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "0e6518f336951f7949213e0a1cd2b7fef18fb07ce39a24c918afb2a8cbb2870f"
+    }
+   ],
+   "tools": [],
+   "commit": "1ce7e02fa10a75885f3a2ef2b244392cbfc06559",
+   "dirty": false,
+   "date": "2026-12-30T14:23:59+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0113",
+   "gate": "G1",
+   "item": "check:diagrams",
+   "result": "PASS",
+   "command": "pcbp check diagrams",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "diagrams/block-diagram.spec.json",
+     "view": "raw",
+     "sha256": "c8500258434f1562f5362b48b75bd7210a10bb0a7b3c7c69c3aa3efd174a9df0"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "83aff0b2070e0fce770c8cd1d079347070433015d4986ee538f4b7c85ad30062"
+    },
+    {
+     "path": "diagrams/board-logic.spec.json",
+     "view": "raw",
+     "sha256": "c3e13fff00bb33a9da3f4c2fda05767028408afb313737bfdd8e46a2a8bc6fc5"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "83aff0b2070e0fce770c8cd1d079347070433015d4986ee538f4b7c85ad30062"
+    },
+    {
+     "path": "diagrams/power-architecture.spec.json",
+     "view": "raw",
+     "sha256": "711dd68e399cfea0f3917fbfaa32df77674e918e7f2aa959b176073058ea4483"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "83aff0b2070e0fce770c8cd1d079347070433015d4986ee538f4b7c85ad30062"
+    }
+   ],
+   "tools": [],
+   "commit": "1ce7e02fa10a75885f3a2ef2b244392cbfc06559",
+   "dirty": false,
+   "date": "2026-12-30T14:24:00+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -3083,6 +3250,19 @@
     "E-0107",
     "E-0108"
    ]
+  },
+  {
+   "id": "A-0005",
+   "what": "power-tree-approved",
+   "gate": "G1",
+   "by": "Krypton",
+   "date": "2026-12-30T14:23:58+00:00",
+   "statement": "looks good. i approve",
+   "corrections": "Resized for 25 A continuous and 45 A bursts: board at most 43 x 43 mm, four capacitors instead of six, 12 mm heatsink on the transistors only, 4.7 uF driver supply, capacitors rated 105 C or more",
+   "evidence": [
+    "E-0097",
+    "E-0109"
+   ]
   }
  ],
  "waivers": [],
@@ -3192,18 +3372,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "e7d33fabb245b14be0f8cc0dc536a7ac8c86790ebb0d221eeaf48ce3378a58b7",
-   "generated": "2026-12-30T14:23:47+00:00"
+   "sha256": "23ce916828ab74230b103e0cba231ec038f28e0068cf69230e3e6a6db04e4c3b",
+   "generated": "2026-12-30T14:24:00+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
-   "sha256": "aa78e49eeded51493dbd0158b32aa1d0479c7bdbdc584592bc32b171cf6f7704",
-   "generated": "2026-12-30T14:23:47+00:00"
+   "sha256": "9ecc6f01c12907d9a1b992b0156e6aff1b6df6edba278def6f7d6e107eaf137d",
+   "generated": "2026-12-30T14:24:00+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "074565dc9ee03ff95f25939c9a6cbad1041190ba7950a4c5fb14da08a1068150",
-   "generated": "2026-12-30T14:23:47+00:00"
+   "sha256": "8818826393de85091383d751ee3ec852d02c140515404d7977ce1ee286a2ad13",
+   "generated": "2026-12-30T14:24:00+00:00"
   }
  ],
  "archive": []

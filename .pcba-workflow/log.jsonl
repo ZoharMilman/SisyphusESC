@@ -113,3 +113,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-29T14:52:32+00:00", "event": "diagram-issue", "gate": "G1", "evidence": "E-0097"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T20:36:10+00:00", "event": "evidence", "id": "E-0098", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-29T20:36:10+00:00", "event": "evidence", "id": "E-0099", "gate": "G1", "item": "check:active-parts-have-mpn-and-catalogue-id", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:23:44+00:00", "event": "decide", "id": "D-0004", "subject": "board.outline", "status": "active", "supersedes": ["D-0003"]}

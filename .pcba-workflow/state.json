@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "07e3e6e8307f4244426127ca20a6b22882ba719d",
-   "dirty": false
+   "head": "0d132bc0b52ec469b50db380103a321ce94a3b58",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -2867,8 +2867,20 @@
    "date": "2026-12-29T14:42:54+00:00",
    "text": "One board, at most 45 x 45 mm, 25.5 mm holes. Owner 2026-12-29 chose 'One board, about 45 x 45 mm' on the decision card",
    "by": "user",
-   "status": "active",
+   "status": "superseded",
    "gate": "G0"
+  },
+  {
+   "id": "D-0004",
+   "subject": "board.outline",
+   "date": "2026-12-30T14:23:44+00:00",
+   "text": "One board, at most 43 x 43 mm, 25.5 mm holes. Owner 2026-12-30: 'looks good. i approve'",
+   "by": "user",
+   "status": "active",
+   "gate": "G0",
+   "supersedes": [
+    "D-0003"
+   ]
   }
  ],
  "documents": [

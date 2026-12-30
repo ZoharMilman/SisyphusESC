@@ -15,12 +15,12 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 | ID | Requirement | Target |
 |---|---|---|
 | PWR-1 | Runs from a 4S, 5S or 6S lithium battery [brief:owner 2026-12-29, 4-6S] | All functions work from 12.0 V to 25.2 V at the battery input, with no change to the board between batteries SPEC |
-| PWR-2 | Continuous current per motor, heatsink fitted [brief:owner 2026-12-29, 45 A continuous] | 45 A average continuous in the motor wires on all four motors at once, heatsink fitted, 10 m/s air at the heatsink fins, air at 30 C. To be confirmed by tests SPEC |
-| PWR-3 | Battery current with all four motors loaded, heatsink fitted [estimate:four times PWR-2 and PWR-7, worst case] | 180 A average, 220 A peak for 10 s ASSUMPTION |
+| PWR-2 | Continuous current per motor, heatsink fitted [brief:owner 2026-12-30, 25 A continuous and 45 A in short bursts] | 25 A average continuous in the motor wires on all four motors at once, heatsink fitted, 5 m/s air at the heatsink fins, air at 30 C, board at most 100 C. To be confirmed by tests SPEC |
+| PWR-3 | Battery current with all four motors loaded, heatsink fitted [estimate:four times PWR-2 and PWR-7, worst case] | 100 A average, 180 A peak for 5 s ASSUMPTION |
 | PWR-4 | Battery voltage and current are measured [brief:sisyphus_HLD.drawio sensing blocks] | Both readings are available to the firmware, accuracy open SPEC |
 | PWR-5 | Logic supply is made on the board [allocation:3.3 V from HLD, tolerance chosen] | 3.3 V +/-5% over the whole PWR-1 range with all motors switching TARGET |
-| PWR-6 | Current per motor, bare board [estimate:docs/design/heat-path, not measured] | 15 A average continuous in the motor wires on all four motors at once, 30 A peak for 10 s starting with the board at 60 C or cooler, in 10 m/s air at 30 C ASSUMPTION |
-| PWR-7 | Short peak current per motor, heatsink fitted [estimate:peak and duration assumed, not confirmed] | 45 A average, 55 A peak for 10 s ASSUMPTION |
+| PWR-6 | Current per motor, bare board [estimate:docs/design/heat-path, not measured] | 15 A average continuous in the motor wires on all four motors at once, 30 A peak for 10 s starting with the board at 60 C or cooler, in 10 m/s air at 30 C, board at most 100 C ASSUMPTION |
+| PWR-7 | Short peak current per motor, heatsink fitted [brief:owner 2026-12-30, 25 A continuous and 45 A in short bursts] | 25 A average, 45 A peak for 5 s starting from steady 25 A, conditions as PWR-2 SPEC |
 
 | ID | Requirement | Target |
 |---|---|---|
@@ -45,5 +45,5 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 | ID | Requirement | Target |
 |---|---|---|
 | MECH-1 | Mounting holes match the board that inspired it [brief:owner 2026-12-29, 25x25 like the MicoAir AIO] | Four holes on a 25.5 x 25.5 mm pattern SPEC |
-| MECH-2 | Board outline [brief:owner 2026-12-29, one board about 45 x 45 mm] | At most 45 x 45 mm after the debug section is snapped off, without heatsink and wires SPEC |
+| MECH-2 | Board outline [brief:owner 2026-12-30, one 43 x 43 mm board approved] | At most 43 x 43 mm after the debug section is snapped off, without heatsink and wires SPEC |
 | MECH-3 | Removable heatsink [brief:owner 2026-12-29, removable heatsink] | A flat heatsink clamps onto the power transistors and can be removed. Its side stays flat and clear, and the board works without it SPEC |

@@ -35,9 +35,9 @@
   "external_cable": true,
   "resolved_loads": {
    "PWR-3": {
-    "average_A": 180.0,
-    "peak_A": 220.0,
-    "basis": "docs/design/motor-stage/README.md: four times the motor-wire current near full duty, upper bound"
+    "average_A": 100.0,
+    "peak_A": 180.0,
+    "basis": "docs/design/sizing-25A/README.md: four times the motor-wire current near full duty, upper bound"
    },
    "PWR-6": {
     "average_A": 15.0,
@@ -45,9 +45,9 @@
     "basis": "docs/design/heat-path/README.md: motor-wire current, calculated bare-board limit, to be measured"
    },
    "PWR-7": {
-    "average_A": 45.0,
-    "peak_A": 55.0,
-    "basis": "docs/design/motor-stage/README.md: motor-wire current, design limit from the requirement"
+    "average_A": 25.0,
+    "peak_A": 45.0,
+    "basis": "docs/design/sizing-25A/README.md: motor-wire current, owner requirement"
    }
   }
  },

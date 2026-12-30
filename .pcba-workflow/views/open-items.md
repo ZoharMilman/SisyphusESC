@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | IN_PROGRESS | artifact:architecture |
-| G1 | IN_PROGRESS | approval:power-tree-approved |
 | G2 | PENDING | check:rail-sim |
 | G2 | PENDING | check:erc-zero |
 | G2 | PENDING | check:symbol-fields-complete |
@@ -20,6 +18,7 @@ Generated.
 | G2 | PENDING | checkpoint:sourcing-2 |
 | G2 | PENDING | checkpoint:FW1 |
 | G2 | PENDING | checkpoint:SF2 |
+| G2 | PENDING | unverifiable:gate-inputs |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |
 | G3 | PENDING | check:fiducials-and-holes-in-schematic |
@@ -34,6 +33,7 @@ Generated.
 | G3 | PENDING | agent:regulator-designer(placement) |
 | G3 | PENDING | agent:layout-reviewer(placement) |
 | G3 | PENDING | checkpoint:FW2 |
+| G3 | PENDING | unverifiable:gate-inputs |
 | G4 | PENDING | agent:router(full) |
 | G4 | PENDING | agent:regulator-designer(verify) |
 | G4 | PENDING | check:drc-zero-fab-profile |
@@ -54,6 +54,7 @@ Generated.
 | G4 | PENDING | agent:schematic-humanizer(recheck) |
 | G4 | PENDING | checkpoint:sourcing-3 |
 | G4 | PENDING | checkpoint:SF3 |
+| G4 | PENDING | unverifiable:gate-inputs |
 | G5 | PENDING | check:release-from-tagged-commit |
 | G5 | PENDING | check:release-audit |
 | G5 | PENDING | check:manifest-valid |
@@ -63,6 +64,7 @@ Generated.
 | G5 | PENDING | agent:release-auditor(release) |
 | G5 | PENDING | checkpoint:sourcing-4 |
 | G5 | PENDING | checkpoint:FW3 |
+| G5 | PENDING | unverifiable:gate-inputs |
 | G5 | PENDING | artifact:diagram-issue |
 | G5 | PENDING | artifact:prd-final |
 | G6 | PENDING | check:manifest-valid |

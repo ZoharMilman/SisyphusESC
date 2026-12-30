@@ -1,0 +1,1835 @@
+{
+ "schema": "pcbp-constraints-1",
+ "net_voltages": {
+  "/Motor 1/PHASE_A": 32,
+  "/Motor 1/PHASE_B": 32,
+  "/Motor 1/PHASE_C": 32,
+  "/Motor 2/PHASE_A": 32,
+  "/Motor 2/PHASE_B": 32,
+  "/Motor 2/PHASE_C": 32,
+  "/Motor 3/PHASE_A": 32,
+  "/Motor 3/PHASE_B": 32,
+  "/Motor 3/PHASE_C": 32,
+  "/Motor 4/PHASE_A": 32,
+  "/Motor 4/PHASE_B": 32,
+  "/Motor 4/PHASE_C": 32,
+  "/Motor 1/BOOT_A": 44,
+  "/Motor 1/BOOT_B": 44,
+  "/Motor 1/BOOT_C": 44,
+  "/Motor 2/BOOT_A": 44,
+  "/Motor 2/BOOT_B": 44,
+  "/Motor 2/BOOT_C": 44,
+  "/Motor 3/BOOT_A": 44,
+  "/Motor 3/BOOT_B": 44,
+  "/Motor 3/BOOT_C": 44,
+  "/Motor 4/BOOT_A": 44,
+  "/Motor 4/BOOT_B": 44,
+  "/Motor 4/BOOT_C": 44,
+  "/Battery input and 3.3 V supply/V_HOLD": 32,
+  "/Battery input and 3.3 V supply/BUCK_IN": 32,
+  "/Battery input and 3.3 V supply/SW": 32,
+  "/Connectors/FC_BAT": 32,
+  "+3V3": 3.465
+ },
+ "net_rules": [
+  {
+   "net": "+BATT",
+   "source": "docs/design/sizing-25A/README.md: 4 x 25 A near full duty; 180 A for 5 s",
+   "confidence": "calculated",
+   "current_A": 100,
+   "role": "noisy"
+  },
+  {
+   "net": "GND",
+   "source": "return of +BATT",
+   "confidence": "calculated",
+   "current_A": 100,
+   "role": "reference"
+  },
+  {
+   "net": "+BATT",
+   "source": "SAFE-5",
+   "confidence": "stated",
+   "voltage_V": 32
+  },
+  {
+   "net": "+3V3",
+   "source": "power-design.md section 1, worst single fault; P-05",
+   "confidence": "calculated",
+   "current_A": 0.39,
+   "max_drop_mV": 30,
+   "role": "ordinary"
+  },
+  {
+   "net": "+BATT",
+   "pads": [
+    [
+     "R85",
+     "1"
+    ],
+    [
+     "R86",
+     "1"
+    ],
+    [
+     "R87",
+     "1"
+    ],
+    [
+     "R88",
+     "1"
+    ],
+    [
+     "U5",
+     "4"
+    ],
+    [
+     "U6",
+     "4"
+    ],
+    [
+     "U7",
+     "4"
+    ],
+    [
+     "U8",
+     "4"
+    ]
+   ],
+   "current_A": 0.05,
+   "source": "STDRIVE101 supply and 100k dividers",
+   "confidence": "estimated"
+  },
+  {
+   "net": "+BATT",
+   "pads": [
+    [
+     "D1",
+     "2"
+    ],
+    [
+     "F1",
+     "1"
+    ]
+   ],
+   "current_A": 1.0,
+   "source": "D1 rated 1 A, F1 1 A fuse",
+   "confidence": "stated"
+  },
+  {
+   "net": "/Battery input and 3.3 V supply/V_HOLD",
+   "source": "power-design.md sections 1 to 3",
+   "confidence": "calculated",
+   "current_A": 0.3,
+   "role": "ordinary"
+  },
+  {
+   "net": "/Battery input and 3.3 V supply/BUCK_IN",
+   "source": "power-design.md sections 1 to 3",
+   "confidence": "calculated",
+   "current_A": 0.3,
+   "role": "noisy"
+  },
+  {
+   "net": "/Battery input and 3.3 V supply/SW",
+   "source": "power-design.md sections 1 to 3",
+   "confidence": "calculated",
+   "current_A": 0.6,
+   "role": "noisy"
+  },
+  {
+   "net": "/Connectors/FC_BAT",
+   "source": "F1 1 A",
+   "confidence": "stated",
+   "current_A": 1.0,
+   "role": "ordinary"
+  },
+  {
+   "net": "/Battery input and 3.3 V supply/FB",
+   "source": "power-design.md P-04",
+   "confidence": "calculated",
+   "role": "sensitive"
+  },
+  {
+   "net": "CANH",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "CANL",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "CUR_AVG",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/LS",
+   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "confidence": "calculated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/PHASE_A",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GL_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GHS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GLS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/BOOT_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/SH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/BEMF_A",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/PHASE_B",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GL_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GHS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GLS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/BOOT_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/SH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/BEMF_B",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/PHASE_C",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GL_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GHS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/GLS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/BOOT_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/SH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/BEMF_C",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/NEUTRAL",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/I_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/I_RAW",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/INA_P",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/INA_N",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/HSE_8MHZ",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/VBUS_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/TEMP",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 1/SCREF",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "DSHOT1",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/LS",
+   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "confidence": "calculated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/PHASE_A",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GL_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GHS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GLS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/BOOT_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/SH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/BEMF_A",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/PHASE_B",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GL_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GHS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GLS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/BOOT_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/SH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/BEMF_B",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/PHASE_C",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GL_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GHS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/GLS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/BOOT_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/SH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/BEMF_C",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/NEUTRAL",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/I_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/I_RAW",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/INA_P",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/INA_N",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/HSE_8MHZ",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/VBUS_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/TEMP",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 2/SCREF",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "DSHOT2",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/LS",
+   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "confidence": "calculated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/PHASE_A",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GL_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GHS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GLS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/BOOT_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/SH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/BEMF_A",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/PHASE_B",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GL_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GHS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GLS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/BOOT_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/SH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/BEMF_B",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/PHASE_C",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GL_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GHS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/GLS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/BOOT_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/SH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/BEMF_C",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/NEUTRAL",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/I_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/I_RAW",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/INA_P",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/INA_N",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/HSE_8MHZ",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/VBUS_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/TEMP",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 3/SCREF",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "DSHOT3",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/LS",
+   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "confidence": "calculated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/PHASE_A",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GL_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GHS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GLS_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/BOOT_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/SH_A",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/BEMF_A",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/PHASE_B",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GL_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GHS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GLS_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/BOOT_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/SH_B",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/BEMF_B",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/PHASE_C",
+   "source": "PWR-7, 25 A continuous, 45 A for 5 s",
+   "confidence": "stated",
+   "current_A": 25,
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GL_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GHS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/GLS_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/BOOT_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/SH_C",
+   "source": "motor-drive.md, fast gate currents",
+   "confidence": "estimated",
+   "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/BEMF_C",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/NEUTRAL",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/I_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/I_RAW",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/INA_P",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/INA_N",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/HSE_8MHZ",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/VBUS_SENSE",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/TEMP",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "/Motor 4/SCREF",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  },
+  {
+   "net": "DSHOT4",
+   "source": "emc.md N-04, N-15",
+   "confidence": "estimated",
+   "role": "sensitive"
+  }
+ ],
+ "part_groups": [
+  {
+   "name": "Motor 1 bridge A edge capacitors",
+   "parts": [
+    "C1",
+    "C13"
+   ],
+   "anchor": "Q1",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge A gate resistors",
+   "parts": [
+    "R1",
+    "R13",
+    "R25",
+    "R26"
+   ],
+   "anchor": "Q1",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge A empty damper",
+   "parts": [
+    "R137",
+    "C130"
+   ],
+   "anchor": "Q1",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge B edge capacitors",
+   "parts": [
+    "C2",
+    "C14"
+   ],
+   "anchor": "Q2",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge B gate resistors",
+   "parts": [
+    "R2",
+    "R14",
+    "R27",
+    "R28"
+   ],
+   "anchor": "Q2",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge B empty damper",
+   "parts": [
+    "R138",
+    "C131"
+   ],
+   "anchor": "Q2",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge C edge capacitors",
+   "parts": [
+    "C3",
+    "C15"
+   ],
+   "anchor": "Q3",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge C gate resistors",
+   "parts": [
+    "R3",
+    "R15",
+    "R29",
+    "R30"
+   ],
+   "anchor": "Q3",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bridge C empty damper",
+   "parts": [
+    "R139",
+    "C132"
+   ],
+   "anchor": "Q3",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 local bus capacitors",
+   "parts": [
+    "C45",
+    "C46"
+   ],
+   "anchor": "Q2",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 driver capacitors",
+   "parts": [
+    "C37",
+    "C114",
+    "C41",
+    "C25",
+    "C26",
+    "C27"
+   ],
+   "anchor": "U5",
+   "max_dist_mm": 3,
+   "source": "motor-drive.md: driver supply and bootstrap capacitors at the pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 processor supply capacitors",
+   "parts": [
+    "C59",
+    "C60",
+    "C61",
+    "C62",
+    "C63",
+    "C79",
+    "C83"
+   ],
+   "anchor": "U1",
+   "max_dist_mm": 3,
+   "source": "emc.md section 3; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 oscillator",
+   "parts": [
+    "Y1"
+   ],
+   "anchor": "U1",
+   "max_dist_mm": 5,
+   "source": "wired.md W-04",
+   "confidence": "estimated",
+   "anchor_pad": "5"
+  },
+  {
+   "name": "Motor 1 current amplifier",
+   "parts": [
+    "U9"
+   ],
+   "anchor": "RS1",
+   "max_dist_mm": 10,
+   "source": "emc.md N-13; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge A edge capacitors",
+   "parts": [
+    "C4",
+    "C16"
+   ],
+   "anchor": "Q4",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge A gate resistors",
+   "parts": [
+    "R4",
+    "R16",
+    "R31",
+    "R32"
+   ],
+   "anchor": "Q4",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge A empty damper",
+   "parts": [
+    "R140",
+    "C133"
+   ],
+   "anchor": "Q4",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge B edge capacitors",
+   "parts": [
+    "C5",
+    "C17"
+   ],
+   "anchor": "Q5",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge B gate resistors",
+   "parts": [
+    "R5",
+    "R17",
+    "R33",
+    "R34"
+   ],
+   "anchor": "Q5",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge B empty damper",
+   "parts": [
+    "R141",
+    "C134"
+   ],
+   "anchor": "Q5",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge C edge capacitors",
+   "parts": [
+    "C6",
+    "C18"
+   ],
+   "anchor": "Q6",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge C gate resistors",
+   "parts": [
+    "R6",
+    "R18",
+    "R35",
+    "R36"
+   ],
+   "anchor": "Q6",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bridge C empty damper",
+   "parts": [
+    "R142",
+    "C135"
+   ],
+   "anchor": "Q6",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 local bus capacitors",
+   "parts": [
+    "C47",
+    "C48"
+   ],
+   "anchor": "Q5",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 driver capacitors",
+   "parts": [
+    "C38",
+    "C115",
+    "C42",
+    "C28",
+    "C29",
+    "C30"
+   ],
+   "anchor": "U6",
+   "max_dist_mm": 3,
+   "source": "motor-drive.md: driver supply and bootstrap capacitors at the pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 processor supply capacitors",
+   "parts": [
+    "C64",
+    "C65",
+    "C66",
+    "C67",
+    "C68",
+    "C80",
+    "C84"
+   ],
+   "anchor": "U2",
+   "max_dist_mm": 3,
+   "source": "emc.md section 3; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 oscillator",
+   "parts": [
+    "Y2"
+   ],
+   "anchor": "U2",
+   "max_dist_mm": 5,
+   "source": "wired.md W-04",
+   "confidence": "estimated",
+   "anchor_pad": "5"
+  },
+  {
+   "name": "Motor 2 current amplifier",
+   "parts": [
+    "U10"
+   ],
+   "anchor": "RS2",
+   "max_dist_mm": 10,
+   "source": "emc.md N-13; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge A edge capacitors",
+   "parts": [
+    "C7",
+    "C19"
+   ],
+   "anchor": "Q7",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge A gate resistors",
+   "parts": [
+    "R7",
+    "R19",
+    "R37",
+    "R38"
+   ],
+   "anchor": "Q7",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge A empty damper",
+   "parts": [
+    "R143",
+    "C136"
+   ],
+   "anchor": "Q7",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge B edge capacitors",
+   "parts": [
+    "C8",
+    "C20"
+   ],
+   "anchor": "Q8",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge B gate resistors",
+   "parts": [
+    "R8",
+    "R20",
+    "R39",
+    "R40"
+   ],
+   "anchor": "Q8",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge B empty damper",
+   "parts": [
+    "R144",
+    "C137"
+   ],
+   "anchor": "Q8",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge C edge capacitors",
+   "parts": [
+    "C9",
+    "C21"
+   ],
+   "anchor": "Q9",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge C gate resistors",
+   "parts": [
+    "R9",
+    "R21",
+    "R41",
+    "R42"
+   ],
+   "anchor": "Q9",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bridge C empty damper",
+   "parts": [
+    "R145",
+    "C138"
+   ],
+   "anchor": "Q9",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 local bus capacitors",
+   "parts": [
+    "C49",
+    "C50"
+   ],
+   "anchor": "Q8",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 driver capacitors",
+   "parts": [
+    "C39",
+    "C116",
+    "C43",
+    "C31",
+    "C32",
+    "C33"
+   ],
+   "anchor": "U7",
+   "max_dist_mm": 3,
+   "source": "motor-drive.md: driver supply and bootstrap capacitors at the pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 processor supply capacitors",
+   "parts": [
+    "C69",
+    "C70",
+    "C71",
+    "C72",
+    "C73",
+    "C81",
+    "C85"
+   ],
+   "anchor": "U3",
+   "max_dist_mm": 3,
+   "source": "emc.md section 3; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 oscillator",
+   "parts": [
+    "Y3"
+   ],
+   "anchor": "U3",
+   "max_dist_mm": 5,
+   "source": "wired.md W-04",
+   "confidence": "estimated",
+   "anchor_pad": "5"
+  },
+  {
+   "name": "Motor 3 current amplifier",
+   "parts": [
+    "U11"
+   ],
+   "anchor": "RS3",
+   "max_dist_mm": 10,
+   "source": "emc.md N-13; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge A edge capacitors",
+   "parts": [
+    "C10",
+    "C22"
+   ],
+   "anchor": "Q10",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge A gate resistors",
+   "parts": [
+    "R10",
+    "R22",
+    "R43",
+    "R44"
+   ],
+   "anchor": "Q10",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge A empty damper",
+   "parts": [
+    "R146",
+    "C139"
+   ],
+   "anchor": "Q10",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge B edge capacitors",
+   "parts": [
+    "C11",
+    "C23"
+   ],
+   "anchor": "Q11",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge B gate resistors",
+   "parts": [
+    "R11",
+    "R23",
+    "R45",
+    "R46"
+   ],
+   "anchor": "Q11",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge B empty damper",
+   "parts": [
+    "R147",
+    "C140"
+   ],
+   "anchor": "Q11",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge C edge capacitors",
+   "parts": [
+    "C12",
+    "C24"
+   ],
+   "anchor": "Q12",
+   "max_dist_mm": 2,
+   "source": "emc.md N-06",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge C gate resistors",
+   "parts": [
+    "R12",
+    "R24",
+    "R47",
+    "R48"
+   ],
+   "anchor": "Q12",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: short gate loop; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bridge C empty damper",
+   "parts": [
+    "R148",
+    "C141"
+   ],
+   "anchor": "Q12",
+   "max_dist_mm": 4,
+   "source": "emc.md N-12; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 local bus capacitors",
+   "parts": [
+    "C51",
+    "C52"
+   ],
+   "anchor": "Q11",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 driver capacitors",
+   "parts": [
+    "C40",
+    "C117",
+    "C44",
+    "C34",
+    "C35",
+    "C36"
+   ],
+   "anchor": "U8",
+   "max_dist_mm": 3,
+   "source": "motor-drive.md: driver supply and bootstrap capacitors at the pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 processor supply capacitors",
+   "parts": [
+    "C74",
+    "C75",
+    "C76",
+    "C77",
+    "C78",
+    "C82",
+    "C86"
+   ],
+   "anchor": "U4",
+   "max_dist_mm": 3,
+   "source": "emc.md section 3; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 oscillator",
+   "parts": [
+    "Y4"
+   ],
+   "anchor": "U4",
+   "max_dist_mm": 5,
+   "source": "wired.md W-04",
+   "confidence": "estimated",
+   "anchor_pad": "5"
+  },
+  {
+   "name": "Motor 4 current amplifier",
+   "parts": [
+    "U12"
+   ],
+   "anchor": "RS4",
+   "max_dist_mm": 10,
+   "source": "emc.md N-13; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Regulator input 100 nF",
+   "parts": [
+    "C54"
+   ],
+   "anchor": "U17",
+   "max_dist_mm": 1.5,
+   "source": "power-design.md P-01",
+   "confidence": "stated"
+  },
+  {
+   "name": "Regulator input 10 uF",
+   "parts": [
+    "C53"
+   ],
+   "anchor": "U17",
+   "max_dist_mm": 4,
+   "source": "power-design.md P-01: directly behind the 100 nF; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Regulator boot, VCC, inductor",
+   "parts": [
+    "C55",
+    "C56",
+    "L1"
+   ],
+   "anchor": "U17",
+   "max_dist_mm": 2,
+   "source": "TI SNVSBB6 layout section; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Regulator feedback",
+   "parts": [
+    "R125",
+    "R126"
+   ],
+   "anchor": "U17",
+   "max_dist_mm": 3,
+   "source": "power-design.md P-04; distance is a judgement",
+   "confidence": "estimated",
+   "anchor_pad": "8"
+  },
+  {
+   "name": "Regulator output capacitors",
+   "parts": [
+    "C57",
+    "C58"
+   ],
+   "anchor": "L1",
+   "max_dist_mm": 3,
+   "source": "TI SNVSBB6 layout section; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Input diode and resistor",
+   "parts": [
+    "D1",
+    "R127"
+   ],
+   "anchor": "C53",
+   "max_dist_mm": 5,
+   "source": "power-design.md P-03; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "CAN protector",
+   "parts": [
+    "D2"
+   ],
+   "anchor": "J2",
+   "max_dist_mm": 5,
+   "source": "wired.md W-02",
+   "confidence": "estimated"
+  }
+ ],
+ "part_freedom": [
+  {
+   "ref": "H1",
+   "move": "fixed",
+   "source": "PRD: 25.5 x 25.5 mm holes, corner positions set at G3",
+   "confidence": "stated"
+  },
+  {
+   "ref": "H2",
+   "move": "fixed",
+   "source": "PRD: 25.5 x 25.5 mm holes, corner positions set at G3",
+   "confidence": "stated"
+  },
+  {
+   "ref": "H3",
+   "move": "fixed",
+   "source": "PRD: 25.5 x 25.5 mm holes, corner positions set at G3",
+   "confidence": "stated"
+  },
+  {
+   "ref": "H4",
+   "move": "fixed",
+   "source": "PRD: 25.5 x 25.5 mm holes, corner positions set at G3",
+   "confidence": "stated"
+  }
+ ],
+ "regulators": [
+  {
+   "ref": "U17",
+   "hotloop": {
+    "cin": "C54",
+    "vin_pad": [
+     "U17",
+     "4"
+    ],
+    "pgnd_pad": [
+     "U17",
+     "9"
+    ],
+    "cin_vin_pad": "1",
+    "cin_gnd_pad": "2",
+    "max_loop_mm": 3,
+    "source": "power-design.md P-01",
+    "confidence": "estimated"
+   },
+   "sw_node": {
+    "net": "/Battery input and 3.3 V supply/SW",
+    "max_area_mm2": 12,
+    "keepaway_mm": 1.0,
+    "sensitive_nets": [
+     "/Battery input and 3.3 V supply/FB"
+    ],
+    "source": "power-design.md P-02; area is a judgement: pads of L1, C55 and U17 with a short link",
+    "confidence": "estimated"
+   }
+  }
+ ]
+}

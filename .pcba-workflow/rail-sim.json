@@ -1,0 +1,85 @@
+{
+ "schematics": {
+  "links.kicad_sch": "d68f86cb44d8e71f422a76c18131e0a6adc50b3f3bfbeda03a6afdaae2ec208d",
+  "motor1.kicad_sch": "5aed64413b403d83778dfc3f164a37ea1dd3192365607105bb6b856d69d5e759",
+  "motor2.kicad_sch": "12c743af99abc76698092bf3e820817ffe6a5050db249033bcbc7bdf937d50d2",
+  "motor3.kicad_sch": "f5243fd81625beba16cd1c4d9719197af6dd3d36a112fbe3d6c96e6a069e92e0",
+  "motor4.kicad_sch": "fb7fc4431f5d73b190bbf059a2e6ebe481659b1705532c9a086e99fb742300df",
+  "power.kicad_sch": "1bfc6322e78905ec93e69639329817d17f5304827f16db6cf1bb611c9ac96e3f",
+  "sisyphus.kicad_sch": "f99cb8cfc29d1bd8f70c376838c42da66eacee5aca53c8429511252665e4287b"
+ },
+ "step_s": 1e-06,
+ "stop_s": 0.012,
+ "rails": [
+  {
+   "net": "+BATT",
+   "node": "batt",
+   "regulated": false,
+   "source": "PWR-1 lowest battery 12 V behind 0.5 uH and 20 mohm, bank 6 x 470 uF minus 20 %",
+   "model": [
+    "Vbat emf 0 PWL(0 0 100u 0 110u 12.0)",
+    "Lbat emf lb 0.5u",
+    "Rbat lb batt 20m",
+    "Cbank batt cb 2256u",
+    "Rbank cb 0 3m",
+    "Ccer batt cc 30u",
+    "Rcer cc 0 2m"
+   ],
+   "min_V": 11.5,
+   "max_V": 32.0,
+   "by_s": 0.002,
+   "after": [],
+   "enable": null
+  },
+  {
+   "net": "/Battery input and 3.3 V supply/BUCK_IN",
+   "node": "buckin",
+   "regulated": false,
+   "source": "D1 DS16W, R127 2.2 ohm, C53 10 uF with DC bias loss (power-design.md section 3)",
+   "model": [
+    "Dser batt hold dsk",
+    ".model dsk D(IS=2u N=1.05 RS=0.08 CJO=60p)",
+    "Rser hold buckin 2.2",
+    "Cin buckin ci 5u",
+    "Rcin ci 0 5m"
+   ],
+   "min_V": 10.5,
+   "max_V": 32.0,
+   "by_s": 0.002,
+   "after": [],
+   "enable": null
+  },
+  {
+   "net": "+3V3",
+   "node": "out",
+   "regulated": true,
+   "source": "docs/design/power/supply-sim/corners.py: averaged model from the LMR36506 datasheet SNVSBB6 start-up table; bandwidth, efficiency and lead are assumed",
+   "model": [
+    "Bss 0 ss I=(v(buckin)>3.5) ? 1u : 0",
+    "Css ss 0 3.55556e-09",
+    "Rss ss 0 1e9",
+    "Bref ref 0 V=3.26509*min(1,max(0,v(ss)-0.28125))",
+    "Bint 0 int I=1u*(v(ref)-v(out))*((v(int)<0.0649185) || (v(ref)<v(out)) ? 1 : 0)",
+    "Cint int 0 3.1831e-11",
+    "Rint int 0 1e9",
+    "Bcmd cmd 0 V=min(0.775,max(0,11.938*((v(ref)-v(out))+v(int))))",
+    "Bl 0 out I=v(cmd)*((v(buckin)>3.0) ? 1 : 0)",
+    "Bin buckin 0 I=v(cmd)*v(out)/(0.78*max(3,v(buckin)))",
+    "Cout out co 3.8e-05",
+    "Rdiv out 0 143.2k",
+    "Rcout co 0 3m",
+    "Bload out 0 I=0.39*min(1,max(0,(v(out)-1.7)/0.2))",
+    "Ierr out 0 PWL(0 0 6m 0 6.0001m 0.36 6.0061m 0.36 6.0062m 0)"
+   ],
+   "min_V": 3.135,
+   "max_V": 3.465,
+   "by_s": 0.006,
+   "after": [],
+   "enable": {
+    "net": "/Battery input and 3.3 V supply/BUCK_IN",
+    "node": "buckin",
+    "threshold_V": 3.5
+   }
+  }
+ ]
+}

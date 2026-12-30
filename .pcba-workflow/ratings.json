@@ -1,0 +1,275 @@
+{
+ "basis": "No clamp diode is fitted (power-design.md section 6). 32 V is the highest bus voltage SAFE-5 allows: calculated 25 to 30.2 V for plug-in, load cut and braking with the bank connected, to be measured. The margin of 20 % is chosen so that 40 V transistors are the lowest acceptable rating.",
+ "clamps": {
+  "+BATT": {
+   "vclamp": 32,
+   "margin_pct": 20
+  },
+  "/Battery input and 3.3 V supply/V_HOLD": {
+   "vclamp": 32,
+   "margin_pct": 20
+  },
+  "/Battery input and 3.3 V supply/BUCK_IN": {
+   "vclamp": 32,
+   "margin_pct": 20
+  },
+  "/Connectors/FC_BAT": {
+   "vclamp": 32,
+   "margin_pct": 20
+  }
+ },
+ "parts": {
+  "C1": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C10": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C11": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C12": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C13": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C14": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C15": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C16": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C17": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C18": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C19": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C2": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C20": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C21": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C22": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C23": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C24": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
+  },
+  "C3": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C4": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C41": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C42": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C43": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C44": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C45": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C46": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C47": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C48": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C49": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C5": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C50": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C51": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C52": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C53": {
+   "vmax": 50,
+   "source": "TCC1206X7R106K500HT: part number: 500 = 50 V"
+  },
+  "C54": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C6": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C7": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C8": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "C9": {
+   "vmax": 50,
+   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+  },
+  "D1": {
+   "vmax": 60,
+   "source": "DS16W: datasheet: repetitive reverse voltage 60 V"
+  },
+  "F1": {
+   "vmax": 125,
+   "source": "0451001.MRL: Littelfuse 451 series table: 125 V"
+  },
+  "J1": {
+   "vmax": 50,
+   "source": "SM08B-SRSS-TB(LF)(SN): JST SH series: 50 V"
+  },
+  "Q1": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q10": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q11": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q12": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q2": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q3": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q4": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q5": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q6": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q7": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q8": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "Q9": {
+   "vmax": 40,
+   "source": "CSD88584Q5DC: TI datasheet: VDS absolute maximum 40 V"
+  },
+  "R127": {
+   "vmax": 200,
+   "source": "FRC1206F2R20TS: FOJAN 1206 maximum working voltage 200 V"
+  },
+  "R85": {
+   "vmax": 50,
+   "source": "0402WGF1003TCE: UNI-ROYAL 0402 maximum working voltage 50 V"
+  },
+  "R86": {
+   "vmax": 50,
+   "source": "0402WGF1003TCE: UNI-ROYAL 0402 maximum working voltage 50 V"
+  },
+  "R87": {
+   "vmax": 50,
+   "source": "0402WGF1003TCE: UNI-ROYAL 0402 maximum working voltage 50 V"
+  },
+  "R88": {
+   "vmax": 50,
+   "source": "0402WGF1003TCE: UNI-ROYAL 0402 maximum working voltage 50 V"
+  },
+  "U17": {
+   "vmax": 70,
+   "source": "LMR36506RRPER: TI SNVSBB6: VIN and EN absolute maximum 70 V"
+  },
+  "U5": {
+   "vmax": 75,
+   "source": "STDRIVE101: ST datasheet: 75 V bootstrap and supply class, operating maximum 75 V"
+  },
+  "U6": {
+   "vmax": 75,
+   "source": "STDRIVE101: ST datasheet: 75 V bootstrap and supply class, operating maximum 75 V"
+  },
+  "U7": {
+   "vmax": 75,
+   "source": "STDRIVE101: ST datasheet: 75 V bootstrap and supply class, operating maximum 75 V"
+  },
+  "U8": {
+   "vmax": 75,
+   "source": "STDRIVE101: ST datasheet: 75 V bootstrap and supply class, operating maximum 75 V"
+  }
+ }
+}

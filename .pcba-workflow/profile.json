@@ -49,10 +49,13 @@
     "peak_A": 45.0,
     "basis": "docs/design/sizing-25A/README.md: motor-wire current, owner requirement"
    }
-  }
+  },
+  "regulated_rails": 1
  },
  "firmware": {
-  "present": true
+  "present": true,
+  "mcu": "U1",
+  "repo": "firmware"
  },
  "mechanical": {
   "enclosure": "none",

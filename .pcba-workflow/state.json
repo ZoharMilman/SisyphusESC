@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "a8af7af199f384da021de6e30ee09bf5d3c3775d",
-   "dirty": false
+   "head": "42387526263007574836f1930950d4c218f303d2",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "PASS",
+   "status": "STALE",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -114,7 +114,7 @@
     "E-0107",
     "E-0108"
    ],
-   "since": "2026-12-30T14:23:47+00:00",
+   "since": "2026-12-30T15:58:23+00:00",
    "approvals": [
     "A-0001",
     "A-0002",
@@ -139,7 +139,17 @@
      "date": "2026-12-30T14:23:45+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "1d3ed7575f675d83fdfb61b4068dfa3f7b19b760"
+    },
+    {
+     "date": "2026-12-30T15:58:23+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "42387526263007574836f1930950d4c218f303d2"
     }
+   ],
+   "blocked_by": [
+    "check:profile-valid",
+    "check:fab-module-exists",
+    "artifact:prd-review-doc"
    ]
   },
   "G1": {
@@ -166,7 +176,10 @@
    ],
    "tag": "sisyphus-A0-G1",
    "inputs_digest": "b6f4276b3552f092fb34e62a4863902d87a52249a1cb2d2db3a49af64f7d39a2",
-   "commit": "a8af7af199f384da021de6e30ee09bf5d3c3775d"
+   "commit": "a8af7af199f384da021de6e30ee09bf5d3c3775d",
+   "recheck": [
+    "agent:parts-importer(batch)"
+   ]
   },
   "G2": {
    "status": "PENDING",
@@ -184,8 +197,7 @@
     "check:humanization-closeout",
     "checkpoint:sourcing-2",
     "checkpoint:FW1",
-    "checkpoint:SF2",
-    "unverifiable:gate-inputs"
+    "checkpoint:SF2"
    ]
   },
   "G3": {
@@ -204,8 +216,7 @@
     "check:series-parts-on-pitch",
     "agent:regulator-designer(placement)",
     "agent:layout-reviewer(placement)",
-    "checkpoint:FW2",
-    "unverifiable:gate-inputs"
+    "checkpoint:FW2"
    ]
   },
   "G4": {
@@ -230,8 +241,7 @@
     "agent:layout-reviewer(freeze)",
     "agent:schematic-humanizer(recheck)",
     "checkpoint:sourcing-3",
-    "checkpoint:SF3",
-    "unverifiable:gate-inputs"
+    "checkpoint:SF3"
    ]
   },
   "G5": {
@@ -246,7 +256,6 @@
     "agent:release-auditor(release)",
     "checkpoint:sourcing-4",
     "checkpoint:FW3",
-    "unverifiable:gate-inputs",
     "artifact:diagram-issue",
     "artifact:prd-final"
    ]
@@ -4085,18 +4094,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "cb341ef6e7e95fa49922491ad7623afde90abcbeab2e941c67c099e4a54430d2",
-   "generated": "2026-12-30T15:46:24+00:00"
+   "sha256": "03839423679286170ef8c296bad06a5fd03c04e9bd8ffc4eabf0e0f2415f21b7",
+   "generated": "2026-12-30T15:58:30+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-30T15:46:24+00:00"
+   "generated": "2026-12-30T15:58:30+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "285feccb546f60d1dc53b7fba309300e52613576b5aed4e4f0c0df4af176c2ca",
-   "generated": "2026-12-30T15:46:24+00:00"
+   "sha256": "558681e36c82803f713edbe5e620882b53fced5a7324819ce9b64d7a522071b5",
+   "generated": "2026-12-30T15:58:30+00:00"
   }
  ],
  "archive": []

@@ -161,3 +161,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T17:45:24+02:00", "event": "evidence", "id": "E-0123", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T15:46:24+00:00", "event": "approve", "id": "A-0006", "what": "power-tree-approved", "gate": "G1"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T15:46:24+00:00", "event": "gate-pass", "gate": "G1", "tag": "sisyphus-A0-G1", "evidence": ["E-0090", "E-0093", "E-0099", "E-0109", "E-0110", "E-0113", "E-0117", "E-0119", "E-0120", "E-0121", "E-0122", "E-0123", "E-0124"]}
+{"schema": "pcbp-log-1", "date": "2026-12-30T15:58:23+00:00", "event": "status", "item": "G0", "from": "PASS", "to": "STALE"}

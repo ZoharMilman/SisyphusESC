@@ -197,3 +197,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T16:10:20+00:00", "event": "review-save", "id": "RV-0014", "kind": "work", "agent": "regulator-designer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0145"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T16:10:26+00:00", "event": "review-save", "id": "RV-0015", "kind": "work", "agent": "motor-drive-designer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0146"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T16:18:30+00:00", "event": "review-save", "id": "RV-0016", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0147"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T16:21:31+00:00", "event": "review-save", "id": "RV-0017", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0148"}

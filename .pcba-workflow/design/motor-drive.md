@@ -23,7 +23,7 @@ Stock lesson L-0002 (also at a Western distributor) was not checked.
 Six-step, sensorless, AM32 at commit c2e7fd7, complementary PWM on. Complementary PWM must stay on: without it the current flows through a diode.
 
 - **PWM:** 15000 rpm with 7 pole pairs is 10500 steps/s, 95 us each. That is 2.3 PWM periods per step at 24 kHz and 4.6 at 48 kHz. `variable_pwm = 2` in `main.c` ties the frequency to speed: about 47 kHz at this step time (calculated). Budget heat at 48 kHz, select the setting on the bench.
-- **Dead time:** `DEAD_TIME 80` = 500 ns at 160 MHz. STDRIVE101 adds none in INH/INL mode, but blocks both outputs high together (sections 5.3, table 7). Verify at both gates.
+- **Dead time:** `DEAD_TIME 80` = 500 ns at 160 MHz. STDRIVE101 adds none in INH/INL mode, but blocks both outputs high together (sections 5.3, table 7). Verify at both gates. **Changed at G2: start with 120, see below.**
 
 ## Pin map: AM32 hardware group G4_E, UFQFPN48
 Group from `Inc/targets.h` (`HARDWARE_GROUP_G4_E`, example target `TEST_ST_01_G431_CAN`). Pin numbers from ST's `STM32G431C(6-8-B)Ux.xml`. **The LQFP48 numbers differ** for many pins from 16 onward.
@@ -46,7 +46,7 @@ Group from `Inc/targets.h` (`HARDWARE_GROUP_G4_E`, example target `TEST_ST_01_G4
 | BOOT0 | PB8 | 46 | Pull-down. The group also defines it as LED strip data: leave that unused |
 | Serial telemetry | PB6 | 44 | Test pad |
 | RPM pulse | PB5 | 43 | Leave open |
-| Driver fault | PB3 | 41 | nFAULT with pull-up and test pad. Firmware ignores it |
+| Driver fault | PB3 | 41 | nFAULT with pull-up. Firmware ignores it |
 
 - **New target block needed:** name, node name, `CURRENT_OFFSET 0`, `MILLIVOLT_PER_AMP 20` (0.2 mohm x 100 V/V), divider 110, NTC table, dead time, clock mode. The pins themselves are an existing group, so this is not a port.
 - **Why not 32 pins:** its only CH3N output is PF0 (pin 2), which is also the clock input. Neither a crystal nor an oscillator can be used.
@@ -60,7 +60,7 @@ Group from `Inc/targets.h` (`HARDWARE_GROUP_G4_E`, example target `TEST_ST_01_G4
 - **Gate resistors:** a position at all six gates. TI recommends 4.7 to 10 ohm at the high gate and a direct connection at the low gate: start there, 0 ohm fitted low.
 - **Driver supply capacitor:** 4.7 uF 25 V plus 100 nF at REG12, the values in ST's table 10 (corrected 2026-12-29, the first parts list had 1 uF). With all three 1 uF bootstraps empty at once REG12 dips by about 4.7 V (ST equation 4), so to about 7.5 V, above the 5.5 V lockout. The usual rule of ten times the bootstrap is not met; ST's own pair is used and the dip is measured at first power-up.
 - **No soft turn-off:** ST describes none. After a short the driver switches off at normal speed, so expect the largest voltage spike there. Measure it in the SAFE-6 test.
-- **Bootstrap:** 1 uF. Droop 0.18 V at 1750 Hz electrical (137 nC, 225 uA, 190 us). That counts one pulse. The internal diode recharges slowly at high duty: calculated 9.2 to 10 V left at 95 % duty and 1750 Hz, but 3.8 to 5.2 V at 95 % duty and 500 Hz, near the 5 V lockout. Decide at G2 whether to fit the Schottkys. The internal diode is 100 to 240 ohm: keep an unfitted position for a Schottky.
+- **Bootstrap:** 1 uF. Droop 0.18 V at 1750 Hz electrical (137 nC, 225 uA, 190 us). That counts one pulse. The internal diode recharges slowly at high duty: calculated 9.2 to 10 V left at 95 % duty and 1750 Hz, but 3.8 to 5.2 V at 95 % duty and 500 Hz, near the 5 V lockout. Decide at G2 whether to fit the Schottkys. The internal diode is 100 to 240 ohm: keep an unfitted position for a Schottky. **Settled at G2: Schottkys fitted, see below.**
 - **Off state:** all inputs low for 300 to 1200 us is standby, outputs low. Inputs have 132 to 275 kohm pull-downs. Passive gate pull-down without supply is not described: add gate-source resistors unless ST's documents show one.
 - **SCREF:** start at 0.25 V. **Above 2.9 V the monitor is off**, so the divider must fail low.
 - **OUT limit -2 V** (table 1) is tight against switch-node undershoot. DRV8323H allows -5 V. This is the main weakness of the chosen driver besides its threshold tolerance.
@@ -93,7 +93,7 @@ No processor pin is in the shutdown path. The latch opens only when all six inpu
 ## Checked at the schematic (G2, 2026-12-30)
 Calculated, nothing measured. Full record: review folder G2.
 
-- **Bootstrap Schottky fitted, D5 to D16, BAT46WS (C2991954, 100 V).** The diode inside the driver has 100 to 240 ohm. At 95 % duty and 500 Hz electrical it leaves 5.8 to 7.7 V on the high gate, or 3.2 to 5.6 V if the 1 uF capacitor loses half its value under bias. The driver locks out at 4.9 V. AM32 does not prevent this. With the Schottky it stays at 10.4 V or more. R150 to R153 (4.7 ohm, one per motor) limit the first charging pulse to about 2.4 A and cost about 0.8 V at 95 % duty, so about 9.6 V is left (`calc`).
+- **Bootstrap Schottky fitted, D5 to D16, BAT46WS (C2991954, 100 V).** The diode inside the driver has 100 to 240 ohm. At 95 % duty and 500 Hz electrical it leaves 5.8 to 7.7 V on the high gate, or 3.2 to 5.6 V if the 1 uF capacitor loses half its value under bias. The driver locks out at 4.9 V. AM32 does not prevent this. With the Schottky it stays at 10.4 V or more. R150 to R153 (4.7 ohm, one per motor) limit the first charging pulse to about 2.4 A and cost about 0.8 V at 95 % duty, so about 9.6 V is left while current flows out of the leg, 7 to 9 V otherwise (`calc`). Lockout is 4.9 V.
 - **1k in all six driver inputs, RN5 to RN12.** The driver's ground is LS. At 45 A steady it moves 9 mV, but a fast edge through about 2 nH of shunt can move it 0.35 to 0.9 V for tens of ns (estimate). The inputs allow only -0.3 V. The 1k keeps the current under about 1 mA.
 - **330 pF at each phase divider, C118 to C129.** 0.54 to 0.60 us, at most 0.4 degrees at 1750 Hz. AM32 has no blanking, so ringing could trigger a false crossing.
 - **100 nF at the battery voltage pin, C143 to C146.** AM32 samples for 62.5 ns from a 9.1k source. Without the capacitor 21 to 25 % of the previous reading stays in the result.

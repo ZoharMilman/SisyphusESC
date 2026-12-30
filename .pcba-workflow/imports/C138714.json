@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C138714",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:32:35+02:00",
+ "started": "2026-12-30T17:41:59+02:00",
  "result": "EXACT",
  "mpn": "TPD4E05U06DQAR",
  "manufacturer": "TI(\u5fb7\u5dde\u4eea\u5668)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod": "095a9e65eb271e7798a5815830b549a59e448273c1987d6f72a3b2636054d302",
-  "sisyphus.kicad_sym": "f3d3c315d0a10600a9589e887a4566ccc2e4abf05a6b7f492a351cbf5562808e"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "a3231da00653b0bc35db8292c77e96315b5d21007e1779004e7634ca5d8b2846",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:32:45+02:00"
+ "installed": {
+  "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed",
+  "sisyphus.kicad_sym": "73424bfbc7f1131461cec90da3bcd040ae8b575977501768200cf85d29a44951",
+  "sisyphus.3dshapes/TPD4E05U06DQAR_C138714.step": "a3231da00653b0bc35db8292c77e96315b5d21007e1779004e7634ca5d8b2846"
+ },
+ "finished": "2026-12-30T17:42:28+02:00"
 }

@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C2969847",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:31:24+02:00",
+ "started": "2026-12-30T17:38:40+02:00",
  "result": "EXACT",
  "mpn": "STDRIVE101",
  "manufacturer": "ST(\u610f\u6cd5\u534a\u5bfc\u4f53)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod": "2d6303279c96c0652dca8c785d18ed5f7bc2ddb64d1fb8fbd162a9f2f066544e",
-  "sisyphus.kicad_sym": "426813dba01bd3bb34ab9eea52c56af5ec5ad93c092387194592f9d738509f00"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "75b83464982dff254d5fec85b99a77233a46675166483b1f5fc86e69c989d511",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:31:37+02:00"
+ "installed": {
+  "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f",
+  "sisyphus.kicad_sym": "494f4c13e38e14a365c2aac7a5ec905a37783a3f1f5c0f1626aaf29fb63a24ff",
+  "sisyphus.3dshapes/STDRIVE101_C2969847.step": "75b83464982dff254d5fec85b99a77233a46675166483b1f5fc86e69c989d511"
+ },
+ "finished": "2026-12-30T17:39:16+02:00"
 }

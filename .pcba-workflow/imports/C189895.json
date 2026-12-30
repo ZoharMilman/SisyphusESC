@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C189895",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:33:08+02:00",
+ "started": "2026-12-30T17:44:04+02:00",
  "result": "EXACT",
  "mpn": "SM04B-GHS-TB(LF)(SN)",
  "manufacturer": "JST",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod": "77350527c901da778fb7510ef9bc60f98f1628b8c2e3c3bb41a29571c92d71cf",
-  "sisyphus.kicad_sym": "b6b3a4836a3c0381fa7c6a781187fccd2fa7bb40888632598b3761f4524ffdc6"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "a80ab34b616c3b8e1728ac4562593190f744922e6880b7a6f3109c4d8830aa4b",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:33:17+02:00"
+ "installed": {
+  "sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod": "8047e979e3f712f2cb9b62ca463ebc93e97046450e3eede16810aba76e2dfc6c",
+  "sisyphus.kicad_sym": "4742aa651cbeac5c21ab1b2928b05b589fd4a9aaa085e1899536f24e57597bfc",
+  "sisyphus.3dshapes/SM04B-GHS-TB_C189895.step": "a80ab34b616c3b8e1728ac4562593190f744922e6880b7a6f3109c4d8830aa4b"
+ },
+ "finished": "2026-12-30T17:44:38+02:00"
 }

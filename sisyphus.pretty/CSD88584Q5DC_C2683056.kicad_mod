@@ -88,6 +88,7 @@
   (fp_line (start -2.64 -3.1) (end -2.64 -2.7791) (stroke (width 0.1) (type default)) (layer "F.SilkS"))
   (fp_line (start 2.52 -3.07) (end 2.64 -3.07) (stroke (width 0.1) (type default)) (layer "F.SilkS"))
   (fp_line (start 2.64 -3.07) (end 2.64 -2.78) (stroke (width 0.1) (type default)) (layer "F.SilkS"))
+  (model "${KIPRJMOD}/sisyphus.3dshapes/CSD88584Q5DC_C2683056.step" (offset (xyz 0 0 -1.6)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   (fp_line (start -2.95 -3.5) (end 2.95 -3.5) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 2.95 -3.5) (end 2.95 3.5) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 2.95 3.5) (end -2.95 3.5) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))

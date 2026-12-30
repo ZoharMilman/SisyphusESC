@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C529356",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:31:09+02:00",
+ "started": "2026-12-30T17:38:03+02:00",
  "result": "EXACT",
  "mpn": "STM32G431CBU6",
  "manufacturer": "ST(\u610f\u6cd5\u534a\u5bfc\u4f53)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod": "95780360561d6e96870946f298ddb88849b3d0aecd4c3e3d23d02d233ff5d3e5",
-  "sisyphus.kicad_sym": "cd64b96375d411347f6ca650ad2d4c4f9b109ce64e10cee4458c39d8c77fc8d2"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "72c3a655cdd984daedc4d05e45cb0280787ebe45f08232b766d9191b77022755",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:31:22+02:00"
+ "installed": {
+  "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8",
+  "sisyphus.kicad_sym": "ec5219aba3aac739a404e7b45f92d2a7d465f2bb97fccb8d01233e52432dbeaf",
+  "sisyphus.3dshapes/STM32G431CBU6_C529356.step": "72c3a655cdd984daedc4d05e45cb0280787ebe45f08232b766d9191b77022755"
+ },
+ "finished": "2026-12-30T17:38:39+02:00"
 }

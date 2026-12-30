@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "1179637046d1e99e78b7ce168725328649a72ab0",
+   "head": "a5f58a52e90b6c3f00263c74a384b100fc079229",
    "dirty": true
   }
  },
@@ -147,7 +147,6 @@
    "blocked_by": [
     "check:footprint-source-decided",
     "check:footprint-pads",
-    "agent:parts-importer(batch)",
     "artifact:architecture",
     "approval:power-tree-approved",
     "check:active-parts-have-mpn-and-catalogue-id",
@@ -171,7 +170,8 @@
     "E-0112",
     "E-0113",
     "E-0115",
-    "E-0117"
+    "E-0117",
+    "E-0119"
    ],
    "since": "2026-12-29T14:46:57+00:00",
    "approvals": [
@@ -194,8 +194,7 @@
     "check:humanization-closeout",
     "checkpoint:sourcing-2",
     "checkpoint:FW1",
-    "checkpoint:SF2",
-    "unverifiable:gate-inputs"
+    "checkpoint:SF2"
    ]
   },
   "G3": {
@@ -214,8 +213,7 @@
     "check:series-parts-on-pitch",
     "agent:regulator-designer(placement)",
     "agent:layout-reviewer(placement)",
-    "checkpoint:FW2",
-    "unverifiable:gate-inputs"
+    "checkpoint:FW2"
    ]
   },
   "G4": {
@@ -240,8 +238,7 @@
     "agent:layout-reviewer(freeze)",
     "agent:schematic-humanizer(recheck)",
     "checkpoint:sourcing-3",
-    "checkpoint:SF3",
-    "unverifiable:gate-inputs"
+    "checkpoint:SF3"
    ]
   },
   "G5": {
@@ -256,7 +253,6 @@
     "agent:release-auditor(release)",
     "checkpoint:sourcing-4",
     "checkpoint:FW3",
-    "unverifiable:gate-inputs",
     "artifact:diagram-issue",
     "artifact:prd-final"
    ]
@@ -3332,6 +3328,136 @@
     "model": "claude-haiku-5-5"
    },
    "review": "RV-0011"
+  },
+  {
+   "id": "E-0119",
+   "gate": "G1",
+   "item": "agent:parts-importer(batch)",
+   "result": "PASS",
+   "command": "pcbp review save work2.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-30-work-parts-importer-RV-0012.json",
+    "sha256": "82098a096d31697ebb46c781501e1da19b473421af58a7129271c5c5b09e2b63"
+   },
+   "inputs": [
+    {
+     "path": "sisyphus.3dshapes/0451001_MRL_C3099.step",
+     "sha256": "d9a8e386a16bba28b5874ecddff40fa7da7b56ac956e86cdface6983bdbfc457"
+    },
+    {
+     "path": "sisyphus.3dshapes/CSD88584Q5DC_C2683056.step",
+     "sha256": "ee34fac587dc7bb26f295de6635f748b31df9f967024cb17525a8bd512036e00"
+    },
+    {
+     "path": "sisyphus.3dshapes/FNR4020S150MT_C167837.step",
+     "sha256": "570e60593531d32a56c07efc7d5fe5da464223172e8b9e3a5dda960de49fc9f7"
+    },
+    {
+     "path": "sisyphus.3dshapes/HoLSX2512-6W-0_2mR_C19270873.step",
+     "sha256": "61b9af91d48fb8003b60d7203939ea78fa27e96108970aa8ac7531876ed164bc"
+    },
+    {
+     "path": "sisyphus.3dshapes/LMR36506RRPER_C2870127.step",
+     "sha256": "351f33b54135fefd6ef257f5eb78ae471f8b77e8e53af5b762b72ae113960161"
+    },
+    {
+     "path": "sisyphus.3dshapes/SM04B-GHS-TB_C189895.step",
+     "sha256": "a80ab34b616c3b8e1728ac4562593190f744922e6880b7a6f3109c4d8830aa4b"
+    },
+    {
+     "path": "sisyphus.3dshapes/SM08B-SRSS-TB_C160407.step",
+     "sha256": "be1b921a4ed961a1d274a25d85ed1090576b74ec7bf6e8b6c71e89f7cd635006"
+    },
+    {
+     "path": "sisyphus.3dshapes/SM10B-GHS-TB_C2683602.step",
+     "sha256": "3354b5898344b41e9487567dd858ea44390c2544a5fad6bf636c8c0204fa452b"
+    },
+    {
+     "path": "sisyphus.3dshapes/STDRIVE101_C2969847.step",
+     "sha256": "75b83464982dff254d5fec85b99a77233a46675166483b1f5fc86e69c989d511"
+    },
+    {
+     "path": "sisyphus.3dshapes/STM32G431CBU6_C529356.step",
+     "sha256": "72c3a655cdd984daedc4d05e45cb0280787ebe45f08232b766d9191b77022755"
+    },
+    {
+     "path": "sisyphus.3dshapes/SX1M8_000M10F30TNN_C2901607.step",
+     "sha256": "f6a08f38569e9f2e4033319bd215d93df6f05e29d273acb13afb246429b70c26"
+    },
+    {
+     "path": "sisyphus.3dshapes/TCAN3413DRBR_C22445415.step",
+     "sha256": "f211974d482763edd37ce6b43d97af124f241e5c900f8f29065118ce270ad1d2"
+    },
+    {
+     "path": "sisyphus.3dshapes/TPD4E05U06DQAR_C138714.step",
+     "sha256": "a3231da00653b0bc35db8292c77e96315b5d21007e1779004e7634ca5d8b2846"
+    },
+    {
+     "path": "sisyphus.kicad_sym",
+     "sha256": "4742aa651cbeac5c21ab1b2928b05b589fd4a9aaa085e1899536f24e57597bfc"
+    },
+    {
+     "path": "sisyphus.pretty/0451001_MRL_C3099.kicad_mod",
+     "sha256": "7d103ccd937cc62b98c47fa77339771327079d98a14547503e78bab2dde69f0a"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod",
+     "sha256": "bb08fc1bcd264565321f7604285725f7a0add7438ef58230ace745f24d44e3a6"
+    },
+    {
+     "path": "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+     "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+    },
+    {
+     "path": "sisyphus.pretty/LMR36506RRPER_C2870127.kicad_mod",
+     "sha256": "85e2e17562ebaa86d58c381b85760b09b5d969a7bb7490de74cc1a09ba96f70a"
+    },
+    {
+     "path": "sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod",
+     "sha256": "8047e979e3f712f2cb9b62ca463ebc93e97046450e3eede16810aba76e2dfc6c"
+    },
+    {
+     "path": "sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod",
+     "sha256": "1c963e3815e851a470cb4da79be527da66ede0380482ca59a49c15d24fda2c1f"
+    },
+    {
+     "path": "sisyphus.pretty/SM10B-GHS-TB_C2683602.kicad_mod",
+     "sha256": "5b93a0d49911477701cfb2e91955ed9467c657638f2fda5726d517cf53417681"
+    },
+    {
+     "path": "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+     "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+    },
+    {
+     "path": "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+     "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+    },
+    {
+     "path": "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+     "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+    },
+    {
+     "path": "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+     "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+    },
+    {
+     "path": "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+     "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+    }
+   ],
+   "date": "2026-12-30T17:45:16+02:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-parts-importer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "not stated"
+   },
+   "review": "RV-0012"
   }
  ],
  "reviews": [
@@ -3448,6 +3574,16 @@
    "file": ".pcba-workflow/reviews/G1/2026-12-30-sourcing-RV-0011.json",
    "summary": ".pcba-workflow/reviews/G1/2026-12-30-sourcing-RV-0011.md",
    "open_findings": 4
+  },
+  {
+   "id": "RV-0012",
+   "kind": "other",
+   "agent": "parts-importer",
+   "gate": "G1",
+   "date": "2026-12-30T17:45:16+02:00",
+   "verdict": "PASS",
+   "file": ".pcba-workflow/reviews/G1/2026-12-30-work-parts-importer-RV-0012.json",
+   "open_findings": 0
   }
  ],
  "approvals": [
@@ -3779,18 +3915,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "a7334edb2e3a529770090f84ac5081567e35a43f00883b038c722201f5578230",
-   "generated": "2026-12-30T14:47:12+00:00"
+   "sha256": "a999d61796317a9bcf2df35d82034ee752e7218623636a930abb574d09ba2c37",
+   "generated": "2026-12-30T17:45:18+02:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-30T14:47:12+00:00"
+   "generated": "2026-12-30T17:45:18+02:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "06906c0f78a8a298c69a2b70b63c4ff4e550ec2a23aa64691d4b49f3fcb2ef7f",
-   "generated": "2026-12-30T14:47:12+00:00"
+   "sha256": "a5e42810f01312874cdd543f0f35f108805ca478b7876835c089f92bb68c193d",
+   "generated": "2026-12-30T17:45:18+02:00"
   }
  ],
  "archive": []

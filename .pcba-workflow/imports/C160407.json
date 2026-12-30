@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C160407",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:32:57+02:00",
+ "started": "2026-12-30T17:43:33+02:00",
  "result": "EXACT",
  "mpn": "SM08B-SRSS-TB(LF)(SN)",
  "manufacturer": "JST",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod": "e3fdb0aedc6d5a4cd185cc0c75f52f94f4c3b5e73805fd051e43e70279737ec1",
-  "sisyphus.kicad_sym": "2c6c5375d06b44fc172ab5263320e12d1bfcaefd58f1c361db3631626924665a"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "be1b921a4ed961a1d274a25d85ed1090576b74ec7bf6e8b6c71e89f7cd635006",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:33:06+02:00"
+ "installed": {
+  "sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod": "1c963e3815e851a470cb4da79be527da66ede0380482ca59a49c15d24fda2c1f",
+  "sisyphus.kicad_sym": "8f014da0e1914a3a73cae4361d1efb065c0b1932c763c35d1b9c1cb76604e1ed",
+  "sisyphus.3dshapes/SM08B-SRSS-TB_C160407.step": "be1b921a4ed961a1d274a25d85ed1090576b74ec7bf6e8b6c71e89f7cd635006"
+ },
+ "finished": "2026-12-30T17:44:03+02:00"
 }

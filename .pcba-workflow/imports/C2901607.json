@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C2901607",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:32:24+02:00",
+ "started": "2026-12-30T17:41:26+02:00",
  "result": "EXACT",
  "mpn": "SX1M8.000M10F30TNN",
  "manufacturer": "SCTF(\u661f\u901a\u65f6\u9891)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod": "2a340e3c9c4b8a3182bfd57376a89d4374388200b70e328fffcccea2514da6c8",
-  "sisyphus.kicad_sym": "1827776ca800c61d25abf77baad91130cecffefd74fa6e961f794c48b86cbf65"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "f6a08f38569e9f2e4033319bd215d93df6f05e29d273acb13afb246429b70c26",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:32:33+02:00"
+ "installed": {
+  "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87",
+  "sisyphus.kicad_sym": "de8cb23deb05efce802c12a3ff3c3341d553a73a8312d833cf126a34eceea823",
+  "sisyphus.3dshapes/SX1M8_000M10F30TNN_C2901607.step": "f6a08f38569e9f2e4033319bd215d93df6f05e29d273acb13afb246429b70c26"
+ },
+ "finished": "2026-12-30T17:41:58+02:00"
 }

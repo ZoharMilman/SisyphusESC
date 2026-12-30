@@ -30,6 +30,7 @@
   (fp_line (start 5.1 -1.6) (end 5.1 0.8) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
   (fp_line (start -4.0311 -1.6) (end -5.1 -1.6) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
   (fp_line (start -5.1 -1.6) (end -5.1 0.8) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
+  (model "${KIPRJMOD}/sisyphus.3dshapes/SM08B-SRSS-TB_C160407.step" (offset (xyz 0 0 -1.6)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   (fp_line (start -5.7 -3) (end 5.7 -3) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 5.7 -3) (end 5.7 3.1) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 5.7 3.1) (end -5.7 3.1) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))

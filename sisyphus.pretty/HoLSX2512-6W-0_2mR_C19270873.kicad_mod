@@ -18,6 +18,7 @@
   (fp_line (start 4.0386 -2.032) (end 4.064 2.032) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
   (fp_line (start 1.651 2.032) (end 4.064 2.032) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
   (fp_line (start -4.2322 -2.032) (end -4.2322 2) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
+  (model "${KIPRJMOD}/sisyphus.3dshapes/HoLSX2512-6W-0_2mR_C19270873.step" (offset (xyz 0 0 -1.6)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   (fp_line (start -4 -1.95) (end 4 -1.95) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 4 -1.95) (end 4 1.95) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 4 1.95) (end -4 1.95) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))

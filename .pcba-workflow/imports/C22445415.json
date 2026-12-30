@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C22445415",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:31:39+02:00",
+ "started": "2026-12-30T17:39:17+02:00",
  "result": "EXACT",
  "mpn": "TCAN3413DRBR",
  "manufacturer": "TI(\u5fb7\u5dde\u4eea\u5668)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod": "e567912509219640305c3eaa63336e044da16de5201bb8e717a5bb487f3b8f1f",
-  "sisyphus.kicad_sym": "5b45c1e18be69d09c4ae1e7bf3c0b077f50aad00fe41a4801aa5e1a647db1804"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "f211974d482763edd37ce6b43d97af124f241e5c900f8f29065118ce270ad1d2",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:31:49+02:00"
+ "installed": {
+  "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522",
+  "sisyphus.kicad_sym": "0cbc6f632b0c2ab12f074204ae0acc680299a312ce5555807a6037a1d97dc0e1",
+  "sisyphus.3dshapes/TCAN3413DRBR_C22445415.step": "f211974d482763edd37ce6b43d97af124f241e5c900f8f29065118ce270ad1d2"
+ },
+ "finished": "2026-12-30T17:39:50+02:00"
 }

@@ -14,6 +14,7 @@
   (fp_line (start 2 2) (end -2 2) (stroke (width 0.0508) (type default)) (layer "User.2"))
   (fp_line (start -2 -2.1) (end 2 -2.1) (stroke (width 0.2032) (type default)) (layer "F.SilkS"))
   (fp_line (start -2 2.1) (end 2 2.1) (stroke (width 0.2032) (type default)) (layer "F.SilkS"))
+  (model "${KIPRJMOD}/sisyphus.3dshapes/FNR4020S150MT_C167837.step" (offset (xyz 0 0 -1.6)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   (fp_line (start -2.6 -2.25) (end 2.6 -2.25) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 2.6 -2.25) (end 2.6 2.25) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 2.6 2.25) (end -2.6 2.25) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))

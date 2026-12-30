@@ -153,3 +153,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:47:11+00:00", "event": "review-save", "id": "RV-0010", "kind": "work", "agent": "regulator-designer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0117"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:47:11+00:00", "event": "status", "item": "sourcing-1", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:47:12+00:00", "event": "review-save", "id": "RV-0011", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0118"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T17:45:18+02:00", "event": "review-save", "id": "RV-0012", "kind": "work", "agent": "parts-importer", "verdict": "DONE", "evidence": "E-0119"}

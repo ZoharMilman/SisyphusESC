@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C2870127",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:31:50+02:00",
+ "started": "2026-12-30T17:39:52+02:00",
  "result": "EXACT",
  "mpn": "LMR36506RRPER",
  "manufacturer": "TI(\u5fb7\u5dde\u4eea\u5668)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/LMR36506RRPER_C2870127.kicad_mod": "5009099672e7c867c200dcf0c2795838606672792cf280a518fac2d2265cf8bc",
-  "sisyphus.kicad_sym": "baa971afc2ea4487ddec38d5a1fc5ddaec16516b50fe33deb45f91410b5321fa"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "351f33b54135fefd6ef257f5eb78ae471f8b77e8e53af5b762b72ae113960161",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:32:01+02:00"
+ "installed": {
+  "sisyphus.pretty/LMR36506RRPER_C2870127.kicad_mod": "85e2e17562ebaa86d58c381b85760b09b5d969a7bb7490de74cc1a09ba96f70a",
+  "sisyphus.kicad_sym": "2d45f82d06e8855d3220a415ad587de488a3f8b74dd3f1de7c39c125ec964072",
+  "sisyphus.3dshapes/LMR36506RRPER_C2870127.step": "351f33b54135fefd6ef257f5eb78ae471f8b77e8e53af5b762b72ae113960161"
+ },
+ "finished": "2026-12-30T17:40:22+02:00"
 }

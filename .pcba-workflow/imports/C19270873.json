@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C19270873",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:32:13+02:00",
+ "started": "2026-12-30T17:40:55+02:00",
  "result": "EXACT",
  "mpn": "HoLSX2512-6W-0.2mR-1%",
  "manufacturer": "Milliohm(\u6beb\u6b27)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod": "b5d05a66dfd6469da4b339ef80fb777bd51b7c748b6eb15d3d7e79ef0c207e84",
-  "sisyphus.kicad_sym": "534a3fe2c454b314d4a06213c64594bae19f1aeed9c4550615475740f4843f04"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "61b9af91d48fb8003b60d7203939ea78fa27e96108970aa8ac7531876ed164bc",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:32:22+02:00"
+ "installed": {
+  "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b",
+  "sisyphus.kicad_sym": "ddb95cc50d2a723caa3f67a29b0e8126bdcf96f3f01e924e3b1dd738045e79bb",
+  "sisyphus.3dshapes/HoLSX2512-6W-0_2mR_C19270873.step": "61b9af91d48fb8003b60d7203939ea78fa27e96108970aa8ac7531876ed164bc"
+ },
+ "finished": "2026-12-30T17:41:25+02:00"
 }

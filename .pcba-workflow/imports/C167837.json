@@ -2,7 +2,7 @@
  "schema": "pcbp-import-1",
  "lcsc": "C167837",
  "source": "easyeda-pro",
- "started": "2026-12-30T16:32:46+02:00",
+ "started": "2026-12-30T17:42:29+02:00",
  "result": "EXACT",
  "mpn": "FNR4020S150MT",
  "manufacturer": "cjiang(\u957f\u6c5f\u5fae\u7535)",
@@ -42,10 +42,16 @@
   "clearance_mm": 0.25,
   "body_layer": "User.2"
  },
- "model_3d": "export failed",
- "installed": {
-  "sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod": "86b056ee79ea8f7ec0842e39448ef6c2424fc363413aef0901f449c796e4e055",
-  "sisyphus.kicad_sym": "ce6ca5214ffbf8c5dec86b798795b4fd518d0cb4c898cabcbbdef1553541d014"
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "570e60593531d32a56c07efc7d5fe5da464223172e8b9e3a5dda960de49fc9f7",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
  },
- "finished": "2026-12-30T16:32:56+02:00"
+ "installed": {
+  "sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod": "bb08fc1bcd264565321f7604285725f7a0add7438ef58230ace745f24d44e3a6",
+  "sisyphus.kicad_sym": "8e3f6f7ed6c121dc4b7c1dbc589236421b1029e9ca699466c0dabcd6400c73fe",
+  "sisyphus.3dshapes/FNR4020S150MT_C167837.step": "570e60593531d32a56c07efc7d5fe5da464223172e8b9e3a5dda960de49fc9f7"
+ },
+ "finished": "2026-12-30T17:42:59+02:00"
 }

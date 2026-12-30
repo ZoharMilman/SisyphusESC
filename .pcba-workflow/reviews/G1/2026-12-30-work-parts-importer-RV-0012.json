@@ -1,0 +1,320 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "parts-importer",
+ "gate": "G1",
+ "scope": "batch",
+ "date": "2026-12-30T17:45:16+02:00",
+ "by": {
+  "name": "pcb-parts-importer",
+  "model": "not stated",
+  "pipeline_version": "2.2.0rc101"
+ },
+ "verdict": "DONE",
+ "summary": "13 of 13 parts EXACT (symbol and footprint), verified by pcbp import. 13 of 13 3D models installed, check-3d PASS.\nNew part: fuse C3099. SM10B-GHS-TB C2683602 is unchanged from RV-0009.\nThe pipeline ran with two local edits that are not committed: export_3d.py waits until EasyEDA has loaded the sign-in, and step_strip.py also removes the TopSolderMask and BottomSolderMask layers of the blank board. Without the second edit check-3d failed 12 of 13 models.\nAgainst RV-0009 each earlier footprint gained only its model line, and no earlier symbol changed apart from spacing.",
+ "imports": [
+  {
+   "lcsc": "C529356",
+   "symbol": "sisyphus:STM32G431CBU6",
+   "footprint": "sisyphus:STM32G431CBU6_C529356",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "beac1f8e0a1d70bbf0f531fc0b53672754b59c3c29736f0dd36b334e738a3420",
+   "note": "49 pads: 48 pins and the exposed pad. Accepted by .land decisions."
+  },
+  {
+   "lcsc": "C2969847",
+   "symbol": "sisyphus:STDRIVE101",
+   "footprint": "sisyphus:STDRIVE101_C2969847",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "2073172decfdf0c7a6f181aaacc6ba460096a8e7d2a8037eb6904635dc0396d9",
+   "note": "25 pads: 24 pins and the exposed pad. Accepted by .land decisions."
+  },
+  {
+   "lcsc": "C22445415",
+   "symbol": "sisyphus:TCAN3413DRBR",
+   "footprint": "sisyphus:TCAN3413DRBR_C22445415",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "40ea487c3261dd51514b3f0e551a6cc95053ed51b1859b7becd45d2e1092ec9f",
+   "note": "9 pads, 9 symbol pins."
+  },
+  {
+   "lcsc": "C2870127",
+   "symbol": "sisyphus:LMR36506RRPER",
+   "footprint": "sisyphus:LMR36506RRPER_C2870127",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "7ba711f06806f5a4e029394a2cfcb4d914518e09f23307abb101aad3a9051191",
+   "note": "9 pads, 9 symbol pins."
+  },
+  {
+   "lcsc": "C2683056",
+   "symbol": "sisyphus:CSD88584Q5DC",
+   "footprint": "sisyphus:CSD88584Q5DC_C2683056",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "d1789f8194a2a3edfeac8c25b4cd58248cbc4702777df639c8f1a98fc43e38bf",
+   "note": "29 pads with 27 different numbers: numbers 11 and 20 are each used by two pads. Symbol has 27 pins."
+  },
+  {
+   "lcsc": "C19270873",
+   "symbol": "sisyphus:HoLSX2512-6W-0.2mR-1%",
+   "footprint": "sisyphus:HoLSX2512-6W-0_2mR_C19270873",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "c527689b11e0a5438fdd33e1818889f3142ad41459ff01a025f9500a95a2bee9",
+   "note": "2 pads, 2 symbol pins."
+  },
+  {
+   "lcsc": "C2901607",
+   "symbol": "sisyphus:SX1M8.000M10F30TNN",
+   "footprint": "sisyphus:SX1M8_000M10F30TNN_C2901607",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "4d6c38f8c94ccfea1f3652299e91faa29801afc6b6766f98d9308575c821cfff",
+   "note": "4 pads, 4 symbol pins."
+  },
+  {
+   "lcsc": "C138714",
+   "symbol": "sisyphus:TPD4E05U06DQAR",
+   "footprint": "sisyphus:TPD4E05U06DQAR_C138714",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "d0e14cee55060be532d9c018e441a06136855d256494d890366ecaa225076b8c",
+   "note": "10 pads, 10 symbol pins."
+  },
+  {
+   "lcsc": "C167837",
+   "symbol": "sisyphus:FNR4020S150MT",
+   "footprint": "sisyphus:FNR4020S150MT_C167837",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "05bd1faeb7726f3f6143234f25cfe8e22e22ff6fa9015ae60604e63ba1043c46",
+   "note": "2 pads, 2 symbol pins."
+  },
+  {
+   "lcsc": "C3099",
+   "symbol": "sisyphus:0451001.MRL",
+   "footprint": "sisyphus:0451001_MRL_C3099",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "0fe5b8a48ab19491c50efd79b994bcb75c6bd674b8cedeffde7dbd04e61dd815",
+   "note": "2 pads, 2 symbol pins."
+  },
+  {
+   "lcsc": "C160407",
+   "symbol": "sisyphus:SM08B-SRSS-TB(LF)(SN)",
+   "footprint": "sisyphus:SM08B-SRSS-TB_C160407",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "d9d7c65900a0ae97e2086bbe0f340adb74e81e90e161b1b8efce30be121196ec",
+   "note": "8 contacts and 2 mounting pads, numbered 9 and 10 by EasyEDA."
+  },
+  {
+   "lcsc": "C189895",
+   "symbol": "sisyphus:SM04B-GHS-TB(LF)(SN)",
+   "footprint": "sisyphus:SM04B-GHS-TB_C189895",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "f9c0c1009f885300af01c50c365f80907c16b36f764434fb9df8fc8a3aa8bfc8",
+   "note": "4 contacts and 2 mounting pads, numbered 5 and 6 by EasyEDA."
+  },
+  {
+   "lcsc": "C2683602",
+   "symbol": "sisyphus:SM10B-GHS-TB",
+   "footprint": "sisyphus:SM10B-GHS-TB_C2683602",
+   "model_3d": "installed, check-3d PASS",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "4436f78443a23158afb44decbeceb16c80be7a930b4c1bc5c6ba6e78ddffbdd5",
+   "note": "10 contacts and 2 mounting pads, numbered 11 and 12 by EasyEDA."
+  }
+ ],
+ "files_changed": [
+  {
+   "path": "sisyphus.3dshapes/0451001_MRL_C3099.step",
+   "sha256_after": "d9a8e386a16bba28b5874ecddff40fa7da7b56ac956e86cdface6983bdbfc457",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/CSD88584Q5DC_C2683056.step",
+   "sha256_after": "ee34fac587dc7bb26f295de6635f748b31df9f967024cb17525a8bd512036e00",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/FNR4020S150MT_C167837.step",
+   "sha256_after": "570e60593531d32a56c07efc7d5fe5da464223172e8b9e3a5dda960de49fc9f7",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/HoLSX2512-6W-0_2mR_C19270873.step",
+   "sha256_after": "61b9af91d48fb8003b60d7203939ea78fa27e96108970aa8ac7531876ed164bc",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/LMR36506RRPER_C2870127.step",
+   "sha256_after": "351f33b54135fefd6ef257f5eb78ae471f8b77e8e53af5b762b72ae113960161",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/SM04B-GHS-TB_C189895.step",
+   "sha256_after": "a80ab34b616c3b8e1728ac4562593190f744922e6880b7a6f3109c4d8830aa4b",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/SM08B-SRSS-TB_C160407.step",
+   "sha256_after": "be1b921a4ed961a1d274a25d85ed1090576b74ec7bf6e8b6c71e89f7cd635006",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/SM10B-GHS-TB_C2683602.step",
+   "sha256_after": "3354b5898344b41e9487567dd858ea44390c2544a5fad6bf636c8c0204fa452b",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/STDRIVE101_C2969847.step",
+   "sha256_after": "75b83464982dff254d5fec85b99a77233a46675166483b1f5fc86e69c989d511",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/STM32G431CBU6_C529356.step",
+   "sha256_after": "72c3a655cdd984daedc4d05e45cb0280787ebe45f08232b766d9191b77022755",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/SX1M8_000M10F30TNN_C2901607.step",
+   "sha256_after": "f6a08f38569e9f2e4033319bd215d93df6f05e29d273acb13afb246429b70c26",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/TCAN3413DRBR_C22445415.step",
+   "sha256_after": "f211974d482763edd37ce6b43d97af124f241e5c900f8f29065118ce270ad1d2",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.3dshapes/TPD4E05U06DQAR_C138714.step",
+   "sha256_after": "a3231da00653b0bc35db8292c77e96315b5d21007e1779004e7634ca5d8b2846",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.kicad_sym",
+   "sha256_after": "4742aa651cbeac5c21ab1b2928b05b589fd4a9aaa085e1899536f24e57597bfc",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/0451001_MRL_C3099.kicad_mod",
+   "sha256_after": "7d103ccd937cc62b98c47fa77339771327079d98a14547503e78bab2dde69f0a",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "sha256_after": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod",
+   "sha256_after": "bb08fc1bcd264565321f7604285725f7a0add7438ef58230ace745f24d44e3a6",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "sha256_after": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/LMR36506RRPER_C2870127.kicad_mod",
+   "sha256_after": "85e2e17562ebaa86d58c381b85760b09b5d969a7bb7490de74cc1a09ba96f70a",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod",
+   "sha256_after": "8047e979e3f712f2cb9b62ca463ebc93e97046450e3eede16810aba76e2dfc6c",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod",
+   "sha256_after": "1c963e3815e851a470cb4da79be527da66ede0380482ca59a49c15d24fda2c1f",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/SM10B-GHS-TB_C2683602.kicad_mod",
+   "sha256_after": "5b93a0d49911477701cfb2e91955ed9467c657638f2fda5726d517cf53417681",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "sha256_after": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "sha256_after": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "sha256_after": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "sha256_after": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522",
+   "how": "pcbp import easyeda"
+  },
+  {
+   "path": "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+   "sha256_after": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed",
+   "how": "pcbp import easyeda"
+  }
+ ],
+ "commands": [
+  "pcbp import easyeda C529356 --fp-name STM32G431CBU6_C529356 --sym-name STM32G431CBU6 --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C2969847 --fp-name STDRIVE101_C2969847 --sym-name STDRIVE101 --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C22445415 --fp-name TCAN3413DRBR_C22445415 --sym-name TCAN3413DRBR --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C2870127 --fp-name LMR36506RRPER_C2870127 --sym-name LMR36506RRPER --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C2683056 --fp-name CSD88584Q5DC_C2683056 --sym-name CSD88584Q5DC --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C19270873 --fp-name HoLSX2512-6W-0_2mR_C19270873 --sym-name HoLSX2512-6W-0.2mR-1% --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C2901607 --fp-name SX1M8_000M10F30TNN_C2901607 --sym-name SX1M8.000M10F30TNN --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C138714 --fp-name TPD4E05U06DQAR_C138714 --sym-name TPD4E05U06DQAR --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C167837 --fp-name FNR4020S150MT_C167837 --sym-name FNR4020S150MT --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C3099 --fp-name 0451001_MRL_C3099 --sym-name 0451001.MRL --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C160407 --fp-name SM08B-SRSS-TB_C160407 --sym-name SM08B-SRSS-TB(LF)(SN) --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import easyeda C189895 --fp-name SM04B-GHS-TB_C189895 --sym-name SM04B-GHS-TB(LF)(SN) --source-dir .pcba-workflow/imports/staging/{lcsc}/src --replace --3d --json",
+  "pcbp import check-3d <all 13> --json",
+  "pcbp check footprint-source-decided",
+  "pcbp check footprint-pads --gate G1"
+ ],
+ "checks": [
+  {
+   "check": "import check-3d",
+   "result": "PASS",
+   "output": "13 of 13 model(s) present, seated and aligned (0 VRML unchecked)"
+  },
+  {
+   "check": "footprint-source-decided",
+   "result": "PASS",
+   "output": "41 line(s) in sourcing-lock.csv, 0 problem(s)"
+  },
+  {
+   "check": "footprint-pads",
+   "result": "PASS",
+   "output": "34 sourcing-lock footprint(s) checked against their package terminal count, 0 mismatch(es); 7 warn, 2 info"
+  }
+ ],
+ "unverified": [
+  "Pin names of the symbols were not compared with the datasheets"
+ ]
+}

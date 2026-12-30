@@ -30,6 +30,7 @@
   (fp_line (start 1.575 1.5749) (end 1.575 -1.5751) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
   (fp_line (start -1.575 1.5749) (end -1.575 -1.5751) (stroke (width 0.254) (type default)) (layer "F.SilkS"))
   (fp_arc (start -1.5227 2.0339) (mid -1.5371 2.2832) (end -1.4988 2.0365) (stroke (width 0.2499) (type default)) (layer "F.SilkS"))
+  (model "${KIPRJMOD}/sisyphus.3dshapes/TCAN3413DRBR_C22445415.step" (offset (xyz 0 0 -1.6)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
   (fp_line (start -1.75 -2.2) (end 1.75 -2.2) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 1.75 -2.2) (end 1.75 2.2) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))
   (fp_line (start 1.75 2.2) (end -1.75 2.2) (stroke (width 0.05) (type default)) (layer "F.CrtYd"))

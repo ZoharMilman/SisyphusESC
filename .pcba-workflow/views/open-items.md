@@ -6,7 +6,6 @@ Generated.
 |---|---|---|
 | G1 | BLOCKED | check:footprint-source-decided |
 | G1 | BLOCKED | check:footprint-pads |
-| G1 | BLOCKED | checkpoint:sourcing-1 |
 | G1 | BLOCKED | artifact:architecture |
 | G1 | BLOCKED | approval:power-tree-approved |
 | G1 | BLOCKED | check:active-parts-have-mpn-and-catalogue-id |
@@ -95,3 +94,4 @@ Generated.
 | G1 | USER_REVIEW | RV-0005: 4 open finding(s) |
 | sourcing-1 | BLOCKED | RV-0006: 5 open finding(s) |
 | sourcing-1 | BLOCKED | RV-0007: 4 open finding(s) |
+| sourcing-1 | PASS | RV-0008: 2 open finding(s) |

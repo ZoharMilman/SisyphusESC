@@ -134,3 +134,5 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:23:59+00:00", "event": "evidence", "id": "E-0112", "gate": "G1", "item": "check:footprint-pads", "result": "FAIL"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:24:00+00:00", "event": "evidence", "id": "E-0113", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:27:04+00:00", "event": "decide", "id": "D-0007", "subject": "power.fc-pin-fuse", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:29:11+00:00", "event": "status", "item": "sourcing-1", "from": "BLOCKED", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:29:11+00:00", "event": "review-save", "id": "RV-0008", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0114"}

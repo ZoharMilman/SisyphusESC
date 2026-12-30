@@ -154,3 +154,8 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:47:11+00:00", "event": "status", "item": "sourcing-1", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:47:12+00:00", "event": "review-save", "id": "RV-0011", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0118"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T17:45:18+02:00", "event": "review-save", "id": "RV-0012", "kind": "work", "agent": "parts-importer", "verdict": "DONE", "evidence": "E-0119"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T17:45:22+02:00", "event": "evidence", "id": "E-0120", "gate": "G1", "item": "check:active-parts-have-mpn-and-catalogue-id", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T17:45:23+02:00", "event": "evidence", "id": "E-0121", "gate": "G1", "item": "check:footprint-source-decided", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T17:45:23+02:00", "event": "status", "item": "G1", "from": "BLOCKED", "to": "IN_PROGRESS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T17:45:23+02:00", "event": "evidence", "id": "E-0122", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T17:45:24+02:00", "event": "evidence", "id": "E-0123", "gate": "G1", "item": "check:diagrams", "result": "PASS"}

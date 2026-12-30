@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "a5f58a52e90b6c3f00263c74a384b100fc079229",
-   "dirty": true
+   "head": "51476b1a60f63104cab9e02c29d097de40d339be",
+   "dirty": false
   }
  },
  "pipeline": {
@@ -143,14 +143,10 @@
    ]
   },
   "G1": {
-   "status": "BLOCKED",
+   "status": "IN_PROGRESS",
    "blocked_by": [
-    "check:footprint-source-decided",
-    "check:footprint-pads",
     "artifact:architecture",
-    "approval:power-tree-approved",
-    "check:active-parts-have-mpn-and-catalogue-id",
-    "check:diagrams"
+    "approval:power-tree-approved"
    ],
    "evidence": [
     "E-0069",
@@ -171,9 +167,13 @@
     "E-0113",
     "E-0115",
     "E-0117",
-    "E-0119"
+    "E-0119",
+    "E-0120",
+    "E-0121",
+    "E-0122",
+    "E-0123"
    ],
-   "since": "2026-12-29T14:46:57+00:00",
+   "since": "2026-12-30T17:45:23+02:00",
    "approvals": [
     "A-0005"
    ]
@@ -3458,6 +3458,137 @@
     "model": "not stated"
    },
    "review": "RV-0012"
+  },
+  {
+   "id": "E-0120",
+   "gate": "G1",
+   "item": "check:active-parts-have-mpn-and-catalogue-id",
+   "result": "PASS",
+   "command": "pcbp check parts-ids",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "5118dd429ba6674fb6e028e8bb6337d5a4d35c7619e31ca45154dbd6aed6ae49"
+    }
+   ],
+   "tools": [],
+   "commit": "51476b1a60f63104cab9e02c29d097de40d339be",
+   "dirty": false,
+   "date": "2026-12-30T17:45:21+02:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0121",
+   "gate": "G1",
+   "item": "check:footprint-source-decided",
+   "result": "PASS",
+   "command": "pcbp check footprint-source",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "5118dd429ba6674fb6e028e8bb6337d5a4d35c7619e31ca45154dbd6aed6ae49"
+    }
+   ],
+   "tools": [],
+   "commit": "51476b1a60f63104cab9e02c29d097de40d339be",
+   "dirty": false,
+   "date": "2026-12-30T17:45:23+02:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0122",
+   "gate": "G1",
+   "item": "check:footprint-pads",
+   "result": "PASS",
+   "command": "pcbp check footprint-pads",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/state.json",
+     "view": "decision:.land",
+     "sha256": "ad207d710d31bb1d3041586ab68e4582e951d89c395356460f4b16ed52015523"
+    },
+    {
+     "path": "fp-lib-table",
+     "view": "raw",
+     "sha256": "5e177c0b721231184b8106d1c935c6a6158ef75b0bd86a6c03f1c96ef8ae2e4c"
+    },
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "5118dd429ba6674fb6e028e8bb6337d5a4d35c7619e31ca45154dbd6aed6ae49"
+    }
+   ],
+   "tools": [],
+   "commit": "51476b1a60f63104cab9e02c29d097de40d339be",
+   "dirty": false,
+   "date": "2026-12-30T17:45:23+02:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0123",
+   "gate": "G1",
+   "item": "check:diagrams",
+   "result": "PASS",
+   "command": "pcbp check diagrams",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "diagrams/block-diagram.spec.json",
+     "view": "raw",
+     "sha256": "5ce1d286be5696d1b1f145b3794fc8272eb97a2c059443974f833b7b06e71241"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0"
+    },
+    {
+     "path": "diagrams/board-logic.spec.json",
+     "view": "raw",
+     "sha256": "f4c91b737a482b31f242d68d817f176f37d311a52f1274555677d449cfe6542c"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0"
+    },
+    {
+     "path": "diagrams/power-architecture.spec.json",
+     "view": "raw",
+     "sha256": "600bd34ecdad141a28e0f1408b9e3d7793069688bd43fe3342e7ba101b5c7881"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0"
+    }
+   ],
+   "tools": [],
+   "commit": "51476b1a60f63104cab9e02c29d097de40d339be",
+   "dirty": false,
+   "date": "2026-12-30T17:45:23+02:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -3915,18 +4046,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "a999d61796317a9bcf2df35d82034ee752e7218623636a930abb574d09ba2c37",
-   "generated": "2026-12-30T17:45:18+02:00"
+   "sha256": "c8310381641ff88a75310fff5ad27ef3b524fd8061222bb72b93d78abbf4af6d",
+   "generated": "2026-12-30T17:45:24+02:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-30T17:45:18+02:00"
+   "generated": "2026-12-30T17:45:24+02:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "a5e42810f01312874cdd543f0f35f108805ca478b7876835c089f92bb68c193d",
-   "generated": "2026-12-30T17:45:18+02:00"
+   "sha256": "b206c446d02a09923a1dfe776b08a0f2de36ab5e6b1826d352b62993dea35d17",
+   "generated": "2026-12-30T17:45:24+02:00"
   }
  ],
  "archive": []

@@ -4,12 +4,8 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | BLOCKED | check:footprint-source-decided |
-| G1 | BLOCKED | check:footprint-pads |
-| G1 | BLOCKED | artifact:architecture |
-| G1 | BLOCKED | approval:power-tree-approved |
-| G1 | BLOCKED | check:active-parts-have-mpn-and-catalogue-id |
-| G1 | BLOCKED | check:diagrams |
+| G1 | IN_PROGRESS | artifact:architecture |
+| G1 | IN_PROGRESS | approval:power-tree-approved |
 | G2 | PENDING | check:rail-sim |
 | G2 | PENDING | check:erc-zero |
 | G2 | PENDING | check:symbol-fields-complete |

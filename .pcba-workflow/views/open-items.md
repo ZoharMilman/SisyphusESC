@@ -4,13 +4,11 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G0 | STALE | artifact:prd-review-doc |
-| G2 | BLOCKED | check:diagrams |
-| G2 | BLOCKED | agent:regulator-designer(schematic) |
-| G2 | BLOCKED | agent:circuit-reviewer(full) |
-| G2 | BLOCKED | agent:schematic-humanizer(full) |
-| G2 | BLOCKED | check:humanization-closeout |
-| G2 | BLOCKED | checkpoint:sourcing-2 |
+| G2 | IN_PROGRESS | agent:regulator-designer(schematic) |
+| G2 | IN_PROGRESS | agent:circuit-reviewer(full) |
+| G2 | IN_PROGRESS | agent:schematic-humanizer(full) |
+| G2 | IN_PROGRESS | check:humanization-closeout |
+| G2 | IN_PROGRESS | checkpoint:sourcing-2 |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |
 | G3 | PENDING | check:fiducials-and-holes-in-schematic |

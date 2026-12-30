@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "e5b96178a616f514f8f4211b893c69741a36cbd4",
-   "dirty": true
+   "head": "1abfdaccadd0ab7d40f51fcbaaec17f4b88e8e2e",
+   "dirty": false
   }
  },
  "pipeline": {
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "STALE",
+   "status": "PASS",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -119,18 +119,19 @@
     "E-0128",
     "E-0129",
     "E-0130",
-    "E-0131"
+    "E-0131",
+    "E-0142"
    ],
-   "since": "2026-12-30T15:58:23+00:00",
+   "since": "2026-12-30T16:01:01+00:00",
    "approvals": [
     "A-0001",
     "A-0002",
     "A-0003",
     "A-0004"
    ],
-   "tag": "sisyphus-A0-G0.4",
-   "inputs_digest": "f70a3ecac9637e7b1bf6ab49df7cb66d55e5b4d82e2026ff42cdc9267934f7bf",
-   "commit": "7bfb472377d30351b7771b7fa1c1b20314a7a59b",
+   "tag": "sisyphus-A0-G0.5",
+   "inputs_digest": "eb310375dccf0681c52a0306d7cf86263fad4500a671015d736338c0a4a8d5c3",
+   "commit": "1abfdaccadd0ab7d40f51fcbaaec17f4b88e8e2e",
    "reopened": [
     {
      "date": "2026-12-29T14:04:30+00:00",
@@ -152,9 +153,6 @@
      "cause": "input views changed since the evidence",
      "from_commit": "42387526263007574836f1930950d4c218f303d2"
     }
-   ],
-   "blocked_by": [
-    "artifact:prd-review-doc"
    ]
   },
   "G1": {
@@ -183,13 +181,13 @@
    "inputs_digest": "b6f4276b3552f092fb34e62a4863902d87a52249a1cb2d2db3a49af64f7d39a2",
    "commit": "a8af7af199f384da021de6e30ee09bf5d3c3775d",
    "recheck": [
-    "agent:parts-importer(batch)"
+    "agent:parts-importer(batch)",
+    "check:diagrams"
    ]
   },
   "G2": {
-   "status": "BLOCKED",
+   "status": "IN_PROGRESS",
    "blocked_by": [
-    "check:diagrams",
     "agent:regulator-designer(schematic)",
     "agent:circuit-reviewer(full)",
     "agent:schematic-humanizer(full)",
@@ -203,9 +201,10 @@
     "E-0135",
     "E-0136",
     "E-0137",
-    "E-0138"
+    "E-0138",
+    "E-0143"
    ],
-   "since": "2026-12-30T15:59:54+00:00"
+   "since": "2026-12-30T16:00:55+00:00"
   },
   "G3": {
    "status": "PENDING",
@@ -4768,6 +4767,131 @@
     "path": ".pcba-workflow/reports/SF2/E-0141.json",
     "sha256": "c7660f7f400d94ce18bc52f19944ac06974063eacc7b591c11bde8db66f4385e"
    }
+  },
+  {
+   "id": "E-0142",
+   "gate": "G0",
+   "item": "artifact:prd-review-doc",
+   "result": "PASS",
+   "command": "pcbp gate record G0 artifact:prd-review-doc  # Requirements unchanged since the owner approval of 2026-12-30. Only the profile gained the count of regulated rails and ",
+   "inputs": [
+    {
+     "path": "docs/SISYPHUS-A0-PRD-v1.0.pdf",
+     "view": "raw",
+     "sha256": "c1d291cc397488055735f3afcd7f90d6948401cf9619d47145b4997173248864"
+    },
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "b991f46329842a0cbcfe22e804a3bdec12584768be11fbde15192b94abd8e347"
+    },
+    {
+     "path": "requirements.json",
+     "view": "raw",
+     "sha256": "91c9427462101f39595752ccf3e92d8d3c9c08cf20d6522ad74c407550b5df85"
+    }
+   ],
+   "commit": "1abfdaccadd0ab7d40f51fcbaaec17f4b88e8e2e",
+   "dirty": false,
+   "date": "2026-12-30T16:00:38+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0143",
+   "gate": "G2",
+   "item": "check:diagrams",
+   "result": "PASS",
+   "command": "pcbp check diagrams",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:titles",
+     "sha256": "9c98aedf3ad3401945b02fc3e75e83205c2cebee7a9f45e7afce9687e4a99ba4"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:titles",
+     "sha256": "87e70dfe10d59ff50ea0c728183df72d1cda4a46ad210dc17a48e77aed6805fc"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:titles",
+     "sha256": "87e70dfe10d59ff50ea0c728183df72d1cda4a46ad210dc17a48e77aed6805fc"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:titles",
+     "sha256": "87e70dfe10d59ff50ea0c728183df72d1cda4a46ad210dc17a48e77aed6805fc"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:titles",
+     "sha256": "87e70dfe10d59ff50ea0c728183df72d1cda4a46ad210dc17a48e77aed6805fc"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:titles",
+     "sha256": "4656e59d5e4a7d3b932a68e84403eac53f4248ee6f39254d3c9c8f4a9f057fb9"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:titles",
+     "sha256": "08df012fdad95aaf6314ec1487233ba43c1c1d347a0c35f89d2a1a96a096112c"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "42194ecd924e603582f0db779d57e6a88fe1814b22ce9c87f717252d382dd343"
+    },
+    {
+     "path": "diagrams/block-diagram.spec.json",
+     "view": "raw",
+     "sha256": "4c832f8d80cadbd68ecaedab42fd4ae35c0432fb99211af485683c8c8ee0b758"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0"
+    },
+    {
+     "path": "diagrams/board-logic.spec.json",
+     "view": "raw",
+     "sha256": "f4c91b737a482b31f242d68d817f176f37d311a52f1274555677d449cfe6542c"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0"
+    },
+    {
+     "path": "diagrams/power-architecture.spec.json",
+     "view": "raw",
+     "sha256": "600bd34ecdad141a28e0f1408b9e3d7793069688bd43fe3342e7ba101b5c7881"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0"
+    }
+   ],
+   "tools": [],
+   "commit": "1abfdaccadd0ab7d40f51fcbaaec17f4b88e8e2e",
+   "dirty": false,
+   "date": "2026-12-30T16:00:50+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/reports/G2/E-0143.json",
+    "sha256": "07401405c34ddbeb4c61a79220e2e0193ba3a9707aaffecba4fe6073a082c83c"
+   }
   }
  ],
  "reviews": [
@@ -5238,18 +5362,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "a8112f777354a65c708aa1c10d7a5233c66a6adc185f7ecb45c1a6d2669a75b5",
-   "generated": "2026-12-30T16:00:11+00:00"
+   "sha256": "f3808fd3f3ecb5cef994e6430f15409651ff547978c481deb66b0c5a3805314e",
+   "generated": "2026-12-30T16:01:01+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-30T16:00:11+00:00"
+   "generated": "2026-12-30T16:01:01+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "518d30622cbff1e3728d080e58c2dea8c1576590d6e71f106197e60de8138f6c",
-   "generated": "2026-12-30T16:00:11+00:00"
+   "sha256": "a56f3d65b26210fbe966f8bedabab7a32ceba84e4868d9cafb95fdc42b84a20e",
+   "generated": "2026-12-30T16:01:01+00:00"
   }
  ],
  "archive": []

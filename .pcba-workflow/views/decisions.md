@@ -9,3 +9,11 @@ Generated. One active decision per subject.
 | D-0005 | power.tree | active | 2026-12-30 | G1 | One LMR36506 3.3 V supply for all four motors, four 470 uF capacitors at the battery pads, no clamp diode, battery plug with pre-charge resistor. Owner 2026-12-30 on the architecture card: 'looks good. i approve' |
 | D-0006 | parts.first-list | active | 2026-12-30 | G1 | Parts list of G1.json as approved, including C103 as C106218 in 0603 instead of C1538, 40 V transistors with a 32 V bench limit, and J1 in the Betaflight pin order to be checked against the chosen flight controller. Owne |
 | D-0007 | power.fc-pin-fuse | active | 2026-12-30 | G1 | F1 (1 A) sits only in the thin battery pin of the flight controller plug. SAFE-4 is about the main battery path, which stays without a fuse. Shown in the drawing the owner approved on 2026-12-30 |
+| D-0008 | U1.land | active | 2026-12-30 | G1 | 48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0009 | U2.land | active | 2026-12-30 | G1 | 48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0010 | U3.land | active | 2026-12-30 | G1 | 48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0011 | U4.land | active | 2026-12-30 | G1 | 48 pins plus the centre pad (pad 49, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0012 | U5.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0013 | U6.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0014 | U7.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0015 | U8.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |

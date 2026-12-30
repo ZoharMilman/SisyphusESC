@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "84d9c9481d8d9087223a4c925261b4bab7e35975",
+   "head": "08fe7fea1303095bf445600f6a2345f1be228c22",
    "dirty": false
   }
  },
@@ -152,6 +152,7 @@
     "approval:power-tree-approved",
     "check:active-parts-have-mpn-and-catalogue-id",
     "check:diagrams",
+    "checkpoint:sourcing-1",
     "checkpoint:SF1",
     "agent:regulator-designer(architecture)"
    ],
@@ -195,7 +196,8 @@
     "check:humanization-closeout",
     "checkpoint:sourcing-2",
     "checkpoint:FW1",
-    "checkpoint:SF2"
+    "checkpoint:SF2",
+    "unverifiable:gate-inputs"
    ]
   },
   "G3": {
@@ -214,7 +216,8 @@
     "check:series-parts-on-pitch",
     "agent:regulator-designer(placement)",
     "agent:layout-reviewer(placement)",
-    "checkpoint:FW2"
+    "checkpoint:FW2",
+    "unverifiable:gate-inputs"
    ]
   },
   "G4": {
@@ -239,7 +242,8 @@
     "agent:layout-reviewer(freeze)",
     "agent:schematic-humanizer(recheck)",
     "checkpoint:sourcing-3",
-    "checkpoint:SF3"
+    "checkpoint:SF3",
+    "unverifiable:gate-inputs"
    ]
   },
   "G5": {
@@ -254,6 +258,7 @@
     "agent:release-auditor(release)",
     "checkpoint:sourcing-4",
     "checkpoint:FW3",
+    "unverifiable:gate-inputs",
     "artifact:diagram-issue",
     "artifact:prd-final"
    ]
@@ -327,11 +332,20 @@
    ]
   },
   "sourcing-1": {
-   "status": "PASS",
+   "status": "STALE",
    "gate": "G1",
    "track": "fab",
-   "blocked_by": [],
-   "since": "2026-12-30T14:29:11+00:00"
+   "blocked_by": [
+    "review:sourcing"
+   ],
+   "since": "2026-12-30T14:37:58+00:00",
+   "reopened": [
+    {
+     "date": "2026-12-30T14:37:58+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "08fe7fea1303095bf445600f6a2345f1be228c22"
+    }
+   ]
   },
   "sourcing-2": {
    "status": "PENDING",
@@ -3655,18 +3669,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "69fbaaf20819aabecd42acb7b2a4ab59b8b270939a7e0820076d538bf0aba381",
-   "generated": "2026-12-30T16:35:03+02:00"
+   "sha256": "aaf8863e3d85b3f9ca67c259bbebcf40b91a616b84cefa20d7986ab38ad7f05d",
+   "generated": "2026-12-30T14:37:58+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
-   "sha256": "7a391f9b896b28904b858702f2fd811906c406a21edf36180ce7e43c39564410",
-   "generated": "2026-12-30T16:35:03+02:00"
+   "sha256": "8401bf77d960c9b2de9d77b2b38717a32b327c290bfd526cf9953e92af7d6a1a",
+   "generated": "2026-12-30T14:37:58+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "6c2bc2d523fe96bfe671bdf3c3362d7dbcf801ee5a8d96c3c05f771d02b0c16c",
-   "generated": "2026-12-30T16:35:03+02:00"
+   "sha256": "e05788db82b81b7324efe576989adb584121aa84afad2ef9110b03c72aa0576f",
+   "generated": "2026-12-30T14:37:58+00:00"
   }
  ],
  "archive": []

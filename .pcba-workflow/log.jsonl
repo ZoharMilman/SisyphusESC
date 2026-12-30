@@ -145,3 +145,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:37:40+00:00", "event": "decide", "id": "D-0013", "subject": "U6.land", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:37:41+00:00", "event": "decide", "id": "D-0014", "subject": "U7.land", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:37:41+00:00", "event": "decide", "id": "D-0015", "subject": "U8.land", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:37:58+00:00", "event": "status", "item": "sourcing-1", "from": "PASS", "to": "STALE"}

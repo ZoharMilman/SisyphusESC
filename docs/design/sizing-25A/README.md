@@ -40,13 +40,13 @@ The current was never what filled the board. The four processors, drivers and co
 The double part still wins because its top passes heat well into the heatsink. Not every maker's part was compared.
 
 ## Capacitors
-| Cans of 470 uF | Current in each at 25 A | In a 45 A burst | Voltage peak, sudden cut at 180 A |
+| Cans of 470 uF | Current in each at steady 25 A, 45 A motor | In a 45 A burst | Voltage peak, sudden cut at 180 A |
 |---|---|---|---|
-| 3 | 4.6 A | 8.2 A | 28.7 to 29.4 V |
-| **4** | **3.4 A** | 6.2 A, short | 28.2 to 28.9 V |
-| 6 | 2.3 A | 4.1 A | 27.7 to 28.3 V |
+| 3 | 7.3 A | 8.2 A | 28.7 to 29.4 V |
+| 4 | 5.4 A | 6.2 A | 28.2 to 28.9 V |
+| **6** | **3.6 A** | 4.1 A | 27.7 to 28.3 V |
 
-Each is rated for 3.8 A, and the bus limit is 32 V. This counts on propellers, where current falls with throttle. A test stand that pulls 25 A at half throttle puts 6.3 A in each and needs a time limit.
+Each is rated for 3.8 A at 105 °C, and the bus limit is 32 V. **Six, not four.** The first version said 3.4 A for four cans, but that holds only for a motor whose full throttle is 25 A. A motor that can reach 45 A runs at about 75 % throttle at 25 A, and there the current chops much harder. The recheck gets 3.9 A with six, so they work right at their rating: measure their temperature. This counts on propellers, where current falls with throttle. A test stand that pulls 25 A at half throttle puts about 4.5 A in each of six and needs a time limit.
 
 ## Requirement changes
 - PWR-2: 25 A continuous on all four motors, heatsink fitted, 5 m/s at the fins, 30 °C air, board at most 100 °C

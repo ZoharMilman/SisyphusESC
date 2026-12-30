@@ -1,6 +1,6 @@
 # Power design - Sisyphus A0
 
-**Change 2026-12-30:** sized for 25 A continuous and 45 A bursts per motor. Battery current 100 A, 180 A for 5 s. Capacitor bank 4 x 470 uF instead of 6: 3.4 A each at 25 A, rated 3.8 A. The 3.3 V supply is unchanged. Numbers: `docs/design/sizing-25A/README.md`. Text below that says 45 A continuous or six cans is the earlier version.
+**Change 2026-12-30:** sized for 25 A continuous and 45 A bursts per motor. Battery current 100 A, 180 A for 5 s. Capacitor bank 6 x 470 uF: 3.6 to 3.9 A each at steady 25 A with a motor that can reach 45 A, 4.1 A at the worst throttle during a burst, rated 3.8 A at 105 C. Four cans were chosen first; that was wrong, they would carry 5.4 to 5.8 A. The 3.3 V supply is unchanged. Numbers: `docs/design/sizing-25A/README.md`. Text below that says 45 A continuous is the earlier version.
 
 Gate G1 (architecture), 2026-12-29. Proposal, nothing measured. Owner version: `docs/design/power/README.md`.
 
@@ -75,11 +75,11 @@ All parts are JLCPCB Extended. No suitable Basic part was found; the category wa
 
 | Item | Value | Check |
 |---|---|---|
-| Output divider | 100k / 43.2k, 0.5 % | 3.315 V [1, table 8-1]. With +/-1.5 % (stated for the fixed 3.3 V version) and the divider: 3.24 to 3.39 V. PWR-5 allows 3.135 to 3.465 V |
+| Output divider | 100k / 43.2k, 1 % | 3.315 V [1, table 8-1]. Reference 0.985 to 1.01 V with the divider: 3.22 to 3.40 V. PWR-5 allows 3.135 to 3.465 V |
 | Inductor | 15 uH, FNR4020S150MT, C167837, 4 x 4 x 2 mm, stock 8179 | Isat 1.5 A (`list`), chip limit 1.11 A maximum. Ripple 0.19 A at 25.2 V |
-| Output capacitors | 2 x 22 uF 10 V 0805, C29277, plus decoupling at the loads | [1]: nominal 2, minimum 1. Check total and stability at G2 |
+| Output capacitors | 2 x 22 uF 10 V 0805, C907991, plus decoupling at the loads | [1]: nominal 2, minimum 1. Check total and stability at G2 |
 | Input capacitors | 10 uF 50 V X7R 1206 C5449000 and 100 nF 0603 C14663 | hold-up in section 3 |
-| BOOT / VCC | 100 nF / 1 uF, 0603 | [1, table 8-1] |
+| BOOT / VCC | 100 nF / 1 uF, 0402 | [1, table 8-1] |
 | Frequency, enable | RT to VCC = 1 MHz, EN to VIN | [1] allows EN at VIN |
 | Loss at 0.26 A | about 0.24 W, chip +20 K (`est`, 78 % efficiency) | At 0.5 A about +36 K. The local board temperature comes on top |
 | Output ripple | about 1 mV plus parasitics (`calc`) | measure at the current amplifiers |
@@ -104,7 +104,7 @@ The fault lasts at most 6.65 us. Even the worst line has a factor of 17, which l
 | Part | Choice | Why |
 |---|---|---|
 | Diode | DS16W, 60 V 1 A Schottky, SOD-123F, C116099 | 60 V because the capacitor stays charged while the bus is at or below 0 V. Surge 30 A (`list`). Hot leakage: check at G2 |
-| Series resistor | 2.2 ohm, 1206, surge-proof type | Limits charging to 11.5 A at plug-in. With 10 uF it filters spikes shorter than about 20 us. Costs 0.2-0.4 V at 12 V |
+| Series resistor | 2.2 ohm, 1206, ordinary thick film (R127). Pulse rating not listed: check it, or take a surge type, before the first plug-in | Limits charging to 11.5 A at plug-in. With 10 uF it filters spikes shorter than about 20 us. Costs 0.2-0.4 V at 12 V |
 
 A plain diode and capacitor would store the highest spike of the bus. The resistor prevents that for short spikes, and the 70 V rating covers the rest.
 
@@ -245,7 +245,7 @@ The whole 3.3 V block goes on the control board. Diode, resistor and 10 uF sit b
 
 ## Open decisions
 1. Approve the tree: one LMR36506 for the whole board.
-2. Capacitor bank: 6 cans, or 4 with a throttle limit.
+2. Capacitor bank: 6 cans.
 3. Battery connector with pre-charge resistor, and the current limit that follows from it.
 4. No clamp diode.
 
@@ -268,3 +268,5 @@ Processor current table, real capacitance of the ceramics at voltage, braking cu
 10. [Littelfuse SMDJ](https://www.farnell.com/datasheets/2915774.pdf), SMDJ26A row, 0.093 %/K. C406217 may be another maker.
 11. [ST STDRIVE101](https://datasheet.lcsc.com/datasheet/pdf/b2102683845104a82151bba3a9c01c0a.pdf?productCode=C2969847), tables 1 and 2, REG12 section.
 12. AM32 `Src/main.c`, `Mcu/g431/Src/peripherals.c`, copies used by the motor drive work.
+
+**Fuse F1, changed 2026-12-30.** The first choice (C182308) can interrupt only 50 A. A hard short at the flight controller plug could draw 250 to 400 A (estimate), so it could burst. C3099 (Littelfuse 451 series, 1 A) is rated to interrupt 300 A at 32 V and 50 A at 125 V, and its 0.15 ohm holds a hard short to about 120 A. It is 2410 size, about 14 mm2 more board. Source: [Littelfuse 451/453 data](https://www.farnell.com/datasheets/1788341.pdf), read as extracted text: check the 1 A row in the original.

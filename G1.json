@@ -254,7 +254,7 @@
     "lines": [
      "Battery",
      "12.0 to 25.2 V",
-     "no fuse on the board (SAFE-4)"
+     "no fuse in the main battery path (SAFE-4)"
     ],
     "kind": "external",
     "column": 0
@@ -272,7 +272,7 @@
    {
     "id": "bank",
     "lines": [
-     "Capacitor bank, 4 x 470 uF 35 V",
+     "Capacitor bank, 6 x 470 uF 35 V",
      "PA35V470M10X12, C46550433",
      "on a small separate board at the battery pads",
      "never power the board without it"
@@ -375,7 +375,7 @@
     "id": "r33",
     "lines": [
      "3.3 V rail",
-     "3.24 to 3.39 V",
+     "3.22 to 3.40 V",
      "one supply for all four motors"
     ],
     "kind": "rail",
@@ -462,7 +462,7 @@
     "id": "fc",
     "lines": [
      "Flight controller battery pin",
-     "through fuse F1, 1 A 63 V"
+     "through fuse F1, 1 A, breaks 300 A at 32 V"
     ],
     "kind": "connector",
     "column": 4,
@@ -827,13 +827,13 @@
   },
   {
    "refs": "F1",
-   "value": "1 A 63 V fuse, connector battery pin only",
-   "manufacturer": "Shenzhen lanson Elec",
-   "mpn": "12H1100C",
-   "lcsc": "C182308",
-   "package": "1206",
-   "footprint": "Fuse:Fuse_1206_3216Metric",
-   "footprint_source": "kicad-std"
+   "value": "1 A 125 V fuse, breaks 300 A at 32 V, connector battery pin only",
+   "manufacturer": "Littelfuse",
+   "mpn": "0451001.MRL",
+   "lcsc": "C3099",
+   "package": "2410",
+   "footprint": "sisyphus:0451001_MRL_C3099",
+   "footprint_source": "easyeda"
   },
   {
    "refs": "J1",
@@ -1126,7 +1126,7 @@
   "J2 pins 1 to 4 (Pixhawk/DroneCAN order): not connected, CANH, CANL, GND.",
   "J3 pins 1 to 10 (ARK debug order): 3.3 V sense, SWDIO1, SWCLK1, SWDIO2, SWCLK2, SWDIO3, SWCLK3, SWDIO4, SWCLK4, GND.",
   "Snap-off section for J3 with mouse bites. Only 3.3 V sense, SWD and GND cross it. 14 SWD, reset, 3.3 V and GND pads of 1.0 mm stay on the main board.",
-  "Capacitor bank (4 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.",
+  "Capacitor bank (6 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.",
   "Nets of the ceramics below 50 V: C25 to C36 gate-drive bootstrap, 12 V; C56 regulator VCC, about 3.3 V; C83 to C86 processor VDDA, 3.3 V; C79 to C82 processor VDD, 3.3 V; C57 and C58 the 3.3 V rail. None is on the battery. The driver supply (REG12, 12 V) uses C37 to C40, 4.7 uF 25 V as in ST's table 10, each with 100 nF (C114 to C117).",
   "40 V transistors: 32 V (80 % of 40 V) is the limit the bench test must stay below, 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.",
   "CAN termination behind one solder bridge, open by default. No part.",

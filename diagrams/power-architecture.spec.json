@@ -6,7 +6,7 @@
       "lines": [
         "Battery",
         "12.0 to 25.2 V",
-        "no fuse on the board (SAFE-4)"
+        "no fuse in the main battery path (SAFE-4)"
       ],
       "kind": "external",
       "column": 0
@@ -24,7 +24,7 @@
     {
       "id": "bank",
       "lines": [
-        "Capacitor bank, 4 x 470 uF 35 V",
+        "Capacitor bank, 6 x 470 uF 35 V",
         "PA35V470M10X12, C46550433",
         "on a small separate board at the battery pads",
         "never power the board without it"
@@ -127,7 +127,7 @@
       "id": "r33",
       "lines": [
         "3.3 V rail",
-        "3.24 to 3.39 V",
+        "3.22 to 3.40 V",
         "one supply for all four motors"
       ],
       "kind": "rail",
@@ -214,7 +214,7 @@
       "id": "fc",
       "lines": [
         "Flight controller battery pin",
-        "through fuse F1, 1 A 63 V"
+        "through fuse F1, 1 A, breaks 300 A at 32 V"
       ],
       "kind": "connector",
       "column": 4,
@@ -317,6 +317,6 @@
   ],
   "revision": "A0",
   "sources": {
-    "G1.json": "6807e046e5a3d9d337a37abe6cd67523cec86a1d097060d9b9d00b0d6a6d2abe"
+    "G1.json": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0"
   }
 }

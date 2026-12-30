@@ -11,7 +11,7 @@ D1,60 V 1 A Schottky,Shandong Jingdao Microelectronics,DS16W,C116099,SOD-123F,Di
 D2,CAN surge protector 27 V,Nexperia,PESD2CANFD27V-TR,C552488,SOT23,Package_TO_SOT_SMD:SOT-23,kicad-std
 "D3,D4",4-line signal protector,Texas Instruments,TPD4E05U06DQAR,C138714,USON-10(1x2.5),sisyphus:TPD4E05U06DQAR_C138714,easyeda
 L1,15 uH,cjiang (Changjiang Microelectronics Tech),FNR4020S150MT,C167837,"SMD,4x4mm",sisyphus:FNR4020S150MT_C167837,easyeda
-F1,"1 A 63 V fuse, connector battery pin only",Shenzhen lanson Elec,12H1100C,C182308,1206,Fuse:Fuse_1206_3216Metric,kicad-std
+F1,"1 A 125 V fuse, breaks 300 A at 32 V, connector battery pin only",Littelfuse,0451001.MRL,C3099,2410,sisyphus:0451001_MRL_C3099,easyeda
 J1,"Flight controller, 8-pin JST SH",JST,SM08B-SRSS-TB(LF)(SN),C160407,"SMD,P=1mm,Surface Mount，Right Angle",sisyphus:SM08B-SRSS-TB_C160407,easyeda
 J2,"CAN, 4-pin JST GH",JST,SM04B-GHS-TB(LF)(SN),C189895,"SMD,P=1.25mm,Surface Mount，Right Angle",sisyphus:SM04B-GHS-TB_C189895,easyeda
 J3,"Debug, 10-pin JST GH, snap-off",JST,SM10B-GHS-TB,C2683602,"SMD,P=1.25mm,Surface Mount，Right Angle",sisyphus:SM10B-GHS-TB_C2683602,easyeda

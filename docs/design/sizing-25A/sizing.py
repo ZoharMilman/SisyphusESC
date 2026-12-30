@@ -54,10 +54,11 @@ if __name__ == "__main__":
             (42, 12, 5, 1, 0), (42, 12, 10, 1, 0), (42, 12, 5, 2, 24), (36, 12, 5, 2, 0), (36, 12, 10, 2, 0)]
     with ProcessPoolExecutor() as pool:
         print(*pool.map(case, jobs), sep="\n")
-    print("\nCapacitors, propeller load, worst throttle, A each (rated 3.8 A); bus peak at a 180 A cut, 0.7 / 1.0 uH")
+    print("\nCapacitors, propeller load, motor that reaches 45 A, A each (rated 3.8 A); bus peak at a 180 A cut, 0.7 / 1.0 uH")
     for n in (3, 4, 6):
-        each = [2 * i * 0.2582 * 1.065 / n for i in (25, 45)]   # 0.2582 = max of d^2 sqrt(d (1 - d))
-        print(f"  {n} cans: {each[0]:.1f} A at 25 A, {each[1]:.1f} A at 45 A; {peak(.7e-6, 180, n):.1f} / {peak(1e-6, 180, n):.1f} V")
+        d = sqrt(25 / 45)                              # throttle at which such a motor takes 25 A
+        each = [2 * 25 * sqrt(d * (1 - d)) / n, 2 * 45 * 0.2582 * 1.065 / n]   # 0.2582 = max of d^2 sqrt(d (1 - d))
+        print(f"  {n} cans: {each[0]:.1f} A at steady 25 A, {each[1]:.1f} A worst in a burst; {peak(.7e-6, 180, n):.1f} / {peak(1e-6, 180, n):.1f} V")
     print("\nSpace at 70 % fill, mm2 left over: all parts 1951 mm2, holes 132, wire pads 180 (smaller than before)")
     for s in (36, 40, 42, 43, 44):
         print(f"  {s} x {s}: {1.4 * ((s - 1) ** 2 - 132 - 180) - 1951:.0f}")

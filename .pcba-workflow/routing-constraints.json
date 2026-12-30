@@ -28,6 +28,7 @@
   "/Battery input and 3.3 V supply/V_HOLD": 32,
   "/Battery input and 3.3 V supply/BUCK_IN": 32,
   "/Battery input and 3.3 V supply/SW": 32,
+  "/Battery input and 3.3 V supply/BOOT": 36,
   "/Connectors/FC_BAT": 32,
   "+3V3": 3.465
  },
@@ -1174,6 +1175,56 @@
    "confidence": "estimated"
   },
   {
+   "name": "Motor 1 driver input resistors",
+   "parts": [
+    "RN5",
+    "RN6",
+    "R93",
+    "R97"
+   ],
+   "anchor": "U5",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: 1k arrays and trip divider at the driver; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 bootstrap diodes",
+   "parts": [
+    "D5",
+    "D6",
+    "D7"
+   ],
+   "anchor": "U5",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 sense filter capacitors",
+   "parts": [
+    "C118",
+    "C119",
+    "C120",
+    "C143",
+    "C110"
+   ],
+   "anchor": "U1",
+   "max_dist_mm": 4,
+   "source": "motor-drive.md: at the processor pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 CAN chip capacitors",
+   "parts": [
+    "C95",
+    "C147"
+   ],
+   "anchor": "U13",
+   "max_dist_mm": 2,
+   "source": "TI TCAN3413 layout advice; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
    "name": "Motor 1 oscillator",
    "parts": [
     "Y1"
@@ -1339,6 +1390,56 @@
    "anchor": "U2",
    "max_dist_mm": 3,
    "source": "emc.md section 3; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 driver input resistors",
+   "parts": [
+    "RN7",
+    "RN8",
+    "R94",
+    "R98"
+   ],
+   "anchor": "U6",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: 1k arrays and trip divider at the driver; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 bootstrap diodes",
+   "parts": [
+    "D8",
+    "D9",
+    "D10"
+   ],
+   "anchor": "U6",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 sense filter capacitors",
+   "parts": [
+    "C121",
+    "C122",
+    "C123",
+    "C144",
+    "C111"
+   ],
+   "anchor": "U2",
+   "max_dist_mm": 4,
+   "source": "motor-drive.md: at the processor pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 CAN chip capacitors",
+   "parts": [
+    "C96",
+    "C148"
+   ],
+   "anchor": "U14",
+   "max_dist_mm": 2,
+   "source": "TI TCAN3413 layout advice; distance is a judgement",
    "confidence": "estimated"
   },
   {
@@ -1510,6 +1611,56 @@
    "confidence": "estimated"
   },
   {
+   "name": "Motor 3 driver input resistors",
+   "parts": [
+    "RN9",
+    "RN10",
+    "R95",
+    "R99"
+   ],
+   "anchor": "U7",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: 1k arrays and trip divider at the driver; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 bootstrap diodes",
+   "parts": [
+    "D11",
+    "D12",
+    "D13"
+   ],
+   "anchor": "U7",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 sense filter capacitors",
+   "parts": [
+    "C124",
+    "C125",
+    "C126",
+    "C145",
+    "C112"
+   ],
+   "anchor": "U3",
+   "max_dist_mm": 4,
+   "source": "motor-drive.md: at the processor pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 CAN chip capacitors",
+   "parts": [
+    "C97",
+    "C149"
+   ],
+   "anchor": "U15",
+   "max_dist_mm": 2,
+   "source": "TI TCAN3413 layout advice; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
    "name": "Motor 3 oscillator",
    "parts": [
     "Y3"
@@ -1678,6 +1829,56 @@
    "confidence": "estimated"
   },
   {
+   "name": "Motor 4 driver input resistors",
+   "parts": [
+    "RN11",
+    "RN12",
+    "R96",
+    "R100"
+   ],
+   "anchor": "U8",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md: 1k arrays and trip divider at the driver; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 bootstrap diodes",
+   "parts": [
+    "D14",
+    "D15",
+    "D16"
+   ],
+   "anchor": "U8",
+   "max_dist_mm": 5,
+   "source": "motor-drive.md; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 sense filter capacitors",
+   "parts": [
+    "C127",
+    "C128",
+    "C129",
+    "C146",
+    "C113"
+   ],
+   "anchor": "U4",
+   "max_dist_mm": 4,
+   "source": "motor-drive.md: at the processor pins; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 CAN chip capacitors",
+   "parts": [
+    "C98",
+    "C150"
+   ],
+   "anchor": "U16",
+   "max_dist_mm": 2,
+   "source": "TI TCAN3413 layout advice; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
    "name": "Motor 4 oscillator",
    "parts": [
     "Y4"
@@ -1751,6 +1952,17 @@
    "anchor": "L1",
    "max_dist_mm": 3,
    "source": "TI SNVSBB6 layout section; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Empty damper at the switch node",
+   "parts": [
+    "R149",
+    "C142"
+   ],
+   "anchor": "U17",
+   "max_dist_mm": 4,
+   "source": "power-design.md; distance is a judgement",
    "confidence": "estimated"
   },
   {

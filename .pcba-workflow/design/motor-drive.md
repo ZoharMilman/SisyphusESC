@@ -90,6 +90,19 @@ No processor pin is in the shutdown path. The latch opens only when all six inpu
 - Ripple: 22.5 A RMS for one motor at 45 A and half duty. Propeller estimate 11.6 A per motor, 23 A for four. Settled for 25 A continuous: six cans, see power-design.md.
 - CSD88584Q5DC top metal: TI does not state its potential. Treat it as live and insulate the heatsink.
 
+## Checked at the schematic (G2, 2026-12-30)
+Calculated, nothing measured. Full record: review folder G2.
+
+- **Bootstrap Schottky fitted, D5 to D16, BAT46WS (C2991954, 100 V).** The diode inside the driver has 100 to 240 ohm. At 95 % duty and 500 Hz electrical it leaves 5.8 to 7.7 V on the high gate, or 3.2 to 5.6 V if the 1 uF capacitor loses half its value under bias. The driver locks out at 4.9 V. AM32 does not prevent this. With the Schottky it stays at 10.4 V or more.
+- **1k in all six driver inputs, RN5 to RN12.** The driver's ground is LS. At 45 A steady it moves 9 mV, but a fast edge through about 2 nH of shunt can move it 0.35 to 0.9 V for tens of ns (estimate). The inputs allow only -0.3 V. The 1k keeps the current under about 1 mA.
+- **330 pF at each phase divider, C118 to C129.** 0.54 to 0.60 us, at most 0.4 degrees at 1750 Hz. AM32 has no blanking, so ringing could trigger a false crossing.
+- **100 nF at the battery voltage pin, C143 to C146.** AM32 samples for 62.5 ns from a 9.1k source. Without the capacitor 21 to 25 % of the previous reading stays in the result.
+- **Trip level stays 0.25 V:** 107 A hot at worst, 528 A cold at worst, off after 2.95 to 6.65 us. If R97 opens, the protection is off without a sign: measure SCREF to LS on every motor first.
+- **AM32 target:** `USE_HSE_BYPASS 1`, `MILLIVOLT_PER_AMP 20`, `CURRENT_OFFSET 0`, `TARGET_VOLTAGE_DIVIDER 110`, `DEAD_TIME 120` (750 ns, because high-gate turn-off takes 0.40 to 0.56 us).
+- **Braking current reads 0**, because the amplifier reference is ground. Watch braking through the bus voltage.
+- [SPEC] Shunt loop as small as possible. VS of the driver tapped at the bridge drains, OUT at the SH pins. Phase and battery filter capacitors at the processor pins. 1k arrays and SCREF divider at the driver.
+- [TBD-MEASURE] Bootstrap voltage at 95 % duty and lowest speed, 6 V or more. LS against GND at 45 A edges. Both gates hot: dead time, and lift of the low gate under 0.5 V (calculated 1.6 V for a moment; if so, about 22 ohm at the high gate). REG12 dip at first start.
+
 ## Hand-offs
 - **Thermal:** heat per motor at 24 / 48 kHz: 25 A 3.9 / 5.7 W, 45 A 10.1 / 13.1 W, 55 A 14.2 / 17.9 W. Of the 13.1 W: bridge 11.4, driver 0.3, shunt 0.4, copper 1.0 (estimate). Package 2.1 K/W to the top, 1.1 K/W to the VIN pad, 1.05 mm high, junction limit 150 °C. Bare-board 25 A needs a new check at 16 to 23 W.
 - **Regulator:** four processors with amplifier and pull-ups on 3.3 V, about 40 mA each (estimate). The drivers need no board supply. The 3.3 V input must ride through a bus dip when one stage shorts.

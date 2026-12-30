@@ -4,7 +4,8 @@ Run:  uv run --project <pcb-pipeline> python docs/design/power/supply-sim/corner
 --write also writes .pcba-workflow/rail-sim.json for the 12 V corner with the current schematic hashes.
 
 The converter is an averaged model, not TI's transistor model: a current source whose size is set by the
-voltage error, held between zero and the chip's current limit. Switching ripple is not in it.
+voltage error, held between zero and the chip's current limit. It shows start-up time and order, the current limit
+and the ride-through. It cannot show loop stability, true overshoot, load-step dip or ripple: measure those.
 From the datasheet (SNVSBB6): soft start 1.95/2.58/3.2 ms, turn-on delay about 1 ms, input threshold 3.5 V typical,
 upper switch limit 0.87 to 1.11 A, reference 0.985 to 1.01 V.
 Assumed: control bandwidth 50 kHz with its zero at 5 kHz, 78 % efficiency, battery lead 0.5 uH and 20 mohm.

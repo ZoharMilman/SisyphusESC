@@ -1,0 +1,94 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "wired-designer",
+ "gate": "G2",
+ "scope": "schematic",
+ "date": "2026-12-30T16:30:00+00:00",
+ "by": {
+  "name": "pcb-wired-designer",
+  "model": "claude-sonnet-5-6"
+ },
+ "verdict": "PARTIAL",
+ "summary": "One error: J1 pin 3 (FC_CUR) is not connected to CUR_AVG; rename in tools/draw_schematic.py.\nOne warning: add a 100 nF per motor for TCAN3413 VIO. One info: 100 nF filter on CUR_AVG.\nCAN, oscillator, protector, DShot, telemetry, debug and connector pinouts otherwise check out.",
+ "knowledge_read": [],
+ "knowledge_gaps": [],
+ "files_changed": [],
+ "commands": [
+  "pcbp netlist --json"
+ ],
+ "checks": [
+  {
+   "check": "W2-01 error: flight controller current output is not connected",
+   "result": "FAIL",
+   "output": "Refs: J1.3, D4.1, D4.10, R121-R124, tools/draw_schematic.py. Net /Connectors/FC_CUR holds only J1.3 and D4; net CUR_AVG holds only R121.2, R122.2, R123.2, R124.2 (pcbp netlist). The motor sheets name the node CUR_AVG (global label, line 260), the links sheet names it FC_CUR (lines 317, 321), so J1 pin 3 is dead and the FC has no current reading. G2-handoff.md states the J1 current pin is the average of the four amplifiers. Fix: in links() use CUR_AVG instead of FC_CUR for J1 pin 3 and D4 pins 1 and 10 (GLOBAL already matches CUR_AVG), redraw, confirm one net with R121-R124, J1.3, D4.1, D4.10."
+  },
+  {
+   "check": "W2-02 warn: two 100 nF for three supply pins in each clock/CAN block",
+   "result": "WARN",
+   "output": "Refs (motor 1): Y1.4, U13.3 (VCC), U13.5 (VIO), C91, C95; same pattern motors 2-4 (C92-C94, C96-C98). TI TCAN3413 datasheet sections 8.4 and 8.5.1: about 100 nF near both VCC and VIO, as close as possible. Pins 3 and 5 are on opposite pad rows, so one capacitor cannot sit at both. Fix: add one 100 nF 0402 (C307331) per motor for VIO."
+  },
+  {
+   "check": "W2-03 info: current output has no filter capacitor",
+   "result": "INFO",
+   "output": "Refs: CUR_AVG. Calculated: source impedance 10k/4 = 2.5 kohm. INA186A3 100 V/V on 0.2 mohm = 20 mV/A per motor, average = 5 mV/A of total current; 180 A gives 0.90 V; 3.3 V would be 660 A, so the ADC is not the limit. The node is taken before the RC (R133/C110), so PWM ripple reaches J1. Smallest fix: 100 nF from CUR_AVG to GND (2.5 kohm x 100 nF = 250 us, 640 Hz). A load R on the FC input reads low by 2.5k/(2.5k+R), 2.4 % at 100 kohm; calibrate the scale. FC settings: ArduPilot BATT_AMP_PERVLT 200; Betaflight ibata_scale 50 (unit from memory). The 10k arms also meet the 1 kohm or more series resistance of wired.md section 7: an unpowered FC input sees at most 1.3 mA."
+  },
+  {
+   "check": "CAN transceivers U13-U16 pin by pin",
+   "result": "PASS",
+   "output": "TI TCAN3413 table 4-1: 1 TXD, 2 GND, 3 VCC 3.3 V, 4 RXD, 5 VIO 3.3 V, 6 CANL, 7 CANH, 8 STB to GND (internal pull-up, low = normal), pad to ground. All four match; TXD to PA12, RXD to PA11. Netlist and footprint (pad 9) agree."
+  },
+  {
+   "check": "Oscillators Y1-Y4",
+   "result": "PASS",
+   "output": "SCTF datasheet: 1 enable (high or open = run), 2 GND, 3 output, 4 VDD, 1.62-3.63 V, VOH 0.9 VDD min, VOL 0.1 VDD max, 15 pF load, 10 mA max. Output goes only to PF0; PF1 free. HSE bypass input limits (0.7/0.3 VDD) from memory. Firmware must set USE_HSE_BYPASS 1."
+  },
+  {
+   "check": "CAN connector, protector, termination: J2, D2, R129, R130, C103, JP1",
+   "result": "PASS",
+   "output": "J2 = NC, CANH, CANL, GND, tabs GND (Pixhawk/DroneCAN order per wired.md). D2 Nexperia PESD2CANFD27V-T: pins 1, 2 lines, 3 common; VRWM 27 V, clamp 45 V max at 1 A, below the transceiver bus rating of +/-58 V (wired.md). JP1 open by default; bridging all three pads gives 120.8 ohm with 4.7 nF mid to ground."
+  },
+  {
+   "check": "Flight controller plug: J1, D3, D4, RN1, RN4, F1",
+   "result": "PASS except W2-01",
+   "output": "J1 order VBAT, GND, current, telemetry, M1-M4 matches the Betaflight connector standard page. D3, D4 TPD4E05U06: channels on 1, 2, 4, 5, ground 3, 8, pins 6, 7, 9, 10 not connected, so flow-through ties are valid; VRWM 5.5 V on 3.3 V signals. RN1 maps DSHOTn (PB4) to FC_Mn; F1 in series with VBAT."
+  },
+  {
+   "check": "DShot600 bidirectional series resistor and pull",
+   "result": "PASS",
+   "output": "Calculated: 100 ohm x 50 pF (estimate) = 5 ns against 625 ns. No board pull-up needed: both ends drive the line during their own turn and use internal pull-ups (AM32 IO.c sets PB4 pull-up/down); an external pull-up can hold the bootloader (wired.md). AM32 peripherals.c line 30 disables the UCPD dead-battery pull-downs."
+  },
+  {
+   "check": "Four telemetry outputs on one wire",
+   "result": "PASS",
+   "output": "AM32 serial_telemetry.c: PB6 USART1 half duplex, push-pull with internal pull-up, direction back to receive after the DMA start; idle high. Calculated worst case, two talking: 3.3 V / 200 ohm = 16.5 mA, 27 mW per 100 ohm element: no damage, data garbled. Keep the AM32 'telemetry on interval' setting off: main.c comments that interval mode collides."
+  },
+  {
+   "check": "Debug plug: J3, RN2, RN3, R128, TP1-TP14",
+   "result": "PASS",
+   "output": "J3 = VREF, DIO1, CLK1 ... DIO4, CLK4, GND, tabs GND; each line 100 ohm to PA13/PA14; pads sit on the processor side of the resistors. R128 120 ohm limits a shorted VREF to 27.5 mA. NRST only on pads, so no connect-under-reset from the plug. A clone ST-Link 3.3 V output on pin 1 would feed the board (already in wired.md and the sheet note)."
+  },
+  {
+   "check": "JST footprint pin 1 against symbol",
+   "result": "PASS",
+   "output": "Pad positions of J1, J2, J3 footprints match KiCad's Connector_JST SM08B-SRSS, SM04B-GHS, SM10B-GHS footprints (pad 1 at -3.5, -1.875, -5.625 mm); symbol numbers equal pad numbers. JST drawing itself not opened."
+  },
+  {
+   "check": "One side unpowered",
+   "result": "PASS",
+   "output": "FC on, board off: 3.3 V on DShot/telemetry pins PB4, PB6 (5 V tolerant type, not confirmed in DS12589) through 100 ohm; protectors have no rail pin. Board on, FC off: pull-ups under 0.5 mA; current output at most 1.3 mA. CAN unpowered leakage per wired.md, not re-read."
+  }
+ ],
+ "tbd_measure": [
+  "DShot600 frames both directions with motors running",
+  "Voltage on the unpowered 3.3 V rail with only the FC connected, under 0.3 V",
+  "Current output offset, ripple and scale at the FC"
+ ],
+ "unverified": [
+  "PB4 and PB6 I/O structure and unpowered voltage limit (DS12589 pin table not readable)",
+  "STM32G4 HSE bypass input levels: from memory",
+  "Line capacitance 50 pF: estimate",
+  "Betaflight ibata_scale unit: from memory",
+  "TCAN3413 bus absolute maximum and unpowered leakage: taken from wired.md, not re-read",
+  "JST pin 1 compared with KiCad library footprints, not the JST drawing"
+ ]
+}

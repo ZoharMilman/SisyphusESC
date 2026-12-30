@@ -221,6 +221,12 @@ Part plus the space around it [est]. Main board only.
 
 That is about 44 % of one 36 x 36 mm side. If space runs short, in this order: smaller pads, CAN connector as four solder pads (saves about 55 mm2), then the shared transceiver.
 
+### Checked at the schematic (G2, 2026-12-30)
+- Current output on J1 pin 3: 5 mV per ampere of total current, 2.5 kohm source. C151 (100 nF) filters it.
+- One 100 nF per CAN chip supply pin: VCC and VIO are on opposite sides, so each motor has three (oscillator and two at the chip).
+- Two telemetry outputs talking at once: 16.5 mA through the 100 ohm resistors, harmless. Leave interval telemetry off in AM32.
+- Connector pin 1 was compared with KiCad's footprints, not with the JST drawings.
+
 ## 11. Layout rules
 
 - [SPEC] W-01 CANH and CANL as a pair past all four transceivers, branch 5 mm or less, over unbroken ground, on the control side.

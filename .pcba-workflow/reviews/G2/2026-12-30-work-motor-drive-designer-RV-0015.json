@@ -1,0 +1,231 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "motor-drive-designer",
+ "gate": "G2",
+ "scope": "schematic",
+ "date": "2026-12-30T16:08:10+00:00",
+ "by": {
+  "name": "pcb-motor-drive-designer",
+  "model": "claude-opus-5-6"
+ },
+ "verdict": "READY_FOR_REVIEW",
+ "summary": "Pin map, driver wiring, trip level, dividers and current sensing are right. Changes requested, per motor, not applied:\n1. 100 nF at VBUS_SENSE: AM32 samples too briefly for a 9.1k source.\n2. Fit D5-D16 with BAT46WS: the internal diode can fall below the lockout.\n3. 1k at the six driver inputs: LS moves against GND at fast current changes.\n4. Fit C118-C129 with 330 pF.\n5. Firmware: DEAD_TIME 120, USE_HSE_BYPASS 1, 20 mV/A, divider 110.\nTrip stays 0.25 V: 107 A hot, 528 A cold. All calculated, nothing measured.",
+ "knowledge_read": [
+  "motor-drive/am32-hardware",
+  "motor-drive/am32-hardware.deep",
+  "motor-drive/fault-shutdown",
+  "motor-drive/gate-drive",
+  "motor-drive/sensing",
+  "sensing/kelvin-shunt"
+ ],
+ "knowledge_gaps": [
+  "AM32 on G431 samples the bus voltage for only 2.5 cycles: not in motor-drive/am32-hardware",
+  "No rule for driver logic inputs when the driver ground sits before the shunt",
+  "Brief topics not opened: bus-transients, power-stage, adc-chain, copper, placement, thermal, protection"
+ ],
+ "files_changed": [],
+ "commands": [
+  "pcbp knowledge show motor-drive/am32-hardware (and --deep), motor-drive/fault-shutdown, motor-drive/gate-drive, motor-drive/sensing, sensing/kelvin-shunt",
+  "pcbp search 330pF 50V C0G 0402; BAT46WS; PMEG6010CEJ; 4D02WGJ0102TCE; SOD-323 60V schottky",
+  "pcbp stock C2991954 C107006 C307331 --need 60"
+ ],
+ "checks": [
+  {
+   "check": "MD-1 Battery voltage reading is wrong: no capacitor at VBUS_SENSE",
+   "result": "error",
+   "severity": "error",
+   "refs": [
+    "R85-R92",
+    "U1-U4 pin 14"
+   ],
+   "output": "AM32 Mcu/g431 ADC.c (USE_ADC_1_2) samples PA6 for only 2.5 cycles at 160/4 = 40 MHz = 62.5 ns. Source is 100k||10k = 9.09k. With about 5 pF sampling and 0 to 10 pF pin capacitance (from memory) 21 to 25 % of the difference to the previous sample remains. The previous sample on ADC2 is the current pin, so the battery reading also moves with current. PWR-4 and any low-voltage cut-off are affected. FIX: Add 100 nF 50 V 0402 (C307331, already on the parts list) from VBUS_SENSE to GND at each PA6: 4 new parts. Error then about 5 pF/100 nF = 0.005 %, time constant 0.91 ms."
+  },
+  {
+   "check": "MD-2 Bootstrap: fit the Schottky diodes",
+   "result": "error",
+   "severity": "error",
+   "refs": [
+    "D5-D16",
+    "C25-C36"
+   ],
+   "output": "Internal path 100 to 240 ohm, lockout releases at 5 V with 0.1 V hysteresis (4.9 V), IBOOT 225 uA max (STDRIVE101 datasheet (LCSC C2969847), table 5). QG 178 nC max at 10 V (CSD88584Q5DC). Simulated lowest bootstrap voltage at 95 % duty, 240 ohm + 0.7 V, REG12 11.4 V, internal diode only: 1 uF effective: 500 Hz 7.7/6.6/5.8 V at 24/37.6/48 kHz; 833 Hz 8.5/7.7/7.1 V. With the 0402 part's DC bias loss (0.45 uF, estimate): 500 Hz 5.6/4.0/3.2 V, 833 Hz 7.0/5.7/4.9 V. With BAT46WS: 10.4 V or more at 500 to 1750 Hz in all these cases. AM32 does not prevent it: it reaches 100 % duty, its low-speed limit ends at KV/24 thousand electrical rpm with 14 poles (417 Hz for 600 KV), and variable_pwm 2 gives 37.6 kHz or more. Low bootstrap also raises RDS(on) and lowers the high-side trip to about 68 A hot. Lockout itself is not reported on nFAULT and causes torque loss, not damage. FIX: Fit BAT46WS, C2991954, 100 V 150 mA SOD-323 at D5 to D16 (stock 119601, Extended). Reverse voltage equals the phase peak, 32 V, 40 V at most: 40 V types have no margin. Average current is under 9 mA. A 1 A Schottky is not needed and leaks more. Polarity drawn (pin 1 cathode to BOOT, pin 2 anode to REG12) is right. Same places and footprint. ST suggests an optional series resistor for inrush: no place is needed if the first-start current and REG12 dip measure fine."
+  },
+  {
+   "check": "MD-3 Driver inputs have no protection when LS moves against GND",
+   "result": "warn",
+   "severity": "warn",
+   "refs": [
+    "U1-U4 pins 26-28, 30-32",
+    "U5-U8 pins 7-12"
+   ],
+   "output": "Steady state is safe: 45 A x 0.2 mohm = 9 mV; VIH 2.0 V, VIL 0.8 V leave about 1.2 V and 0.8 V. 1000 A in a short gives 0.2 V. Fast current is the problem: input limit is -0.3 V to the driver ground (table 1). With an estimated 2 nH shunt, a lead short at 126 A/us adds 0.25 V, total 0.35 to 0.45 V. Normal 45 A edges reach the shunt at an estimated 430 A/us = 0.9 V for tens of ns. LS above GND breaks the -0.3 V limit, LS below GND can look like a 1 on a low input. FIX: 1k in series with each of the six inputs, at the driver: two arrays 4 x 1k 0402 (4D02WGJ0102TCE, C25726) per motor, 8 per board. Input current then stays under about 1 mA. Input delay about 10 ns with 10 pF, the same on all six. Level loss 25 uA x 1k = 25 mV."
+  },
+  {
+   "check": "MD-4 Dead time of 500 ns is not proven",
+   "result": "warn",
+   "severity": "warn",
+   "refs": [
+    "U1-U4 firmware"
+   ],
+   "output": "Driver sink is 600 mA at 25 C and 300 mA over temperature, output 2.3 to 3 ohm (STDRIVE101 datasheet (LCSC C2969847), table 5). High-gate turn-off through 4.7 ohm: about 0.40 us typical, 0.56 us with maximum gate charge and resistance (calculated), more at 300 mA. The driver only blocks both inputs high; it adds no dead time in this mode. FIX: Firmware only: DEAD_TIME 120 (750 ns) in our AM32 target for the first build, reduce after measuring both gates hot. Cost about 0.4 W per motor at 45 A and 24 kHz."
+  },
+  {
+   "check": "MD-5 Fit the back-EMF capacitors with 330 pF",
+   "result": "warn",
+   "severity": "warn",
+   "refs": [
+    "C118-C129"
+   ],
+   "output": "Source resistance is 1.63 to 1.82k (2k||20k, with and without star load). 330 pF gives 0.54 to 0.60 us, 0.34 to 0.38 degrees at 1750 Hz. N-16 asks for 0.15 to 1.6 us, aim 0.5 us. 220 pF gives 0.36 to 0.40 us and also passes. AM32 has no comparator hysteresis and no blanking (peripherals.c); it only rereads the comparator 2 to 12 times in a tight loop, so ringing at an edge can still start or reject a crossing. Equal capacitors keep phases and star in step, none on the star. FIX: Fit 330 pF 50 V C0G 5 % 0402, C107006 (stock 201503, Extended), all 12. Remove them on the bench if start-up at low duty suffers."
+  },
+  {
+   "check": "MD-6 Trip level 0.25 V: keep",
+   "result": "info",
+   "severity": "info",
+   "refs": [
+    "R93-R100"
+   ],
+   "output": "3.3 V x 1k/13k = 0.254 V, 0.253 V with the internal 450k. Threshold interpolated from table 5: 0.147 to 0.359 V. Trip: 107 A hot worst case (0.95 mohm x 1.45), 254 A hot typical, 528 A cold worst case. That is 2.4 times the 45 A burst. 0.2 V would give 72 A hot. Off after 2.75 to 6.45 us plus 0.2 us. A lead short at 126 A/us can still pass the 400 A pulse rating (SAFE-6 stays unproven). LS movement changes SCREF by only 1/13 of itself. R93 open gives a false trip (safe). R97 open gives about 3.2 V and silently disables the protection. FIX: None in the schematic. Measure SCREF to LS = 0.25 V on all four motors before the first motor run."
+  },
+  {
+   "check": "MD-7 Settings our AM32 target must carry",
+   "result": "info",
+   "severity": "info",
+   "refs": [
+    "U1-U4 firmware"
+   ],
+   "output": "Group G4_E defaults do not fit this board: USE_HSE_BYPASS 0 (crystal), MILLIVOLT_PER_AMP 25, TARGET_VOLTAGE_DIVIDER 210. FIX: USE_HSE_BYPASS 1, MILLIVOLT_PER_AMP 20, CURRENT_OFFSET 0, TARGET_VOLTAGE_DIVIDER 110."
+  },
+  {
+   "check": "MD-8 Possible brief turn-on of the off transistor",
+   "result": "info",
+   "severity": "info",
+   "refs": [
+    "R1-R24"
+   ],
+   "output": "Rising phase edge: 26 nC in 43 ns (600 mA source limit) = 0.6 A through 3.8 ohm lifts the low gate about 1.6 V (calculated), above the 1.2 V minimum threshold. TI recommends exactly this arrangement (4.7 to 10 ohm high, direct low). FIX: Keep 4.7 and 0 ohm. Measure the low gate at the package. If it lifts, 10 ohm changes little because the driver current limits; go to about 22 ohm."
+  },
+  {
+   "check": "Driver pins",
+   "result": "PASS",
+   "output": "CP to LS: 0 V against a 470 to 525 mV trip, inside the -1 to 1 V range, never trips; the datasheet text does not cover an unused CP. DT/MODE to ground = separate-input mode, no resistor needed. nFAULT 10k: 0.33 mA of 8 mA allowed. PB3 is not used by AM32. STDRIVE101 datasheet (LCSC C2969847), tables 1, 2, 5, 6."
+  },
+  {
+   "check": "Standby",
+   "result": "PASS",
+   "output": "All six inputs low for 300 to 1200 us: outputs low, regulator off, latch cleared. Wake 50 us, then REG12 needs about 1.7 ms to refill 7.7 uF at 55 mA. No false latch: one low side stays on while running."
+  },
+  {
+   "check": "REG12: C37 4.7 uF, C114 100 nF",
+   "result": "PASS",
+   "output": "ST table 10 values. Worst dip 4.7 to 4.9 V with all three bootstraps empty, so about 7.3 V left against 5.4 V lockout. Gate load 17 mA at 48 kHz with maximum charge, limit 50 mA."
+  },
+  {
+   "check": "C41 100 nF battery to LS; C1-C3 100 nF and C13-C15 1 uF per half bridge",
+   "result": "PASS",
+   "output": "Matches ST table 10 (rated 50 V for a 32 V bus). TI asks for at least 10 nF per phase up to 32 V."
+  },
+  {
+   "check": "Gate pull-downs 100k (R25-R30) and inputs",
+   "result": "PASS",
+   "output": "Passive path at all six gates, 0.12 mA from the bootstrap. Inputs have 132 to 275k inside the driver: defined low in reset."
+  },
+  {
+   "check": "Phase dividers 20k/2k, star 3 x 10k",
+   "result": "PASS",
+   "output": "Ratio 11.0. 32 V gives 2.91 V, 2.96 V with 1 % parts; 3.3 V is reached at 36.3 V. -2 V at the phase gives -0.18 V against a -0.3 V limit, which is reached at -3.3 V. The star loads all phases equally (factor 0.85), so the crossing does not move. Resistor heat 46 mW of 62.5 mW at 32 V."
+  },
+  {
+   "check": "INA186A3 (U9)",
+   "result": "PASS",
+   "output": "Pins match the SC70 table. 20 mV/A: 45 A = 0.90 V, range to about 160 A. Zero output 2 mV typical, 10 mV maximum = 0.1 to 0.5 A; input offset 50 uV = 0.25 A; gain 1 %, 1k resistors add about 0.1 %; shunt 1 %. 1k is the datasheet's upper limit and covers inputs down to about -5 V. Filter 1.0 ms, ripple 9 mV at 24 kHz and half duty. REF is at GND: braking current reads 0. AM32 also clamps negative readings to 0, so a raised REF would gain nothing. Bus rise in braking must be watched by voltage."
+  },
+  {
+   "check": "Processor pins against AM32 G4_E, both directions",
+   "result": "PASS",
+   "output": "PA10/PB15, PA9/PB14, PA8/PB13 to INH/INL 1-3, pairs correct. PA5, PA4, PA0 back-EMF A, B, C. PA1 and PA3 star. PA6 voltage, PA7 current, PB1 thermistor, PB4 throttle, PB6 telemetry, PA11/PA12 CAN, PF0 clock, PA13/PA14 debug, PG10 reset, PB3 nFAULT (unused). PB8 has a 10k pull-down and is also the LED output: harmless. PB5 speed pulse and PF1 open: correct. targets.h, commit c2e7fd7."
+  },
+  {
+   "check": "Motors 2 to 4",
+   "result": "PASS",
+   "output": "Same nets and values as motor 1 in the netlist listing."
+  },
+  {
+   "check": "proposed text for motor-drive.md",
+   "result": "info",
+   "output": "Bootstrap: BAT46WS fitted, lowest calculated voltage 10.1 V down to 300 Hz. The internal diode alone falls to 3 to 6 V at 500 Hz and 95 % duty with DC bias loss. Trip 0.25 V: 107 A hot, 528 A cold. Dead time starts at 750 ns. Back-EMF filter 330 pF, 0.55 us. 100 nF at VBUS_SENSE because AM32 samples for only 62.5 ns. 1k at each driver input because the driver ground sits before the shunt."
+  }
+ ],
+ "decisions_needed": [],
+ "reviews_requested": [
+  {
+   "agent": "circuit-reviewer",
+   "scope": "MD-1 to MD-5 after they are drawn"
+  }
+ ],
+ "parts_to_import": [
+  {
+   "lcsc": "C2991954",
+   "refs": [
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16"
+   ],
+   "why": "bootstrap Schottky, SOD-323"
+  },
+  {
+   "lcsc": "C107006",
+   "refs": [
+    "C118",
+    "C119",
+    "C120",
+    "C121",
+    "C122",
+    "C123",
+    "C124",
+    "C125",
+    "C126",
+    "C127",
+    "C128",
+    "C129"
+   ],
+   "why": "330 pF back-EMF filter"
+  },
+  {
+   "lcsc": "C25726",
+   "why": "4 x 1k at the driver inputs, 2 per motor, new refs"
+  }
+ ],
+ "constraints": [
+  "[SPEC] Shunt within the smallest possible loop: its inductance drives LS against GND",
+  "[SPEC] VS pin of the driver tapped at the bridge drains, OUT at the SH pins: copper drop counts as trip voltage",
+  "[SPEC] VBUS_SENSE capacitor and phase filter capacitors at the processor pins, 1k inputs and SCREF divider at the driver"
+ ],
+ "tbd_measure": [
+  "Bootstrap voltage at 95 % duty and lowest speed; limit 6 V or more",
+  "First-start diode current and REG12 dip",
+  "LS against GND at the driver, 45 A edges; limit 0.3 V without the 1k",
+  "Dead time at both gates, hot, and lift of the low gate; limit under 0.5 V",
+  "SCREF to LS on each motor: 0.25 V",
+  "Battery reading at 0 A and 25 A against a meter"
+ ],
+ "unverified": [
+  "Datasheets were read through a web-fetch summary; curves and drawings not seen",
+  "Bootstrap capacitor 0.45 uF at 12 V: estimate, no bias curve found",
+  "Shunt inductance 2 nH and loop values: estimates, shunt datasheet not read",
+  "RDS(on) hot factor 1.45 and threshold tolerance at 0.25 V: estimate and interpolation",
+  "STM32G431 ADC capacitance and -0.3 V pin limit: from memory",
+  "BAT46WS: listing values only (100 V, 150 mA, 1 V at 250 mA, 750 mA surge); hot leakage and microsecond surge not read",
+  "300 mA sink current: table columns unclear in the fetched text",
+  "AM32 bench behaviour with 330 pF"
+ ]
+}

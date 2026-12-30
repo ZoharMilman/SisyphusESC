@@ -225,8 +225,8 @@ def motor(n):
     s.box("Gate driver", 108, 8, 200, 92, "STDRIVE101. DT/MODE and CP to the driver ground: separate inputs, comparator unused.\n"
           "Its ground is the low-side source LS, before the shunt.\n"
           "A short makes it switch off by itself.")
-    s.part(f"U{5 + i}", 152, 58, {1: "LS", 2: "LS", 3: "SCREF", 4: "+BATT", 5: "REG12", 6: "nFAULT", 7: "INH_A", 8: "INH_B", 9: "INH_C",
-                                  10: "INL_A", 11: "INL_B", 12: "INL_C", 13: "BOOT_C", 14: "GHS_C", 15: "SH_C", 16: "GLS_C", 17: "BOOT_B",
+    s.part(f"U{5 + i}", 152, 58, {1: "LS", 2: "LS", 3: "SCREF", 4: "+BATT", 5: "REG12", 6: "nFAULT", 7: "IN_HA", 8: "IN_HB", 9: "IN_HC",
+                                  10: "IN_LA", 11: "IN_LB", 12: "IN_LC", 13: "BOOT_C", 14: "GHS_C", 15: "SH_C", 16: "GLS_C", 17: "BOOT_B",
                                   18: "GHS_B", 19: "SH_B", 20: "GLS_B", 21: "BOOT_A", 22: "GHS_A", 23: "SH_A", 24: "GLS_A", 25: "LS"})
 
     s.box("Driver supply, trip level, fault", 108, 96, 200, 136, "Trip level 3.3 V x 1k / 13k = 0.25 V across a transistor")
@@ -240,12 +240,12 @@ def motor(n):
         s.part(f"Q{3 * i + d}", 240 + 66 * k, 54, nets)
 
     s.box("Gate resistors, bootstrap, pull-downs", 204, 96, 412, 170, "4.7 ohm at the high gate, 0 ohm at the low gate: starting values, set on the bench.\n"
-          "The bootstrap diodes are inside the driver. The empty Schottky places are for high throttle at low speed.")
+          "The Schottky helps the diode inside the driver: without it the high gate runs out of voltage near full throttle.")
     for k, (p, d) in enumerate(three):
         x, j = 212 + 68 * k, 3 * i + d
         s.row(x, 120, 17, [(f"R{j}", f"GHS_{p}", f"GH_{p}"), (f"R{12 + j}", f"GLS_{p}", f"GL_{p}"), (f"C{24 + j}", f"BOOT_{p}", f"SH_{p}")])
         s.row(x, 148, 17, [(f"R{23 + 2 * j}", f"GH_{p}", f"SH_{p}"), (f"R{24 + 2 * j}", f"GL_{p}", "LS")])
-        s.part(f"D{4 + j}", x + 41, 148, {1: f"BOOT_{p}", 2: "REG12"}, lib_id="Device:D_Schottky", value="empty", footprint="Diode_SMD:D_SOD-323", fitted=False)
+        s.part(f"D{4 + j}", x + 41, 148, {1: f"BOOT_{p}", 2: "REG12"}, value="BAT46WS")
 
     s.box("Edge capacitors and spare dampers", 204, 174, 412, 232, "From battery to LS, right at each half bridge. Dampers are empty until ringing is measured.")
     for k, (p, d) in enumerate(three):
@@ -259,12 +259,13 @@ def motor(n):
     s.row(150, 158, 12, [(f"RS{1 + i}", "LS", "GND"), (f"R{109 + 2 * i}", "LS", "INA_P"), (f"R{110 + 2 * i}", "GND", "INA_N"), (f"C{99 + i}", "+3V3", "GND")])
     s.row(150, 180, 12, [(f"R{133 + i}", "I_RAW", "I_SENSE"), (f"C{110 + i}", "I_SENSE", "GND"), (f"R{121 + i}", "I_RAW", "CUR_AVG")])
 
-    s.box("Voltage and temperature sensing", 8, 194, 200, 254, "Phase dividers 20k / 2k, star point through 3 x 10k. Battery 100k / 10k. Capacitor places at the phases are empty.")
+    s.box("Voltage and temperature sensing", 8, 194, 200, 254, "Phase dividers 20k / 2k, star point through 3 x 10k. Battery 100k / 10k. 330 pF at each phase input takes off the switching edge.")
     for k, (p, d) in enumerate(three):
         x, j = 16 + 48 * k, 3 * i + d
         s.row(x, 212, 12, [(f"R{48 + j}", f"PHASE_{p}", f"BEMF_{p}"), (f"R{60 + j}", f"BEMF_{p}", "GND"), (f"R{72 + j}", f"BEMF_{p}", "NEUTRAL"),
-                           (f"C{117 + j}", f"BEMF_{p}", "GND", SPARE_C)])
+                           (f"C{117 + j}", f"BEMF_{p}", "GND")])
     s.row(166, 212, 14, [(f"R{85 + i}", "+BATT", "VBUS_SENSE"), (f"R{89 + i}", "VBUS_SENSE", "GND")])
+    s.part(f"C{143 + i}", 166, 240, {1: "VBUS_SENSE", 2: "GND"})
     s.row(16, 240, 14, [(f"R{117 + i}", "+3V3", "TEMP"), (f"RT{1 + i}", "TEMP", "GND"), (f"C{106 + i}", "TEMP", "GND")])
     s.text("RT sits next to the middle half bridge.", 60, 240)
 
@@ -278,7 +279,10 @@ def motor(n):
     s.box("Clock and CAN", 204, 236, 325, 284, "8 MHz oscillator: CAN at 1 Mbit/s needs better than 0.39 %.")
     s.part(f"Y{1 + i}", 240, 250, {1: "+3V3", 2: "GND", 3: "HSE_8MHZ", 4: "+3V3"})
     s.part(f"U{13 + i}", 240, 272, {1: "CAN_TX", 2: "GND", 3: "+3V3", 4: "CAN_RX", 5: "+3V3", 6: "CANL", 7: "CANH", 8: "GND", 9: "GND"})
-    s.row(290, 262, 16, [(f"C{91 + i}", "+3V3", "GND"), (f"C{95 + i}", "+3V3", "GND")])
+    s.row(284, 262, 13, [(f"C{91 + i}", "+3V3", "GND"), (f"C{95 + i}", "+3V3", "GND"), (f"C{147 + i}", "+3V3", "GND")])
+    s.box("Driver input resistors", 329, 236, 412, 267, "They limit the current into the driver when its ground LS jumps.")
+    s.part(f"RN{5 + 2 * i}", 346, 256, {1: "INH_A", 2: "INH_B", 3: "INH_C", 4: "INL_A", 5: "IN_LA", 6: "IN_HC", 7: "IN_HB", 8: "IN_HA"})
+    s.part(f"RN{6 + 2 * i}", 384, 256, {1: "INL_B", 2: "INL_C", 3: None, 4: None, 5: None, 6: None, 7: "IN_LC", 8: "IN_LB"})
     s.save()
     return s
 
@@ -314,13 +318,14 @@ def power():
 def links():
     s = Sheet("links.kicad_sch", "Connectors: flight controller, CAN, debug", 7)
     s.box("Flight controller", 10, 10, 260, 110, "J1 follows the Betaflight order: battery, GND, current, telemetry, M1 to M4.\nCheck the cable with a meter: the ARK order and mirrored cables put ground on a signal.")
-    fc = ["FC_BAT", "GND", "FC_CUR", "FC_TLM", "FC_M1", "FC_M2", "FC_M3", "FC_M4", "GND", "GND"]
+    fc = ["FC_BAT", "GND", "CUR_AVG", "FC_TLM", "FC_M1", "FC_M2", "FC_M3", "FC_M4", "GND", "GND"]
     s.part("J1", 40, 50, dict(enumerate(fc, 1)))
     s.part("F1", 80, 40, {1: "+BATT", 2: "FC_BAT"}, lib_id="Device:Fuse")
     s.part("D3", 120, 45, {1: "FC_M1", 2: "FC_M2", 3: "GND", 4: "FC_M3", 5: "FC_M4", 6: "FC_M4", 7: "FC_M3", 8: "GND", 9: "FC_M2", 10: "FC_M1"})
-    s.part("D4", 120, 80, {1: "FC_CUR", 2: "FC_TLM", 3: "GND", 4: None, 5: None, 6: None, 7: None, 8: "GND", 9: "FC_TLM", 10: "FC_CUR"})
+    s.part("D4", 120, 80, {1: "CUR_AVG", 2: "FC_TLM", 3: "GND", 4: None, 5: None, 6: None, 7: None, 8: "GND", 9: "FC_TLM", 10: "CUR_AVG"})
     s.part("RN1", 180, 45, {**{k: f"DSHOT{k}" for k in range(1, 5)}, **{9 - k: f"FC_M{k}" for k in range(1, 5)}})
     s.part("RN4", 180, 85, {**{k: f"TLM{k}" for k in range(1, 5)}, **{9 - k: "FC_TLM" for k in range(1, 5)}})
+    s.part("C151", 80, 80, {1: "CUR_AVG", 2: "GND"})
     s.text("Four telemetry pins share one wire: the flight controller asks one motor at a time.", 150, 104)
     s.box("CAN", 8, 114, 260, 200, "Pin 1 stays open: we neither take nor give bus power.\nClose JP1 across all three pads only when this board is at the end of the cable.")
     s.part("J2", 40, 150, {1: None, 2: "CANH", 3: "CANL", 4: "GND", 5: "GND", 6: "GND"})

@@ -171,7 +171,7 @@ IDs `N-01` to `N-25` ("N" for noise) are stable. "Review" means by eye on the re
 | N-15 | Gap from the N-04 signals to phase, gate, bootstrap or buck switch copper on the same layer | 3 mm; crystal 5 mm | G3, G4 | `est` |
 | N-16 | Back-EMF filter time constant, `t_edge` from N-10 | from `3 * t_edge` to 1.6 us (1 degree at 1750 Hz), aim 0.5 us; same for all phases | G2 calculation | `calc`; [1], [2] |
 | N-17 | Heatsink insulated from every transistor and from copper. Side parts lower than the transistors | pad rated 500 V or more, 0.2 mm or thicker; parts 0.2 mm or more below the transistor top | G3 heights, G7 | `est` |
-| N-18 | `HEATSINK` net to GND at two opposite places; clearance of that net to all others | each 10 nF, 100 V, in parallel with 1 Mohm; 0.5 mm | G2, G4 | `calc` section 6 |
+| N-18 | `HEATSINK` net to GND at two opposite places; clearance of that net to all others | each 10 nF, 50 V (32 V is the highest it can see if the insulation fails), in parallel with 1 Mohm; 0.5 mm | G2, G4 | `calc` section 6 |
 | N-19 | Motor leads: three wires of one motor together | bundled over the full length; 20 mm or more from antenna, GPS and receiver cables | G7 build | `est` |
 | N-20 | Battery leads: length battery to board; spacing | 200 mm or less; touching or twisted | G7 build | `est`, [8] |
 | N-21 | Compass used in flight: external, distance to board and battery leads | 150 mm or more | G7 compass test under 30 % | `calc` section 8, [9] |

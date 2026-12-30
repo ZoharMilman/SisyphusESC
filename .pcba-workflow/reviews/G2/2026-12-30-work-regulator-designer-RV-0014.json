@@ -1,0 +1,106 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "regulator-designer",
+ "gate": "G2",
+ "scope": "schematic",
+ "date": "2026-12-30T17:00:00+00:00",
+ "by": {
+  "name": "pcb-dc-regulator-designer",
+  "model": "claude-sonnet-5-6"
+ },
+ "verdict": "READY_FOR_REVIEW",
+ "summary": "3.3 V supply and input network verified pin by pin against SNVSBB6 (web text extraction). No wrong value or connection.\nNo high or medium finding. Low: R127 pulse capability not shown; regulator BOOT net missing from net_voltages; DNP snubber footprints are 0402 and power-limited; corners.py does not state all its limits.\nNothing was edited. Nothing is measured.",
+ "files_changed": [],
+ "commands": [
+  "pcbp netlist --json (read from /tmp/w/nl.json)",
+  "uv run python docs/design/power/supply-sim/corners.py (no --write)",
+  "pcbp stock --help",
+  "pcbp search \"2.2 ohm 1206 anti-surge pulse\" (0 hits)"
+ ],
+ "checks": [
+  {
+   "check": "F-1 R127 plug-in pulse (R127, C53, C54)",
+   "result": "LOW",
+   "output": "Calculated. With the bank fitted (required) the bus rise is about 40-60 us (pi/2*sqrt(L*C), L 0.3-0.5 uH, C 2256-2820 uF): my transient of the corners.py circuit with C53 at its full 10 uF gives 2.7 A peak, 16 W, 1.1 mJ in R127 at 25.2 V. Bounding case, ideal step of a few us, 10 uF, no derating: about 11 A, 290 W peak, 0.5*C*V^2 = 3.2 mJ minus about 0.2 mJ in D1, time constant about 22 us (decay of power about 11 us). FRC1206F2R20TS is 0.25 W thick film; no pulse curve was found, so the bounding case is not shown to be covered. Ratings.json covers its voltage only (200 V, fine). Smallest fix: before first plug-in obtain the maker's single-pulse curve; else fit a pulse-rated 2.2 ohm 1206 (same land). Proposed note: 'R127: 1.1 mJ with bank, 3.2 mJ bound for a step; pulse rating not published.'"
+  },
+  {
+   "check": "F-2 routing-constraints.json: regulator BOOT net and snubber",
+   "result": "LOW",
+   "output": "net_voltages lists V_HOLD, BUCK_IN and SW at 32 V but not '/Battery input and 3.3 V supply/BOOT', which rides at SW plus up to about 3.5 V (calculated about 35.5 V); motor BOOT nets are listed at 44 V. Fix: add BOOT 36. Also no proximity entry for the empty R149/C142: add them at U17/L1 (a few mm) so the SW node stays small (area limit 12 mm2 includes R149 pad)."
+  },
+  {
+   "check": "F-3 empty snubber R149/C142 (0402)",
+   "result": "LOW",
+   "output": "If fitted, the resistor dissipates about C*V^2*f: 100 pF at 25.2 V and 1 MHz = 64 mW, the 0402 limit; 330 pF = 0.21 W. Fix: note 'C142 at most 100 pF, 50 V' in the design notes, or give R149 an 0603 land (power-design.md says 0603)."
+  },
+  {
+   "check": "F-4 corners.py and rail-sim.json: what they can show",
+   "result": "LOW",
+   "output": "Schematic hashes match the current files; results reproduce and do not change at half step. The model can show: DC path drop through D1/R127, start time as a restatement of the datasheet soft start, diode hold-up in principle. It cannot show: loop stability, overshoot (3.269 V), load-step dip (3.241 V), ripple, minimum on-time, dropout, hot diode leakage, or R127 pulse stress. These follow from the assumed 50 kHz bandwidth. Further: (a) the current cap is 0.775 A from the high-side limit only; the low-side limit 0.6-0.752 A plus half ripple allows about 0.70 A minimum, so the 0.75 A 6 us pulse should draw about 0.3 uC from COUT (about 8 mV, harmless); (b) the 'shorted bus' corner leaves about 2.75 V on the bus during the 7 us, not 0; the hand calculation (0.39 A load, 0.14 A input, 7 us, 5 uF = 0.2 V) covers it; the 9.64 V lowest input is ringing after release; (c) rail-sim.json holds only the 12 V corner; BUCK_IN and +BATT limits pass by construction. Proposed docstring line: 'A pass shows DC levels and start-up sequence under the assumed model; it is not evidence of stability, transient response or ripple. Verify on hardware.'"
+  },
+  {
+   "check": "U17 pins (SNVSBB6 pin table, 6.1, 6.3, 7.4.3, table 8-3)",
+   "result": "PASS",
+   "output": "1 RT to VCC = 1 MHz (0.93-1.05); 2 PGOOD open allowed; 3 EN to VIN allowed; 4 VIN = BUCK_IN (70 V abs); 5 SW; 6 BOOT 100 nF 50 V to SW; 7 VCC 1 uF 25 V X6S (needs 16 V); 8 FB; 9 GND. Netlist and footprint pad order agree (footprint dimensions not checked here)."
+  },
+  {
+   "check": "Divider R125/R126 100k/43.2k 1 % (table 8-1, VREF 0.985-1.01)",
+   "result": "PASS",
+   "output": "3.315 V typical, 3.220 to 3.395 V worst case against 3.135 to 3.465 (PWR-5)."
+  },
+  {
+   "check": "COUT (table 8-1: nominal 2 x 22 uF, minimum 1 x 22 uF; 8.2.2.4: max 10x design)",
+   "result": "PASS",
+   "output": "C57+C58 44 uF; with 32 x 100 nF, 4 x 4.7 uF, 4 x 1 uF about 70 uF nominal, estimated 40-50 uF after DC bias (derating from memory; Murata page gives only a curve). Even 50 % loss on C57+C58 plus load capacitors stays above 22 uF. Below 440 uF."
+  },
+  {
+   "check": "Inductor L1 15 uH",
+   "result": "PASS",
+   "output": "Ripple 0.19 A at 25.2 V, 0.25 A with -20 % at 32 V; peak about 0.52 A at 0.39 A. Isat 1.5 A (distributor listing) above the 1.11 A maximum high-side limit; DCR 0.3 ohm, about 46 mW."
+  },
+  {
+   "check": "On-time at 32 V",
+   "result": "PASS",
+   "output": "3.3/(32 x 1.05 MHz) = 98 ns (96 ns at lowest VOUT), above 80 ns maximum minimum on-time. At 40 V (fault) about 78 ns, the part lowers frequency."
+  },
+  {
+   "check": "Input capacitors (table 8-1: 2.2 uF + 100 nF)",
+   "result": "PASS",
+   "output": "10 uF 50 V X7R + 100 nF 50 V; effective value at 25 V estimated 3.5-5 uF. Damped by 2.2 ohm."
+  },
+  {
+   "check": "Thermal U17",
+   "result": "PASS",
+   "output": "Estimated 0.32 W in the IC at 0.39 A (78 % efficiency): +27 K at 84 K/W JEDEC, +19 K at 58 K/W four-layer; limit TJ 150 C. Efficiency not read from the curve."
+  },
+  {
+   "check": "D1 DS16W surge, reverse, hot leakage",
+   "result": "PASS",
+   "output": "Surge: bounding plug-in 11.5 A peak, I2t about 7e-4 A2s against about 3.7 A2s for 30 A 8.3 ms. Reverse at most 32 V of 60 V. Reverse bias only while the bus is below BUCK_IN (microseconds in a fault): even 5-10 mA hot leakage moves under 0.1 uC in 7 us. Forward loss about 0.2 W or less. Hot leakage value not verified (300 uA at 60 V, 25 C, listing)."
+  },
+  {
+   "check": "ratings.json supply entries",
+   "result": "PASS",
+   "output": "U17 70 V, D1 60 V, C53/C54 50 V, R127 200 V all clear 32 V with 20 % margin (38.4 V)."
+  },
+  {
+   "check": "routing-constraints.json supply and +BATT entries",
+   "result": "PASS",
+   "output": "+BATT 100 A and 32 V, D1/F1 tap 1 A, +3V3 0.39 A and 30 mV, V_HOLD/BUCK_IN 0.3 A, SW 0.6 A, FB sensitive, hot loop C54 pads and 3 mm, proximity groups: consistent with the notes (see F-2)."
+  }
+ ],
+ "tbd_measure": [
+  "BUCK_IN and R127 current at plug-in with the bank fitted; R127 resistance after repeated plug-ins",
+  "3.3 V load step and ripple at 12 V and 25.2 V (the simulation cannot show these)",
+  "U17 and L1 temperature beside the hot transistors"
+ ],
+ "unverified": [
+  "SNVSBB6 values were read through a page-reading tool; figures, footnotes and land pattern were not seen",
+  "MLCC DC-bias derating of C53, C57, C58 and load capacitors: from memory / estimate",
+  "L1 Isat definition and temperature derating: listing only",
+  "D1 hot reverse leakage and IFSM for the Jingdao part: listing only; other makers' DS16W sheets were not reliable",
+  "R127 single-pulse capability: not found"
+ ],
+ "knowledge_read": [],
+ "knowledge_gaps": []
+}

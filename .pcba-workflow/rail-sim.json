@@ -1,10 +1,10 @@
 {
  "schematics": {
-  "links.kicad_sch": "d68f86cb44d8e71f422a76c18131e0a6adc50b3f3bfbeda03a6afdaae2ec208d",
-  "motor1.kicad_sch": "5aed64413b403d83778dfc3f164a37ea1dd3192365607105bb6b856d69d5e759",
-  "motor2.kicad_sch": "12c743af99abc76698092bf3e820817ffe6a5050db249033bcbc7bdf937d50d2",
-  "motor3.kicad_sch": "f5243fd81625beba16cd1c4d9719197af6dd3d36a112fbe3d6c96e6a069e92e0",
-  "motor4.kicad_sch": "fb7fc4431f5d73b190bbf059a2e6ebe481659b1705532c9a086e99fb742300df",
+  "links.kicad_sch": "9102f07421c3757d109f383ace6ecb94e0e768dce5bcaad3faaa0c7194709fe3",
+  "motor1.kicad_sch": "04cb965986a637080f59b327dea5be9e31fd5a83df97ea0eda780e69483e7d0c",
+  "motor2.kicad_sch": "3d3436ba40205559bd450db1a80f8634220810000fe2990d0800b71c1cb3f4c1",
+  "motor3.kicad_sch": "487d87adf2f0463b3bcb66ec4dfcace23ed2dca857e460ca0426f0a93136b901",
+  "motor4.kicad_sch": "0b9294ef2bb9292f4f3d0c9ca7dca599bd5f61bd421c720a2185a14c06f32190",
   "power.kicad_sch": "1bfc6322e78905ec93e69639329817d17f5304827f16db6cf1bb611c9ac96e3f",
   "sisyphus.kicad_sch": "f99cb8cfc29d1bd8f70c376838c42da66eacee5aca53c8429511252665e4287b"
  },

@@ -11,7 +11,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - mcu · 4 processors, one per motor / STM32G431CBU6 with AM32 / own 8 MHz oscillator each
 - drv · 4 gate drivers / STDRIVE101 / short-circuit shutdown without firmware
 - br · 4 power stages / 3 x CSD88584Q5DC each, 40 V / heatsink side
-- cs · Current sensing / 0.2 mohm shunt and INA186A3 per motor
+- cs · Current sensing / 0.2 mohm shunt on the battery side and INA186A3 per motor
 - m · 4 motors / three wires each / 25 A and 45 A for 5 s with heatsink, 15 A bare (calculated)
 - fc → mcu DShot M1 to M4, both ways
 - mcu → fc telemetry
@@ -100,14 +100,14 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - 40 V transistors: 32 V (80 % of 40 V) is the limit the bench test must stay below, 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.
 - CAN termination behind one solder bridge, open by default. No part.
 - Spare footprints without a part: a resistor and capacitor in 0402 across each of the twelve low-side transistors, on L1 (emc.md N-12); snubber at U17.
-- Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1k from 3.3 V gives 0.25 V.
+- Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 2k from 3.3 V gives 0.47 V.
 - First values for resistors and capacitors around U5 to U8, U9 to U12 and U17 are checked against the datasheets at G2.
 - Temperature: ceramics are X7R, X6S or C0G (105 C or more) because the board may reach 100 C; no X5R. Y1 to Y4 and U1 to U4 are listed for 85 C surroundings, J1 for 85 C: coolest places, measure there.
 - PWM at least 48 kHz at top speed: 24 kHz gives only 2.3 periods per step at 15000 rpm.
 - AM32: own thermistor table for 10k B3380 with a 10k pull-up. None of the existing tables was made for this pair.
 - AM32: own target with 0.2 mohm x 100 V/V, external 8 MHz clock, current limit on, input type automatic or DShot, temperature limit above normal operation.
 - Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. 43 x 43 mm leaves about 82 mm2 spare with the smaller wire pads for 25 A. Estimate, at 70 % fill, docs/design/sizing-25A. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
-- Added at the schematic check: Schottky D5 to D16 keep the high-side gate supply above 10 V at 95 % throttle; 1k arrays RN5 to RN12 protect the driver inputs when the driver ground jumps; 330 pF C118 to C129 and 100 nF C143 to C146 filter motor and battery voltage readings; C147 to C150 at the CAN chips; C151 on the current output. 4.7 ohm R150 to R153 limit the first charge of the bootstrap capacitors.
+- Added at the schematic check: Schottky D5 to D16 keep the high-side gate supply above 10 V at 95 % throttle; 1k arrays RN5 to RN12 keep a processor alive if its gate driver fails; 330 pF C118 to C129 and 100 nF C143 to C146 filter motor and battery voltage readings; C147 to C150 at the CAN chips; C151 on the current output; C152 to C155 keep switching edges out of the current amplifiers. 4.7 ohm R150 to R153 limit the first charge of the bootstrap capacitors.
 
 ## Evidence
 - PRD.md, D-0002 (no USB-C), D-0004 (outline), A-0004
@@ -143,7 +143,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - C37,C38,C39,C40 · GRM188C81E475KE11D (C417145)
 - C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C56,C83,C84,C85,C86 · CL05X105KA5NQNC (C307454)
 - C45,C46,C47,C48,C49,C50,C51,C52,C53 · TCC1206X7R106K500HT (C5449000)
-- C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C117,C143,C144,C145,C146,C147,C148,C149,C150,C151 · CL05B104KB54PNC (C307331)
+- C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C117,C143,C144,C145,C146,C147,C148,C149,C150,C151,C152,C153,C154,C155 · CL05B104KB54PNC (C307331)
 - C57,C58 · GRM21BZ71A226ME15L (C907991)
 - C79,C80,C81,C82 · CL05X475MQ5NUWC (C16193117)
 - C103 · CC0603KRX7R9BB472 (C106218)
@@ -152,10 +152,10 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24 · 0402WGF0000TCE (C17168)
 - R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88,R125 · 0402WGF1003TCE (C25741)
 - R49,R50,R51,R52,R53,R54,R55,R56,R57,R58,R59,R60 · 0402WGF2002TCE (C25765)
-- R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72 · 0402WGF2001TCE (C4109)
+- R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72,R97,R98,R99,R100 · 0402WGF2001TCE (C4109)
 - R73,R74,R75,R76,R77,R78,R79,R80,R81,R82,R83,R84,R89,R90,R91,R92,R101,R102,R103,R104,R105,R106,R107,R108,R117,R118,R119,R120,R121,R122,R123,R124,R133,R134,R135,R136 · 0402WGF1002TCE (C25744)
 - R93,R94,R95,R96 · 0402WGF1202TCE (C25752)
-- R97,R98,R99,R100,R109,R110,R111,R112,R113,R114,R115,R116 · 0402WGF1001TCE (C11702)
+- R109,R110,R111,R112,R113,R114,R115,R116 · 0402WGF1001TCE (C11702)
 - R126 · 0402WGF4322TCE (C25894)
 - R127 · FRC1206F2R20TS (C2907376)
 - R128 · 0603WAF1200T5E (C22787)

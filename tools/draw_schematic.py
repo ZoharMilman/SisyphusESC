@@ -223,21 +223,21 @@ def motor(n):
     s.part(f"U{1 + i}", 56, 102, {k: pins.get(k) for k in range(1, 50)})
 
     s.box("Gate driver", 108, 8, 200, 92, "STDRIVE101. DT/MODE and CP to the driver ground: separate inputs, comparator unused.\n"
-          "Its ground is the low-side source LS, before the shunt.\n"
+          "It shares the ground of the processor: the shunt sits on the battery side.\n"
           "A short makes it switch off by itself.")
-    s.part(f"U{5 + i}", 152, 58, {1: "LS", 2: "LS", 3: "SCREF", 4: "+BATT", 5: "REG12", 6: "nFAULT", 7: "IN_HA", 8: "IN_HB", 9: "IN_HC",
+    s.part(f"U{5 + i}", 152, 58, {1: "GND", 2: "GND", 3: "SCREF", 4: "VM", 5: "REG12", 6: "nFAULT", 7: "IN_HA", 8: "IN_HB", 9: "IN_HC",
                                   10: "IN_LA", 11: "IN_LB", 12: "IN_LC", 13: "BOOT_C", 14: "GHS_C", 15: "SH_C", 16: "GLS_C", 17: "BOOT_B",
-                                  18: "GHS_B", 19: "SH_B", 20: "GLS_B", 21: "BOOT_A", 22: "GHS_A", 23: "SH_A", 24: "GLS_A", 25: "LS"})
+                                  18: "GHS_B", 19: "SH_B", 20: "GLS_B", 21: "BOOT_A", 22: "GHS_A", 23: "SH_A", 24: "GLS_A", 25: "GND"})
 
-    s.box("Driver supply, trip level, fault", 108, 96, 200, 136, "Trip level 3.3 V x 1k / 13k = 0.25 V across a transistor")
-    s.row(116, 120, 13, [(f"C{41 + i}", "+BATT", "LS"), (f"C{37 + i}", "REG12", "LS"), (f"C{114 + i}", "REG12", "LS"),
-                         (f"R{93 + i}", "+3V3", "SCREF"), (f"R{97 + i}", "SCREF", "LS"), (f"R{101 + i}", "+3V3", "nFAULT")])
+    s.box("Driver supply, trip level, fault", 108, 96, 200, 136, "Trip level 3.3 V x 2k / 14k = 0.47 V across a transistor: above the\ncurrent peaks of sudden full throttle, 244 A at worst when hot")
+    s.row(116, 120, 13, [(f"C{41 + i}", "VM", "GND"), (f"C{37 + i}", "REG12", "GND"), (f"C{114 + i}", "REG12", "GND"),
+                         (f"R{93 + i}", "+3V3", "SCREF"), (f"R{97 + i}", "SCREF", "GND"), (f"R{101 + i}", "+3V3", "nFAULT")])
     s.part(f"R{150 + i}", 194, 120, {1: "REG12", 2: "BOOT_SUPPLY"})
 
     s.box("Power stage", 204, 8, 412, 92, "Three half bridges on the heatsink side. SH returns the high gate current to the driver on its own path.")
     for k, (p, d) in enumerate(three):
-        nets = {27: "+BATT", 22: f"GL_{p}", 1: f"GH_{p}", 2: f"SH_{p}", **{m: None for m in (21, 23, 24, 25, 26)},
-                **{m: f"PHASE_{p}" for m in range(3, 12)}, **{m: "LS" for m in range(12, 21)}}
+        nets = {27: "VM", 22: f"GL_{p}", 1: f"GH_{p}", 2: f"SH_{p}", **{m: None for m in (21, 23, 24, 25, 26)},
+                **{m: f"PHASE_{p}" for m in range(3, 12)}, **{m: "GND" for m in range(12, 21)}}
         s.part(f"Q{3 * i + d}", 240 + 66 * k, 54, nets)
 
     s.box("Gate resistors, bootstrap, pull-downs", 204, 96, 412, 170, "4.7 ohm at the high gate, 0 ohm at the low gate: starting values, set on the bench.\n"
@@ -245,20 +245,21 @@ def motor(n):
     for k, (p, d) in enumerate(three):
         x, j = 212 + 68 * k, 3 * i + d
         s.row(x, 120, 17, [(f"R{j}", f"GHS_{p}", f"GH_{p}"), (f"R{12 + j}", f"GLS_{p}", f"GL_{p}"), (f"C{24 + j}", f"BOOT_{p}", f"SH_{p}")])
-        s.row(x, 148, 17, [(f"R{23 + 2 * j}", f"GH_{p}", f"SH_{p}"), (f"R{24 + 2 * j}", f"GL_{p}", "LS")])
+        s.row(x, 148, 17, [(f"R{23 + 2 * j}", f"GH_{p}", f"SH_{p}"), (f"R{24 + 2 * j}", f"GL_{p}", "GND")])
         s.part(f"D{4 + j}", x + 41, 148, {1: f"BOOT_{p}", 2: "BOOT_SUPPLY"}, value="BAT46WS")
 
-    s.box("Edge capacitors and spare dampers", 204, 174, 412, 232, "From battery to LS, right at each half bridge. Dampers are empty until ringing is measured.")
+    s.box("Edge capacitors and spare dampers", 204, 174, 412, 232, "From VM to ground, right at each half bridge. Dampers are empty until ringing is measured.")
+    s.row(236, 222, 20, [(f"C{45 + 2 * i}", "VM", "GND"), (f"C{46 + 2 * i}", "VM", "GND")])
     for k, (p, d) in enumerate(three):
         x, j = 212 + 68 * k, 3 * i + d
-        s.row(x, 194, 14, [(f"C{j}", "+BATT", "LS"), (f"C{12 + j}", "+BATT", "LS")])
-        s.row(x + 28, 194, 14, [(f"R{136 + j}", f"PHASE_{p}", f"DAMP_{p}", SPARE_R), (f"C{129 + j}", f"DAMP_{p}", "LS", SPARE_C)])
+        s.row(x, 194, 14, [(f"C{j}", "VM", "GND"), (f"C{12 + j}", "VM", "GND")])
+        s.row(x + 28, 194, 14, [(f"R{136 + j}", f"PHASE_{p}", f"DAMP_{p}", SPARE_R), (f"C{129 + j}", f"DAMP_{p}", "GND", SPARE_C)])
         s.part(f"J{3 + j}", x + 4, 222, {1: f"PHASE_{p}"}, lib_id="Connector:TestPoint", value=f"Motor {n} {p}", footprint="TestPoint:TestPoint_Pad_3.0x3.0mm", bom=False)
 
-    s.box("Current sensing", 108, 140, 200, 190, "0.2 mohm x 100 = 20 mV per ampere. It reads the battery\ncurrent of this motor. 10k and 100 nF average over 1 ms.")
+    s.box("Current sensing", 108, 140, 200, 190, "0.2 mohm x 100 = 20 mV per ampere, on the battery side: the bridge stands on\nsolid ground. C152 to C155 keep edges out, 10k and 100 nF average over 1 ms.")
     s.part(f"U{9 + i}", 126, 168, {1: "GND", 2: "GND", 3: "+3V3", 4: "INA_P", 5: "INA_N", 6: "I_RAW"}, lib_id="sisyphus:INA186A3IDCKR")
-    s.row(150, 158, 12, [(f"RS{1 + i}", "LS", "GND"), (f"R{109 + 2 * i}", "LS", "INA_P"), (f"R{110 + 2 * i}", "GND", "INA_N"), (f"C{99 + i}", "+3V3", "GND")])
-    s.row(150, 180, 12, [(f"R{133 + i}", "I_RAW", "I_SENSE"), (f"C{110 + i}", "I_SENSE", "GND"), (f"R{121 + i}", "I_RAW", "CUR_AVG")])
+    s.row(150, 158, 12, [(f"RS{1 + i}", "+BATT", "VM"), (f"R{109 + 2 * i}", "+BATT", "INA_P"), (f"R{110 + 2 * i}", "VM", "INA_N"), (f"C{99 + i}", "+3V3", "GND")])
+    s.row(150, 180, 12, [(f"R{133 + i}", "I_RAW", "I_SENSE"), (f"C{110 + i}", "I_SENSE", "GND"), (f"R{121 + i}", "I_RAW", "CUR_AVG"), (f"C{152 + i}", "INA_P", "INA_N")])
 
     s.box("Voltage and temperature sensing", 8, 194, 200, 254, "Phase dividers 20k / 2k, star point through 3 x 10k. Battery 100k / 10k. 330 pF at each phase input takes off the switching edge.")
     for k, (p, d) in enumerate(three):
@@ -281,7 +282,7 @@ def motor(n):
     s.part(f"Y{1 + i}", 240, 250, {1: "+3V3", 2: "GND", 3: "HSE_8MHZ", 4: "+3V3"})
     s.part(f"U{13 + i}", 240, 272, {1: "CAN_TX", 2: "GND", 3: "+3V3", 4: "CAN_RX", 5: "+3V3", 6: "CANL", 7: "CANH", 8: "GND", 9: "GND"})
     s.row(284, 262, 13, [(f"C{91 + i}", "+3V3", "GND"), (f"C{95 + i}", "+3V3", "GND"), (f"C{147 + i}", "+3V3", "GND")])
-    s.box("Driver input resistors", 329, 236, 412, 267, "They limit the current into the driver when its ground LS jumps.")
+    s.box("Driver input resistors", 329, 236, 412, 267, "They keep the processor alive if a driver fails.")
     s.part(f"RN{5 + 2 * i}", 346, 256, {1: "INH_A", 2: "INH_B", 3: "INH_C", 4: "INL_A", 5: "IN_LA", 6: "IN_HC", 7: "IN_HB", 8: "IN_HA"})
     s.part(f"RN{6 + 2 * i}", 384, 256, {1: "INL_B", 2: "INL_C", 3: None, 4: None, 5: None, 6: None, 7: "IN_LC", 8: "IN_LB"})
     s.save()
@@ -297,7 +298,6 @@ def power():
     s.part("J17", 48, 40, {1: "GND"}, lib_id="Connector:TestPoint", value="Battery -", footprint=pad, bom=False)
     s.flag("+BATT", 80, 38.1)
     s.flag("GND", 110, 38.1)
-    s.row(20, 80, 20, [(f"C{k}", "+BATT", "GND") for k in range(45, 53)])
     s.box("3.3 V supply", 8, 114, 290, 210, "The diode and C53 keep 3.3 V up for about 0.1 ms when a shorted motor stage pulls the battery voltage down.\n"
           "RT to VCC sets 1 MHz. Output 1.0 V x (1 + 100k / 43.2k) = 3.31 V.")
     s.part("D1", 30, 140, {2: "+BATT", 1: "V_HOLD"})

@@ -79,22 +79,6 @@
     [
      "R88",
      "1"
-    ],
-    [
-     "U5",
-     "4"
-    ],
-    [
-     "U6",
-     "4"
-    ],
-    [
-     "U7",
-     "4"
-    ],
-    [
-     "U8",
-     "4"
     ]
    ],
    "current_A": 0.05,
@@ -170,11 +154,23 @@
    "role": "sensitive"
   },
   {
-   "net": "/Motor 1/LS",
-   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "net": "/Motor 1/VM",
+   "source": "docs/design/sizing-25A/README.md: battery-side supply of the bridge, after the shunt",
    "confidence": "calculated",
    "current_A": 25,
    "role": "noisy"
+  },
+  {
+   "net": "/Motor 1/VM",
+   "pads": [
+    [
+     "U5",
+     "4"
+    ]
+   ],
+   "current_A": 0.05,
+   "source": "STDRIVE101 supply",
+   "confidence": "estimated"
   },
   {
    "net": "/Motor 1/PHASE_A",
@@ -384,11 +380,23 @@
    "role": "sensitive"
   },
   {
-   "net": "/Motor 2/LS",
-   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "net": "/Motor 2/VM",
+   "source": "docs/design/sizing-25A/README.md: battery-side supply of the bridge, after the shunt",
    "confidence": "calculated",
    "current_A": 25,
    "role": "noisy"
+  },
+  {
+   "net": "/Motor 2/VM",
+   "pads": [
+    [
+     "U6",
+     "4"
+    ]
+   ],
+   "current_A": 0.05,
+   "source": "STDRIVE101 supply",
+   "confidence": "estimated"
   },
   {
    "net": "/Motor 2/PHASE_A",
@@ -598,11 +606,23 @@
    "role": "sensitive"
   },
   {
-   "net": "/Motor 3/LS",
-   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "net": "/Motor 3/VM",
+   "source": "docs/design/sizing-25A/README.md: battery-side supply of the bridge, after the shunt",
    "confidence": "calculated",
    "current_A": 25,
    "role": "noisy"
+  },
+  {
+   "net": "/Motor 3/VM",
+   "pads": [
+    [
+     "U7",
+     "4"
+    ]
+   ],
+   "current_A": 0.05,
+   "source": "STDRIVE101 supply",
+   "confidence": "estimated"
   },
   {
    "net": "/Motor 3/PHASE_A",
@@ -812,11 +832,23 @@
    "role": "sensitive"
   },
   {
-   "net": "/Motor 4/LS",
-   "source": "docs/design/sizing-25A/README.md: motor current through the shunt at full duty",
+   "net": "/Motor 4/VM",
+   "source": "docs/design/sizing-25A/README.md: battery-side supply of the bridge, after the shunt",
    "confidence": "calculated",
    "current_A": 25,
    "role": "noisy"
+  },
+  {
+   "net": "/Motor 4/VM",
+   "pads": [
+    [
+     "U8",
+     "4"
+    ]
+   ],
+   "current_A": 0.05,
+   "source": "STDRIVE101 supply",
+   "confidence": "estimated"
   },
   {
    "net": "/Motor 4/PHASE_A",

@@ -1,0 +1,200 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "regulator-designer",
+ "gate": "G1",
+ "scope": "architecture",
+ "date": "2026-12-30T14:46:54+00:00",
+ "by": {
+  "name": "pcb-dc-regulator-designer",
+  "model": "claude-opus-5-6",
+  "pipeline_version": "2.2.0rc101"
+ },
+ "verdict": "READY_FOR_REVIEW",
+ "summary": "All three earlier faults are settled: six cans (D-0016), a fuse for 300 A at 32 V (D-0017), three added hazards. The new numbers and the F1 paragraph are right.\nSix cans run at their rating at steady 25 A (3.6 to 3.9 A against 3.8 A), so the can temperature must be measured.\nText left over: sizing-25A/README.md line 11 still says 4 cans; power-design.md line 256; motor-drive.md line 90; the issued power drawing is old.\nThe F1 footprint is not imported yet. Calculated only, nothing measured.",
+ "files_changed": [],
+ "commands": [],
+ "checks": [
+  {
+   "check": "judged file (raw sha256)",
+   "result": "278563efb128724b8dd9aba5cdb6b9be37e3b730656c2fe8e9348565d93a7a91",
+   "output": ".pcba-workflow/power-design.md"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "21a80e97bb36490cb809da082c9903cda47adf95c5a67ac38ba99a5415f70236",
+   "output": "docs/design/power/README.md"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "e37df5fd48764b248858b0f1b7b8dd957cc036e90d14c379ad585b83f50d95c1",
+   "output": "docs/design/sizing-25A/README.md"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "a7fe738ff5681b0ff85c32de2ae520c6c4dd302e0f56fc82d650234670947920",
+   "output": "docs/design/sizing-25A/sizing.py"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "5f49192d6f7d227b4009bee7389b5412dac2da418b85fc393c5369b0d5ea00d0",
+   "output": "G1.json"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "5118dd429ba6674fb6e028e8bb6337d5a4d35c7619e31ca45154dbd6aed6ae49",
+   "output": ".pcba-workflow/sourcing-lock.csv"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "4a17f8229509931baf0dc6b0da66aa70f7656c1cd99b7730e8c7f4956ee31a1d",
+   "output": ".pcba-workflow/design/hazards.md"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "ec22ed3c7a4e670c75ce274d4170f57ab9a69541c74e8a1f0160d600dfd0eae5",
+   "output": ".pcba-workflow/design/motor-drive.md"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "91c9427462101f39595752ccf3e92d8d3c9c08cf20d6522ad74c407550b5df85",
+   "output": "requirements.json"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "fa6ab416acb15f1e39fed2155f1a9c8a1fdb77e042835a2d39dc1475c0fc415b",
+   "output": "G2-handoff.md"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "9f5834ba1b3cd964c631245da82333bda3698c1f1516c9075651c79d487fd3f4",
+   "output": ".pcba-workflow/reviews/G1/2026-12-29-work-regulator-designer-RV-0005.json"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
+   "output": ".pcba-workflow/views/decisions.md"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "600bd34ecdad141a28e0f1408b9e3d7793069688bd43fe3342e7ba101b5c7881",
+   "output": "diagrams/power-architecture.spec.json"
+  },
+  {
+   "check": "judged file (raw sha256)",
+   "result": "c67db9dd08b33f8a932b94c181f4f67ce01247446fe41cf90d538df0c40d8c2c",
+   "output": "diagrams/power-architecture.drawio"
+  },
+  {
+   "check": "earlier fault 1, bank count",
+   "result": "SETTLED",
+   "output": "D-0016: six cans. Recalculated: 25 A at 74.5 % duty gives 3.63 A per can, 3.87 A with the 6.5 % harmonic allowance; worst throttle in a burst 4.12 A. Four cans 5.4 to 5.8 A. Rated 3.8 A at 105 C (listing), so six are at the rating, not below it; 3.9 A gives 5 % more heat than rated current"
+  },
+  {
+   "check": "earlier fault 2, F1 interrupt rating",
+   "result": "SETTLED",
+   "output": "D-0017: C3099, 0451001.MRL. Littelfuse 451/453 data (revised 12/19/13, text extraction read now): 1 A row 125 V, 0.1530 ohm, I2t 0.459; lines 50 A at 125 V AC/DC and 300 A at 32 V DC, no restriction note found. Farnell page of 0451001.MRL read now: 50 A AC, 300 A DC. Calculated short: 100 to 118 A with 60 to 100 mohm source plus fuse, never above 165 A at 25.2 V"
+  },
+  {
+   "check": "earlier fault 3, hazards",
+   "result": "SETTLED",
+   "output": "H-18 plug overheating, H-19 battery voltage on 3.3 V, H-20 deep discharge are in hazards.md; H-11 and H-13 are updated"
+  },
+  {
+   "check": "earlier text faults",
+   "result": "SETTLED",
+   "output": "3.22 to 3.40 V, C907991, 1 % divider, ordinary R127, 0402 BOOT/VCC and the bootstrap droop now match the lock and the calculation"
+  },
+  {
+   "check": "F1 paragraph, power-design.md line 272",
+   "result": "PASS",
+   "output": "50 A, 300 A at 32 V, 50 A at 125 V, 0.15 ohm and about 120 A are right. 14 mm2 more board is plausible: the bodies differ by 11 mm2, land patterns by more"
+  },
+  {
+   "check": "feedback",
+   "result": "PASS",
+   "output": "calculated 3.220 to 3.396 V with 0.985 to 1.01 V reference (TI value from last round, not reopened) and 1 % resistors; PWR-5 allows 3.135 to 3.465 V"
+  },
+  {
+   "check": "voltage peak at a 180 A cut, six cans",
+   "result": "PASS",
+   "output": "calculated, no lead resistance: 27.7 / 28.3 V at 0.7 / 1.0 uH; -20 % capacitance 28.1 / 28.7 V; one can open and -20 % 28.3 / 29.0 V. Limit 32 V"
+  },
+  {
+   "check": "six cans at 25 A and half duty",
+   "result": "NOT COVERED, stated",
+   "output": "calculated 4.2 A per can, 4.5 A with harmonics. README and H-11 say so"
+  },
+  {
+   "check": "left-over text: docs/design/sizing-25A/README.md line 11",
+   "result": "FAIL, text only",
+   "output": "Result table still says 4 capacitors now. Correct: | Capacitors at the battery pads | 6 | **6** |"
+  },
+  {
+   "check": "left-over text: power-design.md line 256",
+   "result": "FAIL, text only",
+   "output": "\"part number of the 2.2 ohm resistor\" is known (FRC1206F2R20TS, C2907376). Correct: \"pulse rating of the 2.2 ohm resistor\""
+  },
+  {
+   "check": "left-over text: motor-drive.md line 90",
+   "result": "FAIL, text only",
+   "output": "\"Open: no capacitor set has been shown to carry it.\" Correct: \"Settled for 25 A continuous: six cans, see power-design.md.\""
+  },
+  {
+   "check": "issued diagram diagrams/power-architecture.drawio",
+   "result": "STALE",
+   "output": "Still 3.24 to 3.39 V and F1 1 A 63 V; the spec file is right. Issue it again"
+  },
+  {
+   "check": "F1 footprint",
+   "result": "OPEN, import",
+   "output": "sourcing-lock names sisyphus:0451001_MRL_C3099, but sisyphus.pretty has no such file"
+  }
+ ],
+ "decisions_needed": [],
+ "reviews_requested": [
+  {
+   "agent": "motor-drive-designer",
+   "scope": "G2: bootstrap voltage at high duty and low speed, and whether to fit the twelve Schottky diodes"
+  },
+  {
+   "agent": "pcb-diagrams",
+   "scope": "issue the power architecture drawing again from the current spec"
+  }
+ ],
+ "constraints": [
+  "[SPEC] P-01 to P-08 of power-design.md stay valid"
+ ],
+ "tbd_measure": [
+  "Can temperature at steady 25 A and about 75 % duty, limit 105 C",
+  "Bootstrap voltage at 95 % duty and low speed, limit above 5 V",
+  "3.3 V during a provoked short at 12.0 V battery",
+  "Bus voltage at a full-speed stop and at a 180 A cut, limit 32 V",
+  "Voltage across R127 at plug-in",
+  "Flight-controller plug-in: inrush through F1 (melting I2t 0.459) and steady current, limit 0.75 A (25 % standard derating)"
+ ],
+ "unverified": [
+  "Capacitance after DC bias of all ceramics: estimates",
+  "Lead inductance 0.3 to 1 uH and resistance 15 to 30 mohm: assumed",
+  "Motor current proportional to duty squared (propeller): assumed",
+  "Can ripple rating and ESR, inductor, diode, fuse and resistor data: distributor listing, no datasheet read",
+  "STDRIVE101 diode 100 and 240 ohm: read as typical and maximum",
+  "Processor current 40 mA each: estimate",
+  "F1: 300 A at 32 V read as extracted text only; the text does not tie the line to the 1 A row. The Farnell product page gives 300 A DC for this part. The original PDF page was not seen",
+  "Source resistance 60 to 100 mohm at the flight-controller plug: estimate",
+  "Flight-controller supply current through F1: unknown",
+  "LMR36506 and STDRIVE101 values: from last round, data sheets not reopened",
+  "Bootstrap voltages quoted in motor-drive.md line 63: last round's simulation, not repeated"
+ ],
+ "knowledge_read": [],
+ "knowledge_gaps": [],
+ "parts_to_import": [
+  {
+   "lcsc": "C3099",
+   "refs": [
+    "F1"
+   ],
+   "fp_name": "0451001_MRL_C3099",
+   "why": "named in the sourcing lock, not in sisyphus.pretty"
+  }
+ ]
+}

@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "12ea03b0797a7fc7b5a46ef9e624f95c3c9f30e6",
-   "dirty": false
+   "head": "1179637046d1e99e78b7ce168725328649a72ab0",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -151,9 +151,7 @@
     "artifact:architecture",
     "approval:power-tree-approved",
     "check:active-parts-have-mpn-and-catalogue-id",
-    "check:diagrams",
-    "checkpoint:sourcing-1",
-    "agent:regulator-designer(architecture)"
+    "check:diagrams"
    ],
    "evidence": [
     "E-0069",
@@ -172,7 +170,8 @@
     "E-0111",
     "E-0112",
     "E-0113",
-    "E-0115"
+    "E-0115",
+    "E-0117"
    ],
    "since": "2026-12-29T14:46:57+00:00",
    "approvals": [
@@ -329,13 +328,11 @@
    ]
   },
   "sourcing-1": {
-   "status": "STALE",
+   "status": "PASS",
    "gate": "G1",
    "track": "fab",
-   "blocked_by": [
-    "review:sourcing"
-   ],
-   "since": "2026-12-30T14:37:58+00:00",
+   "blocked_by": [],
+   "since": "2026-12-30T14:47:11+00:00",
    "reopened": [
     {
      "date": "2026-12-30T14:37:58+00:00",
@@ -3280,6 +3277,61 @@
     "name": "claude",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0117",
+   "gate": "G1",
+   "item": "agent:regulator-designer(architecture)",
+   "result": "PASS",
+   "command": "pcbp review save regulator3.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-30-work-regulator-designer-RV-0010.json",
+    "sha256": "5af0cb862c02eb4f41234efe8e1b3c0543bddb5b54b86814c6aed989376b4d22"
+   },
+   "inputs": [],
+   "date": "2026-12-30T14:46:54+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-dc-regulator-designer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-opus-5-6"
+   },
+   "review": "RV-0010"
+  },
+  {
+   "id": "E-0118",
+   "gate": "sourcing-1",
+   "item": "review:sourcing",
+   "result": "PASS",
+   "command": "pcbp review save sourcing5.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-30-sourcing-RV-0011.json",
+    "sha256": "9bd3dd36184630337f6d26aab337463a9f99544bb31bf568316318c918354414"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "5118dd429ba6674fb6e028e8bb6337d5a4d35c7619e31ca45154dbd6aed6ae49"
+    },
+    {
+     "path": ".pcba-workflow/views/decisions.md",
+     "view": "raw",
+     "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8"
+    }
+   ],
+   "commit": "1179637046d1e99e78b7ce168725328649a72ab0",
+   "dirty": true,
+   "date": "2026-12-30T14:50:00+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "jlcpcb-sourcing-reviewer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-haiku-5-5"
+   },
+   "review": "RV-0011"
   }
  ],
  "reviews": [
@@ -3375,6 +3427,27 @@
    "verdict": "BLOCKED",
    "file": ".pcba-workflow/reviews/G1/2026-12-30-work-parts-importer-RV-0009.json",
    "open_findings": 0
+  },
+  {
+   "id": "RV-0010",
+   "kind": "other",
+   "agent": "regulator-designer",
+   "gate": "G1",
+   "date": "2026-12-30T14:46:54+00:00",
+   "verdict": "PASS",
+   "file": ".pcba-workflow/reviews/G1/2026-12-30-work-regulator-designer-RV-0010.json",
+   "open_findings": 0
+  },
+  {
+   "id": "RV-0011",
+   "kind": "sourcing",
+   "gate": "sourcing-1",
+   "date": "2026-12-30T14:50:00+00:00",
+   "verdict": "PASS",
+   "agent": "sourcing-reviewer",
+   "file": ".pcba-workflow/reviews/G1/2026-12-30-sourcing-RV-0011.json",
+   "summary": ".pcba-workflow/reviews/G1/2026-12-30-sourcing-RV-0011.md",
+   "open_findings": 4
   }
  ],
  "approvals": [
@@ -3706,18 +3779,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "fa11bfe4f02d1f99c6351d879a61da00646c7e97054f32f5864a8cc9e2d2e7f0",
-   "generated": "2026-12-30T14:45:22+00:00"
+   "sha256": "a7334edb2e3a529770090f84ac5081567e35a43f00883b038c722201f5578230",
+   "generated": "2026-12-30T14:47:12+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-30T14:45:22+00:00"
+   "generated": "2026-12-30T14:47:12+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "0651f87d7e04ca723098e70ae8b6c1238ca0be71c1d56117301e614a533bc820",
-   "generated": "2026-12-30T14:45:22+00:00"
+   "sha256": "06906c0f78a8a298c69a2b70b63c4ff4e550ec2a23aa64691d4b49f3fcb2ef7f",
+   "generated": "2026-12-30T14:47:12+00:00"
   }
  ],
  "archive": []

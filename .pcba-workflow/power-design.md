@@ -253,7 +253,7 @@ The whole 3.3 V block goes on the control board. Diode, resistor and 10 uF sit b
 Hazard list and protection for every case: [design/hazards.md](design/hazards.md).
 
 ## Not known
-Processor current table, real capacitance of the ceramics at voltage, braking current, battery and lead resistance, breakdown voltage of the transistors, ripple rating of the cans from a datasheet (listing only), pre-charge resistor values, part number of the 2.2 ohm resistor.
+Processor current table, real capacitance of the ceramics at voltage, braking current, battery and lead resistance, breakdown voltage of the transistors, ripple rating of the cans from a datasheet (listing only), pre-charge resistor values, pulse rating of the 2.2 ohm resistor.
 
 ## Sources
 1. [TI LMR36506](https://www.ti.com/lit/ds/symlink/lmr36506.pdf), sections 4, 6.1, 6.3-6.8, tables 8-1 and 8-3.

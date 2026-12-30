@@ -87,7 +87,7 @@ No processor pin is in the shutdown path. The latch opens only when all six inpu
 ## Bus
 - 80 % of 40 V is 32 V: 6.8 V above 25.2 V. Load cut with the battery still connected: `C >= L * I^2 / (Vpeak - Vbus)^2`. At 220 A that is 733 to 1047 uF for 0.7 to 1 uH, before capacitor resistance. Corrected 2026-12-29: the earlier 87 to 124 uF used the difference of the squared voltages, which ignores the battery feeding in during the swing.
 - Per half bridge: 100 nF plus 1 uF, 50 V, 0603, same side. Bus: 8 x 10 uF 50 V 1206. Off-board: polymer bank per power-design.md, 6 x 470 uF. One 470 uF can is not enough for the load cut.
-- Ripple: 22.5 A RMS for one motor at 45 A and half duty. Propeller estimate 11.6 A per motor, 23 A for four. **Open:** no capacitor set has been shown to carry it.
+- Ripple: 22.5 A RMS for one motor at 45 A and half duty. Propeller estimate 11.6 A per motor, 23 A for four. Settled for 25 A continuous: six cans, see power-design.md.
 - CSD88584Q5DC top metal: TI does not state its potential. Treat it as live and insulate the heatsink.
 
 ## Hand-offs

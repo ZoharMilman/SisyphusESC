@@ -11,8 +11,6 @@ Generated.
 | G1 | BLOCKED | approval:power-tree-approved |
 | G1 | BLOCKED | check:active-parts-have-mpn-and-catalogue-id |
 | G1 | BLOCKED | check:diagrams |
-| G1 | BLOCKED | checkpoint:sourcing-1 |
-| G1 | BLOCKED | agent:regulator-designer(architecture) |
 | G2 | PENDING | check:rail-sim |
 | G2 | PENDING | check:erc-zero |
 | G2 | PENDING | check:symbol-fields-complete |
@@ -95,3 +93,4 @@ Generated.
 | sourcing-1 | BLOCKED | RV-0006: 5 open finding(s) |
 | sourcing-1 | BLOCKED | RV-0007: 4 open finding(s) |
 | sourcing-1 | PASS | RV-0008: 2 open finding(s) |
+| sourcing-1 | PASS | RV-0011: 4 open finding(s) |

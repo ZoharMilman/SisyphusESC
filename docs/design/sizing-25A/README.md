@@ -8,7 +8,7 @@ Status: proposal, 2026-12-30, after the owner lowered the continuous current fro
 | Board | 46 x 46 mm | **43 x 43 mm** |
 | Heatsink | 40 x 40 x 18 mm, plus contact with bare copper | **36 x 36 x 12 mm, transistors only** |
 | Air at the fins | 10 m/s | **5 m/s** |
-| Capacitors at the battery pads | 6 | **4** |
+| Capacitors at the battery pads | 6 | **6** |
 | Battery current | 180 A, 220 A peak | **100 A, 180 A in bursts** |
 | Inner copper | 2 oz needed | 2 oz wanted, 1 oz works with 10 m/s air |
 

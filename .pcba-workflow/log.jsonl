@@ -150,3 +150,6 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:45:22+00:00", "event": "decide", "id": "D-0017", "subject": "power.fc-pin-fuse-type", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:45:22+00:00", "event": "status", "item": "SF1", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:45:22+00:00", "event": "evidence", "id": "E-0116", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:47:11+00:00", "event": "review-save", "id": "RV-0010", "kind": "work", "agent": "regulator-designer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0117"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:47:11+00:00", "event": "status", "item": "sourcing-1", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:47:12+00:00", "event": "review-save", "id": "RV-0011", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0118"}

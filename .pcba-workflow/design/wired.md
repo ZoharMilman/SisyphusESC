@@ -129,7 +129,7 @@ A custom AM32 target and a matching bootloader build are needed: `USE_HSE`, `HSE
 | 7 | M3 | M4 |
 | 8 | M4 | GND |
 
-The Betaflight order comes from a flight controller page that says it follows the standard; the standard PDF itself could not be read in order [src 10]. ARK's ESC uses SH 8-pin. The ARK FPV flight controller has the same signals as ARK's order, on GH. The MicoAir order is only in an image: **UNVERIFIED**. Mn goes to processor n.
+The Betaflight order is the published standard, read on 2026-12-30: JST SH 8-pin, 1 V+ (battery), 2 GND, 3 current, 4 telemetry, 5 to 8 motors 1 to 4, same order on both ends [src 14]. An open 4-in-1 design uses the same order [src 15]. The standard does not say in text where pin 1 sits and warns about mirrored cables: check the footprint's pin 1 against the JST drawing at import, and the cable with a meter. ARK's ESC uses SH 8-pin. The ARK FPV flight controller has the same signals as ARK's order, on GH. The MicoAir order is only in an image: **UNVERIFIED**. Mn goes to processor n.
 
 **Mixing the two orders** puts ground on a signal pin and can damage the flight controller. Print the names, not only pin 1.
 
@@ -258,5 +258,7 @@ That is about 44 % of one 36 x 36 mm side. If space runs short, in this order: s
 11. [JST GH](https://www.mouser.com/datasheet/2/564/eGH-3476810.pdf), [Pico-Lock](https://www.digikey.com/en/product-highlight/m/molex/pico-lock-150-mm-pitch-wire-to-board-connector-system), [Micro-Lock Plus](https://www.ttiinc.com/content/dam/ttiinc/manufacturers/molex/doc/molex-1-25mm-pitch-micro-lock-plus-datasheet-specification.pdf), [JST SH](https://www.mouser.com/datasheet/2/564/eSH-3480477.pdf).
 12. [ST UM2910](https://www.st.com.cn/resource/en/user_manual/um2910-stlinkv3minie-debuggerprogrammer-tiny-probe-for-stm32-microcontrollers-stmicroelectronics.pdf), tables 3 and 4.
 13. JLCPCB [mouse bites](https://jlcpcb.com/blog/mouse-bite-panelization-guide), [V-cut](https://jlcpcb.com/blog/v-cut-panelization-standards).
+14. [Betaflight connector standard](https://betaflight.com/docs/development/manufacturer/connector-standard), ESC pin configuration.
+15. [OpenESC 30x30](https://github.com/OpenDrone-hw/OpenESC-30x30/blob/main/AGENTS.md), connector pinout.
 
 Stock, package sizes and oscillator or crystal data: JLCPCB and LCSC part listings, not datasheets.

@@ -24,7 +24,7 @@
     {
       "id": "bank",
       "lines": [
-        "Capacitor bank, 6 x 470 uF 35 V",
+        "Capacitor bank, 4 x 470 uF 35 V",
         "PA35V470M10X12, C46550433",
         "on a small separate board at the battery pads",
         "never power the board without it"
@@ -36,7 +36,7 @@
       "id": "vb",
       "lines": [
         "VBAT rail",
-        "180 A average, 220 A for 10 s",
+        "100 A average, 180 A for 5 s",
         "spikes must stay below 32 V",
         "C45 to C52 on the board"
       ],
@@ -58,7 +58,7 @@
       "lines": [
         "4 power stages",
         "CSD88584Q5DC C2683056",
-        "10 to 13 W per motor at 45 A"
+        "4 to 6 W per motor at 25 A"
       ],
       "kind": "part",
       "column": 4,
@@ -228,7 +228,7 @@
     {
       "from": "bat",
       "to": "plug",
-      "label": "up to 180 A",
+      "label": "100 A, 180 A for 5 s",
       "kind": "power"
     },
     {
@@ -313,10 +313,10 @@
   "notes": [
     "No clamp diode: at 40 V transistors it would act too late (39 to 45 V).",
     "If the 3.3 V supply fails, all four motors stop. A quadcopter falls with any one motor lost.",
-    "No battery plug found so far carries 180 A continuously."
+    "Battery plug: AS150U is listed at 70 A continuous, 140 A peak. 100 A and 180 A are needed at full load."
   ],
   "revision": "A0",
   "sources": {
-    "G1.json": "6b473a22faf483b85b1ce289d1460c239cf9a44776b120103a0074bdc19cf6f2"
+    "G1.json": "5b3b35a084d264f13c5c8c4d3a2afaf16d8c31f281e8bc01b937fd7f274c14ac"
   }
 }

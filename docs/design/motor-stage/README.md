@@ -1,5 +1,7 @@
 # Motor stage: which parts, how much heat, and does it fit?
 
+**Replaced in part on 2026-12-30:** this was sized for 45 A continuous. The goal is now 25 A with 45 A bursts, see [the new sizing](../sizing-25A/README.md).
+
 Status: proposal for the architecture gate, 2026-12-29. Loss and area figures are calculated, nothing is measured. Repeat them with `python motor_stage.py`.
 
 ## Answer

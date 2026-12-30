@@ -1,5 +1,7 @@
 # How does the board make its 3.3 V, and how does it survive the battery?
 
+**Replaced in part on 2026-12-30:** this was sized for 45 A continuous. The goal is now 25 A with 45 A bursts, see [the new sizing](../sizing-25A/README.md).
+
 Status: proposal, 2026-12-29. Calculations and estimates, nothing is measured. Full record with sources: [power-design.md](../../../.pcba-workflow/power-design.md).
 
 ## Answer

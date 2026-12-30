@@ -14,7 +14,7 @@ Gate G1, 2026-12-29. Voltage: battery up to 25.2 V, design limit 32 V at the tra
 | H-08 | Heatsink or board burns skin | Marking and instructions. Heatsink near 70 C at 45 A, board up to 100 C | Touching right after a run | Temperature measurement |
 | H-09 | Voltage spike at plug-in | Capacitor bank always fitted, plug with pre-charge resistor | Without the bank the ceramics can reach 41 to 47 V | Scope at plug-in, limit 32 V |
 | H-10 | Voltage rises when motors brake | Gentle braking, bank, connector that stays closed. No clamp diode, it would act too late | Connector opens while braking | Scope at a full-speed stop and at a sudden throttle cut, limit 32 V |
-| H-11 | Capacitor bank overheats | Six cans. Rated current is passed by 8 % at the worst throttle | 45 A at half duty on a test stand is not covered | Can temperature, limit 105 C |
+| H-11 | Capacitor bank overheats | Four cans, 3.4 A each at 25 A, rated 3.8 A. Passed in 45 A bursts of 5 s | 25 A at half duty on a test stand is not covered | Can temperature, limit 105 C |
 | H-12 | Heatsink touches live metal | Insulating pad and solid stops. Transistor tops count as live | Damaged pad | Resistance heatsink to battery and phases before each power-up |
 | H-13 | Battery voltage on the flight controller plug | Fuse F1, 1 A 63 V | Wrong pin order destroys the flight controller | Check the pin order with a meter |
 | H-14 | Static discharge at plugs | D2 to D4 and the ratings of the CAN chips | SWD pads have only 100 ohm | Visual and function test |

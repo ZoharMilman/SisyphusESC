@@ -12,7 +12,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - drv · 4 gate drivers / STDRIVE101 / short-circuit shutdown without firmware
 - br · 4 power stages / 3 x CSD88584Q5DC each, 40 V / heatsink side
 - cs · Current sensing / 0.2 mohm shunt and INA186A3 per motor
-- m · 4 motors / three wires each / 45 A with heatsink, 15 A bare (calculated)
+- m · 4 motors / three wires each / 25 A and 45 A for 5 s with heatsink, 15 A bare (calculated)
 - fc → mcu DShot M1 to M4, both ways
 - mcu → fc telemetry
 - cs → fc average current
@@ -25,17 +25,17 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - br → mcu phase voltages, temperature
 - br → cs return current
 - cs → mcu 20 mV/A
-- bat → br up to 180 A
-- One board, at most 45 x 45 mm, 6 layers, holes 25.5 x 25.5 mm.
+- bat → br 100 A, 180 A for 5 s
+- One board, at most 43 x 43 mm, 6 layers, holes 25.5 x 25.5 mm.
 - Power stages on the heatsink side, everything else on the control side.
 - All ratings are calculated. Nothing is measured yet.
 
 ## Power
 - bat · Battery / 12.0 to 25.2 V / no fuse on the board (SAFE-4)
 - plug · Battery plug with pre-charge resistor / not on the board / shop rating 70 A continuous (AS150U)
-- bank · Capacitor bank, 6 x 470 uF 35 V / PA35V470M10X12, C46550433 / on a small separate board at the battery pads / never power the board without it
-- vb · VBAT rail / 180 A average, 220 A for 10 s / spikes must stay below 32 V / C45 to C52 on the board
-- stg · 4 power stages / CSD88584Q5DC C2683056 / 10 to 13 W per motor at 45 A
+- bank · Capacitor bank, 4 x 470 uF 35 V / PA35V470M10X12, C46550433 / on a small separate board at the battery pads / never power the board without it
+- vb · VBAT rail / 100 A average, 180 A for 5 s / spikes must stay below 32 V / C45 to C52 on the board
+- stg · 4 power stages / CSD88584Q5DC C2683056 / 4 to 6 W per motor at 25 A
 - drv · 4 gate drivers / STDRIVE101 C2969847 / each makes its own 12 V gate supply
 - hold · Diode, 2.2 ohm, 10 uF / D1 R127 C53 / carries 3.3 V for 117 us or more / a fault lasts 7 us at most
 - buck · 3.3 V regulator / LMR36506 C2870127, 65 V, 0.6 A / 0.26 A average, 0.39 A worst single fault
@@ -46,7 +46,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - amp · Amplifiers, pull-ups / 3 mA
 - dbg · Debug plug, level sense only / 120 ohm in series
 - fc · Flight controller battery pin / through fuse F1, 1 A 63 V
-- bat → plug up to 180 A
+- bat → plug 100 A, 180 A for 5 s
 - plug → bank VBAT
 - bank → vb VBAT
 - vb → stg VBAT
@@ -62,7 +62,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - r33 → dbg 3.3 V
 - No clamp diode: at 40 V transistors it would act too late (39 to 45 V).
 - If the 3.3 V supply fails, all four motors stop. A quadcopter falls with any one motor lost.
-- No battery plug found so far carries 180 A continuously.
+- Battery plug: AS150U is listed at 70 A continuous, 140 A peak. 100 A and 180 A are needed at full load.
 
 ## Logic
 - off · Outputs off / power-up, reset, flashing / driver inputs pulled low
@@ -86,8 +86,8 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - Whether the remaining transistors survive a short is not proven. Bench test with a fused supply (SAFE-6).
 
 ## Constraints
-- Board at most 45 x 45 mm, four holes on 25.5 x 25.5 mm. Layers: L1 transistors, L2 ground, L3 battery, L4 ground fill and gate, L5 ground, L6 control. 2 oz outer; 2 oz inner wanted, fab availability and price open.
-- Heatsink touches the twelve Q packages and about 4 cm2 of ground copper, insulated, 1.0 mm pad, solid stops. No parts in that area. C104, C105, R131 and R132 tie it to ground.
+- Board at most 43 x 43 mm, four holes on 25.5 x 25.5 mm. Layers: L1 transistors, L2 ground, L3 battery, L4 ground fill and gate, L5 ground, L6 control. 2 oz outer; 2 oz inner wanted, 1 oz works with 10 m/s air; fab availability and price open.
+- Heatsink 36 x 36 x 12 mm touches the twelve Q packages only, insulated, 1.0 mm pad, solid stops. Parts under it at most 0.6 mm high (0402 resistors and capacitors). C104, C105, R131 and R132 tie it to ground.
 - Pin map: .pcba-workflow/design/motor-drive.md, group G4_E on UFQFPN48. QFP48 numbers differ.
 - J1 pins 1 to 8 (Betaflight order): battery through F1, GND, current, telemetry, M1, M2, M3, M4. Check against the flight controller before plugging in; the ARK order differs.
 - J1 current pin: average of the four amplifier outputs through R121 to R124, 5 mV per ampere of total current.
@@ -95,7 +95,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - J2 pins 1 to 4 (Pixhawk/DroneCAN order): not connected, CANH, CANL, GND.
 - J3 pins 1 to 10 (ARK debug order): 3.3 V sense, SWDIO1, SWCLK1, SWDIO2, SWCLK2, SWDIO3, SWCLK3, SWDIO4, SWCLK4, GND.
 - Snap-off section for J3 with mouse bites. Only 3.3 V sense, SWD and GND cross it. 14 SWD, reset, 3.3 V and GND pads of 1.0 mm stay on the main board.
-- Capacitor bank (6 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.
+- Capacitor bank (4 x C46550433) is hand-soldered off the board at the battery pads. Not in the assembly files.
 - Nets of the ceramics below 50 V: C25 to C36 gate-drive bootstrap, 12 V; C56 regulator VCC, about 3.3 V; C83 to C86 processor VDDA, 3.3 V; C79 to C82 processor VDD, 3.3 V; C57 and C58 the 3.3 V rail. None is on the battery. The driver supply (REG12, 12 V) uses C37 to C40, 4.7 uF 25 V as in ST's table 10, each with 100 nF (C114 to C117).
 - 40 V transistors: 32 V (80 % of 40 V) is the limit the bench test must stay below, 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.
 - CAN termination behind one solder bridge, open by default. No part.
@@ -106,7 +106,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - PWM at least 48 kHz at top speed: 24 kHz gives only 2.3 periods per step at 15000 rpm.
 - AM32: own thermistor table for 10k B3380 with a 10k pull-up. None of the existing tables was made for this pair.
 - AM32: own target with 0.2 mohm x 100 V/V, external 8 MHz clock, current limit on, input type automatic or DShot, temperature limit above normal operation.
-- Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. 45 x 45 mm offers 1384 mm2 (36 short), 46 x 46 mm offers 1509 mm2 (89 spare). Estimate, at 70 % fill. Size decision open. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
+- Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. 43 x 43 mm leaves about 82 mm2 spare with the smaller wire pads for 25 A. Estimate, at 70 % fill, docs/design/sizing-25A. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.
 
 ## Evidence
 - PRD.md, D-0002 (no USB-C), D-0003 (outline), A-0003
@@ -114,6 +114,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - .pcba-workflow/design/motor-drive.md and docs/design/motor-stage/README.md (RV-0001)
 - .pcba-workflow/design/wired.md (RV-0002): connector pinouts and sources
 - .pcba-workflow/design/emc.md (RV-0003)
+- docs/design/sizing-25A/README.md: heat, capacitors and size for 25 A. It replaces the 45 A sizing in the other notes
 - .pcba-workflow/design/thermal.md and docs/design/heat-path/README.md (RV-0004)
 - Stock, class and prices: pcbp stock, 2026-12-29
 

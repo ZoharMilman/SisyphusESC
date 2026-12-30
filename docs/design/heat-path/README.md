@@ -1,5 +1,7 @@
 # Can the board hold 45 A on every motor?
 
+**Replaced in part on 2026-12-30:** this was sized for 45 A continuous. The goal is now 25 A with 45 A bursts, see [the new sizing](../sizing-25A/README.md).
+
 Status: proposal for the architecture gate, 2026-12-29. Everything is calculated or estimated, nothing is measured. Repeat it with `python heat_path.py` (about 40 seconds).
 
 All currents are **motor-wire current, per motor, with all four motors loaded**. "Expected" uses middle estimates. "Favourable" and "unfavourable" move all estimates the same way at once, so the truth should lie between them.

@@ -155,7 +155,7 @@
       "lines": [
         "4 motors",
         "three wires each",
-        "45 A with heatsink, 15 A bare (calculated)"
+        "25 A and 45 A for 5 s with heatsink, 15 A bare (calculated)"
       ],
       "kind": "external",
       "column": 5
@@ -237,17 +237,17 @@
     {
       "from": "bat",
       "to": "br",
-      "label": "up to 180 A",
+      "label": "100 A, 180 A for 5 s",
       "kind": "power"
     }
   ],
   "notes": [
-    "One board, at most 45 x 45 mm, 6 layers, holes 25.5 x 25.5 mm.",
+    "One board, at most 43 x 43 mm, 6 layers, holes 25.5 x 25.5 mm.",
     "Power stages on the heatsink side, everything else on the control side.",
     "All ratings are calculated. Nothing is measured yet."
   ],
   "revision": "A0",
   "sources": {
-    "G1.json": "6b473a22faf483b85b1ce289d1460c239cf9a44776b120103a0074bdc19cf6f2"
+    "G1.json": "5b3b35a084d264f13c5c8c4d3a2afaf16d8c31f281e8bc01b937fd7f274c14ac"
   }
 }

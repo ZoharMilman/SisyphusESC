@@ -1,5 +1,7 @@
 # Power design - Sisyphus A0
 
+**Change 2026-12-30:** sized for 25 A continuous and 45 A bursts per motor. Battery current 100 A, 180 A for 5 s. Capacitor bank 4 x 470 uF instead of 6: 3.4 A each at 25 A, rated 3.8 A. The 3.3 V supply is unchanged. Numbers: `docs/design/sizing-25A/README.md`. Text below that says 45 A continuous or six cans is the earlier version.
+
 Gate G1 (architecture), 2026-12-29. Proposal, nothing measured. Owner version: `docs/design/power/README.md`.
 
 **Tags:** `[n]` = source read on 2026-12-29 through a page-reading tool (tables, not curves), list at the end. `calc` = calculated here. `est` = estimate. `list` = distributor listing, not a datasheet.

@@ -1,0 +1,58 @@
+# New sizing: 25 A continuous, 45 A in short bursts
+
+Status: proposal, 2026-12-30, after the owner lowered the continuous current from 45 A. Calculated with [sizing.py](sizing.py), nothing is measured. Currents are motor-wire current per motor, all four motors loaded, 30 °C air. "Short burst" is taken as 5 seconds, starting from a board already warm from steady 25 A.
+
+## Result
+| | Before (45 A continuous) | Now (25 A, 45 A bursts) |
+|---|---|---|
+| Board | 46 x 46 mm | **43 x 43 mm** |
+| Heatsink | 40 x 40 x 18 mm, plus contact with bare copper | **36 x 36 x 12 mm, transistors only** |
+| Air at the fins | 10 m/s | **5 m/s** |
+| Capacitors at the battery pads | 6 | **4** |
+| Battery current | 180 A, 220 A peak | **100 A, 180 A in bursts** |
+| Inner copper | 2 oz needed | 2 oz wanted, 1 oz works with 10 m/s air |
+
+## Can it run without a heatsink?
+Not at 25 A. The bare board is expected to hold 16 A (11 to 27 A), and a 45 A burst from there lasts under a second.
+
+| Cooling, 42 mm board, 2 oz inner copper | Continuous: low / **expected** / high | 45 A burst after steady 25 A, expected |
+|---|---|---|
+| Bare, 10 m/s | 11 / **16** / 27 A | not possible |
+| 8 mm heatsink, 5 m/s | 20 / **27** / 39 A | 2 s |
+| 8 mm heatsink, 10 m/s | 24 / **32** / 45 A | 8 s |
+| **12 mm heatsink, 5 m/s** | 22 / **30** / 43 A | **6 s** |
+| 12 mm heatsink, 10 m/s | 26 / **35** / 49 A | 12 s |
+
+If every estimate is unfavourable, 25 A misses at 5 m/s. The 8 mm figures extend a catalogue series that starts at 12 mm.
+
+## Why does the board shrink only a little?
+The current was never what filled the board. The four processors, drivers and connectors stay the same. What goes away is the 400 mm2 of bare copper the big heatsink had to touch, and some of the size of the wire pads. At 42 x 42 mm the parts are 34 mm2 short, at 43 x 43 mm there are 82 mm2 to spare (limit 70 % fill, estimate).
+
+**36 x 36 mm works only as two stacked boards.** This was doubtful at 45 A. At 25 A the power board alone is expected to hold 29 A at 5 m/s, and a 45 A burst for 4 s. It costs height, a connector between the boards and a second board.
+
+## Why keep the same transistors?
+| Option | Heat at 25 A / 45 A, per motor, 48 kHz | 24 or 12 parts, USD per board | Fits |
+|---|---|---|---|
+| **CSD88584Q5DC, double (chosen)** | 5.7 / 13.1 W | 52 | Yes |
+| BSC007N04LS6, 5 x 6 mm | 4.2 / 9.7 W | 24 | No, twice the area |
+| BSZ018N04LS6, 3.3 x 3.3 mm | 5.4 / 14.9 W | 42 | Yes, but cools badly into a heatsink. Only 274 in stock, 120 needed |
+
+The double part still wins because its top passes heat well into the heatsink. Not every maker's part was compared.
+
+## Capacitors
+| Cans of 470 uF | Current in each at 25 A | In a 45 A burst | Voltage peak, sudden cut at 180 A |
+|---|---|---|---|
+| 3 | 4.6 A | 8.2 A | 28.7 to 29.4 V |
+| **4** | **3.4 A** | 6.2 A, short | 28.2 to 28.9 V |
+| 6 | 2.3 A | 4.1 A | 27.7 to 28.3 V |
+
+Each is rated for 3.8 A, and the bus limit is 32 V. This counts on propellers, where current falls with throttle. A test stand that pulls 25 A at half throttle puts 6.3 A in each and needs a time limit.
+
+## Requirement changes
+- PWR-2: 25 A continuous on all four motors, heatsink fitted, 5 m/s at the fins, 30 °C air, board at most 100 °C
+- PWR-3: 100 A battery current, 180 A for 5 s
+- PWR-6: bare board stays at 15 A continuous and 30 A for 10 s, board at most 100 °C
+- PWR-7: 45 A for 5 s, starting from steady 25 A
+- MECH-2: at most 43 x 43 mm
+
+The battery plug gets easier but not solved: AS150U is listed at 70 A continuous and 140 A peak, against 100 A and 180 A with all motors at the limit.

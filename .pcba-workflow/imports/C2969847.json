@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C2969847",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:31:24+02:00",
+ "result": "EXACT",
+ "mpn": "STDRIVE101",
+ "manufacturer": "ST(\u610f\u6cd5\u534a\u5bfc\u4f53)",
+ "footprint": "sisyphus:STDRIVE101_C2969847",
+ "symbol": "sisyphus:STDRIVE101",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "2073172decfdf0c7a6f181aaacc6ba460096a8e7d2a8037eb6904635dc0396d9",
+  "symbol.elibu": "162ec3ac3391fc1055e50d74e57e20495a7f626a13106b28b69c9f3a6ab0b698",
+  "device.json": "a9aa3c4cecd258f07f313a524409d24736fc14855d4533c525a9b8de68228247"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 25 pads, 65 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 25 pins, 1 body rectangles, 1 circles, 0 polylines, 0 texts",
+  "footprint: 25 pads, 65 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 25,
+  "lines": 12,
+  "arcs": 0,
+  "circles": 2,
+  "polygons": 51,
+  "pins": 25,
+  "rects": 1,
+  "sym_circles": 1,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -2.65,
+   -2.65,
+   2.65,
+   2.65
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod": "2d6303279c96c0652dca8c785d18ed5f7bc2ddb64d1fb8fbd162a9f2f066544e",
+  "sisyphus.kicad_sym": "426813dba01bd3bb34ab9eea52c56af5ec5ad93c092387194592f9d738509f00"
+ },
+ "finished": "2026-12-30T16:31:37+02:00"
+}

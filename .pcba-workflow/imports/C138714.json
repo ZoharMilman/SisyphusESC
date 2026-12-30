@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C138714",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:32:35+02:00",
+ "result": "EXACT",
+ "mpn": "TPD4E05U06DQAR",
+ "manufacturer": "TI(\u5fb7\u5dde\u4eea\u5668)",
+ "footprint": "sisyphus:TPD4E05U06DQAR_C138714",
+ "symbol": "sisyphus:TPD4E05U06DQAR",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "d0e14cee55060be532d9c018e441a06136855d256494d890366ecaa225076b8c",
+  "symbol.elibu": "f3d1d0cdb9d124e08c538428d0a9b23dface3d1d3c53d9b6f9e160866c332a32",
+  "device.json": "698e40befd6a36efd3ec1e663331b690bc46783debe9dffb7763be00a0366757"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 10 pads, 19 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 10 pins, 1 body rectangles, 2 circles, 0 polylines, 0 texts",
+  "footprint: 10 pads, 19 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 10,
+  "lines": 6,
+  "arcs": 0,
+  "circles": 3,
+  "polygons": 10,
+  "pins": 10,
+  "rects": 1,
+  "sym_circles": 2,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -1.5,
+   -0.95,
+   1.5,
+   0.95
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod": "095a9e65eb271e7798a5815830b549a59e448273c1987d6f72a3b2636054d302",
+  "sisyphus.kicad_sym": "f3d3c315d0a10600a9589e887a4566ccc2e4abf05a6b7f492a351cbf5562808e"
+ },
+ "finished": "2026-12-30T16:32:45+02:00"
+}

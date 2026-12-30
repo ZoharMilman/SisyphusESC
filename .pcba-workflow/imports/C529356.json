@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C529356",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:31:09+02:00",
+ "result": "EXACT",
+ "mpn": "STM32G431CBU6",
+ "manufacturer": "ST(\u610f\u6cd5\u534a\u5bfc\u4f53)",
+ "footprint": "sisyphus:STM32G431CBU6_C529356",
+ "symbol": "sisyphus:STM32G431CBU6",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "beac1f8e0a1d70bbf0f531fc0b53672754b59c3c29736f0dd36b334e738a3420",
+  "symbol.elibu": "9319126b03f8b0a4ef6ceba1964503930211741334d44a34a6ba36a1b5b6818a",
+  "device.json": "36a294055b80df329d76d2d5e064dac5361f8a6cc6b7e71f926d58fd32335ff3"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 49 pads, 114 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 49 pins, 1 body rectangles, 1 circles, 0 polylines, 0 texts",
+  "footprint: 49 pads, 114 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 49,
+  "lines": 12,
+  "arcs": 0,
+  "circles": 3,
+  "polygons": 99,
+  "pins": 49,
+  "rects": 1,
+  "sym_circles": 1,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -4.15,
+   -4.15,
+   4.15,
+   4.15
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod": "95780360561d6e96870946f298ddb88849b3d0aecd4c3e3d23d02d233ff5d3e5",
+  "sisyphus.kicad_sym": "cd64b96375d411347f6ca650ad2d4c4f9b109ce64e10cee4458c39d8c77fc8d2"
+ },
+ "finished": "2026-12-30T16:31:22+02:00"
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C2683602",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:28:11+02:00",
+ "result": "EXACT",
+ "mpn": "SM10B-GHS-TB",
+ "manufacturer": "JST",
+ "footprint": "sisyphus:SM10B-GHS-TB_C2683602",
+ "symbol": "sisyphus:SM10B-GHS-TB",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "4436f78443a23158afb44decbeceb16c80be7a930b4c1bc5c6ba6e78ddffbdd5",
+  "symbol.elibu": "9cc277b75dea8948d4a3fc960177c92ede6f4c40fcb63f369e6a4f87f0551941",
+  "device.json": "019548da479a263fd75694ef9e3a1f0735f46b77b2c9f7b89aae1c8591339b51"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 12 pads, 33 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 12 pins, 1 body rectangles, 1 circles, 0 polylines, 0 texts",
+  "footprint: 12 pads, 33 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 12,
+  "lines": 18,
+  "arcs": 0,
+  "circles": 3,
+  "polygons": 12,
+  "pins": 12,
+  "rects": 1,
+  "sym_circles": 1,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -8.25,
+   -2.7,
+   8.25,
+   3.2
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": {
+  "from": "EasyEDA Pro export (--3d), ghost board removed",
+  "sha256": "3354b5898344b41e9487567dd858ea44390c2544a5fad6bf636c8c0204fa452b",
+  "z_offset_mm": -1.6,
+  "check": "pcbp import check-3d"
+ },
+ "installed": {
+  "sisyphus.pretty/SM10B-GHS-TB_C2683602.kicad_mod": "5b93a0d49911477701cfb2e91955ed9467c657638f2fda5726d517cf53417681",
+  "sisyphus.kicad_sym": "be2a11a6148302c88ea338ed28b575d2c79411e36c932183b0495f4e64414437",
+  "sisyphus.3dshapes/SM10B-GHS-TB_C2683602.step": "3354b5898344b41e9487567dd858ea44390c2544a5fad6bf636c8c0204fa452b"
+ },
+ "finished": "2026-12-30T16:29:37+02:00"
+}

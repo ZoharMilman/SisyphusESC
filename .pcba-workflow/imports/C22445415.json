@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C22445415",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:31:39+02:00",
+ "result": "EXACT",
+ "mpn": "TCAN3413DRBR",
+ "manufacturer": "TI(\u5fb7\u5dde\u4eea\u5668)",
+ "footprint": "sisyphus:TCAN3413DRBR_C22445415",
+ "symbol": "sisyphus:TCAN3413DRBR",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "40ea487c3261dd51514b3f0e551a6cc95053ed51b1859b7becd45d2e1092ec9f",
+  "symbol.elibu": "bec12eac2d9a54df771a064d4cf4389ac3183c5ba1acdd845d44c5c9390ac607",
+  "device.json": "a87b0cddf1863ccea188691794c210a93a13020af3d9a92cd535cbeaca71b369"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 9 pads, 18 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 9 pins, 1 body rectangles, 1 circles, 0 polylines, 0 texts",
+  "footprint: 9 pads, 18 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 9,
+  "lines": 6,
+  "arcs": 1,
+  "circles": 2,
+  "polygons": 9,
+  "pins": 9,
+  "rects": 1,
+  "sym_circles": 1,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -1.75,
+   -2.2,
+   1.75,
+   2.2
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod": "e567912509219640305c3eaa63336e044da16de5201bb8e717a5bb487f3b8f1f",
+  "sisyphus.kicad_sym": "5b45c1e18be69d09c4ae1e7bf3c0b077f50aad00fe41a4801aa5e1a647db1804"
+ },
+ "finished": "2026-12-30T16:31:49+02:00"
+}

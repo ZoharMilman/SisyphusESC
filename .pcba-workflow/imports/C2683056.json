@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C2683056",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:32:02+02:00",
+ "result": "EXACT",
+ "mpn": "CSD88584Q5DC",
+ "manufacturer": "TI(\u5fb7\u5dde\u4eea\u5668)",
+ "footprint": "sisyphus:CSD88584Q5DC_C2683056",
+ "symbol": "sisyphus:CSD88584Q5DC",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "d1789f8194a2a3edfeac8c25b4cd58248cbc4702777df639c8f1a98fc43e38bf",
+  "symbol.elibu": "601dddf3628745c73dff4b983a55181b64e156507abcbcd6b3fc78d289a501cf",
+  "device.json": "0f666df79ac60f2f1cd12198a2ae6f310cd799647056b2deccedfdd0d04626d1"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 29 pads, 56 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 27 pins, 1 body rectangles, 1 circles, 0 polylines, 0 texts",
+  "footprint: 29 pads, 56 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 29,
+  "lines": 14,
+  "arcs": 0,
+  "circles": 2,
+  "polygons": 40,
+  "pins": 27,
+  "rects": 1,
+  "sym_circles": 1,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -2.95,
+   -3.5,
+   2.95,
+   3.5
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod": "7eb7e1a69afe2a4d17ffd660fca37506099bd695d855b063f9be8393bd458377",
+  "sisyphus.kicad_sym": "a4d3ceb33020b23a53930a92c8f931081437e46ed6deeac49a7b5d7b233014bf"
+ },
+ "finished": "2026-12-30T16:32:12+02:00"
+}

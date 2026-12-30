@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C160407",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:32:57+02:00",
+ "result": "EXACT",
+ "mpn": "SM08B-SRSS-TB(LF)(SN)",
+ "manufacturer": "JST",
+ "footprint": "sisyphus:SM08B-SRSS-TB_C160407",
+ "symbol": "sisyphus:SM08B-SRSS-TB(LF)(SN)",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "d9d7c65900a0ae97e2086bbe0f340adb74e81e90e161b1b8efce30be121196ec",
+  "symbol.elibu": "f68023453e2a6285cfee02478f4a34614feece12e3b56bb0ea9cb5b0ab9f5617",
+  "device.json": "a58766b176dab83cabd312dba72f8a16b6cceac19db54647a17dddef26308084"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 10 pads, 17 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 10 pins, 1 body rectangles, 1 circles, 0 polylines, 0 texts",
+  "footprint: 10 pads, 17 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 10,
+  "lines": 5,
+  "arcs": 0,
+  "circles": 1,
+  "polygons": 11,
+  "pins": 10,
+  "rects": 1,
+  "sym_circles": 1,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -5.7,
+   -3.0,
+   5.7,
+   3.1
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod": "e3fdb0aedc6d5a4cd185cc0c75f52f94f4c3b5e73805fd051e43e70279737ec1",
+  "sisyphus.kicad_sym": "2c6c5375d06b44fc172ab5263320e12d1bfcaefd58f1c361db3631626924665a"
+ },
+ "finished": "2026-12-30T16:33:06+02:00"
+}

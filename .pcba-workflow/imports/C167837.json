@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C167837",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:32:46+02:00",
+ "result": "EXACT",
+ "mpn": "FNR4020S150MT",
+ "manufacturer": "cjiang(\u957f\u6c5f\u5fae\u7535)",
+ "footprint": "sisyphus:FNR4020S150MT_C167837",
+ "symbol": "sisyphus:FNR4020S150MT",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "05bd1faeb7726f3f6143234f25cfe8e22e22ff6fa9015ae60604e63ba1043c46",
+  "symbol.elibu": "fe27e734b9baf3d4fd7abc5b9ee82ed2658a34cb70441d9fce1cd5a63e013e70",
+  "device.json": "52ccd25d549699eb2ff32d7dbaec5610f87c9ad24f625deb1b07ce30273f1c76"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 2 pads, 9 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 2 pins, 0 body rectangles, 0 circles, 4 polylines, 0 texts",
+  "footprint: 2 pads, 9 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 2,
+  "lines": 6,
+  "arcs": 0,
+  "circles": 1,
+  "polygons": 2,
+  "pins": 2,
+  "rects": 0,
+  "sym_circles": 0,
+  "sym_polys": 4,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -2.6,
+   -2.25,
+   2.6,
+   2.25
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod": "86b056ee79ea8f7ec0842e39448ef6c2424fc363413aef0901f449c796e4e055",
+  "sisyphus.kicad_sym": "ce6ca5214ffbf8c5dec86b798795b4fd518d0cb4c898cabcbbdef1553541d014"
+ },
+ "finished": "2026-12-30T16:32:56+02:00"
+}

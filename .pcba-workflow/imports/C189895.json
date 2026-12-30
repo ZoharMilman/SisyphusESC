@@ -1,0 +1,51 @@
+{
+ "schema": "pcbp-import-1",
+ "lcsc": "C189895",
+ "source": "easyeda-pro",
+ "started": "2026-12-30T16:33:08+02:00",
+ "result": "EXACT",
+ "mpn": "SM04B-GHS-TB(LF)(SN)",
+ "manufacturer": "JST",
+ "footprint": "sisyphus:SM04B-GHS-TB_C189895",
+ "symbol": "sisyphus:SM04B-GHS-TB(LF)(SN)",
+ "jlcpcb_class_in_easyeda": "Extended Part",
+ "source_sha256": {
+  "footprint.elibu": "f9c0c1009f885300af01c50c365f80907c16b36f764434fb9df8fc8a3aa8bfc8",
+  "symbol.elibu": "5884f8ea5b754ea7083962febdd4407f7c672587aec904550ad3787c071734f6",
+  "device.json": "471784bc393a6577b19b1a17a7057f802194c5e4c0ad0735e89a6769106e375c"
+ },
+ "user_library": "stored",
+ "converter_log": [
+  "footprint: 6 pads, 18 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers",
+  "symbol: 6 pins, 1 body rectangles, 0 circles, 0 polylines, 0 texts",
+  "footprint: 6 pads, 18 graphic primitives, 4 text records (replaced by Reference/Value), 0 records on non-drawn layers"
+ ],
+ "counts": {
+  "pads": 6,
+  "lines": 9,
+  "arcs": 0,
+  "circles": 3,
+  "polygons": 6,
+  "pins": 6,
+  "rects": 1,
+  "sym_circles": 0,
+  "sym_polys": 0,
+  "sym_texts": 0
+ },
+ "courtyard": {
+  "rect_mm": [
+   -4.5,
+   -2.7,
+   4.5,
+   3.2
+  ],
+  "clearance_mm": 0.25,
+  "body_layer": "User.2"
+ },
+ "model_3d": "export failed",
+ "installed": {
+  "sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod": "77350527c901da778fb7510ef9bc60f98f1628b8c2e3c3bb41a29571c92d71cf",
+  "sisyphus.kicad_sym": "b6b3a4836a3c0381fa7c6a781187fccd2fa7bb40888632598b3761f4524ffdc6"
+ },
+ "finished": "2026-12-30T16:33:17+02:00"
+}

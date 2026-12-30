@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "7bfb472377d30351b7771b7fa1c1b20314a7a59b",
-   "dirty": false
+   "head": "09c97eca517c17586a734e2844da5bb8f1ccd6b1",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -3128,6 +3128,24 @@
    "supersedes": [
     "D-0003"
    ]
+  },
+  {
+   "id": "D-0005",
+   "subject": "power.tree",
+   "date": "2026-12-30T14:23:57+00:00",
+   "text": "One LMR36506 3.3 V supply for all four motors, four 470 uF capacitors at the battery pads, no clamp diode, battery plug with pre-charge resistor. Owner 2026-12-30 on the architecture card: 'looks good. i approve'",
+   "by": "user",
+   "status": "active",
+   "gate": "G1"
+  },
+  {
+   "id": "D-0006",
+   "subject": "parts.first-list",
+   "date": "2026-12-30T14:23:58+00:00",
+   "text": "Parts list of G1.json as approved, including C103 as C106218 in 0603 instead of C1538, 40 V transistors with a 32 V bench limit, and J1 in the Betaflight pin order to be checked against the chosen flight controller. Owner 2026-12-30 on the architecture card: 'looks good. i approve'",
+   "by": "user",
+   "status": "active",
+   "gate": "G1"
   }
  ],
  "documents": [

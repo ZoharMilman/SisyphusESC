@@ -1140,7 +1140,7 @@
   "Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. 43 x 43 mm leaves about 82 mm2 spare with the smaller wire pads for 25 A. Estimate, at 70 % fill, docs/design/sizing-25A. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24."
  ],
  "evidence": [
-  "PRD.md, D-0002 (no USB-C), D-0003 (outline), A-0003",
+  "PRD.md, D-0002 (no USB-C), D-0004 (outline), A-0004",
   "power-design.md and docs/design/power/README.md (RV-0005)",
   ".pcba-workflow/design/motor-drive.md and docs/design/motor-stage/README.md (RV-0001)",
   ".pcba-workflow/design/wired.md (RV-0002): connector pinouts and sources",

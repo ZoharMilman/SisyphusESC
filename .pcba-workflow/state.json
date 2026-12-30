@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "08fe7fea1303095bf445600f6a2345f1be228c22",
+   "head": "12ea03b0797a7fc7b5a46ef9e624f95c3c9f30e6",
    "dirty": false
   }
  },
@@ -153,7 +153,6 @@
     "check:active-parts-have-mpn-and-catalogue-id",
     "check:diagrams",
     "checkpoint:sourcing-1",
-    "checkpoint:SF1",
     "agent:regulator-designer(architecture)"
    ],
    "evidence": [
@@ -292,13 +291,11 @@
  },
  "checkpoints": {
   "SF1": {
-   "status": "STALE",
+   "status": "PASS",
    "gate": "G1",
    "track": "SAFETY",
-   "blocked_by": [
-    "artifact:hazard-list-and-protection"
-   ],
-   "since": "2026-12-30T14:23:45+00:00",
+   "blocked_by": [],
+   "since": "2026-12-30T14:45:22+00:00",
    "reopened": [
     {
      "date": "2026-12-30T14:23:45+00:00",
@@ -3261,6 +3258,28 @@
     "model": "not stated"
    },
    "review": "RV-0009"
+  },
+  {
+   "id": "E-0116",
+   "gate": "SF1",
+   "item": "artifact:hazard-list-and-protection",
+   "result": "PASS",
+   "command": "pcbp gate record SF1 artifact:hazard-list-and-protection  # Updated for 25 A continuous, six capacitors, new fuse, three added hazards",
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/hazards.md",
+     "view": "raw",
+     "sha256": "4a17f8229509931baf0dc6b0da66aa70f7656c1cd99b7730e8c7f4956ee31a1d"
+    }
+   ],
+   "commit": "12ea03b0797a7fc7b5a46ef9e624f95c3c9f30e6",
+   "dirty": false,
+   "date": "2026-12-30T14:45:22+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -3623,6 +3642,24 @@
      "lib_id_endswith": "STDRIVE101_C2969847"
     }
    ]
+  },
+  {
+   "id": "D-0016",
+   "subject": "power.bank-count",
+   "date": "2026-12-30T14:45:21+00:00",
+   "text": "Six 470 uF 35 V capacitors at the battery pads instead of the four named in D-0005: 3.6 to 3.9 A each at steady 25 A with a motor that reaches 45 A, rated 3.8 A at 105 C. Owner 2026-12-30: chose 'Six capacitors and stronger fuse'",
+   "by": "user",
+   "status": "active",
+   "gate": "G1"
+  },
+  {
+   "id": "D-0017",
+   "subject": "power.fc-pin-fuse-type",
+   "date": "2026-12-30T14:45:22+00:00",
+   "text": "F1 becomes C3099 (Littelfuse 0451001.MRL, 2410), which breaks 300 A at 32 V. The earlier part broke 50 A. Owner 2026-12-30: chose 'Six capacitors and stronger fuse'",
+   "by": "user",
+   "status": "active",
+   "gate": "G1"
   }
  ],
  "documents": [
@@ -3669,18 +3706,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "aaf8863e3d85b3f9ca67c259bbebcf40b91a616b84cefa20d7986ab38ad7f05d",
-   "generated": "2026-12-30T14:37:58+00:00"
+   "sha256": "fa11bfe4f02d1f99c6351d879a61da00646c7e97054f32f5864a8cc9e2d2e7f0",
+   "generated": "2026-12-30T14:45:22+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
-   "sha256": "8401bf77d960c9b2de9d77b2b38717a32b327c290bfd526cf9953e92af7d6a1a",
-   "generated": "2026-12-30T14:37:58+00:00"
+   "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
+   "generated": "2026-12-30T14:45:22+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "e05788db82b81b7324efe576989adb584121aa84afad2ef9110b03c72aa0576f",
-   "generated": "2026-12-30T14:37:58+00:00"
+   "sha256": "0651f87d7e04ca723098e70ae8b6c1238ca0be71c1d56117301e614a533bc820",
+   "generated": "2026-12-30T14:45:22+00:00"
   }
  ],
  "archive": []

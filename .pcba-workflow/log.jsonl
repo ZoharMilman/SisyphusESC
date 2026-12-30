@@ -146,3 +146,7 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:37:41+00:00", "event": "decide", "id": "D-0014", "subject": "U7.land", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:37:41+00:00", "event": "decide", "id": "D-0015", "subject": "U8.land", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2026-12-30T14:37:58+00:00", "event": "status", "item": "sourcing-1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:45:22+00:00", "event": "decide", "id": "D-0016", "subject": "power.bank-count", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:45:22+00:00", "event": "decide", "id": "D-0017", "subject": "power.fc-pin-fuse-type", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:45:22+00:00", "event": "status", "item": "SF1", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T14:45:22+00:00", "event": "evidence", "id": "E-0116", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}

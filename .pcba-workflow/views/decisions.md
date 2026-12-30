@@ -17,3 +17,5 @@ Generated. One active decision per subject.
 | D-0013 | U6.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
 | D-0014 | U7.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
 | D-0015 | U8.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
+| D-0016 | power.bank-count | active | 2026-12-30 | G1 | Six 470 uF 35 V capacitors at the battery pads instead of the four named in D-0005: 3.6 to 3.9 A each at steady 25 A with a motor that reaches 45 A, rated 3.8 A at 105 C. Owner 2026-12-30: chose 'Six capacitors and stron |
+| D-0017 | power.fc-pin-fuse-type | active | 2026-12-30 | G1 | F1 becomes C3099 (Littelfuse 0451001.MRL, 2410), which breaks 300 A at 32 V. The earlier part broke 50 A. Owner 2026-12-30: chose 'Six capacitors and stronger fuse' |

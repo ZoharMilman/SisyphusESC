@@ -6,12 +6,9 @@ Generated.
 |---|---|---|
 | G1 | STALE | artifact:architecture |
 | G1 | STALE | approval:power-tree-approved |
-| G1 | STALE | check:active-parts-have-mpn-and-catalogue-id |
-| G1 | STALE | check:footprint-source-decided |
-| G1 | STALE | check:footprint-pads |
 | G1 | STALE | agent:parts-importer(batch) |
-| G1 | STALE | check:diagrams |
 | G1 | STALE | checkpoint:sourcing-1 |
+| G1 | STALE | checkpoint:SF1 |
 | G2 | IN_PROGRESS | check:rail-sim |
 | G2 | IN_PROGRESS | check:erc-zero |
 | G2 | IN_PROGRESS | check:symbol-fields-complete |
@@ -19,6 +16,7 @@ Generated.
 | G2 | IN_PROGRESS | check:footprint-pads |
 | G2 | IN_PROGRESS | check:connector-polarity-decided |
 | G2 | IN_PROGRESS | check:diagrams |
+| G2 | IN_PROGRESS | agent:circuit-reviewer(full) |
 | G2 | IN_PROGRESS | agent:schematic-humanizer(full) |
 | G2 | IN_PROGRESS | check:humanization-closeout |
 | G2 | IN_PROGRESS | checkpoint:sourcing-2 |

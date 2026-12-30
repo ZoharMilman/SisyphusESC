@@ -198,3 +198,8 @@
 {"schema": "pcbp-log-1", "date": "2026-12-30T16:10:26+00:00", "event": "review-save", "id": "RV-0015", "kind": "work", "agent": "motor-drive-designer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0146"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T16:18:30+00:00", "event": "review-save", "id": "RV-0016", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0147"}
 {"schema": "pcbp-log-1", "date": "2026-12-30T16:21:31+00:00", "event": "review-save", "id": "RV-0017", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0148"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T22:59:07+00:00", "event": "status", "item": "SF1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T22:59:07+00:00", "event": "evidence", "id": "E-0149", "gate": "G1", "item": "check:active-parts-have-mpn-and-catalogue-id", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T22:59:16+00:00", "event": "evidence", "id": "E-0150", "gate": "G1", "item": "check:footprint-source-decided", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T22:59:27+00:00", "event": "evidence", "id": "E-0151", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-30T22:59:33+00:00", "event": "evidence", "id": "E-0152", "gate": "G1", "item": "check:diagrams", "result": "PASS"}

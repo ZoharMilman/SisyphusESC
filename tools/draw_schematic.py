@@ -232,6 +232,7 @@ def motor(n):
     s.box("Driver supply, trip level, fault", 108, 96, 200, 136, "Trip level 3.3 V x 1k / 13k = 0.25 V across a transistor")
     s.row(116, 120, 13, [(f"C{41 + i}", "+BATT", "LS"), (f"C{37 + i}", "REG12", "LS"), (f"C{114 + i}", "REG12", "LS"),
                          (f"R{93 + i}", "+3V3", "SCREF"), (f"R{97 + i}", "SCREF", "LS"), (f"R{101 + i}", "+3V3", "nFAULT")])
+    s.part(f"R{150 + i}", 194, 120, {1: "REG12", 2: "BOOT_SUPPLY"})
 
     s.box("Power stage", 204, 8, 412, 92, "Three half bridges on the heatsink side. SH returns the high gate current to the driver on its own path.")
     for k, (p, d) in enumerate(three):
@@ -240,12 +241,12 @@ def motor(n):
         s.part(f"Q{3 * i + d}", 240 + 66 * k, 54, nets)
 
     s.box("Gate resistors, bootstrap, pull-downs", 204, 96, 412, 170, "4.7 ohm at the high gate, 0 ohm at the low gate: starting values, set on the bench.\n"
-          "The Schottky helps the diode inside the driver: without it the high gate runs out of voltage near full throttle.")
+          "The Schottky helps the diode inside the driver: without it the high gate runs out of voltage near full throttle.\nR150 to R153 limit its first charging pulse.")
     for k, (p, d) in enumerate(three):
         x, j = 212 + 68 * k, 3 * i + d
         s.row(x, 120, 17, [(f"R{j}", f"GHS_{p}", f"GH_{p}"), (f"R{12 + j}", f"GLS_{p}", f"GL_{p}"), (f"C{24 + j}", f"BOOT_{p}", f"SH_{p}")])
         s.row(x, 148, 17, [(f"R{23 + 2 * j}", f"GH_{p}", f"SH_{p}"), (f"R{24 + 2 * j}", f"GL_{p}", "LS")])
-        s.part(f"D{4 + j}", x + 41, 148, {1: f"BOOT_{p}", 2: "REG12"}, value="BAT46WS")
+        s.part(f"D{4 + j}", x + 41, 148, {1: f"BOOT_{p}", 2: "BOOT_SUPPLY"}, value="BAT46WS")
 
     s.box("Edge capacitors and spare dampers", 204, 174, 412, 232, "From battery to LS, right at each half bridge. Dampers are empty until ringing is measured.")
     for k, (p, d) in enumerate(three):

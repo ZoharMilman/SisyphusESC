@@ -1030,11 +1030,21 @@
    "footprint_source": "kicad-std"
   },
   {
-   "refs": "R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72,R97,R98,R99,R100",
+   "refs": "R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72",
    "value": "2k 1 %",
    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
    "mpn": "0402WGF2001TCE",
    "lcsc": "C4109",
+   "package": "0402",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "footprint_source": "kicad-std"
+  },
+  {
+   "refs": "R97,R98,R99,R100",
+   "value": "1.5k 1 %",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "mpn": "0402WGF1501TCE",
+   "lcsc": "C25867",
    "package": "0402",
    "footprint": "Resistor_SMD:R_0402_1005Metric",
    "footprint_source": "kicad-std"
@@ -1165,7 +1175,7 @@
   "40 V transistors: 32 V (80 % of 40 V) is the limit the bench test must stay below, 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.",
   "CAN termination behind one solder bridge, open by default. No part.",
   "Spare footprints without a part: a resistor and capacitor in 0402 across each of the twelve low-side transistors, on L1 (emc.md N-12); snubber at U17.",
-  "Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 2k from 3.3 V gives 0.47 V.",
+  "Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1.5k from 3.3 V gives 0.37 V.",
   "First values for resistors and capacitors around U5 to U8, U9 to U12 and U17 are checked against the datasheets at G2.",
   "Temperature: ceramics are X7R, X6S or C0G (105 C or more) because the board may reach 100 C; no X5R. Y1 to Y4 and U1 to U4 are listed for 85 C surroundings, J1 for 85 C: coolest places, measure there.",
   "PWM at least 48 kHz at top speed: 24 kHz gives only 2.3 periods per step at 15000 rpm.",

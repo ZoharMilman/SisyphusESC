@@ -159,7 +159,7 @@ IDs `N-01` to `N-25` ("N" for noise) are stable. "Review" means by eye on the re
 | N-03 | Phase copper on L1. On L3, L4 and L6 only near its motor pad | within 8 mm of the board edge at that pad | G4 board | `est` |
 | N-04 | Divided back-EMF, shunt amplifier, crystal, ADC, DShot, CAN: L6 only, above L5 ground | 0 mm on L1, L3, L4 (short via stubs excepted) | G4 board | section 3 |
 | N-05 | A sensitive track that changes ground plane has a GND via beside the signal via | 1.27 mm centre to centre | G4 board | `est`, common practice |
-| N-06 | Edge ceramic per half bridge, on L1, from high-side drain to low-side **source** (before any shunt) | 1 or more each, 12 in total; 2 mm pad to pad | G3 placement | tight loop: Allegro [13] p. 3; distance `est` |
+| N-06 | Edge ceramic per half bridge, on L1, from high-side drain (VM, after the shunt) to low-side **source** (GND) | 1 or more each, 12 in total; 2 mm pad to pad | G3 placement | tight loop: Allegro [13] p. 3; distance `est` |
 | N-07 | Loop inductance: capacitor, both transistors and copper | 3 nH total, copper part 1 nH | G3 calculation, G7 ringing | `calc` section 4 |
 | N-08 | Local ceramics of each motor stage: distance to its bridges | 8 mm | G3 placement | `est` |
 | N-09 | Bulk capacitor at the battery pads: value; lead legs; series resistance | 2820 uF proposed (power-design.md), 470 uF alone fails the load cut; 10 mm or less; `ESR + battery + lead resistance >= sqrt(L_lead / C)` (39 mohm at 0.7 uH, 470 uF) | G2, G3, G7 | `calc` section 5 |

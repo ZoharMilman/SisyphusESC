@@ -62,7 +62,7 @@ Group from `Inc/targets.h` (`HARDWARE_GROUP_G4_E`, example target `TEST_ST_01_G4
 - **No soft turn-off:** ST describes none. After a short the driver switches off at normal speed, so expect the largest voltage spike there. Measure it in the SAFE-6 test.
 - **Bootstrap:** 1 uF. Droop 0.18 V at 1750 Hz electrical (137 nC, 225 uA, 190 us). That counts one pulse. The internal diode recharges slowly at high duty: calculated 9.2 to 10 V left at 95 % duty and 1750 Hz, but 3.8 to 5.2 V at 95 % duty and 500 Hz, near the 5 V lockout. Decide at G2 whether to fit the Schottkys. The internal diode is 100 to 240 ohm: keep an unfitted position for a Schottky. **Settled at G2: Schottkys fitted, see below.**
 - **Off state:** all inputs low for 300 to 1200 us is standby, outputs low. Inputs have 132 to 275 kohm pull-downs. Passive gate pull-down without supply is not described: add gate-source resistors unless ST's documents show one.
-- **SCREF:** 0.47 V (12k over 2k). It was 0.25 V until the simulation, see below. **Above 2.9 V the monitor is off**, so the divider must fail low.
+- **SCREF:** 0.37 V (12k over 1.5k). It was 0.25 V until the simulation, see below. **Above 2.9 V the monitor is off**, so the divider must fail low.
 - **OUT limit -2 V** (table 1) is tight against switch-node undershoot. DRV8323H allows -5 V. This is the main weakness of the chosen driver besides its threshold tolerance.
 - **Current amplifier:** inputs -0.3 V absolute. Use 1 kohm in each input as its datasheet suggests for negative spikes.
 - **What the shunt reading means.** One common shunt per motor carries phase current only during the on-time. Averaged over whole PWM periods the reading is phase current times duty, which is the battery current of that motor. Shunt heat uses RMS current, phase current times the square root of duty; the 0.4 W in this note is the full-duty upper bound.
@@ -97,7 +97,7 @@ Calculated, nothing measured. Full record: review folder G2.
 - **1k in all six driver inputs, RN5 to RN12.** Kept because they protect the processor if a driver fails. First reason, no longer valid: the driver's ground was LS. At 45 A steady it moves 9 mV, but a fast edge through about 2 nH of shunt can move it 0.35 to 0.9 V for tens of ns (estimate). The inputs allow only -0.3 V. The 1k keeps the current under about 1 mA.
 - **330 pF at each phase divider, C118 to C129.** 0.54 to 0.60 us, at most 0.4 degrees at 1750 Hz. AM32 has no blanking, so ringing could trigger a false crossing.
 - **100 nF at the battery voltage pin, C143 to C146.** AM32 samples for 62.5 ns from a 9.1k source. Without the capacitor 21 to 25 % of the previous reading stays in the result.
-- **Trip level is now 0.47 V:** 244 A hot at worst, about 1100 A cold at worst, off after 2.95 to 6.65 us. At 0.25 V (107 A hot at worst) a sudden full throttle could trip it, and the motor stays off until zero throttle. If R97 opens, the protection is off without a sign: measure SCREF to LS on every motor first.
+- **Trip level is now 0.37 V:** 179 A hot at worst, about 830 A cold at worst. 0.47 V was tried: a cold, slow driver then never tripped on wires shorted through 10 mohm (1060 A until the capacitors were empty). At 0.37 V it trips after 41 us, a typical one after 10 us. At 0.25 V (107 A hot at worst) a sudden full throttle could trip it, and the motor stays off until zero throttle. If R97 opens, the protection is off without a sign: measure SCREF to ground on every motor first.
 - **AM32 target:** `USE_HSE_BYPASS 1`, `MILLIVOLT_PER_AMP 20`, `CURRENT_OFFSET 0`, `TARGET_VOLTAGE_DIVIDER 110`, `DEAD_TIME 120` (750 ns, because high-gate turn-off takes 0.40 to 0.56 us).
 - **Thermistor in AM32:** own table for 10k B3380 with a 10k pull-up to 3.3 V, on PB1 (ADC1 channel 12).
 - **nFAULT has no test pad.** Probe it at R101 to R104.
@@ -110,7 +110,7 @@ Real AM32 code against this schematic: `docs/design/motor-sim/README.md`. Not a 
 - **Settings the board needs:** demagnetisation protection on (`demag_comp` 3, AM32 ships with 0), `max_ramp` 9 (0.9 % per ms) or lower, phase current limit.
 - **Phase current limit:** AM32 limits battery current. With a blocked motor at 62 % throttle that let 120 A RMS flow and 100 W heat for as long as the run lasted. Dividing the reading by the duty cycle stops the motor in about 0.7 s. This change is a condition for the first run with a propeller.
 - **Current reading:** 100 nF across the amplifier inputs, C152 to C155. Without it edges read as current: 48 A shown for 16 A.
-- [TBD-LAYOUT] Repeat `detail.py` with the inductances of the finished layout. OUT pins reach -2.0 V at 40 A against a limit of -2 V, with estimated inductances: if the layout is no better, use 10 ohm at the high gate (-1.6 V).
+- [TBD-LAYOUT] Repeat `detail.py` with the inductances of the finished layout. OUT pins reach -2.0 V at 37 A, -2.4 V at 60 A and -3.4 V at 140 A against a limit of -2 V, with estimated inductances: if the layout is no better, use 10 ohm at the high gate (-1.6 V).
 
 ## Hand-offs
 - **Thermal:** heat per motor at 24 / 48 kHz: 25 A 3.9 / 5.7 W, 45 A 10.1 / 13.1 W, 55 A 14.2 / 17.9 W. Of the 13.1 W: bridge 11.4, driver 0.3, shunt 0.4, copper 1.0 (estimate). Package 2.1 K/W to the top, 1.1 K/W to the VIN pad, 1.05 mm high, junction limit 150 °C. Bare-board 25 A needs a new check at 16 to 23 W.

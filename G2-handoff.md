@@ -100,7 +100,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - 40 V transistors: 32 V (80 % of 40 V) is the limit the bench test must stay below, 6.8 V above a full 6S battery. If the first board exceeds it, use 60 V transistors.
 - CAN termination behind one solder bridge, open by default. No part.
 - Spare footprints without a part: a resistor and capacitor in 0402 across each of the twelve low-side transistors, on L1 (emc.md N-12); snubber at U17.
-- Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 2k from 3.3 V gives 0.47 V.
+- Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1.5k from 3.3 V gives 0.37 V.
 - First values for resistors and capacitors around U5 to U8, U9 to U12 and U17 are checked against the datasheets at G2.
 - Temperature: ceramics are X7R, X6S or C0G (105 C or more) because the board may reach 100 C; no X5R. Y1 to Y4 and U1 to U4 are listed for 85 C surroundings, J1 for 85 C: coolest places, measure there.
 - PWM at least 48 kHz at top speed: 24 kHz gives only 2.3 periods per step at 15000 rpm.
@@ -152,7 +152,8 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24 · 0402WGF0000TCE (C17168)
 - R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88,R125 · 0402WGF1003TCE (C25741)
 - R49,R50,R51,R52,R53,R54,R55,R56,R57,R58,R59,R60 · 0402WGF2002TCE (C25765)
-- R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72,R97,R98,R99,R100 · 0402WGF2001TCE (C4109)
+- R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72 · 0402WGF2001TCE (C4109)
+- R97,R98,R99,R100 · 0402WGF1501TCE (C25867)
 - R73,R74,R75,R76,R77,R78,R79,R80,R81,R82,R83,R84,R89,R90,R91,R92,R101,R102,R103,R104,R105,R106,R107,R108,R117,R118,R119,R120,R121,R122,R123,R124,R133,R134,R135,R136 · 0402WGF1002TCE (C25744)
 - R93,R94,R95,R96 · 0402WGF1202TCE (C25752)
 - R109,R110,R111,R112,R113,R114,R115,R116 · 0402WGF1001TCE (C11702)

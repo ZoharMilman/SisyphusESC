@@ -65,7 +65,7 @@ def one(args):
         d.ic["gl_" + ph] = d.ic["gls_" + ph] = 12 * up * f("l" + ph)
         for a_, m in enumerate(("m" + ph + "0", "m" + ph + "1")):
             d.ic[m] = v[ph]
-    d.ic.update(reg12=0 if wake else f("reg12"), boot_supply=0 if wake else f("reg12"), scref=0.254, nfault=3.3,
+    d.ic.update(reg12=0 if wake else f("reg12"), boot_supply=0 if wake else f("reg12"), scref=0.367, nfault=3.3,
                 neutral=f("n"), vbus_sense=f("vbus") / 11)
     if short:
         # short the switching phase, 1 us after its high side has switched on, to the phase held low or to ground

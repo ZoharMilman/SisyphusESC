@@ -42,6 +42,9 @@ CASES = {
     "punch_6s": (SLOW, FULL6, at(0.10) + [(3.5, 0.10), (3.501, 1.0), (4.2, 1.0), (4.201, 0.10), (4.8, 0.10), (4.801, 1.0)], {}, 5.5),
     "small_punch_6s": (SMALL, FULL6, at(0.10) + [(3.2, 0.10), (3.201, 1.0)], {}, 3.8),
     "std_punch_6s": (SMALL, FULL6, at(0.10) + [(3.2, 0.10), (3.201, 1.0)], dict(settings=0), 3.8),
+    # trips at 179 A, the lowest level of a hot, sensitive driver
+    "punch_early_trip": (SLOW, FULL6, at(0.10) + [(3.5, 0.10), (3.501, 1.0)], dict(vth_trip=0.247), 4.0),
+    "small_punch_early_trip": (SMALL, FULL6, at(0.10) + [(3.2, 0.10), (3.201, 1.0)], dict(vth_trip=0.247), 3.6),
     "stuck_6s": (SLOW, FULL6, at(0.62), dict(stuck_t=3.5), 5.0),
     "blocked_start_6s": (SLOW, FULL6, at(0.65), dict(stuck_t=0.0), 4.5),
     "lost_6s": (SLOW, FULL6, at(0.65), dict(lost_t=3.5), 4.5),

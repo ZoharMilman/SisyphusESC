@@ -9,7 +9,7 @@ The first schematic had two faults that would have needed a new board. Both are 
 |---|---|---|---|
 | Shunt under the bridge | The gate driver's ground jumped against the processor's ground: 1.5 V at 40 A, about 9 V at 50 to 125 A. The driver misread its inputs and switched both transistors of a leg on | Shunt moved to the battery side. Bridge, driver and processor share one ground | Inputs stay at 0.0 and 3.28 V in every run, short circuits included |
 | Current reading | Switching edges read as current: 48 A shown for 16 A | 100 nF across the inputs of each current amplifier (C152 to C155) | 14.9 A shown for 14.4 A |
-| Trip level 0.25 V | A sudden full throttle could trip the short-circuit shutoff (worst part: 107 A). The motor then stays off: a crash | 0.47 V, trips at 244 A or more | No trip in any run without a fault |
+| Trip level 0.25 V | A sudden full throttle could trip the short-circuit shutoff (worst part: 107 A). The motor then stays off: a crash | 0.37 V, trips at 179 A or more | No trip in any run without a fault, also with the driver set to trip at 179 A |
 
 ## How it works
 1. **AM32 is real.** Commit c2e7fd7, built for a computer with its own simulator target (SITL, software in the loop). `build.py` sets this board's values: dead time 750 ns, 20 mV per ampere, divider 11.
@@ -22,12 +22,13 @@ The first schematic had two faults that would have needed a new board. Both are 
 |---|---|---|---|---|---|
 | Steady, 6S, 63 % throttle | 9320 | 29 | 46 | 7.5 | 0 |
 | Full throttle, 6S | 12633 | 51 | 70 | 18 | 0 |
-| Four motors stepping to full throttle together | 12600 | 51 | 72 | 18 | 0 |
 | Full throttle, 4S at 12.0 V | 7811 | 21 | 36 | 3.1 | 0 once running |
 | Fast motor, 6S | 20362 | 46 | 64 | 14 | 0 |
 | 10 to 100 % in 1 ms, heavy motor | 12629 | 52 | 129 | 18 | 0 |
 | 10 to 100 % in 1 ms, light motor | 26911 | 43 | 97 | 14 | 0 |
 | Same, AM32 as delivered | falls out of step | - | 322 | - | 12 |
+
+Four motors stepping together from 62 to 100 % and back: 72 A peak per motor, voltage at the capacitors between 16.4 and 27.3 V, no lost sync.
 
 Faults:
 | Fault | Result |
@@ -44,9 +45,19 @@ Faults:
 3. **Limit the motor current, not the battery current.** One line in `main.c`: divide the reading by the duty cycle (`build.py ... phase`). Condition for the first run with a propeller.
 4. **Read nFAULT.** The pin is wired (PB3) but AM32 ignores it. With two wires shorted it retried 74 times in one second, 700 A each time.
 
+## Why 0.37 V for the trip level
+The driver measures the voltage across a transistor that is on. A hot transistor shows more voltage for the same current, so one level gives a wide range of currents.
+
+| Level | Earliest trip, hot | Shorted wires, typical | Shorted wires, cold and slow driver |
+|---|---|---|---|
+| 0.25 V | 107 A, inside normal peaks of 129 A | 690 A | not run |
+| **0.37 V** | 179 A | 818 A, off after 10 us | 1055 A, off after 41 us |
+| 0.47 V | 244 A | 926 A, off after 12 us | 1062 A, **never switched off** |
+
 ## Limits
 - **The motor is assumed**, none is chosen: 900 KV with a heavy propeller, 1300 KV, and ESCSim's 1750 KV racing model.
-- **Wire and pad inductances are estimates** (0.6 nH per bridge, 2 nH shunt): there is no layout yet. Repeat `detail.py` with the layout's values. They decide the driver's OUT pin: -2.0 V at 40 A against a limit of -2 V, and -9 V when a short is switched off. 10 ohm at the high gate gives -1.6 V.
+- **Wire and pad inductances are estimates** (0.6 nH per bridge, 2 nH shunt): there is no layout yet. Repeat `detail.py` with the layout's values. They decide the driver's OUT pin, whose limit is -2 V: -2.0 V at 37 A, -2.4 V at 60 A, -3.4 V at 140 A, about -9 V when a short is switched off. 10 ohm at the high gate is the first thing to try (-1.6 V instead of -2.0 V).
+- **Both transistors on together:** none in normal running. With the lowest transistor threshold and the strongest driver, both gates are just above threshold for 93 ns in total at the 140 A peak of a sudden throttle.
 - **A hard short exceeds the transistor's 400 A pulse rating** at any trip level the driver allows. The simulation cannot say that it survives. The other three motors keep their supply.
 - Start-up at 12.0 V and 8 % throttle needed up to 32 tries, and failed for some rotor positions. An ideal sensing circuit did no better, so it is not the board. More start power in AM32 is the thing to try.
 - Capacitor ripple: 16 A RMS for one motor at 29 A, a little above the 14 A formula in `../sizing-25A/`.
@@ -59,6 +70,6 @@ kicad-cli sch export netlist -o board.net sisyphus.kicad_sch      # then convert
 python build.py netlist.json AM32_CHECKOUT WORK phase
 python cases.py WORK OUT                                          # about 8 minutes, table at the end
 python detail.py netlist.json OUT DETAIL                          # about 20 seconds, needs libngspice
-CHANGE="R97=1k,R1=10 ohm" python detail.py ...                    # what-if values
+CHANGE="R97=2k,R1=10 ohm" python detail.py ...                    # what-if values
 ```
 `channel.c` is GPL-3.0-or-later, because it is linked with AM32. AM32 itself is not copied into this repository.

@@ -248,3 +248,8 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:27:22+00:00", "event": "decide", "id": "D-0024", "subject": "C43.part", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:27:23+00:00", "event": "decide", "id": "D-0025", "subject": "C44.part", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:27:23+00:00", "event": "decide", "id": "D-0026", "subject": "R128.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:38+00:00", "event": "evidence", "id": "E-0179", "gate": "G1", "item": "check:active-parts-have-mpn-and-catalogue-id", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:44+00:00", "event": "evidence", "id": "E-0180", "gate": "G1", "item": "check:footprint-source-decided", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:52+00:00", "event": "evidence", "id": "E-0181", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:28:00+00:00", "event": "evidence", "id": "E-0182", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:28:06+00:00", "event": "evidence", "id": "E-0183", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}

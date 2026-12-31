@@ -19,3 +19,12 @@ Generated. One active decision per subject.
 | D-0015 | U8.land | active | 2026-12-30 | G1 | 24 pins plus the centre pad (pad 25, ground). The package name counts only the pins; the footprint is the exact EasyEDA copy |
 | D-0016 | power.bank-count | active | 2026-12-30 | G1 | Six 470 uF 35 V capacitors at the battery pads instead of the four named in D-0005: 3.6 to 3.9 A each at steady 25 A with a motor that reaches 45 A, rated 3.8 A at 105 C. Owner 2026-12-30: chose 'Six capacitors and stron |
 | D-0017 | power.fc-pin-fuse-type | active | 2026-12-30 | G1 | F1 becomes C3099 (Littelfuse 0451001.MRL, 2410), which breaks 300 A at 32 V. The earlier part broke 50 A. Owner 2026-12-30: chose 'Six capacitors and stronger fuse' |
+| D-0018 | R97.part | active | 2026-12-31 | G1 | 1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0019 | R98.part | active | 2026-12-31 | G1 | 1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0020 | R99.part | active | 2026-12-31 | G1 | 1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0021 | R100.part | active | 2026-12-31 | G1 | 1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0022 | C41.part | active | 2026-12-31 | G1 | 1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0023 | C42.part | active | 2026-12-31 | G1 | 1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0024 | C43.part | active | 2026-12-31 | G1 | 1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0025 | C44.part | active | 2026-12-31 | G1 | 1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement' |
+| D-0026 | R128.part | active | 2026-12-31 | G1 | 220 ohm 0603 C22962 instead of 120 ohm. Owner 2026-12-31: chose 'Approve the small parts' |

@@ -4,9 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | STALE | check:footprint-source-decided |
-| G1 | STALE | check:footprint-pads |
-| G1 | STALE | check:diagrams |
 | G1 | STALE | checkpoint:sourcing-1 |
 | G2 | IN_PROGRESS | check:rail-sim |
 | G2 | IN_PROGRESS | check:circuit-sim |

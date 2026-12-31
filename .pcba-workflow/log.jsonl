@@ -288,3 +288,5 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:53:04+00:00", "event": "review-save", "id": "RV-0027", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0209"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:53:35+00:00", "event": "review-save", "id": "RV-0028", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0210"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:54:09+00:00", "event": "review-save", "id": "RV-0029", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0211"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:54:33+00:00", "event": "evidence", "id": "E-0212", "gate": "G2", "item": "check:erc-zero", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:54:41+00:00", "event": "evidence", "id": "E-0213", "gate": "G2", "item": "check:humanization-closeout", "result": "PASS"}

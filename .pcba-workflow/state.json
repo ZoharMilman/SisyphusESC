@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "546266df5e52bff1a8ca1c5ba9d48abfbd8744ff",
+   "head": "79f38a9b9c86ef9034e04845009abf6c0386d180",
    "dirty": false
   }
  },
@@ -222,9 +222,7 @@
   "G2": {
    "status": "IN_PROGRESS",
    "blocked_by": [
-    "check:rail-sim",
-    "check:erc-zero",
-    "check:humanization-closeout"
+    "check:rail-sim"
    ],
    "evidence": [
     "E-0132",
@@ -268,7 +266,9 @@
     "E-0208",
     "E-0209",
     "E-0210",
-    "E-0211"
+    "E-0211",
+    "E-0212",
+    "E-0213"
    ],
    "since": "2026-12-30T16:00:55+00:00"
   },
@@ -10717,6 +10717,167 @@
     "model": "claude-sonnet-5-6"
    },
    "review": "RV-0029"
+  },
+  {
+   "id": "E-0212",
+   "gate": "G2",
+   "item": "check:erc-zero",
+   "result": "PASS",
+   "command": "pcbp check erc",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "raw",
+     "sha256": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "raw",
+     "sha256": "cd9ae62d8af5915614bb2acbc4a3950d99ddb84ba1da778f30ec9fc425f14e5c"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "raw",
+     "sha256": "50ea5f8fefe050b68c7d3769ae537b4b572a519ac6c102685996e2ae07291075"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "raw",
+     "sha256": "4042ee2ca64c91e62c86b932e95fdf684d731e3f5918398dd06d3a710d3fe59e"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "raw",
+     "sha256": "e9c41cb3416fc1ee48cf2faa2f9e5b6f8e25272b7252928675c91e368204cb56"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "raw",
+     "sha256": "30e8525926ef880047f03dee7a00105cfa02888672a3f70d5755ab8dd236cb4a"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "raw",
+     "sha256": "71c48af5e2a740a532e5afaa2687a58590196751bf948663e905dc98f7655cca"
+    },
+    {
+     "path": "sisyphus.kicad_pro",
+     "view": "raw",
+     "sha256": "c854efcf4ffdd10c85fd505c8a33b06701281583ed9f3c2890004c51dce10f77"
+    },
+    {
+     "path": "sym-lib-table",
+     "view": "raw",
+     "sha256": "0d8bb85eb61b6b8c4b177b7ab527266aa03984eda388c321fc614720c063eeb8"
+    },
+    {
+     "path": "fp-lib-table",
+     "view": "raw",
+     "sha256": "5e177c0b721231184b8106d1c935c6a6158ef75b0bd86a6c03f1c96ef8ae2e4c"
+    },
+    {
+     "path": "sisyphus.kicad_sym",
+     "view": "raw",
+     "sha256": "3c2b52fb92a3c62212bdf50be2fd64f916f9152659eff0d13359900ecf816581"
+    }
+   ],
+   "tools": [
+    {
+     "name": "kicad-cli",
+     "version": "10.0.9"
+    }
+   ],
+   "commit": "79f38a9b9c86ef9034e04845009abf6c0386d180",
+   "dirty": false,
+   "date": "2026-12-31T11:54:26+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/reports/G2/E-0212.json",
+    "sha256": "c4da3e253a8e6ed25c69cff27a5d6537bfc8f8a338fe5a69158f2d847fcb14ae"
+   }
+  },
+  {
+   "id": "E-0213",
+   "gate": "G2",
+   "item": "check:humanization-closeout",
+   "result": "PASS",
+   "command": "pcbp gate closeout G2",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "links.kicad_sch",
+     "view": "raw",
+     "sha256": "71c48af5e2a740a532e5afaa2687a58590196751bf948663e905dc98f7655cca"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "raw",
+     "sha256": "cd9ae62d8af5915614bb2acbc4a3950d99ddb84ba1da778f30ec9fc425f14e5c"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "raw",
+     "sha256": "50ea5f8fefe050b68c7d3769ae537b4b572a519ac6c102685996e2ae07291075"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "raw",
+     "sha256": "4042ee2ca64c91e62c86b932e95fdf684d731e3f5918398dd06d3a710d3fe59e"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "raw",
+     "sha256": "e9c41cb3416fc1ee48cf2faa2f9e5b6f8e25272b7252928675c91e368204cb56"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "raw",
+     "sha256": "30e8525926ef880047f03dee7a00105cfa02888672a3f70d5755ab8dd236cb4a"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "raw",
+     "sha256": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "01f29cd72d86dda2d6212a961500026ec52581c2af2709f5587697f4d0419b67"
+    },
+    {
+     "path": ".pcba-workflow/reports/G2/E-0199.json",
+     "view": "raw",
+     "sha256": "30c17ccc08f66cb9be81eb2f14b41605b70622ddeef366509250b190aa08d083"
+    },
+    {
+     "path": ".pcba-workflow/reviews/G2/2026-12-31-work-schematic-humanizer-RV-0029.json",
+     "view": "raw",
+     "sha256": "12be74bb036f2f76245cf9ef09dc72922e57e1bd2708bd9c8e51acde31b6f2b1"
+    },
+    {
+     "path": ".pcba-workflow/reports/G2/E-0212.json",
+     "view": "raw",
+     "sha256": "c4da3e253a8e6ed25c69cff27a5d6537bfc8f8a338fe5a69158f2d847fcb14ae"
+    }
+   ],
+   "tools": [],
+   "commit": "79f38a9b9c86ef9034e04845009abf6c0386d180",
+   "dirty": false,
+   "date": "2026-12-31T11:54:35+00:00",
+   "by": {
+    "kind": "script",
+    "name": "gate",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/reports/G2/E-0213.json",
+    "sha256": "7e7276a29c2b0919aea4321de8a6ab3074db45c61725765170b4ab186426b107"
+   }
   }
  ],
  "reviews": [
@@ -11549,18 +11710,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "9e54d185697c41d70b58d6b7da6bb264d7e4daf27ced815d151b2c4c53e82791",
-   "generated": "2026-12-31T11:54:08+00:00"
+   "sha256": "3cea04a2bda4ecaecb58a712b9fe9e009b92580c2408a83a8090db7cbf0170a1",
+   "generated": "2026-12-31T11:54:41+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "c0b23a877b2e6d2e4520c0e5fb1f1046b16705fc7f7bcf19a74aa05166736b09",
-   "generated": "2026-12-31T11:54:08+00:00"
+   "generated": "2026-12-31T11:54:41+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "342cc6087c42ce7c2396ba96d309eb938ce64990f052df59a38b4d93f35330c2",
-   "generated": "2026-12-31T11:54:08+00:00"
+   "sha256": "e7918bd9c1c77b545fe7d0117396ce0477de8b9ceb720ce3dd7a56287404bca3",
+   "generated": "2026-12-31T11:54:41+00:00"
   }
  ],
  "archive": []

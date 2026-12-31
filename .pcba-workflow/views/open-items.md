@@ -4,12 +4,8 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | STALE | check:footprint-source-decided |
-| G1 | STALE | check:footprint-pads |
 | G1 | STALE | agent:parts-importer(batch) |
-| G1 | STALE | check:diagrams |
 | G1 | STALE | checkpoint:sourcing-1 |
-| G1 | STALE | checkpoint:SF1 |
 | G2 | IN_PROGRESS | check:rail-sim |
 | G2 | IN_PROGRESS | check:erc-zero |
 | G2 | IN_PROGRESS | check:symbol-fields-complete |

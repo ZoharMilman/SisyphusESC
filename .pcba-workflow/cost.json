@@ -9,11 +9,11 @@
   "requests": 0,
   "work_s": 0.0,
   "agent_s": 0.0,
-  "script_s": 1953.2,
+  "script_s": 2520.1,
   "wait_s": 0.0,
   "owner_s": 0.0,
-  "runs": 646,
-  "retries": 122
+  "runs": 817,
+  "retries": 197
  },
  "by_gate": {
   "G0": {
@@ -38,11 +38,11 @@
    "requests": 0,
    "work_s": 0.0,
    "agent_s": 0.0,
-   "script_s": 688.2,
+   "script_s": 711.9,
    "wait_s": 0.0,
    "owner_s": 0.0,
-   "runs": 280,
-   "retries": 38
+   "runs": 284,
+   "retries": 40
   },
   "G2": {
    "input": 0,
@@ -52,11 +52,11 @@
    "requests": 0,
    "work_s": 0.0,
    "agent_s": 0.0,
-   "script_s": 898.3,
+   "script_s": 1439.0,
    "wait_s": 0.0,
    "owner_s": 0.0,
-   "runs": 201,
-   "retries": 21
+   "runs": 367,
+   "retries": 94
   },
   "G3": {
    "input": 0,
@@ -66,10 +66,10 @@
    "requests": 0,
    "work_s": 0.0,
    "agent_s": 0.0,
-   "script_s": 215.5,
+   "script_s": 218.1,
    "wait_s": 0.0,
    "owner_s": 0.0,
-   "runs": 144,
+   "runs": 145,
    "retries": 61
   }
  },
@@ -82,11 +82,11 @@
    "requests": 0,
    "work_s": 0.0,
    "agent_s": 0.0,
-   "script_s": 1953.2,
+   "script_s": 2520.1,
    "wait_s": 0.0,
    "owner_s": 0.0,
-   "runs": 646,
-   "retries": 122
+   "runs": 817,
+   "retries": 197
   }
  },
  "by_cause": {
@@ -98,10 +98,10 @@
    "requests": 0,
    "work_s": 0.0,
    "agent_s": 0.0,
-   "script_s": 259.3,
+   "script_s": 283.2,
    "wait_s": 0.0,
    "owner_s": 0.0,
-   "runs": 91,
+   "runs": 105,
    "retries": 0
   },
   "script: repeat": {
@@ -112,10 +112,10 @@
    "requests": 0,
    "work_s": 0.0,
    "agent_s": 0.0,
-   "script_s": 1177.0,
+   "script_s": 1409.9,
    "wait_s": 0.0,
    "owner_s": 0.0,
-   "runs": 433,
+   "runs": 515,
    "retries": 0
   },
   "script: retry after failure": {
@@ -126,17 +126,17 @@
    "requests": 0,
    "work_s": 0.0,
    "agent_s": 0.0,
-   "script_s": 516.9,
+   "script_s": 827.0,
    "wait_s": 0.0,
    "owner_s": 0.0,
-   "runs": 122,
-   "retries": 122
+   "runs": 197,
+   "retries": 197
   }
  },
  "by_model": {},
  "computers": {
   "721923b9": {
-   "date": "2026-12-31T16:53:31+00:00",
+   "date": "2026-12-31T18:05:00+00:00",
    "tokens_known": false,
    "partial": true,
    "gaps": [
@@ -150,11 +150,11 @@
     "requests": 0,
     "work_s": 0.0,
     "agent_s": 0.0,
-    "script_s": 1953.2,
+    "script_s": 2520.1,
     "wait_s": 0.0,
     "owner_s": 0.0,
-    "runs": 646,
-    "retries": 122
+    "runs": 817,
+    "retries": 197
    },
    "by_gate": {
     "G0": {
@@ -179,11 +179,11 @@
      "requests": 0,
      "work_s": 0.0,
      "agent_s": 0.0,
-     "script_s": 688.2,
+     "script_s": 711.9,
      "wait_s": 0.0,
      "owner_s": 0.0,
-     "runs": 280,
-     "retries": 38
+     "runs": 284,
+     "retries": 40
     },
     "G2": {
      "input": 0,
@@ -193,11 +193,11 @@
      "requests": 0,
      "work_s": 0.0,
      "agent_s": 0.0,
-     "script_s": 898.3,
+     "script_s": 1439.0,
      "wait_s": 0.0,
      "owner_s": 0.0,
-     "runs": 201,
-     "retries": 21
+     "runs": 367,
+     "retries": 94
     },
     "G3": {
      "input": 0,
@@ -207,10 +207,10 @@
      "requests": 0,
      "work_s": 0.0,
      "agent_s": 0.0,
-     "script_s": 215.5,
+     "script_s": 218.1,
      "wait_s": 0.0,
      "owner_s": 0.0,
-     "runs": 144,
+     "runs": 145,
      "retries": 61
     }
    },
@@ -223,11 +223,11 @@
      "requests": 0,
      "work_s": 0.0,
      "agent_s": 0.0,
-     "script_s": 1953.2,
+     "script_s": 2520.1,
      "wait_s": 0.0,
      "owner_s": 0.0,
-     "runs": 646,
-     "retries": 122
+     "runs": 817,
+     "retries": 197
     }
    },
    "by_cause": {
@@ -239,10 +239,10 @@
      "requests": 0,
      "work_s": 0.0,
      "agent_s": 0.0,
-     "script_s": 259.3,
+     "script_s": 283.2,
      "wait_s": 0.0,
      "owner_s": 0.0,
-     "runs": 91,
+     "runs": 105,
      "retries": 0
     },
     "script: repeat": {
@@ -253,10 +253,10 @@
      "requests": 0,
      "work_s": 0.0,
      "agent_s": 0.0,
-     "script_s": 1177.0,
+     "script_s": 1409.9,
      "wait_s": 0.0,
      "owner_s": 0.0,
-     "runs": 433,
+     "runs": 515,
      "retries": 0
     },
     "script: retry after failure": {
@@ -267,11 +267,11 @@
      "requests": 0,
      "work_s": 0.0,
      "agent_s": 0.0,
-     "script_s": 516.9,
+     "script_s": 827.0,
      "wait_s": 0.0,
      "owner_s": 0.0,
-     "runs": 122,
-     "retries": 122
+     "runs": 197,
+     "retries": 197
     }
    },
    "by_model": {},

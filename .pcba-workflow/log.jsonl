@@ -347,3 +347,9 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T17:54:15+00:00", "event": "evidence", "id": "E-0258", "gate": "G2", "item": "check:fiducials-and-holes-in-schematic", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T17:54:25+00:00", "event": "evidence", "id": "E-0259", "gate": "G2", "item": "check:connector-polarity-decided", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T17:54:32+00:00", "event": "evidence", "id": "E-0260", "gate": "G2", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:54:59+00:00", "event": "evidence", "id": "E-0261", "gate": "G2", "item": "check:rail-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:55:05+00:00", "event": "evidence", "id": "E-0262", "gate": "FW1", "item": "check:mcu-pins-vs-datasheet", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:55:10+00:00", "event": "status", "item": "FW1", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:55:10+00:00", "event": "evidence", "id": "E-0263", "gate": "FW1", "item": "check:pinmap-from-netlist", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:55:16+00:00", "event": "status", "item": "SF2", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:55:16+00:00", "event": "evidence", "id": "E-0264", "gate": "SF2", "item": "check:ratings-vs-clamp-voltage", "result": "PASS"}

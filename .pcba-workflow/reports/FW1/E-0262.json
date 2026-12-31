@@ -1,0 +1,36 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check mcu-pins",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "21 function(s), 1 strap pin(s), 0 problem(s)",
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 0
+ },
+ "findings": [],
+ "data": {},
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/mcu-pins.json",
+   "view": "raw",
+   "sha256": "f767a9fb661412f2d028ab448c9cdb69bf649c45d5190e6771bb770a68ad1aa7"
+  },
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/profile.json",
+   "view": "raw",
+   "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:interface",
+   "sha256": "edcfbb5b07725ee6e94ba21ad5001b0788311aa6e0a04e6f4665e4bb1c681927"
+  }
+ ],
+ "outputs": [],
+ "tools": [],
+ "started": "2026-12-31T17:55:00+00:00",
+ "duration_s": 0.01
+}

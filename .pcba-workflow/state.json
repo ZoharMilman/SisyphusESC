@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "f6b87f2d0ff5d7d2d66184664355f218a4d6896b",
+   "head": "9cc7a723eb6f12f74584ff7016779f9b583e1d34",
    "dirty": false
   }
  },
@@ -156,7 +156,7 @@
    ]
   },
   "G1": {
-   "status": "STALE",
+   "status": "IN_PROGRESS",
    "evidence": [
     "E-0090",
     "E-0093",
@@ -192,7 +192,7 @@
     "E-0181",
     "E-0182"
    ],
-   "since": "2026-12-31T07:20:21+00:00",
+   "since": "2026-12-31T11:34:19+00:00",
    "approvals": [
     "A-0005",
     "A-0006",
@@ -214,9 +214,6 @@
      "cause": "input views changed since the evidence",
      "from_commit": "8b29695379f2f22af63a79e4ac25c9d71a5b2258"
     }
-   ],
-   "blocked_by": [
-    "checkpoint:sourcing-1"
    ]
   },
   "G2": {
@@ -408,13 +405,11 @@
    ]
   },
   "sourcing-1": {
-   "status": "STALE",
+   "status": "PASS",
    "gate": "G1",
    "track": "fab",
-   "blocked_by": [
-    "review:sourcing"
-   ],
-   "since": "2026-12-31T07:20:21+00:00",
+   "blocked_by": [],
+   "since": "2026-12-31T11:34:19+00:00",
    "reopened": [
     {
      "date": "2026-12-30T14:37:58+00:00",
@@ -8145,6 +8140,57 @@
     "model": "claude-sonnet-5-6"
    },
    "review": "RV-0021"
+  },
+  {
+   "id": "E-0185",
+   "gate": "SF1",
+   "item": "artifact:hazard-list-and-protection",
+   "result": "PASS",
+   "command": "pcbp gate record SF1 artifact:hazard-list-and-protection",
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/hazards.md",
+     "view": "raw",
+     "sha256": "bea44a76a4d2ba513aabaa657187a377c832d6b6ca43a5000b5e603cb41733a2"
+    }
+   ],
+   "commit": "9cc7a723eb6f12f74584ff7016779f9b583e1d34",
+   "dirty": false,
+   "date": "2026-12-31T11:33:52+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0186",
+   "gate": "sourcing-1",
+   "item": "review:sourcing",
+   "result": "PASS",
+   "command": "pcbp review save sourcing7.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0022.json",
+    "sha256": "494f3b5a85fa87fffc7c13cf0cad190ebcce82e944d29a929c86bff720d051b0"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "97a58c5402f79cdd7c015b95bf460dfb18657cc5cbfb395bd6db7300a12e3fea"
+    }
+   ],
+   "commit": "9cc7a723eb6f12f74584ff7016779f9b583e1d34",
+   "dirty": false,
+   "date": "2026-12-31T11:45:00+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "jlcpcb-sourcing-reviewer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-haiku-5-5"
+   },
+   "review": "RV-0022"
   }
  ],
  "reviews": [
@@ -8366,6 +8412,17 @@
    "file": ".pcba-workflow/reviews/G2/2026-12-31-circuit-RV-0021.json",
    "summary": ".pcba-workflow/reviews/G2/2026-12-31-circuit-RV-0021.md",
    "open_findings": 5
+  },
+  {
+   "id": "RV-0022",
+   "kind": "sourcing",
+   "gate": "sourcing-1",
+   "date": "2026-12-31T11:45:00+00:00",
+   "verdict": "PASS",
+   "agent": "sourcing-reviewer",
+   "file": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0022.json",
+   "summary": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0022.md",
+   "open_findings": 2
   }
  ],
  "approvals": [
@@ -8893,18 +8950,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "b1758cbe20c5288dbaa2a2374582a5c0ebea2cc53171c38123fa08ff233cbf20",
-   "generated": "2026-12-31T11:32:31+00:00"
+   "sha256": "bf10626b82217d84feab7359b26180b09a40e533b57abe7ce6b35433ddfb4bd0",
+   "generated": "2026-12-31T11:34:19+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "c0b23a877b2e6d2e4520c0e5fb1f1046b16705fc7f7bcf19a74aa05166736b09",
-   "generated": "2026-12-31T11:32:31+00:00"
+   "generated": "2026-12-31T11:34:19+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "75bf85ebcf15e3ce612a1109be6f254aa1aa219cc43b3ba844afaf6b2ea8cc89",
-   "generated": "2026-12-31T11:32:31+00:00"
+   "sha256": "cbcc5168976bc2fbe1786f47f94b091fc38cfbc572dece2bb42020adea05cbf0",
+   "generated": "2026-12-31T11:34:19+00:00"
   }
  ],
  "archive": []

@@ -254,3 +254,7 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:28:00+00:00", "event": "evidence", "id": "E-0182", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:28:06+00:00", "event": "evidence", "id": "E-0183", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:32:31+00:00", "event": "review-save", "id": "RV-0021", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0184"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:33:58+00:00", "event": "evidence", "id": "E-0185", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:34:19+00:00", "event": "status", "item": "sourcing-1", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:34:19+00:00", "event": "status", "item": "G1", "from": "STALE", "to": "IN_PROGRESS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:34:19+00:00", "event": "review-save", "id": "RV-0022", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0186"}

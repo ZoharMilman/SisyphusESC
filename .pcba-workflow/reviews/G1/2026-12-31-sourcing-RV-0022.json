@@ -1,0 +1,1097 @@
+{
+ "schema": "pcbp-review-1",
+ "id": "RV-0022",
+ "kind": "sourcing",
+ "gate": "G1",
+ "checkpoint": "sourcing-1",
+ "scope": "changed-parts:C156,C157,C158,C159,D17,D18,R128 (checkpoint sourcing-1)",
+ "date": "2026-12-31T11:45:00+00:00",
+ "by": {
+  "kind": "agent",
+  "name": "jlcpcb-sourcing-reviewer",
+  "model": "claude-haiku-5-5"
+ },
+ "inputs": [
+  {
+   "path": ".pcba-workflow/sourcing-lock.csv",
+   "view": "raw",
+   "sha256": "97a58c5402f79cdd7c015b95bf460dfb18657cc5cbfb395bd6db7300a12e3fea"
+  }
+ ],
+ "verdict": "PASS",
+ "counts": {
+  "checked": 45,
+  "pass": 45,
+  "blocked": 0,
+  "warn": 1
+ },
+ "findings": [
+  {
+   "id": "SRC-R401",
+   "severity": "info",
+   "refs": [
+    "J1"
+   ],
+   "text": "J1 (SM08B-SRSS-TB, C160407) pin 1 position checked against an independent footprint. The sisyphus footprint pad 1 sits at x -3.5 on the same side as KiCad library JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (pad 1 at x -3.5, pads 1 to 8 in the same order, mounting pads opposite). This is footprint-to-footprint agreement, not a read of the JST drawing. Limit: the flight-controller plug is not chosen, so pin order against it is a later check.",
+   "fix": "None for pin 1 of the part. Re-check the pin order against the chosen flight-controller plug when it is selected (SRC-R404).",
+   "status": "closed",
+   "source": "sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod and /tmp/w/k9footprints/Connector_JST.pretty/JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.kicad_mod (opened 2026-12-31); earlier WebFetch of wmsc.lcsc.com and jlcpcb.com C160407 (no pin 1 text)"
+  },
+  {
+   "id": "SRC-R402",
+   "severity": "info",
+   "refs": [
+    "F1",
+    "C3099"
+   ],
+   "text": "F1 (C3099, 0451001.MRL, 1 A) breaking capacity confirmed. Littelfuse 451/453 datasheet rating rows for 0.062 to 1.60 A give 300 A @32VDC and 50 A @125VAC/VDC. The board limit is 32 V, so D-0017 (300 A at 32 V) is supported. The LCSC page value (50 A, no condition) is the 125 V figure.",
+   "fix": "None. Record the Farnell datasheet page in D-0017.",
+   "status": "closed",
+   "source": "WebFetch https://www.farnell.com/datasheets/1788341.pdf (stored copy, retrieved 2026-12-30), Electrical Specifications by Item table; WebFetch wmsc.lcsc.com C3099 (50A, no condition)"
+  },
+  {
+   "id": "SRC-R403",
+   "severity": "warn",
+   "refs": [
+    "C46550433"
+   ],
+   "text": "Off-board bank of six C46550433 (470 uF 35 V plugin, PA35V470M10X12, JIERR) is not in the sourcing lock. Stock passes (35960, Extended). 35 V is 91% of the 32 V bench limit. Owner decision D-0016 approves six 35 V capacitors at the battery pads, so WARN.",
+   "fix": "Either add the part to the lock as a THT line, or pick a 50 V 470 uF part. Owner confirms the derating in D-0006 or D-0016 if kept.",
+   "status": "open",
+   "source": "pcbp stock C46550433 (2026-12-31, PASS 35960); brief decisions_active D-0006, D-0016"
+  },
+  {
+   "id": "SRC-R404",
+   "severity": "info",
+   "refs": [
+    "J1"
+   ],
+   "text": "Pin order of J1 against the flight-controller plug is not checked, because that plug is not chosen yet.",
+   "fix": "Compare J1 pin order with the flight-controller plug drawing when it is chosen.",
+   "status": "open",
+   "source": "brief scope note; no source yet"
+  }
+ ],
+ "data": {
+  "sourcing_target": "8fedcc326195201346f5ed48ed14d9d68983e810a6abf6752a078e1e341d4377",
+  "lines": [
+   {
+    "refs": "C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C54",
+    "mpn": "CC0603KRX7R9BB104",
+    "manufacturer": "YAGEO",
+    "lcsc": "C14663",
+    "package": "0603",
+    "footprint": "C_0603_1608Metric",
+    "stock": 49887882,
+    "min_stock": 78,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:22+00:00",
+    "need": 65,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C41,C42,C43,C44",
+    "mpn": "CC0603KRX7R9BB105",
+    "manufacturer": "YAGEO",
+    "lcsc": "C559769",
+    "package": "0603",
+    "footprint": "C_0603_1608Metric",
+    "stock": 606802,
+    "min_stock": 96,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:22+00:00",
+    "need": 80,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C56,C83,C84,C85,C86",
+    "mpn": "CL05X105KA5NQNC",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "lcsc": "C307454",
+    "package": "0402",
+    "footprint": "C_0402_1005Metric",
+    "stock": 166029,
+    "min_stock": 102,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:22+00:00",
+    "need": 85,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C37,C38,C39,C40",
+    "mpn": "GRM188C81E475KE11D",
+    "manufacturer": "Murata Electronics",
+    "lcsc": "C417145",
+    "package": "0603",
+    "footprint": "C_0603_1608Metric",
+    "stock": 130312,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:23+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C45,C46,C47,C48,C49,C50,C51,C52,C53",
+    "mpn": "TCC1206X7R106K500HT",
+    "manufacturer": "CCTC",
+    "lcsc": "C5449000",
+    "package": "1206",
+    "footprint": "C_1206_3216Metric",
+    "stock": 243092,
+    "min_stock": 54,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:22+00:00",
+    "need": 45,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99,C100,C101,C102,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C117,C143,C144,C145,C146,C147,C148,C149,C150,C151,C152,C153,C154,C155",
+    "mpn": "CL05B104KB54PNC",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "lcsc": "C307331",
+    "package": "0402",
+    "footprint": "C_0402_1005Metric",
+    "stock": 23824003,
+    "min_stock": 372,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:24+00:00",
+    "need": 310,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C57,C58",
+    "mpn": "GRM21BZ71A226ME15L",
+    "manufacturer": "Murata Electronics",
+    "lcsc": "C907991",
+    "package": "0805",
+    "footprint": "C_0805_2012Metric",
+    "stock": 93502,
+    "min_stock": 15,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:23+00:00",
+    "need": 10,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C79,C80,C81,C82",
+    "mpn": "CL05X475MQ5NUWC",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "lcsc": "C16193117",
+    "package": "0402",
+    "footprint": "C_0402_1005Metric",
+    "stock": 31455,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:23+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C103",
+    "mpn": "CC0603KRX7R9BB472",
+    "manufacturer": "YAGEO",
+    "lcsc": "C106218",
+    "package": "0603",
+    "footprint": "C_0603_1608Metric",
+    "stock": 1938389,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:23+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "C104,C105,C156,C157,C158,C159",
+    "mpn": "CL05B103KB5NNNC",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "lcsc": "C15195",
+    "package": "0402",
+    "footprint": "C_0402_1005Metric",
+    "stock": 4164021,
+    "min_stock": 36,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:24+00:00",
+    "need": 30,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": "Changed: C156-C159 added to this line (need 30 = 6 refs x 5 boards). Lock row already carries C15195. Placeholder C9900157258 not used."
+   },
+   {
+    "refs": "C118,C119,C120,C121,C122,C123,C124,C125,C126,C127,C128,C129",
+    "mpn": "CC0402JRNPO9BN331",
+    "manufacturer": "YAGEO",
+    "lcsc": "C107006",
+    "package": "0402",
+    "footprint": "C_0402_1005Metric",
+    "stock": 201103,
+    "min_stock": 72,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:24+00:00",
+    "need": 60,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "D1",
+    "mpn": "DS16W",
+    "manufacturer": "Shandong Jingdao Microelectronics",
+    "lcsc": "C116099",
+    "package": "SOD-123F",
+    "footprint": "D_SOD-123F",
+    "stock": 84742,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:24+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "D2",
+    "mpn": "PESD2CANFD27V-TR",
+    "manufacturer": "Nexperia",
+    "lcsc": "C552488",
+    "package": "SOT23",
+    "footprint": "SOT-23",
+    "stock": 2112,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:24+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "D3,D4,D17,D18",
+    "mpn": "TPD4E05U06DQAR",
+    "manufacturer": "Texas Instruments",
+    "lcsc": "C138714",
+    "package": "USON-10(1x2.5)",
+    "footprint": "TPD4E05U06DQAR_C138714",
+    "stock": 166220,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:25+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": "Changed: D17/D18 added to this line (need 20). Lock row already carries C138714."
+   },
+   {
+    "refs": "D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16",
+    "mpn": "BAT46WS",
+    "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+    "lcsc": "C2991954",
+    "package": "SOD-323",
+    "footprint": "D_SOD-323",
+    "stock": 119353,
+    "min_stock": 72,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:25+00:00",
+    "need": 60,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "F1",
+    "mpn": "0451001.MRL",
+    "manufacturer": "Littelfuse",
+    "lcsc": "C3099",
+    "package": "2410",
+    "footprint": "0451001_MRL_C3099",
+    "stock": 8858,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:25+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": "Littelfuse 451/453 datasheet rows 0.062-1.60 A: 300 A @32VDC, 50 A @125VAC/VDC. Supports D-0017 (SRC-R402 closed)."
+   },
+   {
+    "refs": "J1",
+    "mpn": "SM08B-SRSS-TB(LF)(SN)",
+    "manufacturer": "JST",
+    "lcsc": "C160407",
+    "package": "SMD,P=1mm,Surface Mount，Right Angle",
+    "footprint": "SM08B-SRSS-TB_C160407",
+    "stock": 44909,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:25+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": "Pin 1 of the sisyphus footprint (x -3.5, same side, pads 1-8 in order, mounting pads opposite) matches KiCad library JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (SRC-R401 closed). Pin order against the flight-controller plug is a later check (SRC-R404)."
+   },
+   {
+    "refs": "J2",
+    "mpn": "SM04B-GHS-TB(LF)(SN)",
+    "manufacturer": "JST",
+    "lcsc": "C189895",
+    "package": "SMD,P=1.25mm,Surface Mount，Right Angle",
+    "footprint": "SM04B-GHS-TB_C189895",
+    "stock": 94997,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:25+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "J3",
+    "mpn": "SM10B-GHS-TB",
+    "manufacturer": "JST",
+    "lcsc": "C2683602",
+    "package": "SMD,P=1.25mm,Surface Mount，Right Angle",
+    "footprint": "SM10B-GHS-TB_C2683602",
+    "stock": 30376,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:26+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "L1",
+    "mpn": "FNR4020S150MT",
+    "manufacturer": "cjiang (Changjiang Microelectronics Tech)",
+    "lcsc": "C167837",
+    "package": "SMD,4x4mm",
+    "footprint": "FNR4020S150MT_C167837",
+    "stock": 8159,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:26+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12",
+    "mpn": "CSD88584Q5DC",
+    "manufacturer": "Texas Instruments",
+    "lcsc": "C2683056",
+    "package": "SMD-29P,6x5mm",
+    "footprint": "CSD88584Q5DC_C2683056",
+    "stock": 823,
+    "min_stock": 72,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:27+00:00",
+    "need": 60,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R150,R151,R152,R153",
+    "mpn": "FRC0402F4R70TS",
+    "manufacturer": "FOJAN",
+    "lcsc": "C2909356",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 575844,
+    "min_stock": 96,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:26+00:00",
+    "need": 80,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24",
+    "mpn": "0402WGF0000TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C17168",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 11118044,
+    "min_stock": 72,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:26+00:00",
+    "need": 60,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88,R125",
+    "mpn": "0402WGF1003TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C25741",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 12307035,
+    "min_stock": 174,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:26+00:00",
+    "need": 145,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R49,R50,R51,R52,R53,R54,R55,R56,R57,R58,R59,R60",
+    "mpn": "0402WGF2002TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C25765",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 2896124,
+    "min_stock": 72,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:27+00:00",
+    "need": 60,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72",
+    "mpn": "0402WGF2001TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C4109",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 7633521,
+    "min_stock": 72,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:27+00:00",
+    "need": 60,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R73,R74,R75,R76,R77,R78,R79,R80,R81,R82,R83,R84,R89,R90,R91,R92,R101,R102,R103,R104,R105,R106,R107,R108,R117,R118,R119,R120,R121,R122,R123,R124,R133,R134,R135,R136",
+    "mpn": "0402WGF1002TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C25744",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 33557134,
+    "min_stock": 216,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:27+00:00",
+    "need": 180,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R93,R94,R95,R96",
+    "mpn": "0402WGF1202TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C25752",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 1076751,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:28+00:00",
+    "need": 20,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R97,R98,R99,R100",
+    "mpn": "0402WGF1501TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C25867",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 1155996,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:28+00:00",
+    "need": 20,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R109,R110,R111,R112,R113,R114,R115,R116",
+    "mpn": "0402WGF1001TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C11702",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 15728425,
+    "min_stock": 48,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:28+00:00",
+    "need": 40,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R126",
+    "mpn": "0402WGF4322TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C25894",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 58353,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:28+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R127",
+    "mpn": "FRC1206F2R20TS",
+    "manufacturer": "FOJAN",
+    "lcsc": "C2907376",
+    "package": "1206",
+    "footprint": "R_1206_3216Metric",
+    "stock": 2619130,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:29+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R128",
+    "mpn": "0603WAF2200T5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C22962",
+    "package": "0603",
+    "footprint": "R_0603_1608Metric",
+    "stock": 2600101,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:28+00:00",
+    "need": 5,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": "Changed: R128 220 ohm 0603, Basic."
+   },
+   {
+    "refs": "R129,R130",
+    "mpn": "0603WAF604JT5E",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C23090",
+    "package": "0603",
+    "footprint": "R_0603_1608Metric",
+    "stock": 283205,
+    "min_stock": 15,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:28+00:00",
+    "need": 10,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "R131,R132",
+    "mpn": "0402WGF1004TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C26083",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 3999175,
+    "min_stock": 15,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:29+00:00",
+    "need": 10,
+    "class": "Basic",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "RN1,RN2,RN3,RN4",
+    "mpn": "4D02WGJ0101TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C48442",
+    "package": "0402x4",
+    "footprint": "R_Array_Convex_4x0402",
+    "stock": 170333,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:30+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "RN5,RN6,RN7,RN8,RN9,RN10,RN11,RN12",
+    "mpn": "4D02WGJ0102TCE",
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "lcsc": "C25726",
+    "package": "0402x4",
+    "footprint": "R_Array_Convex_4x0402",
+    "stock": 31786,
+    "min_stock": 48,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:29+00:00",
+    "need": 40,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "RS1,RS2,RS3,RS4",
+    "mpn": "HoLSX2512-6W-0.2mR-1%",
+    "manufacturer": "Milliohm",
+    "lcsc": "C19270873",
+    "package": "2512",
+    "footprint": "HoLSX2512-6W-0_2mR_C19270873",
+    "stock": 3602,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:29+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "RT1,RT2,RT3,RT4",
+    "mpn": "HNTC0402-103F3380FB",
+    "manufacturer": "hongjiacheng",
+    "lcsc": "C49247681",
+    "package": "0402",
+    "footprint": "R_0402_1005Metric",
+    "stock": 169310,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:30+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "U1,U2,U3,U4",
+    "mpn": "STM32G431CBU6",
+    "manufacturer": "STMicroelectronics",
+    "lcsc": "C529356",
+    "package": "UFQFPN-48(7x7)",
+    "footprint": "STM32G431CBU6_C529356",
+    "stock": 4651,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:30+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "U5,U6,U7,U8",
+    "mpn": "STDRIVE101",
+    "manufacturer": "STMicroelectronics",
+    "lcsc": "C2969847",
+    "package": "VFQFPN-24(4x4)",
+    "footprint": "STDRIVE101_C2969847",
+    "stock": 263,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:31+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "U9,U10,U11,U12",
+    "mpn": "INA186A3IDCKR",
+    "manufacturer": "Texas Instruments",
+    "lcsc": "C2058245",
+    "package": "SC-70-6",
+    "footprint": "SOT-363_SC-70-6",
+    "stock": 2682,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:30+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "U13,U14,U15,U16",
+    "mpn": "TCAN3413DRBR",
+    "manufacturer": "Texas Instruments",
+    "lcsc": "C22445415",
+    "package": "SON-8-EP(3x3)",
+    "footprint": "TCAN3413DRBR_C22445415",
+    "stock": 9524,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:31+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "U17",
+    "mpn": "LMR36506RRPER",
+    "manufacturer": "Texas Instruments",
+    "lcsc": "C2870127",
+    "package": "VQFN-9(2x2)",
+    "footprint": "LMR36506RRPER_C2870127",
+    "stock": 2461,
+    "min_stock": 10,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:31+00:00",
+    "need": 5,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   },
+   {
+    "refs": "Y1,Y2,Y3,Y4",
+    "mpn": "SX1M8.000M10F30TNN",
+    "manufacturer": "Shenzhen SCTF Elec",
+    "lcsc": "C2901607",
+    "package": "SMD2016-4P",
+    "footprint": "SX1M8_000M10F30TNN_C2901607",
+    "stock": 12012,
+    "min_stock": 25,
+    "stock_source": "pcbp stock --bom --refresh (jlcpcb-parts)",
+    "stock_time": "2026-12-31T11:29:31+00:00",
+    "need": 20,
+    "class": "Extended",
+    "footprint_check": "PASS (pcbp footprint-pads, 362 footprints, 0 mismatch)",
+    "status": "PASS",
+    "note": ""
+   }
+  ],
+  "off_board": [
+   {
+    "refs": "off-board C46550433",
+    "mpn": "PA35V470M10X12",
+    "lcsc": "C46550433",
+    "stock": 35960,
+    "need": 6,
+    "class": "Extended",
+    "stock_source": "pcbp stock --refresh (jlcpcb-parts)",
+    "status": "WARN",
+    "note": "Not in sourcing lock. Stock passes."
+   }
+  ],
+  "lock_lines": 45,
+  "lock_check": "PASS 45/45 in stock, 0 unknown, 0 problem(s) (pcbp sourcing-lock check --checkpoint 1)",
+  "qty": 5,
+  "unverified": [
+   "J1 pin order against the flight-controller plug (plug not chosen)",
+   "LMR36506RRPER 9-pin package vs datasheet (footprint-pads only, not the datasheet)"
+  ],
+  "verified_sourcing": {
+   "U1,U2,U3,U4": {
+    "signature": "85e6bf4c79eee9a6942f34f071e0da852e7eec1bd3c690b522598027a5a6ba4d",
+    "lcsc": "C529356",
+    "mpn": "STM32G431CBU6"
+   },
+   "U5,U6,U7,U8": {
+    "signature": "1e5f6fdf031ed236198f9535e8d3fc6485c56076d469ad4e06034115ee389a52",
+    "lcsc": "C2969847",
+    "mpn": "STDRIVE101"
+   },
+   "U10,U11,U12,U9": {
+    "signature": "f217ef5592f3ebb782034581c4b9b582da45169b0843280826d96b243a89e714",
+    "lcsc": "C2058245",
+    "mpn": "INA186A3IDCKR"
+   },
+   "U13,U14,U15,U16": {
+    "signature": "418fde4ea0abcbe21887e4698d7cc75b4b11bf0194e4cc6053399c58a73a83e1",
+    "lcsc": "C22445415",
+    "mpn": "TCAN3413DRBR"
+   },
+   "U17": {
+    "signature": "ffa335aa39a2db0908a6b015b29ccc9303b30a2102c165f5da424b36593193b2",
+    "lcsc": "C2870127",
+    "mpn": "LMR36506RRPER"
+   },
+   "Q1,Q10,Q11,Q12,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9": {
+    "signature": "2df906201f5252861437e62680a827f401a3dd712d1c28a7eb9aff38514f73db",
+    "lcsc": "C2683056",
+    "mpn": "CSD88584Q5DC"
+   },
+   "RS1,RS2,RS3,RS4": {
+    "signature": "d0efe902647dee6970a9b4a021473262e668061d12e54c433cc4bd1ba3b2f2c0",
+    "lcsc": "C19270873",
+    "mpn": "HoLSX2512-6W-0.2mR-1%"
+   },
+   "Y1,Y2,Y3,Y4": {
+    "signature": "d4ba3ca9fe4fdec050c0744d2cd3c8437cefe0a62c27359c6ebcc1ea71712aac",
+    "lcsc": "C2901607",
+    "mpn": "SX1M8.000M10F30TNN"
+   },
+   "D1": {
+    "signature": "67c24c092706bf7234972f5833d58cba50449969245cfefc1799924bf70b2572",
+    "lcsc": "C116099",
+    "mpn": "DS16W"
+   },
+   "D2": {
+    "signature": "f88ce0e1e224aaa98257c1d0b58f3ef42bd9a905cb0bcdb8df19cba07c864094",
+    "lcsc": "C552488",
+    "mpn": "PESD2CANFD27V-TR"
+   },
+   "D17,D18,D3,D4": {
+    "signature": "9f9dfa2f3b1b7e61e614b5956dad68303c584871285579b5e3667ab085261b77",
+    "lcsc": "C138714",
+    "mpn": "TPD4E05U06DQAR"
+   },
+   "L1": {
+    "signature": "6734a89252db7a83f0d422b2b51a2ad440b85e50539d092d525ce582debf55e8",
+    "lcsc": "C167837",
+    "mpn": "FNR4020S150MT"
+   },
+   "F1": {
+    "signature": "8d1045f3fd9949daba0980254384f2765878de6c7bce995354b152afc307ac65",
+    "lcsc": "C3099",
+    "mpn": "0451001.MRL"
+   },
+   "J1": {
+    "signature": "b8985cf6b959a386c80e416d50c940c7fd5284d43fec8202d7fdf31ef32e887c",
+    "lcsc": "C160407",
+    "mpn": "SM08B-SRSS-TB(LF)(SN)"
+   },
+   "J2": {
+    "signature": "fc458345b2d1243382c1207e3bd33a18686b961a25a2c4fc77e7070485550ee0",
+    "lcsc": "C189895",
+    "mpn": "SM04B-GHS-TB(LF)(SN)"
+   },
+   "J3": {
+    "signature": "7b8d99ed4989d049ff08f7547f222ed5a362112f5926c8d3d184555f5974f7a5",
+    "lcsc": "C2683602",
+    "mpn": "SM10B-GHS-TB"
+   },
+   "RN1,RN2,RN3,RN4": {
+    "signature": "21d20ca8a62dcf70d4479f029c2e947014b45ed8e11d534b4d61988720429c08",
+    "lcsc": "C48442",
+    "mpn": "4D02WGJ0101TCE"
+   },
+   "RT1,RT2,RT3,RT4": {
+    "signature": "0c1e185eda258f8411ca80f7165b8c046a8d990e885e21a5deb36e1f856e3b93",
+    "lcsc": "C49247681",
+    "mpn": "HNTC0402-103F3380FB"
+   },
+   "C1,C10,C11,C12,C2,C3,C4,C5,C54,C6,C7,C8,C9": {
+    "signature": "abf75f3cd24f7ca9ef8b3c2573ed9a3835820f9ed614608439f814bc5623ef88",
+    "lcsc": "C14663",
+    "mpn": "CC0603KRX7R9BB104"
+   },
+   "C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C41,C42,C43,C44": {
+    "signature": "e7328b6feab944f74723450d72c800bfba1eefb9b381969450252f55e711fc51",
+    "lcsc": "C559769",
+    "mpn": "CC0603KRX7R9BB105"
+   },
+   "C37,C38,C39,C40": {
+    "signature": "e8d77da319f79d5dca2a76bd1f61d1a71d7c69d584a84b66b7d26eb1a940236b",
+    "lcsc": "C417145",
+    "mpn": "GRM188C81E475KE11D"
+   },
+   "C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C56,C83,C84,C85,C86": {
+    "signature": "cffc3a221f0f4ba178d470b2a459171b2cd38b5f176d46fa9d9ab91599a98a20",
+    "lcsc": "C307454",
+    "mpn": "CL05X105KA5NQNC"
+   },
+   "C45,C46,C47,C48,C49,C50,C51,C52,C53": {
+    "signature": "d1535d8ec5cfb39af4c725624f3be608887a50c21da5a44f98c2c50efd966570",
+    "lcsc": "C5449000",
+    "mpn": "TCC1206X7R106K500HT"
+   },
+   "C100,C101,C102,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C117,C143,C144,C145,C146,C147,C148,C149,C150,C151,C152,C153,C154,C155,C55,C59,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C70,C71,C72,C73,C74,C75,C76,C77,C78,C87,C88,C89,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99": {
+    "signature": "45b654b2c60870eb7195c053c00b5390d5b651e865338efaef3c3c32fd186389",
+    "lcsc": "C307331",
+    "mpn": "CL05B104KB54PNC"
+   },
+   "C57,C58": {
+    "signature": "5f14eeeabf29e02d00ed0f0c479c252004976b1a6d7816c24c49d2f865f15cd4",
+    "lcsc": "C907991",
+    "mpn": "GRM21BZ71A226ME15L"
+   },
+   "C79,C80,C81,C82": {
+    "signature": "f4e45f551de5df3a8bf9b5ca62309f2c82ee70579819d96c28af2c0f4559d0e0",
+    "lcsc": "C16193117",
+    "mpn": "CL05X475MQ5NUWC"
+   },
+   "C103": {
+    "signature": "19e54b3f1c194ec3dc4fde8e96aa82433df2cdba713b294f8ff6ee02c3a2a708",
+    "lcsc": "C106218",
+    "mpn": "CC0603KRX7R9BB472"
+   },
+   "C104,C105,C156,C157,C158,C159": {
+    "signature": "5890a5eda2cf899eeb794bd106454a5be3c080714d2e6ce887eea7647f481359",
+    "lcsc": "C15195",
+    "mpn": "CL05B103KB5NNNC"
+   },
+   "R1,R10,R11,R12,R150,R151,R152,R153,R2,R3,R4,R5,R6,R7,R8,R9": {
+    "signature": "ddacfe8b760c8009af2bfdbd18d228a89c3e079dbf9105e8abdd0159ae72b2db",
+    "lcsc": "C2909356",
+    "mpn": "FRC0402F4R70TS"
+   },
+   "R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24": {
+    "signature": "60befd11a0722c03607686c5b1684f01b0d8d968dfebc571cad0707db562073a",
+    "lcsc": "C17168",
+    "mpn": "0402WGF0000TCE"
+   },
+   "R125,R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88": {
+    "signature": "00104aa24c8baab67d45afa958c1795d09bd5e5c375b261e16047e8712584c95",
+    "lcsc": "C25741",
+    "mpn": "0402WGF1003TCE"
+   },
+   "R49,R50,R51,R52,R53,R54,R55,R56,R57,R58,R59,R60": {
+    "signature": "503a0d46c6533497f629debb963b6d3389072c7eeb59082b5ab1db24aba9fbbe",
+    "lcsc": "C25765",
+    "mpn": "0402WGF2002TCE"
+   },
+   "R61,R62,R63,R64,R65,R66,R67,R68,R69,R70,R71,R72": {
+    "signature": "412d415367e1d0ff47099f380200b4695abb5df3ea63c45948731e715cbad677",
+    "lcsc": "C4109",
+    "mpn": "0402WGF2001TCE"
+   },
+   "R100,R97,R98,R99": {
+    "signature": "c3119a164cdf901d22e1b627cd4c687e00b7bcb6373e70ba987dfb2afe1acfc0",
+    "lcsc": "C25867",
+    "mpn": "0402WGF1501TCE"
+   },
+   "R101,R102,R103,R104,R105,R106,R107,R108,R117,R118,R119,R120,R121,R122,R123,R124,R133,R134,R135,R136,R73,R74,R75,R76,R77,R78,R79,R80,R81,R82,R83,R84,R89,R90,R91,R92": {
+    "signature": "9fb6ad6796b352addea8ee375df3d001e291af80bfcd4178b8a9dae686f923ea",
+    "lcsc": "C25744",
+    "mpn": "0402WGF1002TCE"
+   },
+   "R93,R94,R95,R96": {
+    "signature": "ac590097b2f9f046b783d48103692cd16852908304d22546c14b70086a973874",
+    "lcsc": "C25752",
+    "mpn": "0402WGF1202TCE"
+   },
+   "R109,R110,R111,R112,R113,R114,R115,R116": {
+    "signature": "a44200ebd3542809b1fe5246faaec8173e59cd9c96854b83f3c5453c7acacaa4",
+    "lcsc": "C11702",
+    "mpn": "0402WGF1001TCE"
+   },
+   "R126": {
+    "signature": "8d737960260b24e45375681b817115b4389f66822a79410a0a22470d5281f15c",
+    "lcsc": "C25894",
+    "mpn": "0402WGF4322TCE"
+   },
+   "R127": {
+    "signature": "d8a7bebd2ad2a80b4db09e394a6e1a17bdda0efca3310a8818c73c9a9ad13359",
+    "lcsc": "C2907376",
+    "mpn": "FRC1206F2R20TS"
+   },
+   "R128": {
+    "signature": "62e384dd8b347e2045ec10ceaf558cd2da77ddda56e84e8aef6d679d104396e5",
+    "lcsc": "C22962",
+    "mpn": "0603WAF2200T5E"
+   },
+   "R129,R130": {
+    "signature": "14de6071d8159691dbfde17af0ffc1d2113019b07a0637b4ed2f11fd3bbfdca2",
+    "lcsc": "C23090",
+    "mpn": "0603WAF604JT5E"
+   },
+   "R131,R132": {
+    "signature": "50b90c9bf23856925af05e3e8e0898c2394e1b2de9dabfbdb45f84e09acd3481",
+    "lcsc": "C26083",
+    "mpn": "0402WGF1004TCE"
+   },
+   "D10,D11,D12,D13,D14,D15,D16,D5,D6,D7,D8,D9": {
+    "signature": "2e360a9997f779c61e67cd6f7d93c75a49f98c94cfd81910704999c7efc89036",
+    "lcsc": "C2991954",
+    "mpn": "BAT46WS"
+   },
+   "RN10,RN11,RN12,RN5,RN6,RN7,RN8,RN9": {
+    "signature": "68880da8960b1566c2938246fea90b77d8d48113bc0789459ea66179b2e6722c",
+    "lcsc": "C25726",
+    "mpn": "4D02WGJ0102TCE"
+   },
+   "C118,C119,C120,C121,C122,C123,C124,C125,C126,C127,C128,C129": {
+    "signature": "ae08ee1fc3bf6cd7fc7bdd9db487b2a2b1ed101aa26133c2158b14b7b9732238",
+    "lcsc": "C107006",
+    "mpn": "CC0402JRNPO9BN331"
+   }
+  }
+ },
+ "knowledge_read": [],
+ "knowledge_gaps": [
+  "JST drawing (eSH.pdf) not opened: datasheet.lcsc.com refused by agent proxy; pin 1 is checked footprint-to-footprint only"
+ ],
+ "summary_md": "Sourcing sourcing-1, G1. 45 BOM lines, qty 5: 45 in stock, 0 below min_stock, classes Basic/Extended as in lines. Changed parts C156-C159 (C15195), D17/D18 (C138714), R128 (C22962) match the lock and pass stock, MPN, package and footprint. footprint-pads 362 checked, 0 mismatch. Closed: J1 pin 1 (SRC-R401, footprint-to-footprint), F1 rating (SRC-R402, Farnell datasheet supports D-0017). WARN: off-board bank (SRC-R403, decision D-0016). Open later check: J1 pin order vs flight-controller plug (SRC-R404). Substitutes: none needed."
+}

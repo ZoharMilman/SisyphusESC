@@ -15,7 +15,7 @@
   "NOT judged: a hard short passes 850 to 1730 A, over the transistor's 400 A pulse rating. Survival needs the prototype test (SAFE-6)"
  ],
  "files": {
-  "docs/design/motor-sim/budget.py": "1a6464616bf72fcd948f9fa5d5b11b730afeb29fe969b7f3ce513e79f48ce7ac",
+  "docs/design/motor-sim/budget.py": "82c0a4244e7b4411b39db084a4aa693fedbdecc164fae2876cddece68659109b",
   "docs/design/motor-sim/build.py": "11b4bfebe3005c812f3d67ea2a6b8417b99205f361df81acb0c086949d9c0c96",
   "docs/design/motor-sim/cases.py": "73a160c9cec1c72efafa53e031449f5e02202a07dd8c7c90d3e2371d5a6493d8",
   "docs/design/motor-sim/channel.c": "a7c26bbe930da710514e331118d46a1536f82cd25deecc0348c1d6b7030cc702",

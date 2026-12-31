@@ -78,7 +78,7 @@ All parts are JLCPCB Extended. No suitable Basic part was found; the category wa
 | Output divider | 100k / 43.2k, 1 % | 3.315 V [1, table 8-1]. Reference 0.985 to 1.01 V with the divider: 3.22 to 3.40 V. PWR-5 allows 3.135 to 3.465 V |
 | Inductor | 15 uH, FNR4020S150MT, C167837, 4 x 4 x 2 mm, stock 8179 | Isat 1.5 A (`list`), chip limit 1.11 A maximum. Ripple 0.19 A at 25.2 V |
 | Output capacitors | 2 x 22 uF 10 V 0805, C907991, plus decoupling at the loads | [1]: nominal 2, minimum 1. Check total and stability at G2 |
-| Input capacitors | 10 uF 50 V X7R 1206 C5449000 and 100 nF 0603 C14663 | hold-up in section 3 |
+| Input capacitors | 10 uF 50 V X7R 1206 soft termination C5159393 and 100 nF 0603 C14663 | hold-up in section 3 |
 | BOOT / VCC | 100 nF / 1 uF, 0402 | [1, table 8-1] |
 | Frequency, enable | RT to VCC = 1 MHz, EN to VIN | [1] allows EN at VIN |
 | Loss at 0.26 A | about 0.24 W, chip +20 K (`est`, 78 % efficiency) | At 0.5 A about +36 K. The local board temperature comes on top |
@@ -216,7 +216,7 @@ One solid ground, no split (emc.md). Feedback and VCC returns go to the regulato
 - [SPEC] P-04 Feedback divider at the FB pin, sense at the output capacitor, away from the switch copper.
 - [SPEC] P-05 3.3 V as a pour or 1 mm track, drop below 30 mV at 0.4 A.
 - [SPEC] P-06 Regulator on the control side, in the coolest corner, not above a transistor. Exception in the 47 mm placement: U17 and L1 sit under Q5. Estimate 120 °C in U17 with the board at 100 °C, limit 150 °C: measure at G7.
-- [SPEC] P-07 3.3 V ceramics 3 mm or more from board edge, screw holes and break line. Exception in the 47 mm placement: C53 is 0.7 mm from the edge, set parallel to it. If it cracks, R127 limits the current and the 3.3 V supply is lost: handle the edge with care, consider a soft-termination type for a second batch.
+- [SPEC] P-07 3.3 V ceramics 3 mm or more from board edge, screw holes and break line. Exception in the 47 mm placement: C53 is 0.7 mm from the edge, parallel to it. A shorted C53 is not protected: up to 11 A flows through D1 and R127 until one of them burns, and 3.3 V is lost. So C53 is a soft-termination type (TDK CGA5L1X7R1H106KT0Y0S, C5159393, changed 2026-12-31): its ends give when the board bends, instead of cracking the ceramic. No panel tab on the top edge beside it. The 10 uF motor capacitors near an edge (C45, C46, C47, C50, C51) are the same type, because a crack there shorts the battery without any fuse.
 - [SPEC] P-08 Bank: same path length for every can, legs 10 mm or less.
 
 ## Agreement with the other notes

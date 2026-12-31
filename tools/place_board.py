@@ -199,7 +199,7 @@ def labels(board):
                 if d > (2.9 if ref[0] == "T" else 5):
                     break
                 for turn in (0, 90):
-                    t = text(board, names[ref], cx + dx, cy + dy, layer, 0.8, turn)
+                    t = text(board, names[ref], cx + dx, cy + dy, layer, 1.6 if ref in ("J16", "J17") else 0.8, turn)
                     r = t.GetBoundingBox()
                     inside = all(abs(v) < h for v in (pcbnew.ToMM(r.GetLeft()) - 100, pcbnew.ToMM(r.GetRight()) - 100, pcbnew.ToMM(r.GetTop()) - 100, pcbnew.ToMM(r.GetBottom()) - 100))
                     if inside and not any(r.Intersects(q) for q in taken[layer] + (hidden[layer] if ideal else [])):

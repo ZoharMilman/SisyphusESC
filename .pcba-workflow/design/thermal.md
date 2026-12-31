@@ -50,7 +50,7 @@ Evidence against: TI's 50 x 36 mm board lost 10.36 W at 25.3 A input and 100 % d
 - Pad force roughly 25 N on the packages at 10 psi and 20-40 N on the second pad [est]. Four M3 screws carry it easily. The stops take the rest.
 - Top metal treated as live. A torn pad connects one phase, or more, to the sink. The 10 nF and 1 Mohm link then gives no trip and no sign: ohmmeter test after every fitting (emc.md section 11).
 - Aluminium is hot (about 70 °C). It needs open air: 10 m/s at the fins.
-- The second pad lies on GND copper only, never over phase copper.
+- Second pad and sink B, here and in the tables: superseded by the 36 x 36 x 18 mm sink on the transistors only.
 
 ## Sensing and firmware
 - One 10k NTC per motor on PB1, on L1 GND copper beside the middle package of its motor, outside the sink pad, away from shunt and battery pads.

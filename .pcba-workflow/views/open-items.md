@@ -4,7 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G3 | BLOCKED | check:render-3d |
 | G3 | BLOCKED | check:test-access |
 | G3 | BLOCKED | check:compactness |
 | G3 | BLOCKED | agent:regulator-designer(placement) |

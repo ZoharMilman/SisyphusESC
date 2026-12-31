@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "a210da125ff15e01bb5c335999d9cab9eecfd53d",
+   "head": "2a3cb222fb448f5fa9cd1343e906b802c3cabfd3",
    "dirty": false
   }
  },
@@ -348,7 +348,6 @@
   "G3": {
    "status": "BLOCKED",
    "blocked_by": [
-    "check:render-3d",
     "check:test-access",
     "check:compactness",
     "agent:regulator-designer(placement)",
@@ -369,7 +368,8 @@
     "E-0286",
     "E-0287",
     "E-0288",
-    "E-0289"
+    "E-0289",
+    "E-0290"
    ],
    "since": "2026-12-31T18:06:11+00:00"
   },
@@ -16235,6 +16235,44 @@
     "path": ".pcba-workflow/renders/sisyphus-3d-top.png",
     "sha256": "e7f9e2069785bed1f743bcf0714c17a4bbcc741eb86cce20ac8082c1cf8d3b82"
    }
+  },
+  {
+   "id": "E-0290",
+   "gate": "G3",
+   "item": "check:render-3d",
+   "result": "PASS",
+   "command": "pcbp render --3d",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "raw",
+     "sha256": "69deaa20b9b313f976a9fd6b0eca048f7266c234e3701a0dff6bffe4cbdd8a14"
+    }
+   ],
+   "tools": [
+    {
+     "name": "kicad-cli",
+     "version": "10.0.9"
+    }
+   ],
+   "commit": "2a3cb222fb448f5fa9cd1343e906b802c3cabfd3",
+   "dirty": false,
+   "date": "2026-12-31T18:14:02+00:00",
+   "by": {
+    "kind": "script",
+    "name": "render",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/renders/sisyphus-3d-top.png",
+    "sha256": "6d2971d75abc82879e431e0088f675290ec704eedbed18841d0687c27c99a0cb"
+   }
   }
  ],
  "reviews": [
@@ -17157,18 +17195,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "aa4795aba97b356552e60e31bf265a9d871812c9cd496869539d2857a7cdb9f6",
-   "generated": "2026-12-31T18:12:22+00:00"
+   "sha256": "4cfa4247f65f9a03b4c3800b2912f3fc56caf4ca744905b71ef8ca2d0a885731",
+   "generated": "2026-12-31T18:14:07+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T18:12:22+00:00"
+   "generated": "2026-12-31T18:14:07+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "a38f5c835940f71ba3b84e426821316a5d2f2a4297d837ded5a9c890a89504d6",
-   "generated": "2026-12-31T18:12:22+00:00"
+   "sha256": "f3a45177dcaabda45a2fa314e2d1f02b9852a0fa1c15c3f9f73c0d0a59a5dc9e",
+   "generated": "2026-12-31T18:14:07+00:00"
   }
  ],
  "archive": []

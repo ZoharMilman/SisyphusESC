@@ -383,3 +383,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:07:19+00:00", "event": "evidence", "id": "E-0287", "gate": "G3", "item": "check:render-3d", "result": "FAIL"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:08:18+00:00", "event": "evidence", "id": "E-0288", "gate": "G3", "item": "check:render-3d", "result": "FAIL"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:12:22+00:00", "event": "evidence", "id": "E-0289", "gate": "G3", "item": "check:render-3d", "result": "FAIL"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T18:14:07+00:00", "event": "evidence", "id": "E-0290", "gate": "G3", "item": "check:render-3d", "result": "PASS"}

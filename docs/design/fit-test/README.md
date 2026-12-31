@@ -18,4 +18,16 @@ Optional: gate-source resistors R25 to R48, 0 ohm resistors R13 to R24, and the 
 
 **It corrects `../sizing-25A`**, which counted 1951 mm2 of parts and found 82 mm2 to spare. The finished schematic has about 2450 mm2 on the same basis.
 
+## Second test, with the real power stages
+`skeleton.py` fixes what current and heat decide: two half bridges at the outer edges and one inside per motor, repeated by 90 degree turns, edge capacitors, motor pads, and the areas where vias carry current through the board (ground, VM, inner phase). `pack_skeleton.cpp` fits the rest around them in 30 seconds. Ground vias may lie inside a processor's own ground pad, VM vias anywhere inside the transistor's pad.
+
+| Board | Parts | Fill, transistor side / control side | Clashes left |
+|---|---|---|---|
+| 43 mm | All | 90 % / 87 % | 19, 28 mm2, both battery pads and both plugs among them |
+| 43 mm | Without 72 optional ones | 86 % / 83 % | 10, 15 mm2 |
+| 45 mm | All | 80 % / 79 % | 8, 12 mm2, mostly processors touching a via area |
+| 46 mm | All | 78 % / 74 % | 9, 7 mm2 |
+
+**43 mm does not hold with all parts.** 45 mm looks workable but stays tight: signal tracks are still not counted. Picture: `skeleton-45mm.png`. One random start per row, via areas estimated.
+
 Run: `dump.py` with KiCad's Python, then `prep.py all`, `pack INPUT SIZE SEED MILLION_MOVES OUTPUT`, `draw.py`. The paths in them are those of the machine it ran on.

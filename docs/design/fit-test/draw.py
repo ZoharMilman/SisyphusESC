@@ -1,9 +1,12 @@
 import sys,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-S=float(sys.argv[2]); fig,ax=plt.subplots(1,2,figsize=(15,7.8)); col={'F':'#c0392b','B':'#2c6fad','L':'#9fb6c6','T':'#d8a24a','E':'#5b8c5a','M':'#5b8c5a','H':'#555'}
+S=float(sys.argv[2]); fig,ax=plt.subplots(1,2,figsize=(15,7.8)); col={'F':'#c0392b','B':'#2c6fad','L':'#9fb6c6','T':'#d8a24a','E':'#5b8c5a','M':'#5b8c5a','X':'#ddd','H':'#555'}
 for l in open(sys.argv[1]):
     r,x,y,o,s,c,m,w,h=l.split(); x,y,w,h=map(float,(x,y,w,h)); 
     if int(o)&1: w,h=h,w
     for k in (0,1):
+        if c in 'XVG':
+            if int(s) in(k,2) or (c=='G' and k==1): ax[k].add_patch(plt.Rectangle((x-w/2,y-h/2),w,h,fc='#e8c9c4',ec='#c0392b',lw=.4,alpha=.6,zorder=5))
+            continue
         if c=='H': ax[k].add_patch(plt.Circle((x,y),3.5,color='#555')); continue
         if int(s)!=k: continue
         ax[k].add_patch(plt.Rectangle((x-w/2,y-h/2),w,h,fc=col[c],ec='white',lw=.5))

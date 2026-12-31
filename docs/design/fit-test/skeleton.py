@@ -1,0 +1,60 @@
+"""Fixed skeleton + annealer input. argv: SIZE OUT [droplist]"""
+import json,sys,math
+S=float(sys.argv[1]); out=sys.argv[2]; drop=set(sys.argv[3].split(',')) if len(sys.argv)>3 else set()
+e=S/2; P=json.load(open('parts.json')); g=(S-43)/2
+D=set()
+def exp(a,b): return {f'{a[0]}{i}' for i in range(int(a[1:]),int(b[1:])+1)}
+for d in drop:
+    if '-' in d: a,b=d.split('-'); D|=exp(a,b)
+P={r:x for r,x in P.items() if r not in D and r not in('J3','D17','D18')}
+fix={}      # ref -> courtyard-centre x,y,quarter turns ccw,side
+block=[]    # x,y,w,h,side
+def rot(x,y,k):            # k quarter turns clockwise on the screen
+    for _ in range(k): x,y=-y,x
+    return x,y
+def put(ref,x,y,o,s,k): X,Y=rot(x,y,k); fix[ref]=(X,Y,(o-k)%4,s)
+def blk(x,y,w,h,s,k): X,Y=rot(x,y,k); block.append((X,Y,h if k%2 else w,w if k%2 else h,s))
+# pad pitch helpers: FET native: phase left, ground right, gates at the top end, VIN leaves at the bottom end
+for m in range(4):
+    q=lambda i:f'Q{3*m+i}'; c=lambda i:f'C{3*m+i}'; d=lambda i:f'C{12+3*m+i}'; j=lambda i:f'J{3+3*m+i}'
+    k=m
+    ax,ay=-3.8,-14.95-g*.6                      # A: phase up (3 quarter turns ccw)
+    put(q(1),ax,ay,3,0,k); put(c(1),ax-3.54-.8,ay+1.3,3,0,k); put(d(1),ax-3.54-.8-1.6,ay-1.75,1,0,k)
+    bx,by=-14.95-g*.6,-5.5                       # B: phase left
+    put(q(2),bx,by,0,0,k); put(c(2),bx+1.3,by+3.54+.8,0,0,k)
+    put(d(2),bx-1.75,by+3.54+.8,2,0,k)
+    cx,cy=-5.7,-5.3                          # C: phase up, inside
+    put(q(3),cx,cy,3,0,k); put(c(3),cx-3.54-.8,cy+1.3,3,0,k); put(d(3),cx-3.54-.8-1.57,cy+1.3,3,0,k)
+    put(j(1),-4.0,-e+2.05,0,0,k); put(j(3),-8.6,-e+2.05,0,0,k); put(j(2),-e+2.05,-5.5,0,0,k)
+    for x,y,w,h,pw,ph in((ax,ay+3.85,5.4,1.7,5.4,3.3),(bx+3.85,by,1.7,5.4,3.3,5.4),(cx,cy+3.85,5.4,1.7,5.4,3.3)):
+        blk(x,y,w,h,0,k); blk(x,y,w,h,'G',k)
+    for x,y,w,h in((ax,ay,5.4,3.3),(bx,by,3.3,5.4),(cx,cy,5.4,3.3)): blk(x,y,w,h,'V',k)
+    blk(cx,cy-3.0-.85,5,1.7,2,k)            # phase C vias
+hs=[(-1,-1),(1,-1),(1,1),(-1,1)]
+for i,(a,b) in enumerate(hs): fix[f'H{i+1}']=(12.75*a,12.75*b,0,2)
+def cls(r,x):
+    f=x['fp']
+    if r[0]=='H': return 'H'
+    if r in('J1','J2','J16','J17'): return 'E'
+    if '0402_1005' in f or '0603_1608' in f or 'Fiducial' in f or 'TestPoint' in f: return 'L'
+    if any(t in f for t in('1206','SOD','SOT','Array','0805','TPD4','SX1M','Jumper','2512')): return 'T'
+    return 'B'
+R=json.load(open('/home/user/SisyphusESC/.pcba-workflow/routing-constraints.json'))
+refs=list(P); ix={r:i for i,r in enumerate(refs)}; L=[]
+for r in refs:
+    c=P[r]['cy']; w,h=c[2]-c[0],c[3]-c[1]
+    if r[0]=='H': w=h=6.2
+    m={'motor1':1,'motor2':2,'motor3':3,'motor4':4}.get(P[r]['sheet'],0)
+    f=fix.get(r); L.append(f"{r} {cls(r,P[r])} {m} {w:.3f} {h:.3f} "+(f"1 {f[0]:.3f} {f[1]:.3f} {f[2]} {f[3]}" if f else "0 0 0 0 0"))
+for i,b in enumerate(block):
+    if b[4]=='V': L.append(f"_{i} V 0 3.0 1.4 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}")
+    elif b[4]=='G': L.append(f"_{i} G 0 {b[2]} {b[3]} 1 {b[0]:.3f} {b[1]:.3f} 0 3")
+    else: L.append(f"_{i} X 0 {b[2]} {b[3]} 1 {b[0]:.3f} {b[1]:.3f} 0 {b[4]}")
+nets={}
+for r in refs:
+    c=P[r]['cy'];cx,cy=(c[0]+c[2])/2,(c[1]+c[3])/2
+    for p in P[r]['pads']:
+        if p[5]: nets.setdefault(p[5],[]).append((ix[r],p[1]-cx,p[2]-cy))
+sig=[q for n,q in nets.items() if len({a for a,_,_ in q})>1 and n not in('GND','+3V3','+BATT')]
+G=[(ix[a],ix[k['anchor']],k['max_dist_mm']) for k in R['part_groups'] for a in k['parts'] if a in ix and k['anchor'] in ix]
+open(out,'w').write('\n'.join([str(len(L))]+L+[str(len(sig))]+[f"{len(q)} "+' '.join(f"{a} {b:.3f} {c:.3f}" for a,b,c in q) for q in sig]+[str(len(G))]+[f"{a} {b} {c}" for a,b,c in G])+'\n')

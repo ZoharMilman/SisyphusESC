@@ -73,7 +73,7 @@ Group from `Inc/targets.h` (`HARDWARE_GROUP_G4_E`, example target `TEST_ST_01_G4
 ## Fault table
 | Fault | Who stops it | Trip current | Time to off | Other motors |
 |---|---|---|---|---|
-| Phase to phase, phase to ground or battery | Driver, drain-source monitor | At 0.37 V: about 160 A hot, 830 A cold (interpolated tolerance) | 2.75 to 6.45 us plus 0.2 us | Run on, own gate supply |
+| Phase to phase, phase to ground or battery | Driver, drain-source monitor | At 0.37 V: about 160 A hot, 830 A cold (interpolated tolerance) | 2.75 to 6.45 us plus 0.2 us | Meant to run on, own gate supply. Not shown yet, see SAFE-6 |
 | One transistor failed short, opposite one switches on | Same | Same threshold, very fast rise | Same, then latched | Run on if the shared 3.3 V rides through the bus dip |
 | Driver supply too low | Driver lockout, 5.5 V | - | Not read | Run on |
 | Locked rotor | AM32 after repeated 22.5 ms timeouts, only if `stuck_rotor_protection` is set | - | About 0.25 s | Run on |
@@ -108,10 +108,10 @@ Calculated, nothing measured. Full record: review folder G2.
 ## Simulated with AM32 (G2, 2026-12-30)
 Real AM32 code against this schematic: `docs/design/motor-sim/README.md`. Not a measurement.
 - **Settings the board needs:** demagnetisation protection on (`demag_comp` 3, AM32 ships with 0), `max_ramp` 9 (0.9 % per ms) or lower, phase current limit.
-- **Phase current limit:** AM32 limits battery current. With a blocked motor at 62 % throttle that let 120 A RMS flow and 100 W heat for as long as the run lasted. Dividing the reading by the duty cycle stops the motor in about 0.7 s. This change is a condition for the first run with a propeller.
+- **Phase current limit:** AM32 limits battery current. With a blocked motor at 62 % throttle that let 120 A RMS flow and 100 W heat for as long as the run lasted. Dividing the reading by the duty cycle stops the motor in about 0.5 s. This change is a condition for the first run with a propeller.
 - **Current reading:** 100 nF across the amplifier inputs, C152 to C155. Without it edges read as current: 48 A shown for 16 A.
 - [TBD-LAYOUT] Repeat `detail.py` with the inductances of the finished layout. OUT pins reach -1.8 V at 37 A, -2.0 V at 60 A and -3.3 V at 140 A against a limit of -2 V, with estimated inductances: if the layout is no better, use 10 ohm at the high gate.
-- [TBD-MEASURE] Slew at the driver's VS pin (limit 10 V/us) at the first sudden throttle, and VM and +BATT in the SAFE-6 short test with the other motors powered: the model gives 50 to 57 V on VM and 42 to 46 V on +BATT.
+- [TBD-MEASURE] Slew at the driver's VS pin (limit 10 V/us; the model gives about 17 in a sudden throttle and 35 to 45 when a short is switched off) at the first sudden throttle and in the short test, and VM and +BATT in the SAFE-6 short test with the other motors powered: the model gives 50 to 57 V on VM and 42 to 46 V on +BATT.
 - [SPEC] VS tap and C41 at the bridge drains, short.
 
 ## Hand-offs

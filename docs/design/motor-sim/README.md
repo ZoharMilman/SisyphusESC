@@ -28,7 +28,7 @@ The first schematic had two faults that would have needed a new board. Both are 
 | 10 to 100 % in 1 ms, light motor | 26914 | 43 | 98 | 14 | 0 |
 | Same, AM32 as delivered | falls out of step, driver trips 4 times | - | 270 | - | 11 |
 
-Four motors stepping together from 62 to 100 % and back: 72 A peak per motor, voltage at the capacitors between 16.4 and 27.3 V, no lost sync.
+Four motors stepping together from 62 to 100 % and back: 72 A peak per motor, voltage at the capacitors between 16.6 and 27.6 V, no lost sync.
 
 Faults:
 | Fault | Result |
@@ -59,7 +59,7 @@ The driver measures the voltage across a transistor that is on. A hot transistor
 - **Wire and pad inductances are estimates** (0.6 nH per bridge, 2 nH shunt): there is no layout yet. Repeat `detail.py` with the layout's values. They decide the driver's OUT pin, whose limit is -2 V: -1.8 V at 37 A, -2.0 V at 60 A, -3.3 V at 140 A, -8 to -11 V when a short is switched off. 10 ohm at the high gate is the first thing to try.
 - **Both transistors on together:** none in normal running. With the lowest transistor threshold and the strongest driver, both gates are just above threshold for 86 ns in total at the 140 A peak of a sudden throttle.
 - **A hard short exceeds the transistor's 400 A pulse rating** at any trip level the driver allows. The simulation cannot say that it survives. Switching the short off also throws the bridge supply to 50 to 57 V for an instant, above the 40 V transistors, and the battery side to 42 to 46 V, above the current amplifier's 42 V. The model does not clamp well there, so real peaks are probably lower. SAFE-6, the other three motors keep running, is therefore not shown: it needs the short-circuit test on a prototype.
-- **The driver's supply pin may change by 10 V/us at most.** The detailed model gives about 17 V/us for 100 ns in a sudden throttle. C41 to C44 went from 100 nF to 1 uF for it, which helps a little. To be measured.
+- **The driver's supply pin may change by 10 V/us at most.** The detailed model gives about 17 V/us for 100 ns in a sudden throttle. C41 to C44 went from 100 nF to 1 uF for it, which hardly helps in the model (18.2 to 17.5 V/us). Switching off a short gives 35 to 45 V/us for 1 us. Measure both.
 - **The AM32 runs see one supply node.** They do not contain the shunt's resistance or the new filter capacitor. Only the detailed check does, for 0.13 to 0.2 ms at a time.
 - Start-up at 12.0 V and 8 % throttle needed up to 32 tries, and failed for some rotor positions. An ideal sensing circuit did no better, so it is not the board. More start power in AM32 is the thing to try.
 - Capacitor ripple: 16 A RMS for one motor at 29 A, a little above the 14 A formula in `../sizing-25A/`.

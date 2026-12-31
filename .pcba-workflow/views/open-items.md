@@ -8,7 +8,6 @@ Generated.
 | G3 | BLOCKED | check:compactness |
 | G3 | BLOCKED | agent:regulator-designer(placement) |
 | G3 | BLOCKED | agent:layout-reviewer(placement) |
-| G3 | BLOCKED | checkpoint:FW2 |
 | G4 | PENDING | agent:router(full) |
 | G4 | PENDING | agent:regulator-designer(verify) |
 | G4 | PENDING | check:drc-zero-fab-profile |

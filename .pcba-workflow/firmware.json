@@ -1,0 +1,9 @@
+{
+  "artefact": "build/SISYPHUS_G431.hex",
+  "sha256": "73790af4700cf6b6edb00aa3b1ad7dbc30c308c3440800fed84f69dfeb871267",
+  "size_bytes": 75314,
+  "built_at": "2026-12-31T18:16:56+00:00",
+  "commit": "7f1b7cffc0c5471dd6ab64d4b3a94a3dd9a09be6",
+  "dirty": false,
+  "command": "python3 build.py"
+}

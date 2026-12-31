@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "2a3cb222fb448f5fa9cd1343e906b802c3cabfd3",
+   "head": "7f1b7cffc0c5471dd6ab64d4b3a94a3dd9a09be6",
    "dirty": false
   }
  },
@@ -351,8 +351,7 @@
     "check:test-access",
     "check:compactness",
     "agent:regulator-designer(placement)",
-    "agent:layout-reviewer(placement)",
-    "checkpoint:FW2"
+    "agent:layout-reviewer(placement)"
    ],
    "evidence": [
     "E-0275",
@@ -573,13 +572,11 @@
    ]
   },
   "FW2": {
-   "status": "IN_PROGRESS",
+   "status": "PASS",
    "gate": "G3",
    "track": "FW",
-   "blocked_by": [
-    "check:firmware-builds"
-   ],
-   "since": "2026-12-31T18:06:38+00:00"
+   "blocked_by": [],
+   "since": "2026-12-31T18:17:02+00:00"
   },
   "FW3": {
    "status": "PENDING",
@@ -16273,6 +16270,39 @@
     "path": ".pcba-workflow/renders/sisyphus-3d-top.png",
     "sha256": "6d2971d75abc82879e431e0088f675290ec704eedbed18841d0687c27c99a0cb"
    }
+  },
+  {
+   "id": "E-0291",
+   "gate": "FW2",
+   "item": "check:firmware-builds",
+   "result": "PASS",
+   "command": "pcbp fw build",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "firmware/pcbp-fw.json",
+     "view": "raw",
+     "sha256": "07d120486f2de6899b05b3d837f67d4cee444d331ee6030f7e620b8f4468d88b"
+    },
+    {
+     "path": "firmware/pinmap.h",
+     "view": "raw",
+     "sha256": "3970b10dd1ba439d74ef50a050eae578b677fdf5ae9c3f9a05da00b3cb4f7f52"
+    }
+   ],
+   "tools": [],
+   "commit": "7f1b7cffc0c5471dd6ab64d4b3a94a3dd9a09be6",
+   "dirty": false,
+   "date": "2026-12-31T18:16:56+00:00",
+   "by": {
+    "kind": "script",
+    "name": "fw",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/firmware.json",
+    "sha256": "061ab32756c21af90e814980fd8a0e9694d42efb0af2508b4d1aebaf67c4765f"
+   }
   }
  ],
  "reviews": [
@@ -17195,18 +17225,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "4cfa4247f65f9a03b4c3800b2912f3fc56caf4ca744905b71ef8ca2d0a885731",
-   "generated": "2026-12-31T18:14:07+00:00"
+   "sha256": "2fd39cf292d3517b90bed39d1d812f1d019f7880154136dc8aa1deed321fd5ec",
+   "generated": "2026-12-31T18:17:02+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T18:14:07+00:00"
+   "generated": "2026-12-31T18:17:02+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "f3a45177dcaabda45a2fa314e2d1f02b9852a0fa1c15c3f9f73c0d0a59a5dc9e",
-   "generated": "2026-12-31T18:14:07+00:00"
+   "sha256": "6762f767c9fb719902e5123312839324f87f97735e739ccd86b887aca8b0fd5c",
+   "generated": "2026-12-31T18:17:02+00:00"
   }
  ],
  "archive": []

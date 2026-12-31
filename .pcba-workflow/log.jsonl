@@ -384,3 +384,5 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:08:18+00:00", "event": "evidence", "id": "E-0288", "gate": "G3", "item": "check:render-3d", "result": "FAIL"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:12:22+00:00", "event": "evidence", "id": "E-0289", "gate": "G3", "item": "check:render-3d", "result": "FAIL"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:14:07+00:00", "event": "evidence", "id": "E-0290", "gate": "G3", "item": "check:render-3d", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T18:17:02+00:00", "event": "status", "item": "FW2", "from": "IN_PROGRESS", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T18:17:02+00:00", "event": "evidence", "id": "E-0291", "gate": "FW2", "item": "check:firmware-builds", "result": "PASS"}

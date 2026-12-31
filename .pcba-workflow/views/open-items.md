@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | STALE | agent:parts-importer(batch) |
-| G1 | STALE | checkpoint:sourcing-1 |
 | G2 | IN_PROGRESS | check:rail-sim |
 | G2 | IN_PROGRESS | check:circuit-sim |
 | G2 | IN_PROGRESS | check:erc-zero |
@@ -89,3 +87,5 @@ Generated.
 | sourcing-1 | PASS | RV-0011: 4 open finding(s) |
 | G2 | PASS | RV-0016: 6 open finding(s) |
 | G2 | PASS | RV-0017: 6 open finding(s) |
+| sourcing-1 | PASS | RV-0018: 3 open finding(s) |
+| sourcing-1 | PASS | RV-0020: 3 open finding(s) |

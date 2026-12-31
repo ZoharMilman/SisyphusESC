@@ -1,6 +1,7 @@
 """Replay a gate pattern recorded from AM32 through the detailed circuit and judge the gate signals.
 
-Run: python detail.py NETLIST.json CASES_OUT_DIR WORK_DIR [name ...]
+Run: python detail.py NETLIST.json CASES_OUT_DIR WORK_DIR [circuit] [name ...]
+"circuit" leaves out every guess about pads, tracks and the shunt's own inductance: is the schematic right?
 """
 import csv
 import sys
@@ -14,6 +15,8 @@ HOT = dict(rds=0.95e-3 * 1.45, i_src=0.3, i_snk=0.3, r_src=6.1, r_snk=3.0, vto=1
 STRONG = dict(vto=1.2, i_src=0.75, i_snk=0.75)                # strongest driver on the lowest threshold
 COLD = dict(rds=0.55e-3, vto=2.0)
 BIG_BAG = dict(derate_boot=1.0)          # full 1 uF bootstraps load the gate supply hardest
+
+NO_LAYOUT = dict(l_loop=1e-12, l_cap=1e-12, l_shunt=1e-12, l_src=1e-12, l_bank=1e-12)
 
 RUNS = {
     # name: (recording, first s, length s, model values, short circuit)
@@ -176,9 +179,10 @@ def judge(w, rows, t0, short, gnd, sup):
 if __name__ == "__main__":
     netlist, src, work, *names = sys.argv[1:]
     Path(work).mkdir(parents=True, exist_ok=True)
-    names = names or list(RUNS)
+    change = NO_LAYOUT if "circuit" in names else {}
+    names = [n for n in names if n != "circuit"] or list(RUNS)
     with ProcessPoolExecutor(2) as ex:
-        for name, r, bad in ex.map(one, [(netlist, src, work, n, {}) for n in names]):
+        for name, r, bad in ex.map(one, [(netlist, src, work, n, change) for n in names]):
             print("==", name, "" if not bad else f"({len(bad)} solver messages, last: {bad[-1][:110]})")
             for k, v in (r or {}).items():
                 print(f"   {k:11s}", v if not isinstance(v, float) else f"{v:.4g}")

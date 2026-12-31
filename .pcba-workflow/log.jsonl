@@ -216,3 +216,8 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:03:22+00:00", "event": "status", "item": "SF1", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:03:22+00:00", "event": "evidence", "id": "E-0163", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:04:03+00:00", "event": "evidence", "id": "E-0164", "gate": "SF1", "item": "artifact:hazard-list-and-protection", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:06:58+00:00", "event": "review-save", "id": "RV-0018", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0165"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:07:15+00:00", "event": "review-save", "id": "RV-0019", "kind": "work", "agent": "parts-importer", "verdict": "DONE", "evidence": "E-0166"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:07:41+00:00", "event": "status", "item": "sourcing-1", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:07:41+00:00", "event": "status", "item": "G1", "from": "STALE", "to": "IN_PROGRESS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:07:42+00:00", "event": "review-save", "id": "RV-0020", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0167"}

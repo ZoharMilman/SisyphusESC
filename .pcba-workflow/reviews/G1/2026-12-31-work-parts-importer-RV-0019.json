@@ -1,0 +1,161 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "parts-importer",
+ "gate": "G1",
+ "scope": "batch",
+ "date": "2026-12-31T07:05:00+00:00",
+ "by": {
+  "name": "pcb-parts-importer",
+  "model": "claude-haiku-5-5",
+  "pipeline_version": "2.2.0rc101"
+ },
+ "verdict": "DONE",
+ "summary": "This run confirms the earlier imports and imported nothing new. No EasyEDA access, so no import was attempted.\n(1) Coverage: all 13 sourcing-lock.csv lines with footprint_source easyeda (C529356, C2969847, C22445415, C2870127, C2683056, C19270873, C2901607, C138714, C167837, C3099, C160407, C189895, C2683602) are in RV-0012 by LCSC number. No easyeda line is missing or new. Since RV-0012 the lock changed only on kicad-std lines.\n(2) Library: all 13 symbols, footprints and STEP files exist. Symbol pin counts and footprint pad counts match RV-0012. Each footprint's model line points to its STEP file. File hashes of the 13 footprints, 13 STEP files and the import files match RV-0012 sha256_after.\nLibrary change since RV-0012: commit 4238752 (2026-12-30 15:53 UTC, after RV-0012 at 15:45 UTC) added symbol INA186A3IDCKR and footprint SolderPad_6.0x6.0mm to the library. Neither is an easyeda part. The 13 earlier symbol blocks are byte-identical to commit 51476b1. The symbol file hash therefore differs from RV-0012 sha256_after (expected).",
+ "imports": [
+  {
+   "lcsc": "C529356",
+   "symbol": "sisyphus:STM32G431CBU6",
+   "footprint": "sisyphus:STM32G431CBU6_C529356",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "beac1f8e0a1d70bbf0f531fc0b53672754b59c3c29736f0dd36b334e738a3420",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 49 pads: 48 pins and the exposed pad. Accepted by .land decisions. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C2969847",
+   "symbol": "sisyphus:STDRIVE101",
+   "footprint": "sisyphus:STDRIVE101_C2969847",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "2073172decfdf0c7a6f181aaacc6ba460096a8e7d2a8037eb6904635dc0396d9",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 25 pads: 24 pins and the exposed pad. Accepted by .land decisions. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C22445415",
+   "symbol": "sisyphus:TCAN3413DRBR",
+   "footprint": "sisyphus:TCAN3413DRBR_C22445415",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "40ea487c3261dd51514b3f0e551a6cc95053ed51b1859b7becd45d2e1092ec9f",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 9 pads, 9 symbol pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C2870127",
+   "symbol": "sisyphus:LMR36506RRPER",
+   "footprint": "sisyphus:LMR36506RRPER_C2870127",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "7ba711f06806f5a4e029394a2cfcb4d914518e09f23307abb101aad3a9051191",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 9 pads, 9 symbol pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C2683056",
+   "symbol": "sisyphus:CSD88584Q5DC",
+   "footprint": "sisyphus:CSD88584Q5DC_C2683056",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "d1789f8194a2a3edfeac8c25b4cd58248cbc4702777df639c8f1a98fc43e38bf",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 29 pads with 27 different numbers: numbers 11 and 20 are each used by two pads. Symbol has 27 pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C19270873",
+   "symbol": "sisyphus:HoLSX2512-6W-0.2mR-1%",
+   "footprint": "sisyphus:HoLSX2512-6W-0_2mR_C19270873",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "c527689b11e0a5438fdd33e1818889f3142ad41459ff01a025f9500a95a2bee9",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 2 pads, 2 symbol pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C2901607",
+   "symbol": "sisyphus:SX1M8.000M10F30TNN",
+   "footprint": "sisyphus:SX1M8_000M10F30TNN_C2901607",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "4d6c38f8c94ccfea1f3652299e91faa29801afc6b6766f98d9308575c821cfff",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 4 pads, 4 symbol pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C138714",
+   "symbol": "sisyphus:TPD4E05U06DQAR",
+   "footprint": "sisyphus:TPD4E05U06DQAR_C138714",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "d0e14cee55060be532d9c018e441a06136855d256494d890366ecaa225076b8c",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 10 pads, 10 symbol pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C167837",
+   "symbol": "sisyphus:FNR4020S150MT",
+   "footprint": "sisyphus:FNR4020S150MT_C167837",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "05bd1faeb7726f3f6143234f25cfe8e22e22ff6fa9015ae60604e63ba1043c46",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 2 pads, 2 symbol pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C3099",
+   "symbol": "sisyphus:0451001.MRL",
+   "footprint": "sisyphus:0451001_MRL_C3099",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "0fe5b8a48ab19491c50efd79b994bcb75c6bd674b8cedeffde7dbd04e61dd815",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 2 pads, 2 symbol pins. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C160407",
+   "symbol": "sisyphus:SM08B-SRSS-TB(LF)(SN)",
+   "footprint": "sisyphus:SM08B-SRSS-TB_C160407",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "d9d7c65900a0ae97e2086bbe0f340adb74e81e90e161b1b8efce30be121196ec",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 8 contacts and 2 mounting pads, numbered 9 and 10 by EasyEDA. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C189895",
+   "symbol": "sisyphus:SM04B-GHS-TB(LF)(SN)",
+   "footprint": "sisyphus:SM04B-GHS-TB_C189895",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "f9c0c1009f885300af01c50c365f80907c16b36f764434fb9df8fc8a3aa8bfc8",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 4 contacts and 2 mounting pads, numbered 5 and 6 by EasyEDA. lock line easyeda, covered by RV-0012"
+  },
+  {
+   "lcsc": "C2683602",
+   "symbol": "sisyphus:SM10B-GHS-TB",
+   "footprint": "sisyphus:SM10B-GHS-TB_C2683602",
+   "model_3d": "present (STEP and footprint model line checked); installed at RV-0012, not re-run",
+   "verify": "EXACT",
+   "source": "easyeda-pro",
+   "source_sha256": "4436f78443a23158afb44decbeceb16c80be7a930b4c1bc5c6ba6e78ddffbdd5",
+   "note": "Carried from RV-0012 (pcbp import, 2026-12-30). Not re-imported this run. Library check: symbol and footprint present, symbol unchanged since import, footprint pad count matches. 10 contacts and 2 mounting pads, numbered 11 and 12 by EasyEDA. lock line easyeda, covered by RV-0012"
+  }
+ ],
+ "files_changed": [],
+ "commands": [
+  "none: no pcbp command was run and no file was changed",
+  "git log / git show 51476b1:sisyphus.kicad_sym / git diff 51476b1 HEAD -- sisyphus.kicad_sym sisyphus.pretty sisyphus.3dshapes .pcba-workflow/sourcing-lock.csv (read only)",
+  "python3 -I /tmp/w/imp3/check.py (read only: parse symbols, pads, model lines; sha256 of library files)"
+ ],
+ "reviews_requested": [],
+ "decisions_needed": [],
+ "unverified": [
+  "EasyEDA source not re-checked: no EasyEDA access on this machine",
+  "pcbp import check-3d and pcbp footprint-pads not re-run this pass; pad counts are from the .kicad_mod files",
+  "INA186A3IDCKR symbol (added by commit 4238752, not by pcbp import) not checked against its datasheet; outside this batch"
+ ],
+ "knowledge_read": [],
+ "knowledge_gaps": []
+}

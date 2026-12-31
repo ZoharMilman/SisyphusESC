@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "13887f7d2725571319e129e2e5f585ec2631cb9e",
-   "dirty": false
+   "head": "e80bcab2d75dbd311038d94c1a083d128e31a6cb",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -156,7 +156,7 @@
    ]
   },
   "G1": {
-   "status": "STALE",
+   "status": "IN_PROGRESS",
    "evidence": [
     "E-0090",
     "E-0093",
@@ -184,9 +184,10 @@
     "E-0159",
     "E-0160",
     "E-0161",
-    "E-0162"
+    "E-0162",
+    "E-0166"
    ],
-   "since": "2026-12-30T16:10:14+00:00",
+   "since": "2026-12-31T07:07:41+00:00",
    "approvals": [
     "A-0005",
     "A-0006",
@@ -202,10 +203,6 @@
      "cause": "input views changed since the evidence",
      "from_commit": "662984fc23a889ae3668d8bc836d0aaf050c6917"
     }
-   ],
-   "blocked_by": [
-    "agent:parts-importer(batch)",
-    "checkpoint:sourcing-1"
    ]
   },
   "G2": {
@@ -385,13 +382,11 @@
    ]
   },
   "sourcing-1": {
-   "status": "STALE",
+   "status": "PASS",
    "gate": "G1",
    "track": "fab",
-   "blocked_by": [
-    "review:sourcing"
-   ],
-   "since": "2026-12-30T16:10:14+00:00",
+   "blocked_by": [],
+   "since": "2026-12-31T07:07:41+00:00",
    "reopened": [
     {
      "date": "2026-12-30T14:37:58+00:00",
@@ -6459,6 +6454,125 @@
     "name": "claude",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0165",
+   "gate": "sourcing-1",
+   "item": "review:sourcing",
+   "result": "PASS",
+   "command": "pcbp review save sourcing6.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0018.json",
+    "sha256": "9ff8fb96be2d67ace97b63645b3a7704d58836975d5d61a7a4666d2f68b48a63"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "297aeb3d3b3a0165d8aa9748c359acccc7bc526520eb9290dc5c6b22374fb529"
+    },
+    {
+     "path": ".pcba-workflow/views/decisions.md",
+     "view": "raw",
+     "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "profile:G1",
+     "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "23059ffbde65421309c2e9217148f45ddfef4c59937dd3a49953dc1200968008"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+    }
+   ],
+   "commit": "e80bcab2d75dbd311038d94c1a083d128e31a6cb",
+   "dirty": true,
+   "date": "2026-12-31T07:10:00+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "jlcpcb-sourcing-reviewer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-haiku-5-5"
+   },
+   "review": "RV-0018"
+  },
+  {
+   "id": "E-0166",
+   "gate": "G1",
+   "item": "agent:parts-importer(batch)",
+   "result": "PASS",
+   "command": "pcbp review save importer3.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-31-work-parts-importer-RV-0019.json",
+    "sha256": "96acd44f1affbd922d38f71e05c4199761481eb34258567869a323a34368379a"
+   },
+   "inputs": [],
+   "date": "2026-12-31T07:05:00+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-parts-importer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-haiku-5-5"
+   },
+   "review": "RV-0019"
+  },
+  {
+   "id": "E-0167",
+   "gate": "sourcing-1",
+   "item": "review:sourcing",
+   "result": "PASS",
+   "command": "pcbp review save sourcing6.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0020.json",
+    "sha256": "138105ef8cdb8fb5fdc28e4de9bb444d8d77c3ccaa1ab9a231e7b151b877f272"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "297aeb3d3b3a0165d8aa9748c359acccc7bc526520eb9290dc5c6b22374fb529"
+    },
+    {
+     "path": ".pcba-workflow/views/decisions.md",
+     "view": "raw",
+     "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "23059ffbde65421309c2e9217148f45ddfef4c59937dd3a49953dc1200968008"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+    }
+   ],
+   "commit": "e80bcab2d75dbd311038d94c1a083d128e31a6cb",
+   "dirty": true,
+   "date": "2026-12-31T07:10:00+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "jlcpcb-sourcing-reviewer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-haiku-5-5"
+   },
+   "review": "RV-0020"
   }
  ],
  "reviews": [
@@ -6637,6 +6751,38 @@
    "file": ".pcba-workflow/reviews/G2/2026-12-30-circuit-RV-0017.json",
    "summary": ".pcba-workflow/reviews/G2/2026-12-30-circuit-RV-0017.md",
    "open_findings": 6
+  },
+  {
+   "id": "RV-0018",
+   "kind": "sourcing",
+   "gate": "sourcing-1",
+   "date": "2026-12-31T07:10:00+00:00",
+   "verdict": "PASS",
+   "agent": "sourcing-reviewer",
+   "file": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0018.json",
+   "summary": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0018.md",
+   "open_findings": 3
+  },
+  {
+   "id": "RV-0019",
+   "kind": "other",
+   "agent": "parts-importer",
+   "gate": "G1",
+   "date": "2026-12-31T07:05:00+00:00",
+   "verdict": "PASS",
+   "file": ".pcba-workflow/reviews/G1/2026-12-31-work-parts-importer-RV-0019.json",
+   "open_findings": 0
+  },
+  {
+   "id": "RV-0020",
+   "kind": "sourcing",
+   "gate": "sourcing-1",
+   "date": "2026-12-31T07:10:00+00:00",
+   "verdict": "PASS",
+   "agent": "sourcing-reviewer",
+   "file": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0020.json",
+   "summary": ".pcba-workflow/reviews/G1/2026-12-31-sourcing-RV-0020.md",
+   "open_findings": 3
   }
  ],
  "approvals": [
@@ -7007,18 +7153,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "31ec2a76f7de3951e827480939a2717716c4b55bb5096cf55e8c83c6e2d6865d",
-   "generated": "2026-12-31T07:04:03+00:00"
+   "sha256": "86fe95268138dec6126aed0ff24fe98d4563d06a69bb36808a9fc365b92dbf99",
+   "generated": "2026-12-31T07:07:48+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-31T07:04:03+00:00"
+   "generated": "2026-12-31T07:07:48+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "cf22ee9b3f21b4be789bf2fac0252ddb67f4a5c94f94caeb465270596f12e75b",
-   "generated": "2026-12-31T07:04:03+00:00"
+   "sha256": "0033a52206bb1e5c627fc79b824488a7c2861c8f882a4c598febd9b04b70e103",
+   "generated": "2026-12-31T07:07:48+00:00"
   }
  ],
  "archive": []

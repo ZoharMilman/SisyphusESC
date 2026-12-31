@@ -1,0 +1,780 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "schematic-humanizer",
+ "gate": "G2",
+ "scope": "full",
+ "date": "2026-12-31T11:52:37+00:00",
+ "by": {
+  "name": "pcb-schematic-humanizer",
+  "model": "claude-sonnet-5-6"
+ },
+ "verdict": "READY_FOR_REVIEW",
+ "baseline": "E-0199",
+ "summary": "Motors 1-4: power stage, gate driver, bootstrap, dividers, current sensing chain and supply capacitors drawn with wires.\n3.3 V supply, battery, heatsink: wired as circuits.\nLinks: flight controller, CAN and debug wired from series resistors through protectors to connectors.\nRestored six repeated global labels on links (CUR_AVG, CANH, CANL, two each) after the closeout refused the redraw.\nFrames kept inside the page border; old text overlaps (U7 pins 1-3, RS value) fixed.\nLabels still join: bootstrap cells and power stage to driver pins, processor pins, driver input resistors, clock and CAN ICs.\nEQUIVALENT, ERC 0/0, 426 parts. The sheets are generated: tools/draw_schematic.py was edited too (commit history has it).",
+ "design_blocks": [
+  {
+   "name": "Motor 1: Processor",
+   "refs": [
+    "U1"
+   ],
+   "role": "motor processor",
+   "primary_ref": "U1"
+  },
+  {
+   "name": "Motor 1: Gate driver",
+   "refs": [
+    "U5",
+    "C37",
+    "C114",
+    "C41",
+    "R93",
+    "R97",
+    "C156",
+    "R101",
+    "R150",
+    "D5",
+    "D6",
+    "D7",
+    "C25",
+    "C26",
+    "C27"
+   ],
+   "role": "gate driver with supplies, trip level and bootstrap",
+   "primary_ref": "U5"
+  },
+  {
+   "name": "Motor 1: Power stage",
+   "refs": [
+    "C45",
+    "C46",
+    "Q1",
+    "C1",
+    "C13",
+    "J4",
+    "R137",
+    "C130",
+    "R1",
+    "R13",
+    "R25",
+    "R26",
+    "Q2",
+    "C2",
+    "C14",
+    "J5",
+    "R138",
+    "C131",
+    "R2",
+    "R14",
+    "R27",
+    "R28",
+    "Q3",
+    "C3",
+    "C15",
+    "J6",
+    "R139",
+    "C132",
+    "R3",
+    "R15",
+    "R29",
+    "R30"
+   ],
+   "role": "three half bridges with edge capacitors, gate network, dampers and motor pads"
+  },
+  {
+   "name": "Motor 1: Voltage and temperature sensing",
+   "refs": [
+    "R49",
+    "R61",
+    "R73",
+    "C118",
+    "R50",
+    "R62",
+    "R74",
+    "C119",
+    "R51",
+    "R63",
+    "R75",
+    "C120",
+    "R85",
+    "R89",
+    "C143",
+    "R117",
+    "RT1",
+    "C106"
+   ],
+   "role": "phase, battery and temperature dividers"
+  },
+  {
+   "name": "Motor 1: Current sensing",
+   "refs": [
+    "U9",
+    "RS1",
+    "R109",
+    "R110",
+    "C152",
+    "C99",
+    "R133",
+    "C110",
+    "R121"
+   ],
+   "role": "shunt, amplifier and output filters",
+   "primary_ref": "U9"
+  },
+  {
+   "name": "Motor 1: Processor supply, reset, boot",
+   "refs": [
+    "C59",
+    "C60",
+    "C61",
+    "C62",
+    "C63",
+    "C79",
+    "C83",
+    "C87",
+    "R105",
+    "TP1",
+    "TP2",
+    "TP3"
+   ],
+   "role": "processor supply capacitors, reset, boot and test points",
+   "primary_ref": "U1"
+  },
+  {
+   "name": "Motor 1: Clock and CAN",
+   "refs": [
+    "Y1",
+    "U13",
+    "C91",
+    "C95",
+    "C147"
+   ],
+   "role": "oscillator and CAN transceiver",
+   "primary_ref": "U13"
+  },
+  {
+   "name": "Motor 1: Driver input resistors",
+   "refs": [
+    "RN5",
+    "RN6"
+   ],
+   "role": "series resistors between processor and driver"
+  },
+  {
+   "name": "Motor 2: Processor",
+   "refs": [
+    "U2"
+   ],
+   "role": "motor processor",
+   "primary_ref": "U2"
+  },
+  {
+   "name": "Motor 2: Gate driver",
+   "refs": [
+    "U6",
+    "C38",
+    "C115",
+    "C42",
+    "R94",
+    "R98",
+    "C157",
+    "R102",
+    "R151",
+    "D8",
+    "D9",
+    "D10",
+    "C28",
+    "C29",
+    "C30"
+   ],
+   "role": "gate driver with supplies, trip level and bootstrap",
+   "primary_ref": "U6"
+  },
+  {
+   "name": "Motor 2: Power stage",
+   "refs": [
+    "C47",
+    "C48",
+    "Q4",
+    "C4",
+    "C16",
+    "J7",
+    "R140",
+    "C133",
+    "R4",
+    "R16",
+    "R31",
+    "R32",
+    "Q5",
+    "C5",
+    "C17",
+    "J8",
+    "R141",
+    "C134",
+    "R5",
+    "R17",
+    "R33",
+    "R34",
+    "Q6",
+    "C6",
+    "C18",
+    "J9",
+    "R142",
+    "C135",
+    "R6",
+    "R18",
+    "R35",
+    "R36"
+   ],
+   "role": "three half bridges with edge capacitors, gate network, dampers and motor pads"
+  },
+  {
+   "name": "Motor 2: Voltage and temperature sensing",
+   "refs": [
+    "R52",
+    "R64",
+    "R76",
+    "C121",
+    "R53",
+    "R65",
+    "R77",
+    "C122",
+    "R54",
+    "R66",
+    "R78",
+    "C123",
+    "R86",
+    "R90",
+    "C144",
+    "R118",
+    "RT2",
+    "C107"
+   ],
+   "role": "phase, battery and temperature dividers"
+  },
+  {
+   "name": "Motor 2: Current sensing",
+   "refs": [
+    "U10",
+    "RS2",
+    "R111",
+    "R112",
+    "C153",
+    "C100",
+    "R134",
+    "C111",
+    "R122"
+   ],
+   "role": "shunt, amplifier and output filters",
+   "primary_ref": "U10"
+  },
+  {
+   "name": "Motor 2: Processor supply, reset, boot",
+   "refs": [
+    "C64",
+    "C65",
+    "C66",
+    "C67",
+    "C68",
+    "C80",
+    "C84",
+    "C88",
+    "R106",
+    "TP4",
+    "TP5",
+    "TP6"
+   ],
+   "role": "processor supply capacitors, reset, boot and test points",
+   "primary_ref": "U2"
+  },
+  {
+   "name": "Motor 2: Clock and CAN",
+   "refs": [
+    "Y2",
+    "U14",
+    "C92",
+    "C96",
+    "C148"
+   ],
+   "role": "oscillator and CAN transceiver",
+   "primary_ref": "U14"
+  },
+  {
+   "name": "Motor 2: Driver input resistors",
+   "refs": [
+    "RN7",
+    "RN8"
+   ],
+   "role": "series resistors between processor and driver"
+  },
+  {
+   "name": "Motor 3: Processor",
+   "refs": [
+    "U3"
+   ],
+   "role": "motor processor",
+   "primary_ref": "U3"
+  },
+  {
+   "name": "Motor 3: Gate driver",
+   "refs": [
+    "U7",
+    "C39",
+    "C116",
+    "C43",
+    "R95",
+    "R99",
+    "C158",
+    "R103",
+    "R152",
+    "D11",
+    "D12",
+    "D13",
+    "C31",
+    "C32",
+    "C33"
+   ],
+   "role": "gate driver with supplies, trip level and bootstrap",
+   "primary_ref": "U7"
+  },
+  {
+   "name": "Motor 3: Power stage",
+   "refs": [
+    "C49",
+    "C50",
+    "Q7",
+    "C7",
+    "C19",
+    "J10",
+    "R143",
+    "C136",
+    "R7",
+    "R19",
+    "R37",
+    "R38",
+    "Q8",
+    "C8",
+    "C20",
+    "J11",
+    "R144",
+    "C137",
+    "R8",
+    "R20",
+    "R39",
+    "R40",
+    "Q9",
+    "C9",
+    "C21",
+    "J12",
+    "R145",
+    "C138",
+    "R9",
+    "R21",
+    "R41",
+    "R42"
+   ],
+   "role": "three half bridges with edge capacitors, gate network, dampers and motor pads"
+  },
+  {
+   "name": "Motor 3: Voltage and temperature sensing",
+   "refs": [
+    "R55",
+    "R67",
+    "R79",
+    "C124",
+    "R56",
+    "R68",
+    "R80",
+    "C125",
+    "R57",
+    "R69",
+    "R81",
+    "C126",
+    "R87",
+    "R91",
+    "C145",
+    "R119",
+    "RT3",
+    "C108"
+   ],
+   "role": "phase, battery and temperature dividers"
+  },
+  {
+   "name": "Motor 3: Current sensing",
+   "refs": [
+    "U11",
+    "RS3",
+    "R113",
+    "R114",
+    "C154",
+    "C101",
+    "R135",
+    "C112",
+    "R123"
+   ],
+   "role": "shunt, amplifier and output filters",
+   "primary_ref": "U11"
+  },
+  {
+   "name": "Motor 3: Processor supply, reset, boot",
+   "refs": [
+    "C69",
+    "C70",
+    "C71",
+    "C72",
+    "C73",
+    "C81",
+    "C85",
+    "C89",
+    "R107",
+    "TP7",
+    "TP8",
+    "TP9"
+   ],
+   "role": "processor supply capacitors, reset, boot and test points",
+   "primary_ref": "U3"
+  },
+  {
+   "name": "Motor 3: Clock and CAN",
+   "refs": [
+    "Y3",
+    "U15",
+    "C93",
+    "C97",
+    "C149"
+   ],
+   "role": "oscillator and CAN transceiver",
+   "primary_ref": "U15"
+  },
+  {
+   "name": "Motor 3: Driver input resistors",
+   "refs": [
+    "RN9",
+    "RN10"
+   ],
+   "role": "series resistors between processor and driver"
+  },
+  {
+   "name": "Motor 4: Processor",
+   "refs": [
+    "U4"
+   ],
+   "role": "motor processor",
+   "primary_ref": "U4"
+  },
+  {
+   "name": "Motor 4: Gate driver",
+   "refs": [
+    "U8",
+    "C40",
+    "C117",
+    "C44",
+    "R96",
+    "R100",
+    "C159",
+    "R104",
+    "R153",
+    "D14",
+    "D15",
+    "D16",
+    "C34",
+    "C35",
+    "C36"
+   ],
+   "role": "gate driver with supplies, trip level and bootstrap",
+   "primary_ref": "U8"
+  },
+  {
+   "name": "Motor 4: Power stage",
+   "refs": [
+    "C51",
+    "C52",
+    "Q10",
+    "C10",
+    "C22",
+    "J13",
+    "R146",
+    "C139",
+    "R10",
+    "R22",
+    "R43",
+    "R44",
+    "Q11",
+    "C11",
+    "C23",
+    "J14",
+    "R147",
+    "C140",
+    "R11",
+    "R23",
+    "R45",
+    "R46",
+    "Q12",
+    "C12",
+    "C24",
+    "J15",
+    "R148",
+    "C141",
+    "R12",
+    "R24",
+    "R47",
+    "R48"
+   ],
+   "role": "three half bridges with edge capacitors, gate network, dampers and motor pads"
+  },
+  {
+   "name": "Motor 4: Voltage and temperature sensing",
+   "refs": [
+    "R58",
+    "R70",
+    "R82",
+    "C127",
+    "R59",
+    "R71",
+    "R83",
+    "C128",
+    "R60",
+    "R72",
+    "R84",
+    "C129",
+    "R88",
+    "R92",
+    "C146",
+    "R120",
+    "RT4",
+    "C109"
+   ],
+   "role": "phase, battery and temperature dividers"
+  },
+  {
+   "name": "Motor 4: Current sensing",
+   "refs": [
+    "U12",
+    "RS4",
+    "R115",
+    "R116",
+    "C155",
+    "C102",
+    "R136",
+    "C113",
+    "R124"
+   ],
+   "role": "shunt, amplifier and output filters",
+   "primary_ref": "U12"
+  },
+  {
+   "name": "Motor 4: Processor supply, reset, boot",
+   "refs": [
+    "C74",
+    "C75",
+    "C76",
+    "C77",
+    "C78",
+    "C82",
+    "C86",
+    "C90",
+    "R108",
+    "TP10",
+    "TP11",
+    "TP12"
+   ],
+   "role": "processor supply capacitors, reset, boot and test points",
+   "primary_ref": "U4"
+  },
+  {
+   "name": "Motor 4: Clock and CAN",
+   "refs": [
+    "Y4",
+    "U16",
+    "C94",
+    "C98",
+    "C150"
+   ],
+   "role": "oscillator and CAN transceiver",
+   "primary_ref": "U16"
+  },
+  {
+   "name": "Motor 4: Driver input resistors",
+   "refs": [
+    "RN11",
+    "RN12"
+   ],
+   "role": "series resistors between processor and driver"
+  },
+  {
+   "name": "Battery input",
+   "refs": [
+    "J16",
+    "J17"
+   ],
+   "role": "battery pads"
+  },
+  {
+   "name": "3.3 V supply",
+   "refs": [
+    "D1",
+    "R127",
+    "C53",
+    "C54",
+    "U17",
+    "C55",
+    "C56",
+    "L1",
+    "R149",
+    "C142",
+    "R125",
+    "R126",
+    "C57",
+    "C58"
+   ],
+   "role": "buck regulator",
+   "primary_ref": "U17"
+  },
+  {
+   "name": "Heatsink",
+   "refs": [
+    "J18",
+    "J19",
+    "C104",
+    "R131",
+    "C105",
+    "R132"
+   ],
+   "role": "heatsink ground tie"
+  },
+  {
+   "name": "Flight controller",
+   "refs": [
+    "J1",
+    "F1",
+    "D3",
+    "D4",
+    "RN1",
+    "RN4",
+    "C151"
+   ],
+   "role": "flight controller connector with protection"
+  },
+  {
+   "name": "CAN",
+   "refs": [
+    "J2",
+    "D2",
+    "R129",
+    "R130",
+    "C103",
+    "JP1"
+   ],
+   "role": "CAN connector, protector and termination"
+  },
+  {
+   "name": "Debug, on the snap-off section",
+   "refs": [
+    "J3",
+    "D17",
+    "D18",
+    "RN2",
+    "RN3",
+    "R128",
+    "TP13",
+    "TP14"
+   ],
+   "role": "debug connector"
+  },
+  {
+   "name": "Mechanical",
+   "refs": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "FID1",
+    "FID2",
+    "FID3"
+   ],
+   "role": "mounting holes and fiducials"
+  }
+ ],
+ "files_changed": [
+  {
+   "path": "sisyphus.kicad_sch",
+   "sha256_before": "f99cb8cfc29d1bd8f70c376838c42da66eacee5aca53c8429511252665e4287b",
+   "sha256_after": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b",
+   "how": "python3 tools/draw_schematic.py"
+  },
+  {
+   "path": "motor1.kicad_sch",
+   "sha256_before": "ec93e8f09e030f06df9663283ff169bd94550a62ea82ce258a249348b258530b",
+   "sha256_after": "cd9ae62d8af5915614bb2acbc4a3950d99ddb84ba1da778f30ec9fc425f14e5c",
+   "how": "python3 tools/draw_schematic.py"
+  },
+  {
+   "path": "motor2.kicad_sch",
+   "sha256_before": "0388845d34d2270b507d058a4926125ad6b067b7309351379a085306cd04343e",
+   "sha256_after": "50ea5f8fefe050b68c7d3769ae537b4b572a519ac6c102685996e2ae07291075",
+   "how": "python3 tools/draw_schematic.py"
+  },
+  {
+   "path": "motor3.kicad_sch",
+   "sha256_before": "79dda0aaaeecd6d753bf9a4e0e4775f20a5a89346f75a958c964edcf3393c17d",
+   "sha256_after": "4042ee2ca64c91e62c86b932e95fdf684d731e3f5918398dd06d3a710d3fe59e",
+   "how": "python3 tools/draw_schematic.py"
+  },
+  {
+   "path": "motor4.kicad_sch",
+   "sha256_before": "9fa92f7d290a55425716b00746c93aaa0ef58c8f5b83a84f689a09eac3326d9d",
+   "sha256_after": "e9c41cb3416fc1ee48cf2faa2f9e5b6f8e25272b7252928675c91e368204cb56",
+   "how": "python3 tools/draw_schematic.py"
+  },
+  {
+   "path": "power.kicad_sch",
+   "sha256_before": "8cd185c277d8339ee32242dfa2c848c64594e8242e0dbf0d056a7c300136f1c5",
+   "sha256_after": "30e8525926ef880047f03dee7a00105cfa02888672a3f70d5755ab8dd236cb4a",
+   "how": "python3 tools/draw_schematic.py"
+  },
+  {
+   "path": "links.kicad_sch",
+   "sha256_before": "92382b109a2cc0c49075702d1b2572b186333653f91db2a2c70bd0f19b7891f4",
+   "sha256_after": "71c48af5e2a740a532e5afaa2687a58590196751bf948663e905dc98f7655cca",
+   "how": "python3 tools/draw_schematic.py"
+  }
+ ],
+ "commands": [
+  "pcbp check erc",
+  "pcbp equiv /tmp/w/hum/base/sisyphus.kicad_sch sisyphus.kicad_sch",
+  "pcbp hash <sheet> --json",
+  "pcbp equiv /tmp/w/hum/git/sisyphus.kicad_sch sisyphus.kicad_sch",
+  "pcbp check erc"
+ ],
+ "checks": [
+  {
+   "check": "equiv",
+   "result": "PASS",
+   "output": "EQUIVALENT: before 426 parts / 426 nets, after 426 parts / 426 nets, no renames"
+  },
+  {
+   "check": "erc",
+   "result": "PASS",
+   "output": "after: 0 errors, 0 warnings (no worse than any baseline); baseline ERC not rerun"
+  },
+  {
+   "check": "symbol uuid, ref, lib_id, fields, flags, pin uuids per sheet vs base",
+   "result": "PASS",
+   "output": "identical on all 7 sheets (script /tmp/w/hum/cmp.py)"
+  },
+  {
+   "check": "global label count per name and sheet vs /tmp/w/hum/git/",
+   "result": "PASS",
+   "output": "identical on all 7 sheets; links CUR_AVG, CANH, CANL restored"
+  },
+  {
+   "check": "equiv vs /tmp/w/hum/git/ after label restore",
+   "result": "PASS",
+   "output": "EQUIVALENT: 426 parts / 426 nets on both sides; ERC 0 errors, 0 warnings"
+  }
+ ],
+ "unverified": [
+  "pcbp hash sch:fields differs on motor1-4, power and links while sch:netlist matches on all sheets; real-part symbols are identical, so the cause is inferred to be the power symbols (#PWR, PWR_FLAG) that the view also counts. G2 evidence bound to sch:fields may show stale."
+ ],
+ "knowledge_read": [],
+ "knowledge_gaps": []
+}

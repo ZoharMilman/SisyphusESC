@@ -278,7 +278,8 @@ def main():
     outline(board)
     break_holes(board)
     keepouts(board)
-    labels(board)
+    if not os.environ.get("NOLAB"):
+        labels(board)
     pcbnew.SaveBoard(str(PCB), board)
     print(f"{len(board.GetFootprints())} parts, {waiting} without a place")
 

@@ -31,7 +31,7 @@ Optional: gate-source resistors R25 to R48, 0 ohm resistors R13 to R24, and the 
 **43 mm does not hold with all parts.** 45 mm looks workable but stays tight: signal tracks are still not counted. Picture: `skeleton-45mm.png`. One random start per row, via areas estimated.
 
 ## Result at 45 x 45 mm
-With the inner half bridge turned by 90 degrees, each processor sits over a field of ground vias and each shunt in a corner outside the heatsink. After that all 426 parts found a place. KiCad's check: 0 courtyard overlaps, 0 differences from the schematic, 8 pads too close to the edge still to move. `tools/placement.json` holds the places and `tools/place_board.py` builds the board from them. This is a first placement: nothing is routed, and no reviewer has seen it.
+With the inner half bridge turned by 90 degrees, each processor sits over a field of ground vias and each shunt in a corner outside the heatsink. After that all 426 parts found a place. KiCad's check: 0 courtyard overlaps, 0 differences from the schematic, 0 errors. All 244 distance limits in `.pcba-workflow/routing-constraints.json` are met. `tools/placement.json` holds the places and `tools/place_board.py` builds the board from them. This is a first placement: nothing is routed, and no reviewer has seen it.
 
 Second pass of the packer: `pack_skeleton INPUT SIZE SEED MILLION_MOVES OUTPUT START_FILE START_TEMPERATURE`.
 

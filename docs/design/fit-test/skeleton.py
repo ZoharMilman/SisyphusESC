@@ -19,7 +19,7 @@ for m in range(4):
     q=lambda i:f'Q{3*m+i}'; c=lambda i:f'C{3*m+i}'; d=lambda i:f'C{12+3*m+i}'; j=lambda i:f'J{3+3*m+i}'
     k=m
     ax,ay=-3.8,-e+4.13+3.0                      # A: phase up (3 quarter turns ccw)
-    put(q(1),ax,ay,3,0,k); put(c(1),ax-3.54-.8,ay+1.3,3,0,k); put(d(1),ax-3.54-.8-1.6,ay-1.75,1,0,k)
+    put(q(1),ax,ay,3,0,k); put(c(1),ax-3.54-.8,ay+1.3,3,0,k); put(d(1),ax-3.54-.8,ay-1.77,1,0,k)
     bx,by=-e+4.13+3.0,-5.5                       # B: phase left
     put(q(2),bx,by,0,0,k); put(c(2),bx+1.3,by+3.54+.8,0,0,k)
     put(d(2),bx-1.75,by+3.54+.8,2,0,k)
@@ -69,7 +69,10 @@ for r in refs:
     for p in P[r]['pads']:
         if p[5]: nets.setdefault(p[5],[]).append((ix[r],p[1]-cx,p[2]-cy))
 sig=[q for n,q in nets.items() if len({a for a,_,_ in q})>1 and n not in('GND','+3V3','+BATT')]
-G=[(ix[a],ix[k['anchor']],k['max_dist_mm']) for k in R['part_groups'] for a in k['parts'] if a in ix and k['anchor'] in ix]
+for n,q in nets.items():
+    if 'HSE_8MHZ' in n: sig+=[q]*90
+    if n.split('/')[-1][:3] in('GH_','GL_'): sig+=[q]*2
+G=[(ix[a],ix[k['anchor']],max(.3,k['max_dist_mm']-(1.6 if k['anchor'][0]=='U' and int(k['anchor'][1:])<5 else 1.1))) for k in R['part_groups'] for a in k['parts'] if a in ix and k['anchor'] in ix]
 N=lambda a,b,d:G.append((ix[a],ix[b],d)) if a in ix and b in ix else None
 for m in (1,2,3,4):
     N(f'RT{m}',f'Q{3*m}',2.5); N(f'C{151+m}',f'U{8+m}',1); N(f'C{98+m}',f'U{8+m}',1); N(f'C{90+m}',f'Y{m}',1); N(f'R{108+2*m-1}',f'U{8+m}',2); N(f'R{108+2*m}',f'U{8+m}',2)

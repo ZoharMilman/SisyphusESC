@@ -1200,14 +1200,23 @@
    "confidence": "estimated"
   },
   {
-   "name": "Motor 1 local bus capacitors",
+   "name": "Motor 1 local bus capacitor, bridge B",
    "parts": [
-    "C45",
-    "C46"
+    "C45"
    ],
    "anchor": "Q2",
    "max_dist_mm": 8,
-   "source": "emc.md N-08",
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 1 local bus capacitor, bridge A",
+   "parts": [
+    "C46"
+   ],
+   "anchor": "Q1",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
    "confidence": "estimated"
   },
   {
@@ -1420,14 +1429,23 @@
    "confidence": "estimated"
   },
   {
-   "name": "Motor 2 local bus capacitors",
+   "name": "Motor 2 local bus capacitor, bridge B",
    "parts": [
-    "C47",
-    "C48"
+    "C47"
    ],
    "anchor": "Q5",
    "max_dist_mm": 8,
-   "source": "emc.md N-08",
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 2 local bus capacitor, bridge A",
+   "parts": [
+    "C48"
+   ],
+   "anchor": "Q4",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
    "confidence": "estimated"
   },
   {

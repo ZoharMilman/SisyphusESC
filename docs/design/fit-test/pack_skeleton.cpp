@@ -27,7 +27,7 @@ if(p[i].m){int m=p[i].m;F qx=(m==2||m==3?1:-1)*cx,qy=(m>=3?1:-1)*cy;t+=0.5f*(max
  return t;}
 F gd(const G&q){F a=max(0.f,max(X0[q.a]-X1[q.b],X0[q.b]-X1[q.a])),b=max(0.f,max(Y0[q.a]-Y1[q.b],Y0[q.b]-Y1[q.a]));return max(0.f,hypotf(a,b)-q.d);}
 F nl(const N&q){F a=1e9,b=1e9,c=-1e9,d=-1e9;for(size_t k=0;k<q.a.size();k++){auto&z=p[q.a[k]];F dx=q.dx[k],dy=q.dy[k],x,y;if(z.s==1)dx=-dx;switch(z.o){case 0:x=dx;y=dy;break;case 1:x=dy;y=-dx;break;case 2:x=-dx;y=-dy;break;default:x=-dy;y=dx;}x+=z.x;y+=z.y;a=min(a,x);b=min(b,y);c=max(c,x);d=max(d,y);}return c-a+d-b;}
-F wl(int i){F t=0;for(int k:pn[i])t+=nl(n[k]);return t*0.05f;} F gl(int i){F t=0;for(int k:pg[i])t+=gd(g[k]);return t*0.6f;}
+F wl(int i){F t=0;for(int k:pn[i])t+=nl(n[k]);return t*0.05f;} F gl(int i){F t=0;for(int k:pg[i])t+=gd(g[k]);return t*2.5f;}
 int main(int ac,char**av){S=atof(av[2]);R.seed(atoi(av[3]));double M=atof(av[4])*1e6;ifstream f(av[1]);int k;f>>k;p.resize(k);for(auto&q:p){f>>q.r>>q.c>>q.m>>q.w>>q.h>>q.f>>q.x>>q.y>>q.o>>q.s;if(!q.f)q.s=1;if(q.f==2){f>>q.hw>>q.hh;q.hx=q.x;q.hy=q.y;}}for(int i=0;i<k;i++)if(p[i].c=='G')GB.push_back(i);
  f>>k;n.resize(k);pn.resize(p.size());pg.resize(p.size());for(int i=0;i<k;i++){int z;f>>z;set<int>s;while(z--){int a;F b,c;f>>a>>b>>c;n[i].a.push_back(a);n[i].dx.push_back(b);n[i].dy.push_back(c);s.insert(a);}for(int a:s)pn[a].push_back(i);}
  f>>k;g.resize(k);for(int i=0;i<k;i++){f>>g[i].a>>g[i].b>>g[i].d;pg[g[i].a].push_back(i);pg[g[i].b].push_back(i);}

@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "head": "ee34ea3d2bfda78e4c2b749d0717f11afebf63f8",
    "dirty": false
   }
  },
@@ -367,7 +367,8 @@
     "E-0283",
     "E-0284",
     "E-0286",
-    "E-0287"
+    "E-0287",
+    "E-0288"
    ],
    "since": "2026-12-31T18:06:11+00:00"
   },
@@ -16157,6 +16158,44 @@
     "path": ".pcba-workflow/renders/sisyphus-3d-top.png",
     "sha256": "5418655fd75ae6dc4abb7e2ec8287276eddcefaf8d139d68d5a54b9138edc9c1"
    }
+  },
+  {
+   "id": "E-0288",
+   "gate": "G3",
+   "item": "check:render-3d",
+   "result": "FAIL",
+   "command": "pcbp render --3d",
+   "exit_code": 1,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "raw",
+     "sha256": "69deaa20b9b313f976a9fd6b0eca048f7266c234e3701a0dff6bffe4cbdd8a14"
+    }
+   ],
+   "tools": [
+    {
+     "name": "kicad-cli",
+     "version": "10.0.9"
+    }
+   ],
+   "commit": "ee34ea3d2bfda78e4c2b749d0717f11afebf63f8",
+   "dirty": false,
+   "date": "2026-12-31T18:08:12+00:00",
+   "by": {
+    "kind": "script",
+    "name": "render",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/renders/sisyphus-3d-top.png",
+    "sha256": "8d34f9f345eecf7d4ccc8e807a3c033010f642eec63c34666dfb78f0913e4411"
+   }
   }
  ],
  "reviews": [
@@ -17079,18 +17118,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "72cc90b7baf07221673c672e79095df129bdfe5b9c47e0fbcdb7b212c370f5b1",
-   "generated": "2026-12-31T18:07:18+00:00"
+   "sha256": "c1b4c2c517f78a75aeca60166aca9b32439b455a8df0bfe3d85315ef3a97f3c9",
+   "generated": "2026-12-31T18:08:18+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T18:07:18+00:00"
+   "generated": "2026-12-31T18:08:18+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "a38f5c835940f71ba3b84e426821316a5d2f2a4297d837ded5a9c890a89504d6",
-   "generated": "2026-12-31T18:07:18+00:00"
+   "generated": "2026-12-31T18:08:18+00:00"
   }
  ],
  "archive": []

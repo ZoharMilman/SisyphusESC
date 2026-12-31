@@ -2121,7 +2121,8 @@
     ],
     "cin_vin_pad": "1",
     "cin_gnd_pad": "2",
-    "max_loop_mm": 3,
+    "max_loop_mm": 8,
+    "max_cin_dist_mm": 1.6,
     "source": "power-design.md P-01",
     "confidence": "estimated"
    },

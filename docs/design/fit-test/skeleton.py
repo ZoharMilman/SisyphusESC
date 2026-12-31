@@ -40,6 +40,15 @@ def edge(ref,x,y,o):                 # shared parts, control side; x mirrored co
 def half(ref): c=P[ref]['cy']; return (c[2]-c[0])/2,(c[3]-c[1])/2
 edge('J16',-e+3.6,-e+3.6,0); edge('J17',-e+11.4,-e+3.35,0)
 edge('J1',0,e-half('J1')[1]+.05,0); edge('J2',-e+half('J2')[1]-.05,0,3)
+BLOCK={"U17": [0, 0, 180, "B"], "C54": [-0.4, -2.33, 180, "B"], "C53": [-0.4, -4.31, 180, "B"], "C55": [2.02, -0.5, 270, "B"], "C56": [2.02, 1.47, 90, "B"], "R126": [0.5, 2.07, 0, "B"], "R125": [2.48, 2.96, 0, "B"], "L1": [5.19, -0.8, 180, "B"], "C57": [6.93, 3.26, 90, "B"], "C58": [4.84, 3.26, 90, "B"], "R149": [2.48, -4.09, 270, "B"], "C142": [3.53, -4.09, 90, "B"]}   # 3.3 V converter as one rigid group, from U17's origin
+import os
+BX,BY=map(float,os.environ.get("REG","2.64,-16.75").split(","))
+CORE=('U17','C54','C53','C55','C56','L1'); START={}
+for r,(dx,dy,d,_) in BLOCK.items():
+    b=P[r]['cy']; cx,cy=-(b[0]+b[2])/2,(b[1]+b[3])/2
+    for _ in range(d//90): cx,cy=cy,-cx
+    (fix if r in CORE else START)[r]=(dx+cx+BX,dy+cy+BY,d//90%4,1)
+json.dump(START,open('start.json','w'))
 block.append((e-1.0,0,2.0,8,1))       # tracks to the snap-off section leave here
 near=[(r,'TAB') for r in('RN2','RN3','R128') if r in P]
 def cls(r,x):
@@ -58,7 +67,7 @@ for r in refs:
     if r[0]=='H': w=h=0.01
     else: w+=.02; h+=.02
     m={'motor1':1,'motor2':2,'motor3':3,'motor4':4}.get(P[r]['sheet'],0)
-    f=fix.get(r); L.append(f"{r} {cls(r,P[r])} {m} {w:.3f} {h:.3f} "+(f"{3 if r[0]=='U' else 1} {f[0]:.3f} {f[1]:.3f} {f[2]} {f[3]}" if f else "0 0 0 0 0"))
+    f=fix.get(r); L.append(f"{r} {cls(r,P[r])} {m} {w:.3f} {h:.3f} "+(f"{3 if r in('U1','U2','U3','U4') else 1} {f[0]:.3f} {f[1]:.3f} {f[2]} {f[3]}" if f else "0 0 0 0 0"))
 for i,b in enumerate(block):
     if b[4]=='V': L.append(f"_{i} V 0 3.0 1.4 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}") if b[5:]!=('A',) else L.append(f"_{i} V 0 5.0 1.0 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}")
     elif b[4]=='G': L.append(f"_{i} G 0 {b[2]} {b[3]} 1 {b[0]:.3f} {b[1]:.3f} 0 3")
@@ -71,12 +80,14 @@ for r in refs:
 sig=[q for n,q in nets.items() if len({a for a,_,_ in q})>1 and n not in('GND','+3V3','+BATT')]
 for n,q in nets.items():
     if 'HSE_8MHZ' in n: sig+=[q]*90
+    if n.endswith('/FB'): sig+=[q]*20
     if n.split('/')[-1][:3] in('GH_','GL_'): sig+=[q]*2
 G=[(ix[a],ix[k['anchor']],max(.3,k['max_dist_mm']-(1.6 if k['anchor'][0]=='U' and int(k['anchor'][1:])<5 else 1.1))) for k in R['part_groups'] for a in k['parts'] if a in ix and k['anchor'] in ix]
 N=lambda a,b,d:G.append((ix[a],ix[b],d)) if a in ix and b in ix else None
 for m in (1,2,3,4):
     N(f'RT{m}',f'Q{3*m}',2.5); N(f'C{151+m}',f'U{8+m}',1); N(f'C{98+m}',f'U{8+m}',1); N(f'C{90+m}',f'Y{m}',1); N(f'R{108+2*m-1}',f'U{8+m}',2); N(f'R{108+2*m}',f'U{8+m}',2)
 for r in ('RN1','RN4','D3','D4','C151','F1'): N(r,'J1',5)
+N('R127','C53',1.5); N('D1','R127',1.5)
 for r in ('D2','R129','R130','JP1','C103'): N(r,'J2',6)
 G+=[(ix[r],tab,2) for r,_ in near]
 

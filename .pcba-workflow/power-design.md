@@ -210,7 +210,7 @@ Battery 25.2 V, lead 0.3-0.7 uH, 15-30 mohm (`calc`, `est` inputs):
 One solid ground, no split (emc.md). Feedback and VCC returns go to the regulator's ground pin area.
 
 ## Layout constraints
-- [SPEC] P-01 100 nF at the VIN and GND pins, same layer, loop under 3 mm. 10 uF directly behind it.
+- [SPEC] P-01 100 nF at the VIN and GND pins, same layer, at most 1.6 mm from the VIN pad; loop at most 8 mm. 10 uF directly behind it. The loop is measured as the path through the four pad centres. The chip's VIN and GND pads are 1.66 mm apart, so 3.3 mm is the floor before the capacitor has any size, and 7.6 mm is what an 0603 capacitor reaches with normal part spacing. The first limit, 3 mm, was an estimate that no placement can meet. `tools/placement.json` holds the converter's core (U17, C53 to C56, L1) as one fixed group.
 - [SPEC] P-02 Switch copper on L6 only, as small as the inductor pad allows. 5 mm from oscillators, CAN and the signal connector (emc.md N-23).
 - [SPEC] P-03 Diode and 2.2 ohm next to the 10 uF. Battery tap at the bank, not at a motor stage.
 - [SPEC] P-04 Feedback divider at the FB pin, sense at the output capacitor, away from the switch copper.

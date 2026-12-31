@@ -275,3 +275,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:36:10+00:00", "event": "status", "item": "sourcing-2", "from": "PENDING", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:36:10+00:00", "event": "status", "item": "sourcing-3", "from": "PENDING", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:36:10+00:00", "event": "review-save", "id": "RV-0023", "kind": "sourcing", "gate": "sourcing-2", "verdict": "PASS", "evidence": "E-0198"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:36:35+00:00", "event": "evidence", "id": "E-0199", "gate": "G2", "item": "check:humanization-baseline", "result": "PASS"}

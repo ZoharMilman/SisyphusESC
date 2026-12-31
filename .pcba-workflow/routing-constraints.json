@@ -2055,14 +2055,25 @@
    "anchor_pad": "8"
   },
   {
-   "name": "Regulator output capacitors",
+   "name": "Regulator output capacitor, first",
    "parts": [
-    "C57",
+    "C57"
+   ],
+   "anchor": "L1",
+   "anchor_pad": "2",
+   "max_dist_mm": 3,
+   "source": "TI SNVSBB6 layout section, from the coil output pad; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Regulator output capacitor, second",
+   "parts": [
     "C58"
    ],
    "anchor": "L1",
-   "max_dist_mm": 3.6,
-   "source": "TI SNVSBB6 layout section; distance is a judgement; the distance itself is a judgement. C57 within 3 mm, the second one (C58) up to 3.6 mm",
+   "anchor_pad": "2",
+   "max_dist_mm": 8,
+   "source": "Judgement: the vias of motor 2 bridge B take the room beside the coil. The first capacitor carries the fast ripple; join C58 with a wide 3.3 V area",
    "confidence": "estimated"
   },
   {

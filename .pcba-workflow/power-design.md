@@ -215,8 +215,8 @@ One solid ground, no split (emc.md). Feedback and VCC returns go to the regulato
 - [SPEC] P-03 Diode and 2.2 ohm next to the 10 uF. Battery tap at the bank, not at a motor stage.
 - [SPEC] P-04 Feedback divider at the FB pin, sense at the output capacitor, away from the switch copper.
 - [SPEC] P-05 3.3 V as a pour or 1 mm track, drop below 30 mV at 0.4 A.
-- [SPEC] P-06 Regulator on the control side, in the coolest corner, not above a transistor.
-- [SPEC] P-07 3.3 V ceramics 3 mm or more from board edge, screw holes and break line.
+- [SPEC] P-06 Regulator on the control side, in the coolest corner, not above a transistor. Exception in the 47 mm placement: U17 and L1 sit under Q5. Estimate 120 °C in U17 with the board at 100 °C, limit 150 °C: measure at G7.
+- [SPEC] P-07 3.3 V ceramics 3 mm or more from board edge, screw holes and break line. Exception in the 47 mm placement: C53 is 0.7 mm from the edge, set parallel to it. If it cracks, R127 limits the current and the 3.3 V supply is lost: handle the edge with care, consider a soft-termination type for a second batch.
 - [SPEC] P-08 Bank: same path length for every can, legs 10 mm or less.
 
 ## Agreement with the other notes

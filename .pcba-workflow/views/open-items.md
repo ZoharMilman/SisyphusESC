@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | STALE | artifact:architecture |
-| G1 | STALE | approval:power-tree-approved |
 | G1 | STALE | check:footprint-source-decided |
 | G1 | STALE | check:footprint-pads |
 | G1 | STALE | check:diagrams |

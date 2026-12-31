@@ -92,6 +92,7 @@ Bare rating about 13 A with free air on both faces, less in a stack. The sink mu
 | Bare rating | Four motors, 10 / 15 / 20 / 25 A, until under 1 K per minute | 15 A at 100 °C board or less |
 | Bare peak | 30 and 45 A from 45 and 60 °C | Time to 100 °C board |
 | Sink rating | 25 / 35 / 45 A, at least 5 min, then 55 A for 10 s. Bench supply or battery bank | 100 °C board, 125 °C junction (from sensor plus offset) |
+| Processor temperature | During the sink rating test, read the processor's own sensor on all four motors | 105 °C junction, the limit of the fitted grade. Its 85 °C ambient rating is exceeded near full load, so users must be told |
 | Pad | Print on pad at 12 places, thickness after use, board bow | Full print, stop height reached |
 | Copper drop | Battery pads to each bridge at 180 A | Planes and pads 8 W or less |
 | NTC offset | Still and moving air, with and without sink | Sets the AM32 limit |

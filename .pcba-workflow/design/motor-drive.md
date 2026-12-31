@@ -98,7 +98,7 @@ Calculated, nothing measured. Full record: review folder G2.
 - **330 pF at each phase divider, C118 to C129.** 0.54 to 0.60 us, at most 0.4 degrees at 1750 Hz. AM32 has no blanking, so ringing could trigger a false crossing.
 - **100 nF at the battery voltage pin, C143 to C146.** AM32 samples for 62.5 ns from a 9.1k source. Without the capacitor 21 to 25 % of the previous reading stays in the result.
 - **Trip level is now 0.37 V:** about 160 A hot at worst (supply and resistor tolerance included), about 830 A cold at worst. 0.47 V was tried: a cold, slow driver then never tripped on wires shorted through 10 mohm (1060 A until the capacitors were empty). At 0.37 V it trips after 41 us, a typical one after 10 us. At 0.25 V (107 A hot at worst) a sudden full throttle could trip it, and the motor stays off until zero throttle. If R97 opens, the protection is off without a sign: measure SCREF to ground on every motor first.
-- **AM32 target:** `USE_HSE_BYPASS 1`, `MILLIVOLT_PER_AMP 20`, `CURRENT_OFFSET 0`, `TARGET_VOLTAGE_DIVIDER 110`, `DEAD_TIME 120` (750 ns, because high-gate turn-off takes 0.40 to 0.56 us).
+- **AM32 target:** `USE_HSE_BYPASS 1`, `USE_NTC` with `HAVE_CONVERT_TEMPERATURE` (own thermistor table, see thermal.md), no `USE_LED_STRIP`, `MILLIVOLT_PER_AMP 20`, `CURRENT_OFFSET 0`, `TARGET_VOLTAGE_DIVIDER 110`, `DEAD_TIME 120` (750 ns, because high-gate turn-off takes 0.40 to 0.56 us).
 - **Thermistor in AM32:** own table for 10k B3380 with a 10k pull-up to 3.3 V, on PB1 (ADC1 channel 12).
 - **nFAULT has no test pad.** Probe it at R101 to R104.
 - **Braking current reads 0**, because the amplifier reference is ground. Watch braking through the bus voltage.

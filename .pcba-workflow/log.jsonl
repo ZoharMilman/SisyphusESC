@@ -238,3 +238,13 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:20:21+00:00", "event": "status", "item": "G1", "from": "PASS", "to": "STALE"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:21:23+00:00", "event": "status", "item": "FW1", "from": "PASS", "to": "STALE"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:21:23+00:00", "event": "status", "item": "SF2", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:20+00:00", "event": "approve", "id": "A-0009", "what": "power-tree-approved", "gate": "G1"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:20+00:00", "event": "decide", "id": "D-0018", "subject": "R97.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:21+00:00", "event": "decide", "id": "D-0019", "subject": "R98.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:21+00:00", "event": "decide", "id": "D-0020", "subject": "R99.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:21+00:00", "event": "decide", "id": "D-0021", "subject": "R100.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:22+00:00", "event": "decide", "id": "D-0022", "subject": "C41.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:22+00:00", "event": "decide", "id": "D-0023", "subject": "C42.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:22+00:00", "event": "decide", "id": "D-0024", "subject": "C43.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:23+00:00", "event": "decide", "id": "D-0025", "subject": "C44.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:27:23+00:00", "event": "decide", "id": "D-0026", "subject": "R128.part", "status": "active", "supersedes": []}

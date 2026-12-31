@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "7d51d30d0aad806ebc90cade4baabffd83588a18",
-   "dirty": true
+   "head": "6c2b38c576c6ce4ef5b7d209f59022c9d578e73b",
+   "dirty": false
   }
  },
  "pipeline": {
@@ -185,14 +185,16 @@
     "E-0160",
     "E-0161",
     "E-0162",
-    "E-0166"
+    "E-0166",
+    "E-0178"
    ],
    "since": "2026-12-31T07:20:21+00:00",
    "approvals": [
     "A-0005",
     "A-0006",
     "A-0007",
-    "A-0008"
+    "A-0008",
+    "A-0009"
    ],
    "tag": "sisyphus-A0-G1.2",
    "inputs_digest": "9e11f95c3cc34de24faca96e2650f142fce7685f20c3adaa63df65a96f7050b1",
@@ -210,8 +212,6 @@
     }
    ],
    "blocked_by": [
-    "artifact:architecture",
-    "approval:power-tree-approved",
     "check:footprint-source-decided",
     "check:footprint-pads",
     "check:diagrams",
@@ -7600,6 +7600,38 @@
     "path": ".pcba-workflow/reports/SF2/E-0177.json",
     "sha256": "7484037cd83523954e335ea155443335e2b825d36852b1a7071d8115034b2740"
    }
+  },
+  {
+   "id": "E-0178",
+   "gate": "G1",
+   "item": "artifact:architecture",
+   "result": "PASS",
+   "inputs": [
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "82bb461262d90a8c9d581c7480e040b261c5fa485162d03900f1e0bc6b5d4105"
+    },
+    {
+     "path": "G2-handoff.md",
+     "view": "raw",
+     "sha256": "c5f9fb9b5fa48ff511686206343ed7c2111fd3be8cf396928c621e5622b8598c"
+    },
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "97a58c5402f79cdd7c015b95bf460dfb18657cc5cbfb395bd6db7300a12e3fea"
+    }
+   ],
+   "command": "pcbp approve power-tree-approved --gate G1",
+   "commit": "6c2b38c576c6ce4ef5b7d209f59022c9d578e73b",
+   "dirty": false,
+   "date": "2026-12-31T11:27:14+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -7916,6 +7948,19 @@
     "E-0097",
     "E-0158"
    ]
+  },
+  {
+   "id": "A-0009",
+   "what": "power-tree-approved",
+   "gate": "G1",
+   "by": "Krypton",
+   "date": "2026-12-31T11:27:14+00:00",
+   "statement": "Approve the small parts (card, 2026-12-31: 'Approve these small extra parts from the full schematic review?')",
+   "corrections": "10 nF C156 to C159 (C15195) at each driver's SCREF pin; protectors D17 and D18 (C138714) at the debug plug on the snap-off section; R128 220 ohm (C22962) instead of 120 ohm. Regulators and rails unchanged.",
+   "evidence": [
+    "E-0097",
+    "E-0178"
+   ]
   }
  ],
  "waivers": [],
@@ -8134,6 +8179,150 @@
    "by": "user",
    "status": "active",
    "gate": "G1"
+  },
+  {
+   "id": "D-0018",
+   "subject": "R97.part",
+   "date": "2026-12-31T11:27:20+00:00",
+   "text": "1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "R97",
+     "lcsc": "C25867"
+    }
+   ]
+  },
+  {
+   "id": "D-0019",
+   "subject": "R98.part",
+   "date": "2026-12-31T11:27:20+00:00",
+   "text": "1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "R98",
+     "lcsc": "C25867"
+    }
+   ]
+  },
+  {
+   "id": "D-0020",
+   "subject": "R99.part",
+   "date": "2026-12-31T11:27:21+00:00",
+   "text": "1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "R99",
+     "lcsc": "C25867"
+    }
+   ]
+  },
+  {
+   "id": "D-0021",
+   "subject": "R100.part",
+   "date": "2026-12-31T11:27:21+00:00",
+   "text": "1.5k 0402 C25867, sets the trip level to 0.37 V. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "R100",
+     "lcsc": "C25867"
+    }
+   ]
+  },
+  {
+   "id": "D-0022",
+   "subject": "C41.part",
+   "date": "2026-12-31T11:27:21+00:00",
+   "text": "1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C41",
+     "lcsc": "C559769"
+    }
+   ]
+  },
+  {
+   "id": "D-0023",
+   "subject": "C42.part",
+   "date": "2026-12-31T11:27:22+00:00",
+   "text": "1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C42",
+     "lcsc": "C559769"
+    }
+   ]
+  },
+  {
+   "id": "D-0024",
+   "subject": "C43.part",
+   "date": "2026-12-31T11:27:22+00:00",
+   "text": "1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C43",
+     "lcsc": "C559769"
+    }
+   ]
+  },
+  {
+   "id": "D-0025",
+   "subject": "C44.part",
+   "date": "2026-12-31T11:27:22+00:00",
+   "text": "1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C44",
+     "lcsc": "C559769"
+    }
+   ]
+  },
+  {
+   "id": "D-0026",
+   "subject": "R128.part",
+   "date": "2026-12-31T11:27:23+00:00",
+   "text": "220 ohm 0603 C22962 instead of 120 ohm. Owner 2026-12-31: chose 'Approve the small parts'",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "R128",
+     "lcsc": "C22962"
+    }
+   ]
   }
  ],
  "documents": [
@@ -8180,18 +8369,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "c8ceb570e5d46e9289215482dc1bc9da621488c1c3237547a563b17cefb5e629",
-   "generated": "2026-12-31T07:23:52+00:00"
+   "sha256": "4e2482e3dd3bbaa08b5e6ff871cbdf8d7057c47026b03235b616a5ebdad271d9",
+   "generated": "2026-12-31T11:27:20+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-31T07:23:52+00:00"
+   "generated": "2026-12-31T11:27:20+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "854fa0b044c371aac6d82407083c52e1842dc78a75d0903afa2011da71ce5d6e",
-   "generated": "2026-12-31T07:23:52+00:00"
+   "sha256": "80e07cdbfe4de5ceed0cca7c0c4b9876c5f166544567782905f5a8e603e28b09",
+   "generated": "2026-12-31T11:27:20+00:00"
   }
  ],
  "archive": []

@@ -18,7 +18,8 @@ Basis for each value: **[src]** read for this work (list at the end), **[calc]**
 | DShot, telemetry and current protection | 2 x TPD4E05U06DQAR, C138714 | 81771 | Extended |
 | Series resistors | 4 x array 4 x 100 ohm, 4D02WGJ0101TCE, C48442 (1 DShot, 2 SWD, 1 telemetry) | 173954 | Extended |
 | Debug connector | JST SM10B-GHS-TB, C2683602 | 31020 | Extended |
-| Debug 3.3 V series resistor | 120 ohm 0603, C22787 | 2946474 | Basic |
+| Debug 3.3 V series resistor | 220 ohm 0603, C22962 | see the stock check | Basic |
+| Debug plug protectors D17, D18 | TPD4E05U06, C138714 | see the stock check | On the snap-off section; once it is removed, the SWD lines have only their 100 ohm |
 
 Availability at a western distributor was not checked.
 
@@ -156,8 +157,8 @@ The Betaflight order is the published standard, read on 2026-12-30: JST SH 8-pin
 |---|---|---|---|---|---|---|---|---|---|
 | 3.3 V sense | SWDIO1 | SWCLK1 | SWDIO2 | SWCLK2 | SWDIO3 | SWCLK3 | SWDIO4 | SWCLK4 | GND |
 
-- **Series parts on the main board, before the break:** 100 ohm in each SWD line, 120 ohm in the 3.3 V line. A short at the broken edge then gives 27.5 mA and 0.09 W in a 0.1 W resistor [calc], instead of resetting all four motors.
-- **3.3 V sense tells the ST-Link the level.** STLINK-V3MINIE lists it as an input, 1.65-3.6 V; its current is not stated [src 12]. If it loads the 120 ohm resistor too much, lower the value and use a larger resistor.
+- **Series parts on the main board, before the break:** 100 ohm in each SWD line, 220 ohm in the 3.3 V line. A short at the broken edge then gives 15.6 mA and 53 mW in a 0.1 W resistor [calc], instead of resetting all four motors.
+- **3.3 V sense tells the ST-Link the level.** STLINK-V3MINIE lists it as an input, 1.65-3.6 V; its current is not stated [src 12]. If it loads the 220 ohm resistor too much, lower the value and use a larger resistor.
 - **Pads on the main board:** SWDIO, SWCLK and NRST per processor, one 3.3 V, one GND: 14 pads, 1.0 mm. Reset is not on the plug. It is needed only to rescue a chip that no longer answers.
 - **Adapter:** GH 10-pin to four plugs, or a small selector board. To STDC14: 3 = 3.3 V, 4 = SWDIO, 6 = SWCLK, 5 = GND, 12 = NRST [src 12].
 - Common SWCLK with four data lines would save three contacts. It lost: one short would take all four away.
@@ -178,7 +179,7 @@ An ST article gives 3.6 V as the most a 5 V-tolerant (FT) pin accepts with the s
 | CANH, CANL | Leakage 5 uA at most per transceiver, unpowered [src 5]. Bus works | Unpowered partner: its own property |
 | CAN, nothing plugged in | - | Bus has no termination. The four nodes still see each other. Slow edges can cause error frames: test |
 | SWDIO, SWCLK | Genuine ST-Link has no reference voltage and should not drive hard. A clone drives 3.3 V: 100 ohm limits it | Pull currents only |
-| 3.3 V sense | **A clone's 3.3 V output would feed the whole board through 120 ohm, up to 27 mA.** Do not connect it | At most 27 mA into the probe |
+| 3.3 V sense | **A clone's 3.3 V output would feed the whole board through 220 ohm, up to 16 mA.** Do not connect it | At most 16 mA into the probe |
 
 **PC connection with motors running:** the USB ground joins the battery ground. Use a laptop on battery or a USB isolator.
 
@@ -195,7 +196,7 @@ An ST article gives 3.6 V as the most a 5 V-tolerant (FT) pin accepts with the s
 | 4 transceivers, idle bus | 33 mA max (4 x 8.2) | |
 | 4 transceivers, busy bus | 60 mA [est] | 85 mA with one sending, 240 mA upper bound for one bit when all four acknowledge |
 | 4 oscillators | 40 mA max (listing) | 40 mA |
-| Debug 3.3 V | about 0 | 27 mA into a short |
+| Debug 3.3 V | about 0 | 16 mA into a short |
 | **Total for the regulator** | **100 mA** | **310 mA**, short peaks from local capacitors |
 
 Processors are not included. No 5 V supply is needed.

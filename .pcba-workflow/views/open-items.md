@@ -13,7 +13,6 @@ Generated.
 | G2 | IN_PROGRESS | check:footprint-pads |
 | G2 | IN_PROGRESS | check:connector-polarity-decided |
 | G2 | IN_PROGRESS | check:diagrams |
-| G2 | IN_PROGRESS | agent:circuit-reviewer(full) |
 | G2 | IN_PROGRESS | agent:schematic-humanizer(full) |
 | G2 | IN_PROGRESS | check:humanization-closeout |
 | G2 | IN_PROGRESS | checkpoint:sourcing-2 |
@@ -90,3 +89,4 @@ Generated.
 | G2 | PASS | RV-0017: 6 open finding(s) |
 | sourcing-1 | PASS | RV-0018: 3 open finding(s) |
 | sourcing-1 | PASS | RV-0020: 3 open finding(s) |
+| G2 | PASS | RV-0021: 5 open finding(s) |

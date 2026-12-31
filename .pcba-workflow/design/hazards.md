@@ -17,8 +17,8 @@ Gate G1, 2026-12-29, updated 2026-12-30 for 25 A continuous and 45 A bursts. Vol
 | H-11 | Capacitor bank overheats | Six cans, 3.6 to 3.9 A each at steady 25 A, 4.1 A at the worst throttle in a burst, rated 3.8 A at 105 C | 25 A at half duty on a test stand is not covered | Can temperature, limit 105 C |
 | H-12 | Heatsink touches live metal | Insulating pad and solid stops. Transistor tops count as live | Damaged pad | Resistance heatsink to battery and phases before each power-up |
 | H-13 | Battery voltage on the flight controller plug | Fuse F1, 1 A, breaks 300 A at 32 V DC (Littelfuse 451/453 sheet, confirmed). Plan at most 0.75 A continuous at 25 C, less on a hot board (`est`). Its own 0.15 ohm keeps a hard short to about 120 A | Wrong pin order destroys the flight controller | Check the pin order with a meter |
-| H-14 | Static discharge at plugs | D2 to D4 and the ratings of the CAN chips | SWD pads have only 100 ohm | Visual and function test |
-| H-15 | Power fed back through signal wires | 100 ohm in series, no 5 V, debug 3.3 V only as level sense behind 120 ohm | A clone programmer that supplies 3.3 V | Voltage on 3.3 V with only one side powered, limit 0.3 V |
+| H-14 | Static discharge at plugs | D2 to D4, D17 and D18 on the debug plug, and the ratings of the CAN chips | SWD test pads, and all SWD lines after snapping, have only 100 ohm | Visual and function test |
+| H-15 | Power fed back through signal wires | 100 ohm in series, no 5 V, debug 3.3 V only as level sense behind 220 ohm | A clone programmer that supplies 3.3 V | Voltage on 3.3 V with only one side powered, limit 0.3 V |
 | H-16 | The shared 3.3 V supply fails | None. All motors stop | The drone falls, as with any one motor lost | Supply tests |
 | H-17 | PC connected while motors run | Laptop on battery or USB isolator | Ground current through the PC | Instruction |
 | H-18 | Battery plug or wires overheat | None on the board. The AS150U plug is listed at 70 A continuous, 140 A peak, against 100 A and 180 A at full load | Plug or solder melts, fire possible | Choose plug and wire for the measured current. Plug temperature in every load test |

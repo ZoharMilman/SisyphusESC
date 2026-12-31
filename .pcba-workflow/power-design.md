@@ -26,7 +26,7 @@ Battery 12.0-25.2 V
  `- Schottky 60 V -> 2.2 ohm -> 10 uF 50 V -> LMR36506 buck -> 3.3 V, 0.6 A
                                                 |- 4 processors, 4 current amplifiers
                                                 |- 4 oscillators, 4 CAN transceivers
-                                                `- 120 ohm -> debug connector (sense only)
+                                                `- 220 ohm -> debug connector (sense only)
 ```
 One stage, no 5 V. A linear regulator would burn `(25.2 - 3.3) * 0.26 = 5.7 W` (`calc`).
 
@@ -39,7 +39,7 @@ One stage, no 5 V. A linear regulator would burn `(25.2 - 3.3) * 0.26 = 5.7 W` (
 | 4 CAN transceivers, no traffic | 33 mA | 33 mA | [4]: 8.2 mA maximum each, recessive |
 | CAN busy: extra for the sender | +27 mA | +47 mA | [4]: 55 mA maximum dominant at 60 ohm; average from wired.md (60 mA for four) |
 | Amplifiers, pull-ups, thermistors | 3 mA | 3 mA | `est` |
-| Debug 3.3 V pin | 0 | 27 mA | wired.md, shorted behind 120 ohm |
+| Debug 3.3 V pin | 0 | 16 mA | wired.md, shorted behind 220 ohm |
 
 | Mode | Average | Peak |
 |---|---|---|

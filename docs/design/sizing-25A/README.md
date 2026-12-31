@@ -26,7 +26,7 @@ Not at 25 A. The bare board is expected to hold 16 A (11 to 27 A), and a 45 A bu
 If every estimate is unfavourable, 25 A misses at 5 m/s. The 8 mm figures extend a catalogue series that starts at 12 mm.
 
 ## Why does the board shrink only a little?
-The current was never what filled the board. The four processors, drivers and connectors stay the same. What goes away is the 400 mm2 of bare copper the big heatsink had to touch, and some of the size of the wire pads. At 42 x 42 mm the parts are 34 mm2 short, at 43 x 43 mm there are 82 mm2 to spare (limit 70 % fill, estimate).
+The current was never what filled the board. The four processors, drivers and connectors stay the same. What goes away is the 400 mm2 of bare copper the big heatsink had to touch, and some of the size of the wire pads. At 42 x 42 mm the parts are 34 mm2 short, at 43 x 43 mm there are 82 mm2 to spare (limit 70 % fill, estimate). **Outdated since 2026-12-31:** the finished schematic has about 500 mm2 more parts, see [the fit test](../fit-test/README.md).
 
 **36 x 36 mm works only as two stacked boards.** This was doubtful at 45 A. At 25 A the power board alone is expected to hold 29 A at 5 m/s, and a 45 A burst for 4 s. It costs height, a connector between the boards and a second board.
 

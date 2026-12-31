@@ -1,0 +1,21 @@
+# Do all parts fit on 43 x 43 mm?
+
+**Barely.** With room kept for the heavy copper, 43 x 43 mm is 88 to 90 % full and the program never found an arrangement without an overlap. 45 x 45 mm is about 80 % full.
+
+`pack.cpp` places every part's courtyard (its keep-clear outline) at random and improves the arrangement for about 30 seconds. Rules: transistors under a 36 x 36 mm heatsink; processors, drivers and connectors on the other side; wire pads and connectors at the edge; each motor in its own quarter; screws clear on both sides; the distance groups of the constraints file. Every transistor is enlarged by 1.5 mm in both directions to stand for its copper. The debug connector sits on the snap-off section and is left out.
+
+| Board | Parts | Fill, transistor side / control side | Parts still overlapping |
+|---|---|---|---|
+| 43 mm | All | 88 to 89 % / 90 % | 3 to 4 |
+| 43 mm | Without 72 optional ones | 85 % / 86 % | 2 |
+| 45 mm | All | 80 % / 81 to 82 % | 1 to 2 |
+| 45 mm | Without 72 optional ones | 76 % / 79 % | 1 |
+| 46 mm | All | 76 % / 78 % | 1 |
+
+Optional: gate-source resistors R25 to R48, 0 ohm resistors R13 to R24, and the empty damper places R137 to R148 and C130 to C141.
+
+**Limits.** This is a fit test, not a placement. It has no tracks or vias, and the 1.5 mm is an estimate. The last one or two overlaps are what a person would clear by hand. One or two random starts per row.
+
+**It corrects `../sizing-25A`**, which counted 1951 mm2 of parts and found 82 mm2 to spare. The finished schematic has about 2450 mm2 on the same basis.
+
+Run: `dump.py` with KiCad's Python, then `prep.py all`, `pack INPUT SIZE SEED MILLION_MOVES OUTPUT`, `draw.py`. The paths in them are those of the machine it ran on.

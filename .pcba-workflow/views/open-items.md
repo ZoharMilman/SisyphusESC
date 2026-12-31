@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | STALE | artifact:architecture |
-| G1 | STALE | approval:power-tree-approved |
 | G2 | STALE | check:diagrams |
 | G2 | STALE | agent:circuit-reviewer(full) |
 | G3 | PENDING | check:layout-budget |

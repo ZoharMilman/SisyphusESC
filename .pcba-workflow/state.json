@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "a00e90a50386630d397363155b1056c493608937",
+   "head": "34ff178f4b35dec0368eacf131c36535fbe5a961",
    "dirty": false
   }
  },
@@ -177,7 +177,7 @@
    ]
   },
   "G1": {
-   "status": "STALE",
+   "status": "IN_PROGRESS",
    "evidence": [
     "E-0090",
     "E-0093",
@@ -216,15 +216,20 @@
     "E-0231",
     "E-0232",
     "E-0240",
-    "E-0241"
+    "E-0241",
+    "E-0242",
+    "E-0243",
+    "E-0244",
+    "E-0245"
    ],
-   "since": "2026-12-31T16:48:28+00:00",
+   "since": "2026-12-31T16:53:02+00:00",
    "approvals": [
     "A-0005",
     "A-0006",
     "A-0007",
     "A-0008",
-    "A-0009"
+    "A-0009",
+    "A-0011"
    ],
    "tag": "sisyphus-A0-G1.3",
    "inputs_digest": "04e47fef3edbd4e81ffc080a708951eb77c5d1fadd489b1115a9e62dc208755e",
@@ -245,10 +250,6 @@
      "cause": "input views changed since the evidence",
      "from_commit": "e005bcb4e1d2e213ba412c53dbca5453cdaa7dd1"
     }
-   ],
-   "blocked_by": [
-    "artifact:architecture",
-    "approval:power-tree-approved"
    ]
   },
   "G2": {
@@ -12482,6 +12483,135 @@
     "name": "check",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0242",
+   "gate": "G1",
+   "item": "artifact:architecture",
+   "result": "PASS",
+   "inputs": [
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8ba1407e5444e8ba16be14ec3df7e7442d680c7347967cd98ca094ce3db7c155"
+    },
+    {
+     "path": "G2-handoff.md",
+     "view": "raw",
+     "sha256": "3427183fb796d7ffeb37ff8b126315eb85a36de120e4daccc53c9d546c532997"
+    },
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "97a58c5402f79cdd7c015b95bf460dfb18657cc5cbfb395bd6db7300a12e3fea"
+    }
+   ],
+   "command": "pcbp approve power-tree-approved --gate G1",
+   "commit": "34ff178f4b35dec0368eacf131c36535fbe5a961",
+   "dirty": false,
+   "date": "2026-12-31T16:52:56+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0243",
+   "gate": "G1",
+   "item": "check:active-parts-have-mpn-and-catalogue-id",
+   "result": "PASS",
+   "command": "pcbp check parts-ids",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+    }
+   ],
+   "tools": [],
+   "commit": "34ff178f4b35dec0368eacf131c36535fbe5a961",
+   "dirty": false,
+   "date": "2026-12-31T16:53:03+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0244",
+   "gate": "G1",
+   "item": "check:footprint-source-decided",
+   "result": "PASS",
+   "command": "pcbp check footprint-source",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "97a58c5402f79cdd7c015b95bf460dfb18657cc5cbfb395bd6db7300a12e3fea"
+    }
+   ],
+   "tools": [],
+   "commit": "34ff178f4b35dec0368eacf131c36535fbe5a961",
+   "dirty": false,
+   "date": "2026-12-31T16:53:09+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0245",
+   "gate": "G1",
+   "item": "check:diagrams",
+   "result": "PASS",
+   "command": "pcbp check diagrams",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "diagrams/block-diagram.spec.json",
+     "view": "raw",
+     "sha256": "cf1e299c66d57bb3e8fd8e6a7b780199625455210465875f223cb617ed5bde29"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8ba1407e5444e8ba16be14ec3df7e7442d680c7347967cd98ca094ce3db7c155"
+    },
+    {
+     "path": "diagrams/board-logic.spec.json",
+     "view": "raw",
+     "sha256": "c6df3d4acaf8c84361852366e1e16f1345393e026d3ae7ead3bf770458741411"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8ba1407e5444e8ba16be14ec3df7e7442d680c7347967cd98ca094ce3db7c155"
+    },
+    {
+     "path": "diagrams/power-architecture.spec.json",
+     "view": "raw",
+     "sha256": "f531be6f01426160cab059383ac3ea7b963159702c347bc71535b4d8448c874b"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8ba1407e5444e8ba16be14ec3df7e7442d680c7347967cd98ca094ce3db7c155"
+    }
+   ],
+   "tools": [],
+   "commit": "34ff178f4b35dec0368eacf131c36535fbe5a961",
+   "dirty": false,
+   "date": "2026-12-31T16:53:19+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -12919,6 +13049,19 @@
     "E-0228",
     "E-0229"
    ]
+  },
+  {
+   "id": "A-0011",
+   "what": "power-tree-approved",
+   "gate": "G1",
+   "by": "user",
+   "date": "2026-12-31T16:52:56+00:00",
+   "statement": "Chose 'Grow to 47 x 47 mm' on the decision card 'Let the board grow from 43 x 43 mm to 47 x 47 mm?' (2026-12-31)",
+   "corrections": "Only the board size line and the space estimate in G1.json changed. Power tree and parts are the ones approved on 2026-12-31 (A-0009).",
+   "evidence": [
+    "E-0097",
+    "E-0242"
+   ]
   }
  ],
  "waivers": [],
@@ -13339,18 +13482,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "33ddbcaf7663b7d6dc6ab7fe82b4800b0f9cc12f649c88530eec32b5fb999cea",
-   "generated": "2026-12-31T16:52:26+00:00"
+   "sha256": "bf9826c86f3c7fc6766529fbb955280f1c09a13c4d629c431af333bafc0573da",
+   "generated": "2026-12-31T16:53:23+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T16:52:26+00:00"
+   "generated": "2026-12-31T16:53:23+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "595f46d53a649492d4bf78c61e71adbdd489942d09303d43a29e5476789e2ed3",
-   "generated": "2026-12-31T16:52:26+00:00"
+   "sha256": "57f12bbf8efca240b93abeff1d76e8fc616dfe569a74e68c0c774daaca407d6e",
+   "generated": "2026-12-31T16:53:23+00:00"
   }
  ],
  "archive": []

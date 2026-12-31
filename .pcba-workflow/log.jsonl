@@ -324,3 +324,8 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:51:53+00:00", "event": "evidence", "id": "E-0239", "gate": "G2", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:52:20+00:00", "event": "evidence", "id": "E-0240", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:52:26+00:00", "event": "evidence", "id": "E-0241", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:53:02+00:00", "event": "status", "item": "G1", "from": "STALE", "to": "IN_PROGRESS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:53:02+00:00", "event": "approve", "id": "A-0011", "what": "power-tree-approved", "gate": "G1"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:53:09+00:00", "event": "evidence", "id": "E-0243", "gate": "G1", "item": "check:active-parts-have-mpn-and-catalogue-id", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:53:14+00:00", "event": "evidence", "id": "E-0244", "gate": "G1", "item": "check:footprint-source-decided", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:53:24+00:00", "event": "evidence", "id": "E-0245", "gate": "G1", "item": "check:diagrams", "result": "PASS"}

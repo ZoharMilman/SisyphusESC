@@ -246,7 +246,7 @@
    }
   ],
   "notes": [
-   "One board, at most 43 x 43 mm, 6 layers, holes 25.5 x 25.5 mm.",
+   "One board, at most 47 x 47 mm, 6 layers, holes 25.5 x 25.5 mm.",
    "Power stages on the heatsink side, everything else on the control side.",
    "All ratings are calculated. Nothing is measured yet."
   ]
@@ -1161,7 +1161,7 @@
   }
  ],
  "constraints": [
-  "Board at most 43 x 43 mm, four holes on 25.5 x 25.5 mm. Layers: L1 transistors, L2 ground, L3 battery, L4 ground fill and gate, L5 ground, L6 control. 2 oz outer; 2 oz inner wanted, 1 oz works with 10 m/s air; fab availability and price open.",
+  "Board at most 47 x 47 mm, four holes on 25.5 x 25.5 mm. Layers: L1 transistors, L2 ground, L3 battery, L4 ground fill and gate, L5 ground, L6 control. 2 oz outer; 2 oz inner wanted, 1 oz works with 10 m/s air; fab availability and price open.",
   "Heatsink 36 x 36 x 12 mm touches the twelve Q packages only, insulated, 1.0 mm pad, solid stops. Parts under it at most 0.6 mm high (0402 resistors and capacitors). C104, C105, R131 and R132 tie it to ground.",
   "Pin map: .pcba-workflow/design/motor-drive.md, group G4_E on UFQFPN48. QFP48 numbers differ.",
   "J1 pins 1 to 8 (Betaflight order): battery through F1, GND, current, telemetry, M1, M2, M3, M4. Check against the flight controller before plugging in; the ARK order differs.",
@@ -1181,7 +1181,7 @@
   "PWM at least 48 kHz at top speed: 24 kHz gives only 2.3 periods per step at 15000 rpm.",
   "AM32: own thermistor table for 10k B3380 with a 10k pull-up. None of the existing tables was made for this pair.",
   "AM32: own target with 0.2 mohm x 100 V/V, external 8 MHz clock, current limit on, input type automatic or DShot, temperature limit above normal operation.",
-  "Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. 43 x 43 mm leaves about 82 mm2 spare with the smaller wire pads for 25 A. Estimate, at 70 % fill, docs/design/sizing-25A. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.",
+  "Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. The first estimate of 82 mm2 spare at 43 x 43 mm was wrong. The placement test needs 47 x 47 mm (docs/design/fit-test/README.md). First estimate: docs/design/sizing-25A. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.",
   "Added at the schematic check: Schottky D5 to D16 keep the high-side gate supply above 10 V at 95 % throttle; 1k arrays RN5 to RN12 keep a processor alive if its gate driver fails; 330 pF C118 to C129 and 100 nF C143 to C146 filter motor and battery voltage readings; C147 to C150 at the CAN chips; C151 on the current output; C152 to C155 keep switching edges out of the current amplifiers. 4.7 ohm R150 to R153 limit the first charge of the bootstrap capacitors."
  ],
  "evidence": [

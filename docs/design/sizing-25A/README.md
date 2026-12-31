@@ -53,6 +53,6 @@ Each is rated for 3.8 A at 105 °C, and the bus limit is 32 V. **Six, not four.*
 - PWR-3: 100 A battery current, 180 A for 5 s
 - PWR-6: bare board stays at 15 A continuous and 30 A for 10 s, board at most 100 °C
 - PWR-7: 45 A for 5 s, starting from steady 25 A
-- MECH-2: at most 43 x 43 mm
+- MECH-2: at most 43 x 43 mm (since 2026-12-31: 47 x 47 mm, see ../fit-test/README.md)
 
 The battery plug gets easier but not solved: AS150U is listed at 70 A continuous and 140 A peak, against 100 A and 180 A with all motors at the limit.

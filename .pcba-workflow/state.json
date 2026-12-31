@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "b7a6cee6fced7a97cba66613e2a603d68b18db45",
-   "dirty": false
+   "head": "27de802d37d67788c7fae42c5c5d77b301d928ff",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -153,6 +153,9 @@
      "cause": "input views changed since the evidence",
      "from_commit": "42387526263007574836f1930950d4c218f303d2"
     }
+   ],
+   "recheck": [
+    "check:project-rules-match-fab"
    ]
   },
   "G1": {
@@ -270,7 +273,10 @@
    "tag": "sisyphus-A0-G2",
    "approvals": [],
    "inputs_digest": "0e69c5208fddea28d7bd67fa413f15f9f39c2ad229b9d86b3bce093b1da4be44",
-   "commit": "c4ea172fd43d4c827a7354a07db7fd4bb87dfafe"
+   "commit": "c4ea172fd43d4c827a7354a07db7fd4bb87dfafe",
+   "recheck": [
+    "check:erc-zero"
+   ]
   },
   "G3": {
    "status": "PENDING",
@@ -11420,7 +11426,7 @@
    "date": "2026-12-30T14:23:44+00:00",
    "text": "One board, at most 43 x 43 mm, 25.5 mm holes. Owner 2026-12-30: 'looks good. i approve'",
    "by": "user",
-   "status": "active",
+   "status": "superseded",
    "gate": "G0",
    "supersedes": [
     "D-0003"
@@ -11742,6 +11748,18 @@
      "lcsc": "C22962"
     }
    ]
+  },
+  {
+   "id": "D-0027",
+   "subject": "board.outline",
+   "date": "2026-12-31T16:47:55+00:00",
+   "text": "One board, at most 47 x 47 mm, 25.5 mm holes. Owner 2026-12-31 chose 'Grow to 47 x 47 mm' on the decision card 'Let the board grow from 43 x 43 mm to 47 x 47 mm?'",
+   "by": "user",
+   "status": "active",
+   "gate": "G0",
+   "supersedes": [
+    "D-0004"
+   ]
   }
  ],
  "documents": [
@@ -11789,17 +11807,17 @@
   {
    "path": ".pcba-workflow/views/gates.md",
    "sha256": "654d56ff56c9977346b7893ccaa325df6ab8c7c41d6c0e22dc9614537ec9860b",
-   "generated": "2026-12-31T11:55:30+00:00"
+   "generated": "2026-12-31T16:47:38+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "c0b23a877b2e6d2e4520c0e5fb1f1046b16705fc7f7bcf19a74aa05166736b09",
-   "generated": "2026-12-31T11:55:30+00:00"
+   "generated": "2026-12-31T16:47:38+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "4095bcace5bb9e011093a1bbe8b344bdfab6bdc98ad1fdb591c9559e5ddf5de5",
-   "generated": "2026-12-31T11:55:30+00:00"
+   "generated": "2026-12-31T16:47:38+00:00"
   }
  ],
  "archive": []

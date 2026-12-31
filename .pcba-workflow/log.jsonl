@@ -356,3 +356,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T17:58:56+00:00", "event": "review-save", "id": "RV-0030", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0265"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T17:59:02+00:00", "event": "review-save", "id": "RV-0031", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0266"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T17:59:42+00:00", "event": "evidence", "id": "E-0267", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T18:01:02+00:00", "event": "evidence", "id": "E-0268", "gate": "G2", "item": "check:circuit-sim", "result": "PASS"}

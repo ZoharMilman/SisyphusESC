@@ -4,7 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | STALE | check:circuit-sim |
 | G2 | STALE | check:humanization-closeout |
 | G2 | STALE | unverifiable:agent:circuit-reviewer(full) |
 | G3 | PENDING | check:layout-budget |

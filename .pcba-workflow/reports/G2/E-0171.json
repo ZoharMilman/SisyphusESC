@@ -1,0 +1,85 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check fiducials-holes",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "3 fiducial(s), 4 mounting hole(s) in the schematic; 0 problem(s)",
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 1
+ },
+ "findings": [
+  {
+   "id": "fiducials-holes.no-board",
+   "severity": "info",
+   "message": "no board yet: fiducials and holes counted from the schematic symbols"
+  }
+ ],
+ "data": {
+  "fiducials": [
+   "FID1",
+   "FID2",
+   "FID3"
+  ],
+  "holes": [
+   "H1",
+   "H2",
+   "H3",
+   "H4"
+  ],
+  "source": "schematic"
+ },
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/state.json",
+   "view": "decision:fiducials",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor1.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "546e2b5c7d397b599ba94083367f6116a6ac859d6d9dae4149321d2f1196b558"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor2.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "a1adc881682a5536a692d143ac73e21c79b9599dd668390a6cdb88b962c65053"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor3.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "9dbd473a8c0b6dd57e774a9dd37bf1b5063d73a7b285455a6a862d6ff9519900"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor4.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "49798a9a45e3dac7084773a28455c452eafb3f5556b8dbac0150df802e718ab9"
+  },
+  {
+   "path": "/home/user/SisyphusESC/power.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "92613f4e5908383e4ba4842d614ed9e261e7f0307a80eac7f6f2fa9e85ea959e"
+  },
+  {
+   "path": "/home/user/SisyphusESC/links.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "70ae99d46b7fe5c71ae3db8697ac26b70104fa7bf3804c58eb1e9950485664c9"
+  },
+  {
+   "path": "/home/user/SisyphusESC/.pcba-workflow/profile.json",
+   "view": "raw",
+   "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+  }
+ ],
+ "outputs": [],
+ "tools": [],
+ "started": "2026-12-31T07:08:49+00:00",
+ "duration_s": 0.6
+}

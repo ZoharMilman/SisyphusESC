@@ -246,7 +246,7 @@
     }
   ],
   "notes": [
-    "One board, at most 43 x 43 mm, 6 layers, holes 25.5 x 25.5 mm.",
+    "One board, at most 47 x 47 mm, 6 layers, holes 25.5 x 25.5 mm.",
     "Power stages on the heatsink side, everything else on the control side.",
     "All ratings are calculated. Nothing is measured yet."
   ],

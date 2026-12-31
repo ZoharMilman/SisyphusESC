@@ -45,5 +45,5 @@ Battery input. Four three-phase motor outputs. DShot throttle input per motor (m
 | ID | Requirement | Target |
 |---|---|---|
 | MECH-1 | Mounting holes match the board that inspired it [brief:owner 2026-12-29, 25x25 like the MicoAir AIO] | Four holes on a 25.5 x 25.5 mm pattern SPEC |
-| MECH-2 | Board outline [brief:owner 2026-12-30, one 47 x 47 mm board chosen on a decision card 2026-12-31, was 43 x 43 mm] | At most 47 x 47 mm after the debug section is snapped off, without heatsink and wires SPEC |
+| MECH-2 | Board outline [brief:owner 2026-12-31, 47 x 47 mm chosen on card] | At most 47 x 47 mm after the debug section is snapped off, without heatsink and wires SPEC |
 | MECH-3 | Removable heatsink [brief:owner 2026-12-29, removable heatsink] | A flat heatsink clamps onto the power transistors and can be removed. Its side stays flat and clear, and the board works without it SPEC |

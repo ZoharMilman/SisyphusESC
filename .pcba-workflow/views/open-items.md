@@ -4,6 +4,16 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
+| G0 | STALE | artifact:prd-frozen |
+| G0 | STALE | check:prd-structure |
+| G0 | STALE | artifact:prd-review-doc |
+| G1 | STALE | artifact:architecture |
+| G1 | STALE | approval:power-tree-approved |
+| G1 | STALE | check:footprint-pads |
+| G1 | STALE | check:diagrams |
+| G2 | STALE | check:erc-zero |
+| G2 | STALE | check:diagrams |
+| G2 | STALE | agent:circuit-reviewer(full) |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |

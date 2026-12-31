@@ -5,7 +5,6 @@ Generated. One active decision per subject.
 | ID | Subject | Status | Date | Gate | Decision |
 |---|---|---|---|---|---|
 | D-0002 | io.usb-c | active | 2026-12-29 | G1 | No USB-C on the board. An ST-Link on a PC loads and debugs the firmware. Owner 2026-12-29: 'no real use for the usbc, lets give it up' |
-| D-0004 | board.outline | active | 2026-12-30 | G0 | One board, at most 43 x 43 mm, 25.5 mm holes. Owner 2026-12-30: 'looks good. i approve' |
 | D-0005 | power.tree | active | 2026-12-30 | G1 | One LMR36506 3.3 V supply for all four motors, four 470 uF capacitors at the battery pads, no clamp diode, battery plug with pre-charge resistor. Owner 2026-12-30 on the architecture card: 'looks good. i approve' |
 | D-0006 | parts.first-list | active | 2026-12-30 | G1 | Parts list of G1.json as approved, including C103 as C106218 in 0603 instead of C1538, 40 V transistors with a 32 V bench limit, and J1 in the Betaflight pin order to be checked against the chosen flight controller. Owne |
 | D-0007 | power.fc-pin-fuse | active | 2026-12-30 | G1 | F1 (1 A) sits only in the thin battery pin of the flight controller plug. SAFE-4 is about the main battery path, which stays without a fuse. Shown in the drawing the owner approved on 2026-12-30 |
@@ -28,3 +27,4 @@ Generated. One active decision per subject.
 | D-0024 | C43.part | active | 2026-12-31 | G1 | 1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement' |
 | D-0025 | C44.part | active | 2026-12-31 | G1 | 1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement' |
 | D-0026 | R128.part | active | 2026-12-31 | G1 | 220 ohm 0603 C22962 instead of 120 ohm. Owner 2026-12-31: chose 'Approve the small parts' |
+| D-0027 | board.outline | active | 2026-12-31 | G0 | One board, at most 47 x 47 mm, 25.5 mm holes. Owner 2026-12-31 chose 'Grow to 47 x 47 mm' on the decision card 'Let the board grow from 43 x 43 mm to 47 x 47 mm?' |

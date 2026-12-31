@@ -293,3 +293,12 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:55:13+00:00", "event": "evidence", "id": "E-0214", "gate": "G2", "item": "check:rail-sim", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:55:23+00:00", "event": "gate-pass", "gate": "G2", "tag": "sisyphus-A0-G2", "evidence": ["E-0132", "E-0133", "E-0134", "E-0135", "E-0136", "E-0137", "E-0143", "E-0145", "E-0146", "E-0147", "E-0148", "E-0168", "E-0169", "E-0170", "E-0171", "E-0172", "E-0173", "E-0174", "E-0184", "E-0187", "E-0188", "E-0189", "E-0190", "E-0191", "E-0192", "E-0193", "E-0194", "E-0199", "E-0200", "E-0201", "E-0202", "E-0203", "E-0204", "E-0205", "E-0206", "E-0207", "E-0208", "E-0209", "E-0210", "E-0211", "E-0212", "E-0213", "E-0214"]}
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:47:55+00:00", "event": "decide", "id": "D-0027", "subject": "board.outline", "status": "active", "supersedes": ["D-0004"]}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:28+00:00", "event": "status", "item": "G0", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:28+00:00", "event": "status", "item": "G1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:28+00:00", "event": "status", "item": "G2", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:28+00:00", "event": "evidence", "id": "E-0215", "gate": "G0", "item": "check:profile-valid", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:33+00:00", "event": "evidence", "id": "E-0216", "gate": "G0", "item": "check:open-questions-closed", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:38+00:00", "event": "evidence", "id": "E-0217", "gate": "G0", "item": "check:fab-module-exists", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:44+00:00", "event": "evidence", "id": "E-0218", "gate": "G0", "item": "check:project-rules-match-fab", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:49+00:00", "event": "evidence", "id": "E-0219", "gate": "G0", "item": "check:project-repo-initialised", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:48:54+00:00", "event": "evidence", "id": "E-0220", "gate": "G0", "item": "check:review-comments-answered", "result": "PASS"}

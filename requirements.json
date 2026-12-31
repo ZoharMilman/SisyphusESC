@@ -25,7 +25,7 @@
     {"id": "IO-6", "requirement": "Locking connector for programming and debugging", "target": "An ST-Link reaches each of the four STM32s over SWD through a connector whose plug latches and does not come out when the cable is pulled lightly. Test pads alone are not enough", "source": "brief:owner 2026-12-29, must lock on"},
     {"id": "IO-7", "requirement": "Debug connector sits on a section that can be snapped off", "target": "The board works the same before and after the section is removed. Small SWD pads for each STM32 stay on the main board. No battery voltage crosses the break line", "source": "brief:owner 2026-12-29, tear-off suggested"},
     {"id": "MECH-1", "requirement": "Mounting holes match the board that inspired it", "target": "Four holes on a 25.5 x 25.5 mm pattern", "source": "brief:owner 2026-12-29, 25x25 like the MicoAir AIO"},
-    {"id": "MECH-2", "requirement": "Board outline", "target": "At most 47 x 47 mm after the debug section is snapped off, without heatsink and wires", "source": "brief:owner 2026-12-30, one 47 x 47 mm board chosen on a decision card 2026-12-31, was 43 x 43 mm"},
+    {"id": "MECH-2", "requirement": "Board outline", "target": "At most 47 x 47 mm after the debug section is snapped off, without heatsink and wires", "source": "brief:owner 2026-12-31, 47 x 47 mm chosen on card"},
     {"id": "MECH-3", "requirement": "Removable heatsink", "target": "A flat heatsink clamps onto the power transistors and can be removed. Its side stays flat and clear, and the board works without it", "source": "brief:owner 2026-12-29, removable heatsink"}
   ]
 }

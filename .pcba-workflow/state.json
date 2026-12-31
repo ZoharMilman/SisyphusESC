@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "38f31518dd3e5e8bf92fda94ffb73bf5ccc25e38",
+   "head": "f6cc302d23950ab344fe8a09e1fbe80537eb4e4c",
    "dirty": false
   }
  },
@@ -214,12 +214,21 @@
      "cause": "input views changed since the evidence",
      "from_commit": "8b29695379f2f22af63a79e4ac25c9d71a5b2258"
     }
+   ],
+   "recheck": [
+    "check:footprint-pads"
    ]
   },
   "G2": {
    "status": "IN_PROGRESS",
    "blocked_by": [
-    "agent:schematic-humanizer(full)",
+    "check:rail-sim",
+    "check:erc-zero",
+    "check:symbol-fields-complete",
+    "check:fiducials-and-holes-in-schematic",
+    "check:footprint-pads",
+    "check:diagrams",
+    "agent:circuit-reviewer(full)",
     "check:humanization-closeout"
    ],
    "evidence": [
@@ -252,7 +261,8 @@
     "E-0192",
     "E-0193",
     "E-0194",
-    "E-0199"
+    "E-0199",
+    "E-0200"
    ],
    "since": "2026-12-30T16:00:55+00:00"
   },
@@ -9382,6 +9392,60 @@
     "path": ".pcba-workflow/reports/G2/E-0199.json",
     "sha256": "30c17ccc08f66cb9be81eb2f14b41605b70622ddeef366509250b190aa08d083"
    }
+  },
+  {
+   "id": "E-0200",
+   "gate": "G2",
+   "item": "agent:schematic-humanizer(full)",
+   "result": "PASS",
+   "command": "pcbp review save G2-humanizer.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G2/2026-12-31-work-schematic-humanizer-RV-0024.json",
+    "sha256": "89117a457dee6dca50facb8f81eb55bef27090058068bf412010a522cb9ffc98"
+   },
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_sch",
+     "sha256": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "sha256": "cd9ae62d8af5915614bb2acbc4a3950d99ddb84ba1da778f30ec9fc425f14e5c"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "sha256": "50ea5f8fefe050b68c7d3769ae537b4b572a519ac6c102685996e2ae07291075"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "sha256": "4042ee2ca64c91e62c86b932e95fdf684d731e3f5918398dd06d3a710d3fe59e"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "sha256": "e9c41cb3416fc1ee48cf2faa2f9e5b6f8e25272b7252928675c91e368204cb56"
+    },
+    {
+     "path": "power.kicad_sch",
+     "sha256": "30e8525926ef880047f03dee7a00105cfa02888672a3f70d5755ab8dd236cb4a"
+    },
+    {
+     "path": "links.kicad_sch",
+     "sha256": "9f787a61068a604a4308f091e45ec45512b754b471ff21ed8904fab92a17a63b"
+    },
+    {
+     "path": "tools/draw_schematic.py",
+     "sha256": "d02a55a29ff1fcb7b049b024b818b5027e54c9f5c389eec868bf2f176d5393aa"
+    }
+   ],
+   "date": "2026-12-31T11:46:10+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-schematic-humanizer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-sonnet-5-6"
+   },
+   "review": "RV-0024"
   }
  ],
  "reviews": [
@@ -9625,6 +9689,16 @@
    "file": ".pcba-workflow/reviews/G2/2026-12-31-sourcing-RV-0023.json",
    "summary": ".pcba-workflow/reviews/G2/2026-12-31-sourcing-RV-0023.md",
    "open_findings": 2
+  },
+  {
+   "id": "RV-0024",
+   "kind": "other",
+   "agent": "schematic-humanizer",
+   "gate": "G2",
+   "date": "2026-12-31T11:46:10+00:00",
+   "verdict": "PASS",
+   "file": ".pcba-workflow/reviews/G2/2026-12-31-work-schematic-humanizer-RV-0024.json",
+   "open_findings": 0
   }
  ],
  "approvals": [
@@ -10152,18 +10226,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "f65f101df911f67cfdda4d407cd56bc18a9c1d23d329a27a1cf6f22934dee4fd",
-   "generated": "2026-12-31T11:36:42+00:00"
+   "sha256": "dc4a92db2c76f8cb915c0a3ab55e3847c0385f11270c952ba27d1c6e06c75fc9",
+   "generated": "2026-12-31T11:46:29+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "c0b23a877b2e6d2e4520c0e5fb1f1046b16705fc7f7bcf19a74aa05166736b09",
-   "generated": "2026-12-31T11:36:42+00:00"
+   "generated": "2026-12-31T11:46:29+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "ff0dca8e90f858268f938d528baf3bba2639a5a0cfa4b6632b7738ca1d157adf",
-   "generated": "2026-12-31T11:36:42+00:00"
+   "sha256": "c88160c3f058798f4a45fc9b454d3d1d0638dae5c5f9fcda7f94fcd58545b4ae",
+   "generated": "2026-12-31T11:46:29+00:00"
   }
  ],
  "archive": []

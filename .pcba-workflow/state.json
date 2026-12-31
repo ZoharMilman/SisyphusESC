@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "7f1b7cffc0c5471dd6ab64d4b3a94a3dd9a09be6",
-   "dirty": false
+   "head": "d6efacccb6a1311dc374a0513f5d3f0f84183414",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -177,7 +177,7 @@
    ]
   },
   "G1": {
-   "status": "PASS",
+   "status": "STALE",
    "evidence": [
     "E-0090",
     "E-0093",
@@ -221,9 +221,12 @@
     "E-0243",
     "E-0244",
     "E-0245",
-    "E-0267"
+    "E-0267",
+    "E-0292",
+    "E-0293",
+    "E-0294"
    ],
-   "since": "2026-12-31T16:53:31+00:00",
+   "since": "2026-12-31T18:21:26+00:00",
    "approvals": [
     "A-0005",
     "A-0006",
@@ -250,11 +253,21 @@
      "date": "2026-12-31T16:48:28+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "e005bcb4e1d2e213ba412c53dbca5453cdaa7dd1"
+    },
+    {
+     "date": "2026-12-31T18:21:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
     }
+   ],
+   "blocked_by": [
+    "artifact:architecture",
+    "approval:power-tree-approved",
+    "checkpoint:sourcing-1"
    ]
   },
   "G2": {
-   "status": "PASS",
+   "status": "STALE",
    "evidence": [
     "E-0132",
     "E-0133",
@@ -332,7 +345,7 @@
     "E-0273",
     "E-0274"
    ],
-   "since": "2026-12-31T18:05:00+00:00",
+   "since": "2026-12-31T18:21:26+00:00",
    "tag": "sisyphus-A0-G2.2",
    "approvals": [],
    "inputs_digest": "319d92f6b4572410af7548aa0f65fd0dbe7b06878f3aba7a96c1f9f3e3087b58",
@@ -342,7 +355,27 @@
      "date": "2026-12-31T16:48:28+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "e005bcb4e1d2e213ba412c53dbca5453cdaa7dd1"
+    },
+    {
+     "date": "2026-12-31T18:21:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
     }
+   ],
+   "blocked_by": [
+    "check:rail-sim",
+    "check:circuit-sim",
+    "check:erc-zero",
+    "check:symbol-fields-complete",
+    "check:fiducials-and-holes-in-schematic",
+    "check:footprint-pads",
+    "check:connector-polarity-decided",
+    "check:diagrams",
+    "agent:circuit-reviewer(full)",
+    "check:humanization-closeout",
+    "checkpoint:sourcing-2",
+    "checkpoint:FW1",
+    "checkpoint:SF2"
    ]
   },
   "G3": {
@@ -350,6 +383,10 @@
    "blocked_by": [
     "check:test-access",
     "check:compactness",
+    "check:layout-budget",
+    "check:polarity-vs-silk",
+    "check:diagrams",
+    "check:render-3d",
     "agent:regulator-designer(placement)",
     "agent:layout-reviewer(placement)"
    ],
@@ -394,6 +431,7 @@
     "check:plane-breakup",
     "agent:layout-reviewer(freeze)",
     "agent:schematic-humanizer(recheck)",
+    "checkpoint:sourcing-3",
     "checkpoint:SF3"
    ]
   },
@@ -461,11 +499,13 @@
    ]
   },
   "SF2": {
-   "status": "PASS",
+   "status": "STALE",
    "gate": "G2",
    "track": "SAFETY",
-   "blocked_by": [],
-   "since": "2026-12-31T17:55:16+00:00",
+   "blocked_by": [
+    "check:ratings-vs-clamp-voltage"
+   ],
+   "since": "2026-12-31T18:21:26+00:00",
    "reopened": [
     {
      "date": "2026-12-30T16:10:14+00:00",
@@ -481,6 +521,11 @@
      "date": "2026-12-31T17:52:54+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "32b172476ee787de1ca7319321929c0980e81611"
+    },
+    {
+     "date": "2026-12-31T18:21:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
     }
    ]
   },
@@ -501,11 +546,13 @@
    ]
   },
   "sourcing-1": {
-   "status": "PASS",
+   "status": "STALE",
    "gate": "G1",
    "track": "fab",
-   "blocked_by": [],
-   "since": "2026-12-31T11:34:19+00:00",
+   "blocked_by": [
+    "review:sourcing"
+   ],
+   "since": "2026-12-31T18:21:26+00:00",
    "reopened": [
     {
      "date": "2026-12-30T14:37:58+00:00",
@@ -521,23 +568,45 @@
      "date": "2026-12-31T07:20:21+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "8b29695379f2f22af63a79e4ac25c9d71a5b2258"
+    },
+    {
+     "date": "2026-12-31T18:21:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
     }
    ]
   },
   "sourcing-2": {
-   "status": "PASS",
+   "status": "STALE",
    "gate": "G2",
    "track": "fab",
-   "blocked_by": [],
-   "since": "2026-12-31T11:36:10+00:00"
+   "blocked_by": [
+    "review:sourcing"
+   ],
+   "since": "2026-12-31T18:21:26+00:00",
+   "reopened": [
+    {
+     "date": "2026-12-31T18:21:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
+    }
+   ]
   },
   "sourcing-3": {
-   "status": "PASS",
+   "status": "STALE",
    "gate": "G4",
    "track": "fab",
-   "blocked_by": [],
-   "since": "2026-12-31T11:36:10+00:00",
-   "carried_from": "sourcing-2"
+   "blocked_by": [
+    "review:sourcing"
+   ],
+   "since": "2026-12-31T18:21:26+00:00",
+   "reopened": [
+    {
+     "date": "2026-12-31T18:21:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
+    }
+   ]
   },
   "sourcing-4": {
    "status": "PENDING",
@@ -548,11 +617,14 @@
    ]
   },
   "FW1": {
-   "status": "PASS",
+   "status": "STALE",
    "gate": "G2",
    "track": "FW",
-   "blocked_by": [],
-   "since": "2026-12-31T17:55:10+00:00",
+   "blocked_by": [
+    "check:mcu-pins-vs-datasheet",
+    "check:pinmap-from-netlist"
+   ],
+   "since": "2026-12-31T18:21:26+00:00",
    "reopened": [
     {
      "date": "2026-12-30T16:10:14+00:00",
@@ -568,6 +640,11 @@
      "date": "2026-12-31T17:52:54+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "32b172476ee787de1ca7319321929c0980e81611"
+    },
+    {
+     "date": "2026-12-31T18:21:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
     }
    ]
   },
@@ -16303,6 +16380,353 @@
     "path": ".pcba-workflow/firmware.json",
     "sha256": "061ab32756c21af90e814980fd8a0e9694d42efb0af2508b4d1aebaf67c4765f"
    }
+  },
+  {
+   "id": "E-0292",
+   "gate": "G1",
+   "item": "check:footprint-source-decided",
+   "result": "PASS",
+   "command": "pcbp check footprint-source-decided",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "e4b738363b3b4369bb52e020146c4229c997dcfdfad61f783006e9244cb90f06"
+    }
+   ],
+   "tools": [],
+   "commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414",
+   "dirty": true,
+   "date": "2026-12-31T18:22:07+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0293",
+   "gate": "G1",
+   "item": "check:footprint-pads",
+   "result": "PASS",
+   "command": "pcbp check footprint-pads",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/state.json",
+     "view": "decision:.land",
+     "sha256": "ad207d710d31bb1d3041586ab68e4582e951d89c395356460f4b16ed52015523"
+    },
+    {
+     "path": "fp-lib-table",
+     "view": "raw",
+     "sha256": "5e177c0b721231184b8106d1c935c6a6158ef75b0bd86a6c03f1c96ef8ae2e4c"
+    },
+    {
+     "path": "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+     "view": "raw",
+     "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+    },
+    {
+     "path": "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+     "view": "raw",
+     "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+     "view": "raw",
+     "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+    },
+    {
+     "path": "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+     "view": "raw",
+     "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+    },
+    {
+     "path": "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+     "view": "raw",
+     "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+    },
+    {
+     "path": "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+     "view": "raw",
+     "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+    },
+    {
+     "path": "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+     "view": "raw",
+     "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+     "view": "raw",
+     "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+    },
+    {
+     "path": "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+     "view": "raw",
+     "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+    },
+    {
+     "path": "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+     "view": "raw",
+     "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+    },
+    {
+     "path": "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+     "view": "raw",
+     "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+    },
+    {
+     "path": "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+     "view": "raw",
+     "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+     "view": "raw",
+     "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+    },
+    {
+     "path": "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+     "view": "raw",
+     "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+    },
+    {
+     "path": "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+     "view": "raw",
+     "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+    },
+    {
+     "path": "sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+     "view": "raw",
+     "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+    },
+    {
+     "path": "sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+     "view": "raw",
+     "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+     "view": "raw",
+     "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+    },
+    {
+     "path": "sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+     "view": "raw",
+     "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+    },
+    {
+     "path": "sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+     "view": "raw",
+     "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+    },
+    {
+     "path": "sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+     "view": "raw",
+     "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+    },
+    {
+     "path": "sisyphus.pretty/LMR36506RRPER_C2870127.kicad_mod",
+     "view": "raw",
+     "sha256": "85e2e17562ebaa86d58c381b85760b09b5d969a7bb7490de74cc1a09ba96f70a"
+    },
+    {
+     "path": "sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod",
+     "view": "raw",
+     "sha256": "bb08fc1bcd264565321f7604285725f7a0add7438ef58230ace745f24d44e3a6"
+    },
+    {
+     "path": "sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod",
+     "view": "raw",
+     "sha256": "1c963e3815e851a470cb4da79be527da66ede0380482ca59a49c15d24fda2c1f"
+    },
+    {
+     "path": "sisyphus.pretty/0451001_MRL_C3099.kicad_mod",
+     "view": "raw",
+     "sha256": "7d103ccd937cc62b98c47fa77339771327079d98a14547503e78bab2dde69f0a"
+    },
+    {
+     "path": "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+     "view": "raw",
+     "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+    },
+    {
+     "path": "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+     "view": "raw",
+     "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+    },
+    {
+     "path": "sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod",
+     "view": "raw",
+     "sha256": "8047e979e3f712f2cb9b62ca463ebc93e97046450e3eede16810aba76e2dfc6c"
+    },
+    {
+     "path": "sisyphus.pretty/SM10B-GHS-TB_C2683602.kicad_mod",
+     "view": "raw",
+     "sha256": "5b93a0d49911477701cfb2e91955ed9467c657638f2fda5726d517cf53417681"
+    },
+    {
+     "path": "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+     "view": "raw",
+     "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+    },
+    {
+     "path": "sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+     "view": "raw",
+     "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:pads",
+     "sha256": "259f77823a7b2119553576d38bd7b6a6381b4f5a410687c5be4c9fba5536f2a6"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:pads",
+     "sha256": "90a59f2fddc2cf5d342fe1b67bb290acd67bd43364c67299c8958cdfa1cd65eb"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:pads",
+     "sha256": "913d4bc7317fe560b10202e6b7ac6de3c6a839616fed72eee32fc921a30cf342"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:pads",
+     "sha256": "a87638b940f6e617aa8bafc0614ef4eebdbfcf9c6cf598f6102c393d1d100027"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:pads",
+     "sha256": "0b77da4fee78ea69764b322f75e57203391215417e89cebdfb3915708c125082"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:pads",
+     "sha256": "5117fff92cc8c40a6f3385ad3e264e82a89617959c4a56c623fcc745e98cc065"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:pads",
+     "sha256": "d66dac0498f4e8f3cf476fb77382f112ca9b87dd9e7e0f3ddb581129a82295fb"
+    }
+   ],
+   "tools": [],
+   "commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414",
+   "dirty": true,
+   "date": "2026-12-31T18:22:13+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0294",
+   "gate": "G1",
+   "item": "check:diagrams",
+   "result": "PASS",
+   "command": "pcbp check diagrams",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "diagrams/block-diagram.spec.json",
+     "view": "raw",
+     "sha256": "ba482feb37211a2c3c4dd6ea8d46c5aede280a32ad5da241ebfbf2348359d9c2"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8d4ac9349f95082196cde461fcb01628f37e6a9b19632dd6489f4a78d29f5a82"
+    },
+    {
+     "path": "diagrams/board-logic.spec.json",
+     "view": "raw",
+     "sha256": "8be045d3afc6b2b7cd15598f47e2a5c192784f90b4f4f50f24394f50c77cae7d"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8d4ac9349f95082196cde461fcb01628f37e6a9b19632dd6489f4a78d29f5a82"
+    },
+    {
+     "path": "diagrams/power-architecture.spec.json",
+     "view": "raw",
+     "sha256": "95d5fb12f886e768b0226111bc6897e4a618e2888f5731a91a261c2e8ac9693d"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8d4ac9349f95082196cde461fcb01628f37e6a9b19632dd6489f4a78d29f5a82"
+    }
+   ],
+   "tools": [],
+   "commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414",
+   "dirty": true,
+   "date": "2026-12-31T18:22:19+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -17225,18 +17649,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "2fd39cf292d3517b90bed39d1d812f1d019f7880154136dc8aa1deed321fd5ec",
-   "generated": "2026-12-31T18:17:02+00:00"
+   "sha256": "d0b098892120cd8dca3d21c1fc30fd9ea4c5c9a9eaa7910612816b7c735318a2",
+   "generated": "2026-12-31T18:22:24+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T18:17:02+00:00"
+   "generated": "2026-12-31T18:22:24+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "6762f767c9fb719902e5123312839324f87f97735e739ccd86b887aca8b0fd5c",
-   "generated": "2026-12-31T18:17:02+00:00"
+   "sha256": "11d4bd85ce29ec3e2af084da273cb3864c1c6162e1fabbeef48797116b03b686",
+   "generated": "2026-12-31T18:22:24+00:00"
   }
  ],
  "archive": []

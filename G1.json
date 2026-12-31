@@ -930,11 +930,21 @@
    "footprint_source": "kicad-std"
   },
   {
-   "refs": "C45,C46,C47,C48,C49,C50,C51,C52,C53",
+   "refs": "C48,C49,C52",
    "value": "10uF 50V X7R",
    "manufacturer": "CCTC",
    "mpn": "TCC1206X7R106K500HT",
    "lcsc": "C5449000",
+   "package": "1206",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "footprint_source": "kicad-std"
+  },
+  {
+   "refs": "C45,C46,C47,C50,C51,C53",
+   "value": "10uF 50V X7R",
+   "manufacturer": "TDK",
+   "mpn": "CGA5L1X7R1H106KT0Y0S",
+   "lcsc": "C5159393",
    "package": "1206",
    "footprint": "Capacitor_SMD:C_1206_3216Metric",
    "footprint_source": "kicad-std"

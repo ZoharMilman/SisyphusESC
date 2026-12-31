@@ -1,0 +1,97 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "check diagrams",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "3 diagram spec(s)",
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 0
+ },
+ "findings": [],
+ "data": {
+  "specs": [
+   "block-diagram.spec.json",
+   "board-logic.spec.json",
+   "power-architecture.spec.json"
+  ]
+ },
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:titles",
+   "sha256": "9c98aedf3ad3401945b02fc3e75e83205c2cebee7a9f45e7afce9687e4a99ba4"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor1.kicad_sch",
+   "view": "sch:titles",
+   "sha256": "12165d27aea5a07937f3af18dcb67a0609d454cba6cecf0933a1c519ff4e105a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor2.kicad_sch",
+   "view": "sch:titles",
+   "sha256": "12165d27aea5a07937f3af18dcb67a0609d454cba6cecf0933a1c519ff4e105a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor3.kicad_sch",
+   "view": "sch:titles",
+   "sha256": "12165d27aea5a07937f3af18dcb67a0609d454cba6cecf0933a1c519ff4e105a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor4.kicad_sch",
+   "view": "sch:titles",
+   "sha256": "12165d27aea5a07937f3af18dcb67a0609d454cba6cecf0933a1c519ff4e105a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/power.kicad_sch",
+   "view": "sch:titles",
+   "sha256": "4656e59d5e4a7d3b932a68e84403eac53f4248ee6f39254d3c9c8f4a9f057fb9"
+  },
+  {
+   "path": "/home/user/SisyphusESC/links.kicad_sch",
+   "view": "sch:titles",
+   "sha256": "b0077937e9218db9ae17e5297bb3bbac82c94d96885254daae8becc7b72bd1b9"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:interface",
+   "sha256": "01f29cd72d86dda2d6212a961500026ec52581c2af2709f5587697f4d0419b67"
+  },
+  {
+   "path": "/home/user/SisyphusESC/diagrams/block-diagram.spec.json",
+   "view": "raw",
+   "sha256": "ae90a00726d6a8bb745f3d1f2fcdd7ef1bdac9cdc38599c89bfafe5b326e7db5"
+  },
+  {
+   "path": "/home/user/SisyphusESC/G1.json",
+   "view": "raw",
+   "sha256": "82bb461262d90a8c9d581c7480e040b261c5fa485162d03900f1e0bc6b5d4105"
+  },
+  {
+   "path": "/home/user/SisyphusESC/diagrams/board-logic.spec.json",
+   "view": "raw",
+   "sha256": "7e62d7463edd134dabc5303336fafdcca95738053fd08c931de54665e37f0bb9"
+  },
+  {
+   "path": "/home/user/SisyphusESC/G1.json",
+   "view": "raw",
+   "sha256": "82bb461262d90a8c9d581c7480e040b261c5fa485162d03900f1e0bc6b5d4105"
+  },
+  {
+   "path": "/home/user/SisyphusESC/diagrams/power-architecture.spec.json",
+   "view": "raw",
+   "sha256": "be658218fa3a1e4f367f51e4d75633e7c5d0711ccad9a3a0de21d15fa6901d78"
+  },
+  {
+   "path": "/home/user/SisyphusESC/G1.json",
+   "view": "raw",
+   "sha256": "82bb461262d90a8c9d581c7480e040b261c5fa485162d03900f1e0bc6b5d4105"
+  }
+ ],
+ "outputs": [],
+ "tools": [],
+ "started": "2026-12-31T16:51:47+00:00",
+ "duration_s": 1.28
+}

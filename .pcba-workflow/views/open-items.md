@@ -5,9 +5,6 @@ Generated.
 | Where | Status | What |
 |---|---|---|
 | G1 | STALE | check:footprint-pads |
-| G1 | STALE | check:diagrams |
-| G2 | STALE | check:erc-zero |
-| G2 | STALE | check:diagrams |
 | G2 | STALE | agent:circuit-reviewer(full) |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |

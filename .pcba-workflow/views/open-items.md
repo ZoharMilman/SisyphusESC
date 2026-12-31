@@ -7,6 +7,7 @@ Generated.
 | G1 | STALE | agent:parts-importer(batch) |
 | G1 | STALE | checkpoint:sourcing-1 |
 | G2 | IN_PROGRESS | check:rail-sim |
+| G2 | IN_PROGRESS | check:circuit-sim |
 | G2 | IN_PROGRESS | check:erc-zero |
 | G2 | IN_PROGRESS | check:symbol-fields-complete |
 | G2 | IN_PROGRESS | check:fiducials-and-holes-in-schematic |
@@ -19,6 +20,7 @@ Generated.
 | G2 | IN_PROGRESS | checkpoint:sourcing-2 |
 | G2 | IN_PROGRESS | checkpoint:FW1 |
 | G2 | IN_PROGRESS | checkpoint:SF2 |
+| G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |
 | G3 | PENDING | check:fiducials-and-holes-in-schematic |
@@ -46,6 +48,7 @@ Generated.
 | G4 | PENDING | check:clearance-by-voltage |
 | G4 | PENDING | check:test-access |
 | G4 | PENDING | check:board-heat |
+| G4 | PENDING | check:layout-sim |
 | G4 | PENDING | check:ir-drop |
 | G4 | PENDING | check:route-length |
 | G4 | PENDING | check:plane-breakup |

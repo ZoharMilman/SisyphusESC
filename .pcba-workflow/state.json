@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "e081bf20220c28f311a1fa031f755acf29260406",
+   "head": "13887f7d2725571319e129e2e5f585ec2631cb9e",
    "dirty": false
   }
  },
@@ -212,6 +212,7 @@
    "status": "IN_PROGRESS",
    "blocked_by": [
     "check:rail-sim",
+    "check:circuit-sim",
     "check:erc-zero",
     "check:symbol-fields-complete",
     "check:fiducials-and-holes-in-schematic",
@@ -245,6 +246,7 @@
   "G3": {
    "status": "PENDING",
    "blocked_by": [
+    "check:layout-budget",
     "check:keepouts-block-tracks-vias-pours",
     "check:polarity-vs-silk",
     "check:fiducials-and-holes-in-schematic",
@@ -277,6 +279,7 @@
     "check:clearance-by-voltage",
     "check:test-access",
     "check:board-heat",
+    "check:layout-sim",
     "check:ir-drop",
     "check:route-length",
     "check:plane-breakup",
@@ -6434,6 +6437,28 @@
     "name": "claude",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0164",
+   "gate": "SF1",
+   "item": "artifact:hazard-list-and-protection",
+   "result": "PASS",
+   "command": "pcbp gate record SF1 artifact:hazard-list-and-protection",
+   "inputs": [
+    {
+     "path": ".pcba-workflow/design/hazards.md",
+     "view": "raw",
+     "sha256": "50d0ecde1e5457f45b98b742f5f8c936541b649636b4c858e8fbaac900865e6b"
+    }
+   ],
+   "commit": "13887f7d2725571319e129e2e5f585ec2631cb9e",
+   "dirty": false,
+   "date": "2026-12-31T07:03:57+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -6982,18 +7007,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "224e550f9d2779ef1a3ed08b1c47cea4f2ef9c4cda1aac4dedf041233d3cb8dd",
-   "generated": "2026-12-31T07:03:22+00:00"
+   "sha256": "31ec2a76f7de3951e827480939a2717716c4b55bb5096cf55e8c83c6e2d6865d",
+   "generated": "2026-12-31T07:04:03+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-31T07:03:22+00:00"
+   "generated": "2026-12-31T07:04:03+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "45dcbb76889fb499d8720467ce5819019ca383ab0c9cf541fe06d54c91a93b0c",
-   "generated": "2026-12-31T07:03:22+00:00"
+   "sha256": "cf22ee9b3f21b4be789bf2fac0252ddb67f4a5c94f94caeb465270596f12e75b",
+   "generated": "2026-12-31T07:04:03+00:00"
   }
  ],
  "archive": []

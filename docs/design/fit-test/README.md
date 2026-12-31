@@ -46,4 +46,14 @@ The review of the 45 mm placement (2026-12-31) was blocked. The rules it asked f
 | 47 x 47 mm | 77 % / 73 % | 1 (0.2 mm over a via area that can shift), three seeds |
 | 49 x 49 mm | 71 % / 66 % | first pass only, already near zero |
 
-**Third transistor of each motor.** It sits behind the screw, about 10 to 14 mm from its motor pad. `phase_c_path.py` calculates the path at 100 °C with 2 oz copper: 4.4 mohm on the top layer alone, 0.4 to 0.6 mohm with two inner layers in parallel, which is about 0.2 W per motor at 25 A. A larger board does not widen the gap, because the screw positions are fixed. So the current goes through L3 and L4, between the two ground layers. This is calculated for one motor and leaves out the battery copper that shares those layers. Still to be done: a copper plan for all supply and motor currents together.
+**Third transistor of each motor.** It sits behind the screw, about 10 to 14 mm from its motor pad, so its current cannot leave on the top layer alone (4.4 mohm). Two inner layers would give the lowest resistance (`phase_c_path.py`, 0.4 to 0.6 mohm), but strips cut into the battery layer L3 raise that layer's loss from 3.6 to 8 W at 100 A. `copper_plan.py` solves all layers together:
+
+| Copper, 2 oz, 100 °C | Layer | Result |
+|---|---|---|
+| Battery, 100 A | L3, whole | 3.6 W, 46 to 52 mV to the shunts |
+| Motor supply after each shunt (VM), 25 A each | L4, one area per motor | 1.9 W for all four |
+| Phase C | L1 and an L4 strip | 1.19 mohm, 0.74 W while it carries 25 A |
+
+Picture: `copper-plan-47mm.png`. It is a plan with sheet resistances, not routed copper. What it means for the heat: `../sizing-25A/README.md`.
+
+**Result.** `placement-47mm.txt`, built by `tools/place_board.py`: 0 KiCad errors, all 244 distance limits met. `measure.py` prints the distances the review asked about. Still long: gate runs up to 22 mm, so those tracks must be 0.5 mm wide over unbroken ground (`../motor-sim/README.md`).

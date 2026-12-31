@@ -48,6 +48,21 @@ The double part still wins because its top passes heat well into the heatsink. N
 
 Each is rated for 3.8 A at 105 °C, and the bus limit is 32 V. **Six, not four.** The first version said 3.4 A for four cans, but that holds only for a motor whose full throttle is 25 A. A motor that can reach 45 A runs at about 75 % throttle at 25 A, and there the current chops much harder. The recheck gets 3.9 A with six, so they work right at their rating: measure their temperature. This counts on propellers, where current falls with throttle. A test stand that pulls 25 A at half throttle puts about 4.5 A in each of six and needs a time limit.
 
+## Recalculated with the copper of the 47 mm placement
+The table above assumed ideal copper. `routed_copper.py` uses the copper paths calculated on the real placement (`../fit-test/copper_plan.py`), and `options_47mm.py` compares remedies. All at 5 m/s, 30 °C air, 2 oz inner copper, expected case. Battery current 75 A for 25 A in each motor, because a motor that can reach 45 A runs at about 75 % throttle there (estimate). Calculated, not measured.
+
+| Change | Continuous per motor | 45 A lasts |
+|---|---|---|
+| None: 12 mm heatsink, 48 kHz switching | 26 A | **2 s, PWR-7 asks for 5 s** |
+| **32 kHz switching (proposed)** | 29 A | 5 s |
+| 32 kHz and an 18 mm heatsink | 31 A | 8 s |
+| 24 kHz switching | 30 A | 7 s |
+| 18 mm heatsink, 48 kHz | 29 A | 4 s |
+| 8 layers | 29 A | 5 s |
+| 1 oz inner copper | 21 A | Fails |
+
+So 2 oz inner copper is required. Slower switching helps because every switching step costs heat. The price is fewer steps per motor phase: about 3 at 32 kHz and 15000 rpm, against 4.6 at 48 kHz. It is a firmware setting, so it is chosen on the bench. With unfavourable estimates 25 A at 5 m/s is still missed (20 A at 48 kHz).
+
 ## Requirement changes
 - PWR-2: 25 A continuous on all four motors, heatsink fitted, 5 m/s at the fins, 30 °C air, board at most 100 °C
 - PWR-3: 100 A battery current, 180 A for 5 s

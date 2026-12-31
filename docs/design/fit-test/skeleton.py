@@ -79,10 +79,28 @@ for r in refs:
     for p in P[r]['pads']:
         if p[5]: nets.setdefault(p[5],[]).append((ix[r],p[1]-cx,p[2]-cy))
 sig=[q for n,q in nets.items() if len({a for a,_,_ in q})>1 and n not in('GND','+3V3','+BATT')]
-for n,q in nets.items():
-    if 'HSE_8MHZ' in n: sig+=[q]*90
-    if n.endswith('/FB'): sig+=[q]*20
-    if n.split('/')[-1][:3] in('GH_','GL_'): sig+=[q]*2
+sig=[(q,1) for q in sig]
+def last(n): return n.split('/')[-1]
+for i,(q,_) in enumerate(sig):
+    n=last(next(k for k,v in nets.items() if v is q))
+    w=1
+    if n.startswith('HSE_8MHZ'): w=60
+    elif n=='FB': w=20
+    elif n[:3] in('GH_','GL_','GHS','GLS'): w=4
+    elif n[:5]=='BOOT_' and n!='BOOT_SUPPLY': w=8
+    elif n=='REG12': w=10
+    elif n in('INA_P','INA_N'): w=4
+    sig[i]=(q,w)
+def pin(ref,num):
+    c=P[ref]['cy']; p=next(p for p in P[ref]['pads'] if p[0]==str(num)); return (ix[ref],p[1]-(c[0]+c[2])/2,p[2]-(c[1]+c[3])/2)
+def pull(a,pa,b,pb,w):                       # a pad that must sit at a pin: supply nets are not pulled otherwise
+    if a in ix and b in ix: sig.append(([pin(a,pa),pin(b,pb)],w))
+for m in(1,2,3,4):
+    for k,p in enumerate((48,35,23,1,20)): pull(f'C{54+5*m+k}',1,f'U{m}',p,14)
+    pull(f'C{40+m}',1,f'U{4+m}',4,20)        # driver supply
+    pull(f'C{40+m}',2,f'U{4+m}',2,6)
+    pull(f'C{90+m}',1,f'Y{m}',4,14); pull(f'C{94+m}',1,f'U{12+m}',3,10); pull(f'C{146+m}',1,f'U{12+m}',5,10); pull(f'C{98+m}',1,f'U{8+m}',3,10)
+pull('D2',1,'J2',2,16); pull('D4',2,'J1',6,18)
 G=[(ix[a],ix[k['anchor']],max(.3,k['max_dist_mm']-(1.6 if k['anchor'][0]=='U' and int(k['anchor'][1:])<5 else 1.1))) for k in R['part_groups'] for a in k['parts'] if a in ix and k['anchor'] in ix]
 N=lambda a,b,d:G.append((ix[a],ix[b],d)) if a in ix and b in ix else None
 for m in (1,2,3,4):
@@ -93,4 +111,4 @@ for r in ('D2','R129','R130','JP1','C103'): N(r,'J2',6)
 G+=[(ix[r],tab,2) for r,_ in near]
 
 
-open(out,'w').write('\n'.join([str(len(L))]+L+[str(len(sig))]+[f"{len(q)} "+' '.join(f"{a} {b:.3f} {c:.3f}" for a,b,c in q) for q in sig]+[str(len(G))]+[f"{a} {b} {c}" for a,b,c in G])+'\n')
+open(out,'w').write('\n'.join([str(len(L))]+L+[str(len(sig))]+[f"{len(q)} {w} "+' '.join(f"{a} {b:.3f} {c:.3f}" for a,b,c in q) for q,w in sig]+[str(len(G))]+[f"{a} {b} {c}" for a,b,c in G])+'\n')

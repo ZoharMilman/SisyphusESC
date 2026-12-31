@@ -78,6 +78,8 @@ The driver measures the voltage across a transistor that is on. A hot transistor
 | Capacitor bank to the bridges | 15 nH | 5 nH | Supply peak, 32 V |
 | Driver to gate | 6 nH | 3 nH | Low gate lifted, both transistors on |
 
+**Gate tracks.** The limit stays at 6 nH: a repeat with 8 nH gives 13 to 20 ns with both transistors on in steady running, 6 nH gives none. The 47 mm placement has gate runs up to 22 mm (pad to pad). A track over ground 0.14 mm away has about 0.29 nH/mm at 0.3 mm wide and 0.23 nH/mm at 0.5 mm, plus about 1 nH for the layer change (formula, estimate). So runs over 15 mm need 0.5 mm wide tracks and an unbroken ground below.
+
 Only the first two are tight. In a sudden throttle the OUT pin reaches about -3 V for nanoseconds, **past its -2 V limit even in the best layout tried** (-2.5 V at 0.3 nH). A 10 ohm gate resistor gives -2.3 V, but then hot, weak parts use up the dead time in steady running. So 4.7 ohm stays, and the pin is measured on the prototype.
 
 ## Limits

@@ -15,5 +15,7 @@ for r in names:
         if any(x.split('/')[-1] in('INA_P','INA_N','I_RAW') for x in nets): side=1
         if r[0] in 'RCD' and any(noisy.search(x) for x in nets): n=1
         if r[0]=='Y': q=1
+    if re.match(r'RT[1-4]$',r): side=0
+    if re.match(r'(C4[1-4]|C9[1-4])$',r): side=1
     out.append(f'{e} {h} {side} {n} {q}')
 open('rules.txt','w').write('\n'.join(out)+'\n'); print(len(out))

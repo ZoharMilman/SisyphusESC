@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std; typedef float F;
-struct P{string r;char c;int m;F w,h,x,y;int o,s,f;F hx,hy,hw,hh;}; vector<P>p; struct N{vector<int>a;vector<F>dx,dy;};vector<N>n;struct G{int a,b;F d;};vector<G>g;
+struct P{string r;char c;int m;F w,h,x,y;int o,s,f;F hx,hy,hw,hh;}; vector<P>p; struct N{F w=1;vector<int>a;vector<F>dx,dy;};vector<N>n;struct G{int a,b;F d;};vector<G>g;
 vector<vector<int>>pn,pg; F S; const F HS=18; mt19937 R; F u(){return R()*(1.0f/4294967296.0f);}
 static vector<F>X0,Y0,X1,Y1;static vector<int>SD;
 void box(int i,F&a,F&b,F&c,F&d){F w=p[i].o&1?p[i].h:p[i].w,h=p[i].o&1?p[i].w:p[i].h;a=p[i].x-w/2;c=p[i].x+w/2;b=p[i].y-h/2;d=p[i].y+h/2;}
@@ -30,10 +30,10 @@ if(p[i].m){int m=p[i].m;F qx=(m==2||m==3?1:-1)*cx,qy=(m>=3?1:-1)*cy;t+=0.5f*(max
    if(c=='M'&&p[i].s==0){F in=min(min(X1[i]+HS,HS-X0[i]),min(Y1[i]+HS,HS-Y0[i]));t+=max(0.f,in-0.7f);}}
  return t;}
 F gd(const G&q){F a=max(0.f,max(X0[q.a]-X1[q.b],X0[q.b]-X1[q.a])),b=max(0.f,max(Y0[q.a]-Y1[q.b],Y0[q.b]-Y1[q.a]));return max(0.f,hypotf(a,b)-q.d);}
-F nl(const N&q){F a=1e9,b=1e9,c=-1e9,d=-1e9;for(size_t k=0;k<q.a.size();k++){auto&z=p[q.a[k]];F dx=q.dx[k],dy=q.dy[k],x,y;if(z.s==1)dx=-dx;switch(z.o){case 0:x=dx;y=dy;break;case 1:x=dy;y=-dx;break;case 2:x=-dx;y=-dy;break;default:x=-dy;y=dx;}x+=z.x;y+=z.y;a=min(a,x);b=min(b,y);c=max(c,x);d=max(d,y);}return c-a+d-b;}
+F nl(const N&q){F a=1e9,b=1e9,c=-1e9,d=-1e9;for(size_t k=0;k<q.a.size();k++){auto&z=p[q.a[k]];F dx=q.dx[k],dy=q.dy[k],x,y;if(z.s==1)dx=-dx;switch(z.o){case 0:x=dx;y=dy;break;case 1:x=dy;y=-dx;break;case 2:x=-dx;y=-dy;break;default:x=-dy;y=dx;}x+=z.x;y+=z.y;a=min(a,x);b=min(b,y);c=max(c,x);d=max(d,y);}return q.w*(c-a+d-b);}
 F wl(int i){F t=0;for(int k:pn[i])t+=nl(n[k]);return t*0.05f;} F gl(int i){F t=0;for(int k:pg[i])t+=gd(g[k]);return t*2.5f;}
 int main(int ac,char**av){S=atof(av[2]);R.seed(atoi(av[3]));double M=atof(av[4])*1e6;ifstream f(av[1]);int k;f>>k;p.resize(k);for(auto&q:p){f>>q.r>>q.c>>q.m>>q.w>>q.h>>q.f>>q.x>>q.y>>q.o>>q.s;if(!q.f)q.s=1;if(q.f==2){f>>q.hw>>q.hh;q.hx=q.x;q.hy=q.y;}}for(int i=0;i<k;i++)if(p[i].c=='G')GB.push_back(i);
- f>>k;n.resize(k);pn.resize(p.size());pg.resize(p.size());for(int i=0;i<k;i++){int z;f>>z;set<int>s;while(z--){int a;F b,c;f>>a>>b>>c;n[i].a.push_back(a);n[i].dx.push_back(b);n[i].dy.push_back(c);s.insert(a);}for(int a:s)pn[a].push_back(i);}
+ f>>k;n.resize(k);pn.resize(p.size());pg.resize(p.size());for(int i=0;i<k;i++){int z;f>>z>>n[i].w;set<int>s;while(z--){int a;F b,c;f>>a>>b>>c;n[i].a.push_back(a);n[i].dx.push_back(b);n[i].dy.push_back(c);s.insert(a);}for(int a:s)pn[a].push_back(i);}
  f>>k;g.resize(k);for(int i=0;i<k;i++){f>>g[i].a>>g[i].b>>g[i].d;pg[g[i].a].push_back(i);pg[g[i].b].push_back(i);}
  int K=p.size();X0.resize(K);Y0=X1=Y1=X0;SD.resize(K);int h=0;F e=S/2;vector<int>mv;
  for(int i=0;i<K;i++){auto&q=p[i];if(q.f>=2)mv.push_back(i);if(!q.f){mv.push_back(i);int d=0;/*quadrant of motor m: 1 top left, then clockwise*/F sx=q.m==0?0:(q.m==2||q.m==3?1:-1),sy=q.m==0?0:(q.m>=3?1:-1);q.x=sx*e/2+(u()-.5)*(q.m?e:2*e)*.8;q.y=sy*e/2+(u()-.5)*(q.m?e:2*e)*.8;if(q.c=='L')q.s=u()<.45;if(q.c=='K')q.s=0;}

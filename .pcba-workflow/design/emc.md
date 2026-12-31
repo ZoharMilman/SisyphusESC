@@ -49,8 +49,8 @@ One net, `GND`, on every layer that carries it. No separate analog or power grou
 |---|---|---|---|
 | L1, transistor side | 2 oz | Transistors, phase copper, bus and ground pads, edge ceramics | Divided sense signals, data links, crystal |
 | L2 | 2 oz | Solid ground, mirror of the switching loops | Any track or other net |
-| L3 | 2 oz | Battery plane | Signals |
-| L4 | 2 oz | Ground fill, with gate pairs, full-size phase sense and supplies as short tracks | Divided sense signals, data links, crystal |
+| L3 | 2 oz | Battery plane | Signals, phase copper (strips cut into it raise its loss from 3.6 to 8 W at 100 A) |
+| L4 | 2 oz | One supply area (VM) per motor after its shunt, one phase C strip per motor, ground fill in the rest, with gate pairs, full-size phase sense and supplies as short tracks | Divided sense signals, data links, crystal |
 | L5 | 2 oz | Solid ground, reference for the control side | Any track or other net |
 | L6, control side | 2 oz | Processors, drivers, buck, data links, all sensitive signals | Phase copper, except at the motor pads |
 
@@ -156,7 +156,7 @@ IDs `N-01` to `N-25` ("N" for noise) are stable. "Review" means by eye on the re
 |---|---|---|---|---|
 | N-01 | One ground net. No second ground net, net tie or ferrite in ground | 0 splits | G2 netlist | `calc` section 3 |
 | N-02 | L2 and L5: only GND copper, no tracks. No slot from merged via holes under a half bridge, driver, sense or data track | 0 tracks; longest slot 3 mm | G4 board | plane: TI [12] 1.2; slot length `est` |
-| N-03 | Phase copper on L1. On L3, L4 and L6 only near its motor pad | within 8 mm of the board edge at that pad | G4 board | `est` |
+| N-03 | Phase copper on L1. On L6 only near its motor pad. Phase C also on L4, as one strip past the screw to its motor pad, because the inner transistor has no way out on L1. None on L3 | L6: within 8 mm of the board edge at that pad. L4: strip 3.3 mm or wider, L5 ground unbroken below it | G4 board | L6 distance `est`; strip: docs/design/fit-test/copper_plan.py |
 | N-04 | Divided back-EMF, shunt amplifier, crystal, ADC, DShot, CAN: L6 only, above L5 ground | 0 mm on L1, L3, L4 (short via stubs excepted) | G4 board | section 3 |
 | N-05 | A sensitive track that changes ground plane has a GND via beside the signal via | 1.27 mm centre to centre | G4 board | `est`, common practice |
 | N-06 | Edge ceramic per half bridge, on L1, from high-side drain (VM, after the shunt) to low-side **source** (GND) | 1 or more each, 12 in total; 2 mm pad to pad | G3 placement | tight loop: Allegro [13] p. 3; distance `est` |

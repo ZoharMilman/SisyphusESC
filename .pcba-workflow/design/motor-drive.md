@@ -22,7 +22,7 @@ Stock lesson L-0002 (also at a Western distributor) was not checked.
 ## Drive method
 Six-step, sensorless, AM32 at commit c2e7fd7, complementary PWM on. Complementary PWM must stay on: without it the current flows through a diode.
 
-- **PWM:** 15000 rpm with 7 pole pairs is 10500 steps/s, 95 us each. That is 2.3 PWM periods per step at 24 kHz and 4.6 at 48 kHz. `variable_pwm = 2` in `main.c` ties the frequency to speed: about 47 kHz at this step time (calculated). Budget heat at 48 kHz, select the setting on the bench.
+- **PWM:** 15000 rpm with 7 pole pairs is 10500 steps/s, 95 us each. That is 2.3 PWM periods per step at 24 kHz and 4.6 at 48 kHz. `variable_pwm = 2` in `main.c` ties the frequency to speed: about 47 kHz at this step time (calculated). Budget heat at 48 kHz for 25 A. The 45 A for 5 s (PWR-7) needs 32 kHz or slower with the 47 mm placement's copper (docs/design/sizing-25A), about 3 periods per step. Start the bench test there.
 - **Dead time:** `DEAD_TIME 80` = 500 ns at 160 MHz. STDRIVE101 adds none in INH/INL mode, but blocks both outputs high together (sections 5.3, table 7). Verify at both gates. **Changed at G2: start with 120, see below.**
 
 ## Pin map: AM32 hardware group G4_E, UFQFPN48

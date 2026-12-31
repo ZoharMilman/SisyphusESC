@@ -890,7 +890,7 @@
    "footprint_source": "kicad-std"
   },
   {
-   "refs": "C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C41,C42,C43,C44,C54",
+   "refs": "C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C54",
    "value": "100nF 50V X7R",
    "manufacturer": "YAGEO",
    "mpn": "CC0603KRX7R9BB104",
@@ -900,7 +900,7 @@
    "footprint_source": "kicad-std"
   },
   {
-   "refs": "C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24",
+   "refs": "C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C41,C42,C43,C44",
    "value": "1uF 50V X7R",
    "manufacturer": "YAGEO",
    "mpn": "CC0603KRX7R9BB105",

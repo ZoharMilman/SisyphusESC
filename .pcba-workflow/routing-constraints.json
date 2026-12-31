@@ -173,6 +173,12 @@
    "confidence": "estimated"
   },
   {
+   "net": "/Motor 1/VM",
+   "source": "SAFE-5, same supply as +BATT",
+   "confidence": "stated",
+   "voltage_V": 32
+  },
+  {
    "net": "/Motor 1/PHASE_A",
    "source": "PWR-7, 25 A continuous, 45 A for 5 s",
    "confidence": "stated",
@@ -397,6 +403,12 @@
    "current_A": 0.05,
    "source": "STDRIVE101 supply",
    "confidence": "estimated"
+  },
+  {
+   "net": "/Motor 2/VM",
+   "source": "SAFE-5, same supply as +BATT",
+   "confidence": "stated",
+   "voltage_V": 32
   },
   {
    "net": "/Motor 2/PHASE_A",
@@ -625,6 +637,12 @@
    "confidence": "estimated"
   },
   {
+   "net": "/Motor 3/VM",
+   "source": "SAFE-5, same supply as +BATT",
+   "confidence": "stated",
+   "voltage_V": 32
+  },
+  {
    "net": "/Motor 3/PHASE_A",
    "source": "PWR-7, 25 A continuous, 45 A for 5 s",
    "confidence": "stated",
@@ -849,6 +867,12 @@
    "current_A": 0.05,
    "source": "STDRIVE101 supply",
    "confidence": "estimated"
+  },
+  {
+   "net": "/Motor 4/VM",
+   "source": "SAFE-5, same supply as +BATT",
+   "confidence": "stated",
+   "voltage_V": 32
   },
   {
    "net": "/Motor 4/PHASE_A",

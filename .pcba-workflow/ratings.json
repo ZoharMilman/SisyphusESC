@@ -16,6 +16,22 @@
   "/Connectors/FC_BAT": {
    "vclamp": 32,
    "margin_pct": 20
+  },
+  "/Motor 1/VM": {
+   "vclamp": 32,
+   "margin_pct": 20
+  },
+  "/Motor 2/VM": {
+   "vclamp": 32,
+   "margin_pct": 20
+  },
+  "/Motor 3/VM": {
+   "vclamp": 32,
+   "margin_pct": 20
+  },
+  "/Motor 4/VM": {
+   "vclamp": 32,
+   "margin_pct": 20
   }
  },
  "parts": {
@@ -97,19 +113,19 @@
   },
   "C41": {
    "vmax": 50,
-   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
   },
   "C42": {
    "vmax": 50,
-   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
   },
   "C43": {
    "vmax": 50,
-   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
   },
   "C44": {
    "vmax": 50,
-   "source": "CC0603KRX7R9BB104: YAGEO part number: 9 = 50 V"
+   "source": "CC0603KRX7R9BB105: YAGEO part number: 9 = 50 V"
   },
   "C45": {
    "vmax": 50,

@@ -229,7 +229,7 @@ def motor(n):
                                   10: "IN_LA", 11: "IN_LB", 12: "IN_LC", 13: "BOOT_C", 14: "GHS_C", 15: "SH_C", 16: "GLS_C", 17: "BOOT_B",
                                   18: "GHS_B", 19: "SH_B", 20: "GLS_B", 21: "BOOT_A", 22: "GHS_A", 23: "SH_A", 24: "GLS_A", 25: "GND"})
 
-    s.box("Driver supply, trip level, fault", 108, 96, 200, 136, "Trip level 3.3 V x 1.5k / 13.5k = 0.37 V across a transistor: above the\ncurrent peaks of sudden full throttle, 179 A at worst when hot")
+    s.box("Driver supply, trip level, fault", 108, 96, 200, 136, "Trip level 3.3 V x 1.5k / 13.5k = 0.37 V across a transistor: above the\ncurrent peaks of sudden full throttle, about 160 A at worst when hot")
     s.row(116, 120, 13, [(f"C{41 + i}", "VM", "GND"), (f"C{37 + i}", "REG12", "GND"), (f"C{114 + i}", "REG12", "GND"),
                          (f"R{93 + i}", "+3V3", "SCREF"), (f"R{97 + i}", "SCREF", "GND"), (f"R{101 + i}", "+3V3", "nFAULT")])
     s.part(f"R{150 + i}", 194, 120, {1: "REG12", 2: "BOOT_SUPPLY"})

@@ -38,9 +38,9 @@ for i,(a,b) in enumerate(hs): fix[f'H{i+1}']=(12.75*a,12.75*b,0,2)
 def edge(ref,x,y,o):                 # shared parts, control side; x mirrored courtyard handled by the packer
     fix[ref]=(x,y,o,1)
 def half(ref): c=P[ref]['cy']; return (c[2]-c[0])/2,(c[3]-c[1])/2
-edge('J16',-e+3.6,-e+3.6,0)
-edge('J1',0,e-half('J1')[1]+.45,0); edge('J2',-e+half('J2')[1]-.25,0,3)
-block.append((e-1.0,0,2.0,19,1))       # tracks to the snap-off section leave here
+edge('J16',-e+3.6,-e+3.6,0); edge('J17',-e+11.4,-e+3.35,0)
+edge('J1',0,e-half('J1')[1]+.05,0); edge('J2',-e+half('J2')[1]-.05,0,3)
+block.append((e-1.0,0,2.0,8,1))       # tracks to the snap-off section leave here
 near=[(r,'TAB') for r in('RN2','RN3','R128') if r in P]
 def cls(r,x):
     f=x['fp']
@@ -52,7 +52,7 @@ def cls(r,x):
     return 'B'
 near_done=1
 R=json.load(open('/home/user/SisyphusESC/.pcba-workflow/routing-constraints.json'))
-refs=list(P); ix={r:i for i,r in enumerate(refs)}; L=[]; tab=len(refs)+[i for i,b in enumerate(block) if b[3]==19][0]
+refs=list(P); ix={r:i for i,r in enumerate(refs)}; L=[]; tab=len(refs)+[i for i,b in enumerate(block) if b[3]==8 and b[2]==2.0][0]
 for r in refs:
     c=P[r]['cy']; w,h=c[2]-c[0],c[3]-c[1]
     if r[0]=='H': w=h=0.01
@@ -76,6 +76,6 @@ for m in (1,2,3,4):
 for r in ('RN1','RN4','D3','D4','C151','F1'): N(r,'J1',5)
 for r in ('D2','R129','R130','JP1','C103'): N(r,'J2',6)
 G+=[(ix[r],tab,2) for r,_ in near]
-G+=[(ix['J17'],ix['J16'],1)]*3
+
 
 open(out,'w').write('\n'.join([str(len(L))]+L+[str(len(sig))]+[f"{len(q)} "+' '.join(f"{a} {b:.3f} {c:.3f}" for a,b,c in q) for q in sig]+[str(len(G))]+[f"{a} {b} {c}" for a,b,c in G])+'\n')

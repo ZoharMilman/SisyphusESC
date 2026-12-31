@@ -9,13 +9,14 @@ void put(int i){box(i,X0[i],Y0[i],X1[i],Y1[i]);SD[i]=p[i].s;}
 F ovl(int i){F a=X0[i],b=Y0[i],c=X1[i],d=Y1[i];int s=SD[i];F t=0;int N=p.size();
  #pragma omp simd reduction(+:t)
  for(int j=0;j<N;j++){F w=min(c,X1[j])-max(a,X0[j]),h=min(d,Y1[j])-max(b,Y0[j]);t+=(j!=i&&(SD[j]==s||SD[j]==2)&&w>0&&h>0)?(w*h+0.6f*min(w,h)+0.03f):0;}return t;}
-F outc(int i){F e=S/2,t=0;
+F outc(int i){F e=S/2-(p[i].f==1?0.f:.07f),t=0;
  if(p[i].c!='V'){const F q=e-1.5f;for(int a=0;a<2;a++)for(int b=0;b<2;b++){F x=(a?X1[i]:-X0[i])-q,y=(b?Y1[i]:-Y0[i])-q;if(x>0&&y>0){F r=sqrtf(x*x+y*y)-1.5f;if(r>0)t+=r+.05f;}}}
 
  for(int a=-1;a<2;a+=2)for(int b=-1;b<2;b+=2){F hx=12.75f*a,hy=12.75f*b,dx=max(0.f,max(X0[i]-hx,hx-X1[i])),dy=max(0.f,max(Y0[i]-hy,hy-Y1[i])),r=dx*dx+dy*dy;if(r<12.39f&&p[i].c!='V'&&p[i].c!='H')t+=3.52f-sqrtf(r)+.1f;}
 
  if(p[i].c=='V'){auto&q=p[i];return 2*(max(0.f,q.hx-q.hw/2-X0[i])+max(0.f,X1[i]-q.hx-q.hw/2)+max(0.f,q.hy-q.hh/2-Y0[i])+max(0.f,Y1[i]-q.hy-q.hh/2));}
  if(SD[i]==1)for(int j:GB){F w=min(X1[i],X1[j])-max(X0[i],X0[j]),h=min(Y1[i],Y1[j])-max(Y0[i],Y0[j]);if(w>0&&h>0){if(p[i].w>8.3f&&p[i].h>8.3f&&p[i].w<8.5f){const F d=2.85f;F x=p[i].x,y=p[i].y;F o=max(0.f,x-d-X0[j])+max(0.f,X1[j]-x-d)+max(0.f,y-d-Y0[j])+max(0.f,Y1[j]-y-d);t+=min(o,0.12f*w*h+0.1f);}else t+=0.12f*w*h+0.05f*min(w,h);}}
+ if(p[i].r[0]==67&&Y1[i]>-9.5f&&Y0[i]<9.5f)t+=max(0.f,X1[i]-(S/2-3))*.6f;
 t+=max(0.f,-e-X0[i])+max(0.f,-e-Y0[i])+max(0.f,X1[i]-e)+max(0.f,Y1[i]-e);
  char c=p[i].c;F cx=p[i].x,cy=p[i].y;
 if(p[i].m){int m=p[i].m;F qx=(m==2||m==3?1:-1)*cx,qy=(m>=3?1:-1)*cy;t+=0.5f*(max(0.f,-qx-1)+max(0.f,-qy-1));}

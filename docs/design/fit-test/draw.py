@@ -1,5 +1,5 @@
 import sys,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-S=float(sys.argv[2]); fig,ax=plt.subplots(1,2,figsize=(15,7.8)); col={'F':'#c0392b','B':'#2c6fad','L':'#9fb6c6','T':'#d8a24a','E':'#5b8c5a','M':'#5b8c5a','X':'#ddd','H':'#555'}
+S=float(sys.argv[2]); fig,ax=plt.subplots(1,2,figsize=(15,7.8)); col={'F':'#c0392b','B':'#2c6fad','L':'#9fb6c6','T':'#d8a24a','E':'#5b8c5a','M':'#5b8c5a','X':'#ddd','H':'#555','K':'#8a6d3b'}
 for l in open(sys.argv[1]):
     r,x,y,o,s,c,m,w,h=l.split(); x,y,w,h=map(float,(x,y,w,h)); 
     if int(o)&1: w,h=h,w

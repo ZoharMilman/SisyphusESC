@@ -36,3 +36,14 @@ With the inner half bridge turned by 90 degrees, each processor sits over a fiel
 Second pass of the packer: `pack_skeleton INPUT SIZE SEED MILLION_MOVES OUTPUT START_FILE START_TEMPERATURE`.
 
 Run: `dump.py` with KiCad's Python, then `prep.py all`, `pack INPUT SIZE SEED MILLION_MOVES OUTPUT`, `draw.py`. The paths in them are those of the machine it ran on.
+
+## After the first placement review: 47 x 47 mm
+The review of the 45 mm placement (2026-12-31) was blocked. The rules it asked for were added to the packer by `review_rules.py`: ceramics away from edges, screws and the break line, free space around the battery pads, amplifiers and oscillators on the control side, and oscillators away from switching copper.
+
+| Board | Heatsink side / control side filled | Real conflicts left after two passes |
+|---|---|---|
+| 45 x 45 mm | 84 % / 81 % | 7 to 10, two seeds |
+| 47 x 47 mm | 77 % / 73 % | 1 (0.2 mm over a via area that can shift), three seeds |
+| 49 x 49 mm | 71 % / 66 % | first pass only, already near zero |
+
+**Third transistor of each motor.** It sits behind the screw, about 10 to 14 mm from its motor pad. `phase_c_path.py` calculates the path at 100 °C with 2 oz copper: 4.4 mohm on the top layer alone, 0.4 to 0.6 mohm with two inner layers in parallel, which is about 0.2 W per motor at 25 A. A larger board does not widen the gap, because the screw positions are fixed. So the current goes through L3 and L4, between the two ground layers. This is calculated for one motor and leaves out the battery copper that shares those layers. Still to be done: a copper plan for all supply and motor currents together.

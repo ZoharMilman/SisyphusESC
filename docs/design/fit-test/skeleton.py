@@ -65,6 +65,7 @@ refs=list(P); ix={r:i for i,r in enumerate(refs)}; L=[]; tab=len(refs)+[i for i,
 for r in refs:
     c=P[r]['cy']; w,h=c[2]-c[0],c[3]-c[1]
     if r[0]=='H': w=h=0.01
+    elif r in('J16','J17'): w+=1.6; h+=1.6
     else: w+=.02; h+=.02
     m={'motor1':1,'motor2':2,'motor3':3,'motor4':4}.get(P[r]['sheet'],0)
     f=fix.get(r); L.append(f"{r} {cls(r,P[r])} {m} {w:.3f} {h:.3f} "+(f"{3 if r in('U1','U2','U3','U4') else 1} {f[0]:.3f} {f[1]:.3f} {f[2]} {f[3]}" if f else "0 0 0 0 0"))

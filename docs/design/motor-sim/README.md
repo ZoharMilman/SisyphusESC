@@ -3,7 +3,9 @@
 2026-12-30, before layout. The real AM32 firmware runs on a computer and drives a circuit model of motor channel 1. Nothing here is measured.
 
 ## Result
-The first schematic had two faults that would have needed a new board. Both are fixed in the drawing, and all runs were repeated on the corrected version. AM32 also needs three settings or changes before a propeller goes on.
+**The first schematic was electrically correct as a circuit.** With every layout estimate taken out (no wire or pad inductance on the board), its connections work: normal running and a sudden full throttle give right gate signals, and the driver's ground moves by at most 53 mV (limit 0.8 V).
+
+Of the changes below, only the trip level is a fault of the schematic itself. The shunt position and the filter capacitor protect against inductance that the parts and copper will add. Their size rests on estimates, but where the shunt is connected can only be changed in the schematic. AM32 also needs three settings or changes before a propeller goes on.
 
 | Found | What happened | Fix | After the fix |
 |---|---|---|---|
@@ -44,6 +46,16 @@ Faults:
 2. **Throttle slew 0.9 % per ms or slower** (setting 5 = 9). Peak falls from 185 A to 98 to 131 A.
 3. **Limit the motor current, not the battery current.** One line in `main.c`: divide the reading by the duty cycle (`build.py ... phase`). Condition for the first run with a propeller.
 4. **Read nFAULT.** The pin is wired (PB3) but AM32 ignores it. So it can switch back on into a short. In one run with two wires shorted (trip level 0.47 V) it did so 74 times in one second, 700 A each time.
+
+## With and without layout estimates
+Movement of the driver's ground against the processor's ground, first schematic. The driver misreads its inputs from 0.8 V.
+
+| | Steady, 35 A | Sudden throttle, 130 A |
+|---|---|---|
+| No inductance at all | 9 mV | 53 mV |
+| Only 2 nH in the shunt | 1.3 V | 8.6 V |
+| All estimates | 1.0 V | 11 V |
+| Shunt on the battery side, any of these | 0 | 0 |
 
 ## Why 0.37 V for the trip level
 The driver measures the voltage across a transistor that is on. A hot transistor shows more voltage for the same current, so one level gives a wide range of currents.

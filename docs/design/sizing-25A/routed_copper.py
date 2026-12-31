@@ -5,9 +5,9 @@ Plane and phase resistances come from ../fit-test/copper_plan.py, raised by 70/6
 from sizing import H, PAD, burst
 
 INNER = 70 / 61
-PLANES = (3.64 + 1.84 + 1.48) / 100 ** 2 * INNER       # ohm at 100 C: battery, motor supply, ground at 100 A
+PLANES = 1.1 * (4.40 + 1.92 + 1.48) / 100 ** 2 * INNER  # ohm at 100 C: battery, motor supply, ground at 100 A; 10 % for holes of signal vias (estimate)
 DUTY = 0.75                                            # a motor that can reach 45 A takes 25 A at about 75 % throttle
-PHASE = 2 * (0.2 + 0.2 + 1.19 * INNER) / 3             # mohm, two of three phases; A and B estimated
+PHASE = 2 * (0.2 + 0.2 + 1.49 * INNER) / 3             # mohm, two of three phases; A and B estimated
 
 if __name__ == "__main__":
     for name, new, share in (("first estimate, battery 100 A", False, 1), ("47 mm placement, battery 100 A", True, 1), ("47 mm placement, battery 75 A", True, DUTY ** 2)):

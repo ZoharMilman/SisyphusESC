@@ -1319,8 +1319,8 @@
     "U9"
    ],
    "anchor": "RS1",
-   "max_dist_mm": 10,
-   "source": "emc.md N-13; distance is a judgement",
+   "max_dist_mm": 11,
+   "source": "emc.md N-13; distance is a judgement. 11 instead of 10 mm for motor 1: the battery pads take the room beside its shunt",
    "confidence": "estimated"
   },
   {

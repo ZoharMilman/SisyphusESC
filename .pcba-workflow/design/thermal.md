@@ -44,7 +44,7 @@ With sink B the board settles in about a minute. A 5 Ah battery lasts 100 s at 1
 Evidence against: TI's 50 x 36 mm board lost 10.36 W at 25.3 A input and 100 % duty, about three times its transistor conduction loss. Copper and connector estimates here may be low.
 
 ## Mechanical choice
-- Sink 40 x 40 mm, 18 mm overall, aluminium pin fins. 15 mm leaves 4 °C at 10 m/s, 12 mm fails. Custom or modified: no off-the-shelf part with 25.5 mm M3 holes was found. About 20 g [est].
+- **Since the 47 mm placement: 36 x 36 mm, 18 mm overall, on the transistors only** (docs/design/sizing-25A). Motor pads start 19.95 mm from the centre, 1.95 mm clear; relieve the edge where a 1206 capacitor stands beside it. The figures below were for 45 A continuous: sink 40 x 40 mm, 18 mm overall, aluminium pin fins. 15 mm leaves 4 °C at 10 m/s, 12 mm fails. Custom or modified: no off-the-shelf part with 25.5 mm M3 holes was found. About 20 g [est].
 - Transistor pad 1.0 mm, 7.5 W/mK class (Tflex HD90000). **Its breakdown voltage is not listed.** Confirm 500 V or more (N-17), or use Gap Pad HC 5.0, 5000 Vac [doc]: 6 °C hotter at 1.0 mm.
 - Stops: 1.80 +/-0.05 mm from board to sink face, for 1.05 mm packages and a pad pressed to 0.75 mm. Second pad 2.5 mm nominal, pressed to 1.8 mm. Compression is [est]: curves were not readable. Shims allow correction.
 - Pad force roughly 25 N on the packages at 10 psi and 20-40 N on the second pad [est]. Four M3 screws carry it easily. The stops take the rest.
@@ -72,14 +72,14 @@ No outer pours at the battery pads: 1 oz gives 129 °C, 2 oz 98 °C. Fallback: 8
 | TH-01 | Inner copper 2 oz. Needed for 25 A at 5 m/s with the 47 mm placement: 1 oz gives about 22 A (docs/design/sizing-25A). JLCPCB lists 2 oz inner copper for multilayer boards; price open |
 | TH-02 | Battery and ground pads: pours on L1 and L6 at least 10 mm around the pad, stitched to the inner layers, no neck |
 | TH-03 | Under the sink outline, nothing on L1 higher than the packages (1.05 mm). Low parts moved to L1 stay outside both pads, 0.85 mm high or less |
-| TH-04 | 4 cm2 or more of L1 GND copper under the second pad, masked, free of parts, 9 or more GND vias per cm2 to L2 and L5 |
+| TH-04 | Dropped 2026-12-31: the sink sits on the transistors only (docs/design/sizing-25A) |
 | TH-05 | Vias from VIN and PGND copper beside each package to the planes: at least 8 each, 0.3 mm |
 | TH-06 | Screw stops at the four holes: 6.5 mm circle free of parts and foreign copper on both sides |
 | TH-07 | NTC within 5 mm of the middle package, 5 mm or more from shunt and battery pads |
-| TH-08 | Phase copper, hot: A and B 0.2 mohm or less each, C 1.2 mohm or less (inner transistor, L1 and L4). Was 0.5 mohm for two phases, which the placement cannot meet |
+| TH-08 | Phase copper, hot: A and B 0.2 mohm or less each, C 1.5 mohm or less (inner transistor, L4 strip). Was 0.5 mohm for two phases, which the placement cannot meet |
 | TH-09 | Processors, oscillators and electrolytics not opposite the bridge packages where space allows, and not beside the battery pads |
 
-Conflict to settle: TH-04 needs about 400 mm2 on the side to which `motor-drive.md` also moves 150 mm2 of parts. If it fails at G3, sink A applies: 41 A at 48 kHz.
+Settled 2026-12-31 by dropping TH-04. It was: TH-04 needs about 400 mm2 on the side to which `motor-drive.md` also moves 150 mm2 of parts. If it fails at G3, sink A applies: 41 A at 48 kHz.
 
 ## What changes with two 36 x 36 mm boards
 Bare rating about 13 A with free air on both faces, less in a stack. The sink must sit on the outer face. Same package count, so the junction path is unchanged; sink area falls by about 20 %.

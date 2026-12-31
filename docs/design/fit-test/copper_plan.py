@@ -4,7 +4,7 @@
 Areas are drawn for motor 1 and turned by 90 degrees for motors 2 to 4.
   L3  battery everywhere (phase C strips cut into it more than double its loss: run with --strips-on-L3 to see)
   L4  one VM area per motor, plus a phase C strip
-  L1  battery and VM patches at the shunts, phase C past the screw
+  L1  only the via fields at transistor C and its motor pad
 Usage: copper_plan.py FINAL PICTURE [--strips-on-L3]
 """
 import sys
@@ -55,8 +55,9 @@ vin_all = [[rect(r, CL) for r in row] for row in VIN]
 VC = [box(-10.85, -7.1, -9.15, -2.2, k) for k in range(4)]
 VC_all = [box(-10.85 - CL, -7.1 - CL, -9.15 + CL, -2.2 + CL, k) for k in range(4)]
 PAD = [box(-22.9, -11.2, -19.9, -8.2, k) for k in range(4)]
-VMV = [box(-17.4, -19.2, -13.8, -17.8, k) for k in range(4)]    # vias beside the shunt's motor side
-BAV = [box(-23, -19.2, -20.2, -17.8, k) for k in range(4)]      # and beside its battery side
+VMV = [box(-16.1, -23, -13.6, -18.8, k) for k in range(4)]     # vias in and beside the shunt's motor pad (kept free by the packer)
+BAV = [box(-22.55, -23, -20.05, -19.6, k) for k in range(4)]   # filled vias in its battery pad
+BAV_all = [box(-22.55 - CL, -23.3, -20.05 + CL, -19.6 + CL, k) for k in range(4)]
 strip = [(box(-23, -10.95, -9.15, -7.65, k) | VC[k] | box(-11.1, -10.95, -9.15, -2.2, k) | PAD[k]) for k in range(4)]
 blocked_strip = [(box(-23.3, -11.2, -8.9, -7.4, k) | VC_all[k]) for k in range(4)]
 
@@ -112,17 +113,20 @@ for k in range(4):
     L3 &= ~(blocked_strip[k] if ON3 else VC_all[k] | box(-23.3, -11.4, -19.7, -8, k))
     for m in vin_all[k]:
         L3 &= ~m
-    L3 &= ~box(-17.4 - CL, -19.2 - CL, -13.8 + CL, -17.8 + CL, k)
+    L3 &= ~box(-16.1 - CL, -23.3, -13.6 + CL, -18.8 + CL, k)
 quad = [box(-24, -24, -.2, -.2, k) for k in range(4)]
 J16 = box(-22.9, -22.9, -16.9, -16.9)
+for y in (-22.5, -20.9, -19.3, -17.7):             # battery minus: 40 filled vias in four rows along the current
+    row = box(-13.1, y - .4, -7.1, y + .4)
+    L3 &= ~row
+    L4 &= ~row
 if __name__ == "__main__":
     amp = 25.0
-    top = [box(-23, -23.1, -20.2, -17.7, k) for k in range(4)]
     loss, drops, dB = solve([L3], [], (0, J16 & L3), [(0, BAV[k] & L3, amp) for k in range(4)])
     print(f"battery on L3, 100 A: loss {-loss:.2f} W, drop to shunts {[round(float(d) * 1e3, 1) for d in drops]} mV, 99 % of the area below {np.percentile(dB[0][L3], 99):.0f} A/mm, peak {dB[0].max():.0f}")
     tot, dV = 0, np.zeros((N, N))
     for k in range(4):
-        m = L4 & quad[k] & ~blocked_strip[k] & ~box(-23 - .3, -19.5, -20, -17.5, k)
+        m = L4 & quad[k] & ~blocked_strip[k] & ~BAV_all[k] & ~(J16 & (k == 0))
         loss, drops, d = solve([m], [], (0, VMV[k] & m), [(0, v & m, amp / 3) for v in vin[k]])
         tot += loss; dV += d[0]
         if k == 0:
@@ -131,12 +135,12 @@ if __name__ == "__main__":
     dC = np.zeros((N, N)); tot = 0
     for k in range(4):
         st = strip[k] & ~holes & ~edge & ~gnd
-        l1 = (box(-23, -9.3, -8.6, -8.75, k) | box(-10.85, -9.3, -8.6, -2.2, k) | PAD[k]) & ~edge
+        l1 = (VC[k] | PAD[k]) & ~edge                # the top layer beside the screw is full of gate resistors: not counted
         src = (0, VC[k] & l1)
         loss, drops, d = solve([l1] + [st] * (2 if ON3 else 1), [VC[k], PAD[k]], src, [(0, PAD[k], amp)])
         tot += loss; dC += d[1]
         if k == 0:
-            print(f"phase C on L1{", L3" if ON3 else ""} and L4, motor 1: {drops[0] / amp * 1e3:.2f} mohm, {-loss:.2f} W while it carries 25 A, 99 % of the strip below {np.percentile(d[1][st], 99):.0f} A/mm")
+            print(f"phase C on {"L3 and " if ON3 else ""}L4, motor 1: {drops[0] / amp * 1e3:.2f} mohm, {-loss:.2f} W while it carries 25 A, 99 % of the strip below {np.percentile(d[1][st], 99):.0f} A/mm")
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

@@ -122,11 +122,11 @@ def break_holes(board):
     board.Add(f)
 
 
-def keepout(board, name, points):
+def keepout(board, name, points, layers=None):
     z = pcbnew.ZONE(board)
     z.SetIsRuleArea(True)
     z.SetZoneName(name)
-    z.SetLayerSet(pcbnew.LSET.AllCuMask(board.GetCopperLayerCount()))
+    z.SetLayerSet(layers or pcbnew.LSET.AllCuMask(board.GetCopperLayerCount()))
     z.SetDoNotAllowTracks(True)
     z.SetDoNotAllowVias(True)
     z.SetDoNotAllowZoneFills(True)
@@ -140,8 +140,9 @@ def keepout(board, name, points):
 
 
 def keepouts(board):
-    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):      # 6.5 mm circle for the screw and washer
-        keepout(board, f"screw H{i + 1}", [(12.75 * sx + 3.25 * math.cos(a * math.pi / 24), 12.75 * sy + 3.25 * math.sin(a * math.pi / 24)) for a in range(48)])
+    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):      # 6.5 mm circle for the screw and washer, outer layers only
+        keepout(board, f"screw H{i + 1}", [(12.75 * sx + 3.25 * math.cos(a * math.pi / 24), 12.75 * sy + 3.25 * math.sin(a * math.pi / 24)) for a in range(48)], pcbnew.LSET.ExternalCuMask())
+        keepout(board, f"hole H{i + 1}", [(12.75 * sx + 2.0 * math.cos(a * math.pi / 24), 12.75 * sy + 2.0 * math.sin(a * math.pi / 24)) for a in range(48)])
     h = SIDE / 2
     for name, (a, b) in (("break line top", BRIDGES[0]), ("break line bottom", BRIDGES[2])):
         keepout(board, name, [(h - 0.1, a), (h + SLOT, a), (h + SLOT, b), (h - 0.1, b)])

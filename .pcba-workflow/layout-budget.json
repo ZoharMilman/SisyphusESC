@@ -111,7 +111,7 @@
    "estimate": 3.0,
    "set_by": "low gate lifted, both transistors on",
    "source": "docs/design/motor-sim/results/layout-sweep.txt",
-   "geometry": "6 nH: up to 15 mm at 0.3 mm wide, up to 22 mm at 0.5 mm wide, on L1 or L6 over unbroken ground 0.14 mm away, one layer change"
+   "geometry": "6 nH: up to 15 mm at 0.3 mm wide, up to 22 mm at 0.5 mm wide, on L1 or L6, one layer change; GH beside its SH return, GL over unbroken ground 0.14 mm away"
   }
  ]
 }

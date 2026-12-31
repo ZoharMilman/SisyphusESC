@@ -50,10 +50,21 @@ The review of the 45 mm placement (2026-12-31) was blocked. The rules it asked f
 
 | Copper, 2 oz, 100 °C | Layer | Result |
 |---|---|---|
-| Battery, 100 A | L3, whole | 3.6 W, 46 to 52 mV to the shunts |
+| Battery, 100 A | L3, whole | 4.4 W, 56 to 63 mV to the shunts |
 | Motor supply after each shunt (VM), 25 A each | L4, one area per motor | 1.9 W for all four |
-| Phase C | L1 and an L4 strip | 1.19 mohm, 0.74 W while it carries 25 A |
+| Phase C | L4 strip, 3.3 mm wide | 1.49 mohm, 0.9 W while it carries 25 A |
 
-Picture: `copper-plan-47mm.png`. It is a plan with sheet resistances, not routed copper. What it means for the heat: `../sizing-25A/README.md`.
+The screw washer blocks only the outer layers; inner copper keeps 0.4 mm from the hole. The top layer beside the screw is full of gate resistors, so it is not counted. Small signal vias are not counted either: the heat calculation adds 10 % for them. Picture: `copper-plan-47mm.png`. What it means for the heat: `../sizing-25A/README.md`.
 
-**Result.** `placement-47mm.txt`, built by `tools/place_board.py`: 0 KiCad errors, all 244 distance limits met. `measure.py` prints the distances the review asked about. Still long: gate runs up to 22 mm, so those tracks must be 0.5 mm wide over unbroken ground (`../motor-sim/README.md`).
+**Vias between layers.** The second review (2026-12-31) found no room for the vias that take 25 A from each shunt down to L4. The packer now keeps these areas free, at 0.6 mm pitch with filled and capped 0.3 mm vias:
+
+| Where, per motor | Area | Vias, current in each at 25 A |
+|---|---|---|
+| Shunt to motor supply | 2.5 x 4.2 mm in and beside the shunt's motor pad | about 28, 0.9 A |
+| Battery layer to shunt | 2.5 x 3.4 mm in the shunt's battery pad | about 20, 1.3 A |
+| Phase C to its motor pad | 2.2 x 3.0 mm in the pad (motor 1: 2.2 x 2.2 mm) | about 15 (motor 1: 12), 1.7 to 2.1 A |
+| Battery minus | four rows in the pad, 100 A | about 40, 2.5 A, the rest over the bottom layer |
+
+The battery's minus pad moved 2 mm for this, so there are 3.8 mm between plus and minus.
+
+**Result.** `placement-47mm.txt`, built by `tools/place_board.py`: 0 clashes, all 244 distance limits met (motor 1's amplifier limit went from 10 to 11 mm). `measure.py` prints the distances the reviews asked about. Still long: gate runs up to 22 mm, so those tracks must be 0.5 mm wide with their return beside or below them (`../motor-sim/README.md`).

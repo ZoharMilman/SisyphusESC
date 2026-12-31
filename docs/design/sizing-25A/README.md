@@ -6,7 +6,7 @@ Status: proposal, 2026-12-30, after the owner lowered the continuous current fro
 | | Before (45 A continuous) | Now (25 A, 45 A bursts) |
 |---|---|---|
 | Board | 46 x 46 mm | **43 x 43 mm** |
-| Heatsink | 40 x 40 x 18 mm, plus contact with bare copper | **36 x 36 x 12 mm, transistors only** |
+| Heatsink | 40 x 40 x 18 mm, plus contact with bare copper | **36 x 36 x 12 mm, transistors only** (18 mm since the 47 mm placement, see below) |
 | Air at the fins | 10 m/s | **5 m/s** |
 | Capacitors at the battery pads | 6 | **6** |
 | Battery current | 180 A, 220 A peak | **100 A, 180 A in bursts** |
@@ -53,15 +53,15 @@ The table above assumed ideal copper. `routed_copper.py` uses the copper paths c
 
 | Change | Continuous per motor | 45 A lasts |
 |---|---|---|
-| None: 12 mm heatsink, 48 kHz switching | 26 A | **2 s, PWR-7 asks for 5 s** |
-| **32 kHz switching (proposed)** | 29 A | 5 s |
-| 32 kHz and an 18 mm heatsink | 31 A | 8 s |
-| 24 kHz switching | 30 A | 7 s |
-| 18 mm heatsink, 48 kHz | 29 A | 4 s |
-| 8 layers | 29 A | 5 s |
-| 1 oz inner copper | 21 A | Fails |
+| None: 12 mm heatsink, 48 kHz switching | 25 A | **0 s, PWR-7 asks for 5 s** |
+| 32 kHz switching | 27 A | 3 s |
+| 18 mm heatsink, 48 kHz | 27 A | 3 s |
+| **32 kHz and an 18 mm heatsink (chosen for now)** | **30 A** | **5 s** |
+| 24 kHz switching and a 15 mm heatsink | 30 A | 5 s |
+| 8 layers | 28 A | 3 s |
+| 1 oz inner copper | 20 A | Fails |
 
-So 2 oz inner copper is required. Slower switching helps because every switching step costs heat. The price is fewer steps per motor phase: about 3 at 32 kHz and 15000 rpm, against 4.6 at 48 kHz. It is a firmware setting, so it is chosen on the bench. With unfavourable estimates 25 A at 5 m/s is still missed (20 A at 48 kHz).
+So 2 oz inner copper is required, and the heatsink grows from 12 to 18 mm high (still 36 x 36 mm). Slower switching helps because every switching step costs heat. The price is fewer steps per motor phase: about 3 at 32 kHz and 15000 rpm, against 4.6 at 48 kHz. It is a firmware setting, so it is chosen on the bench. There is no margin on the 5 s, and with unfavourable estimates even 25 A is missed at 5 m/s. The prototype test decides.
 
 ## Requirement changes
 - PWR-2: 25 A continuous on all four motors, heatsink fitted, 5 m/s at the fins, 30 °C air, board at most 100 °C

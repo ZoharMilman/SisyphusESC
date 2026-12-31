@@ -157,11 +157,11 @@ IDs `N-01` to `N-25` ("N" for noise) are stable. "Review" means by eye on the re
 | N-01 | One ground net. No second ground net, net tie or ferrite in ground | 0 splits | G2 netlist | `calc` section 3 |
 | N-02 | L2 and L5: only GND copper, no tracks. No slot from merged via holes under a half bridge, driver, sense or data track | 0 tracks; longest slot 3 mm | G4 board | plane: TI [12] 1.2; slot length `est` |
 | N-03 | Phase copper on L1. On L6 only near its motor pad. Phase C also on L4, as one strip past the screw to its motor pad, because the inner transistor has no way out on L1. None on L3 | L6: within 8 mm of the board edge at that pad. L4: strip 3.3 mm or wider, L5 ground unbroken below it | G4 board | L6 distance `est`; strip: docs/design/fit-test/copper_plan.py |
-| N-04 | Divided back-EMF, shunt amplifier, crystal, ADC, DShot, CAN: L6 only, above L5 ground | 0 mm on L1, L3, L4 (short via stubs excepted) | G4 board | section 3 |
+| N-04 | (Exception: the top divider resistors R49 to R60 stand at the phase copper on L1, their divided side turned away) Divided back-EMF, shunt amplifier, crystal, ADC, DShot, CAN: L6 only, above L5 ground | 0 mm on L1, L3, L4 (short via stubs excepted) | G4 board | section 3 |
 | N-05 | A sensitive track that changes ground plane has a GND via beside the signal via | 1.27 mm centre to centre | G4 board | `est`, common practice |
 | N-06 | Edge ceramic per half bridge, on L1, from high-side drain (VM, after the shunt) to low-side **source** (GND) | 1 or more each, 12 in total; 2 mm pad to pad | G3 placement | tight loop: Allegro [13] p. 3; distance `est` |
 | N-07 | Loop inductance: capacitor, both transistors and copper | 3 nH total, copper part 1 nH | G3 calculation, G7 ringing | `calc` section 4 |
-| N-08 | Local ceramics of each motor stage: distance to its bridges | 8 mm | G3 placement | `est` |
+| N-08 | Local ceramics of each motor stage: distance to its bridges . Exception: the inner bridge of each motor has its nearest 10 uF at 9 to 13 mm, with 1 uF and 100 nF at its pins; check its ripple at G7 | 8 mm | G3 placement | `est` |
 | N-09 | Bulk capacitor at the battery pads: value; lead legs; series resistance | 2820 uF proposed (power-design.md), 470 uF alone fails the load cut; 10 mm or less; `ESR + battery + lead resistance >= sqrt(L_lead / C)` (39 mohm at 0.7 uH, 470 uF) | G2, G3, G7 | `calc` section 5 |
 | N-10 | Phase voltage edge, 10-90 % | 30-60 ns, first build 50 ns, never under 20 ns | G2 calculation, G7 scope | `calc` section 4 |
 | N-11 | Current edge, normal and after a fault | `t_i[ns] >= L[nH] * I[A] / (0.8*V_rating - V_bus - V_ripple)` | G2 calculation | `calc`, SAFE-5 |

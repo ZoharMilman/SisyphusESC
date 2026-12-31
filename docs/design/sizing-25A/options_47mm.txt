@@ -1,12 +1,12 @@
-32 kHz PWM                         5 m/s: 29 A continuous, 45 A burst 5 s
-32 kHz, 15 mm sink                 5 m/s: 30 A continuous, 45 A burst 6 s
-32 kHz, 18 mm sink                 5 m/s: 31 A continuous, 45 A burst 8 s
-as placed, 12 mm sink, 48 kHz      5 m/s: 26 A continuous, 45 A burst 2 s
-15 mm sink                         5 m/s: 27 A continuous, 45 A burst 3 s
-18 mm sink                         5 m/s: 29 A continuous, 45 A burst 4 s
-24 kHz PWM                         5 m/s: 30 A continuous, 45 A burst 7 s
-24 kHz, 15 mm sink                 5 m/s: 31 A continuous, 45 A burst 8 s
-8 layers, 2 oz                     5 m/s: 29 A continuous, 45 A burst 5 s
-7 m/s air                          7 m/s: 28 A continuous, 45 A burst 4 s
-8 m/s air                          8 m/s: 29 A continuous, 45 A burst 4 s
-1 oz inner                         5 m/s: 21 A continuous, 45 A burst no 25 A
+32 kHz PWM                         5 m/s: 27 A continuous, 45 A burst 3 s
+32 kHz, 15 mm sink                 5 m/s: 28 A continuous, 45 A burst 4 s
+32 kHz, 18 mm sink                 5 m/s: 30 A continuous, 45 A burst 5 s
+as placed, 12 mm sink, 48 kHz      5 m/s: 25 A continuous, 45 A burst 0 s
+15 mm sink                         5 m/s: 26 A continuous, 45 A burst 1 s
+18 mm sink                         5 m/s: 27 A continuous, 45 A burst 3 s
+24 kHz PWM                         5 m/s: 28 A continuous, 45 A burst 4 s
+24 kHz, 15 mm sink                 5 m/s: 30 A continuous, 45 A burst 5 s
+8 layers, 2 oz                     5 m/s: 28 A continuous, 45 A burst 3 s
+7 m/s air                          7 m/s: 27 A continuous, 45 A burst 2 s
+8 m/s air                          8 m/s: 28 A continuous, 45 A burst 3 s
+1 oz inner                         5 m/s: 20 A continuous, 45 A burst no 25 A

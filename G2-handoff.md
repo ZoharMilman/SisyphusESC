@@ -44,7 +44,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - osc · 4 oscillators / 40 mA
 - trx · 4 CAN transceivers / 33 to 60 mA
 - amp · Amplifiers, pull-ups / 3 mA
-- dbg · Debug plug, level sense only / 120 ohm in series
+- dbg · Debug plug, level sense only / 220 ohm in series
 - fc · Flight controller battery pin / through fuse F1, 1 A, breaks 300 A at 32 V
 - bat → plug 100 A, 180 A for 5 s
 - plug → bank VBAT
@@ -130,7 +130,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - Y1,Y2,Y3,Y4 · SX1M8.000M10F30TNN (C2901607)
 - D1 · DS16W (C116099)
 - D2 · PESD2CANFD27V-TR (C552488)
-- D3,D4 · TPD4E05U06DQAR (C138714)
+- D3,D4,D17,D18 · TPD4E05U06DQAR (C138714)
 - L1 · FNR4020S150MT (C167837)
 - F1 · 0451001.MRL (C3099)
 - J1 · SM08B-SRSS-TB(LF)(SN) (C160407)
@@ -147,7 +147,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - C57,C58 · GRM21BZ71A226ME15L (C907991)
 - C79,C80,C81,C82 · CL05X475MQ5NUWC (C16193117)
 - C103 · CC0603KRX7R9BB472 (C106218)
-- C104,C105 · CL05B103KB5NNNC (C15195)
+- C104,C105,C156,C157,C158,C159 · CL05B103KB5NNNC (C15195)
 - R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R150,R151,R152,R153 · FRC0402F4R70TS (C2909356)
 - R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24 · 0402WGF0000TCE (C17168)
 - R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88,R125 · 0402WGF1003TCE (C25741)
@@ -159,7 +159,7 @@ Generated from G1.json. Use the sourcing lock for exact footprints.
 - R109,R110,R111,R112,R113,R114,R115,R116 · 0402WGF1001TCE (C11702)
 - R126 · 0402WGF4322TCE (C25894)
 - R127 · FRC1206F2R20TS (C2907376)
-- R128 · 0603WAF1200T5E (C22787)
+- R128 · 0603WAF2200T5E (C22962)
 - R129,R130 · 0603WAF604JT5E (C23090)
 - R131,R132 · 0402WGF1004TCE (C26083)
 - D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16 · BAT46WS (C2991954)

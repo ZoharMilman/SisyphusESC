@@ -9,7 +9,7 @@ U17,3.3 V step-down regulator,Texas Instruments,LMR36506RRPER,C2870127,VQFN-9(2x
 "Y1,Y2,Y3,Y4",8 MHz oscillator,Shenzhen SCTF Elec,SX1M8.000M10F30TNN,C2901607,SMD2016-4P,sisyphus:SX1M8_000M10F30TNN_C2901607,easyeda
 D1,60 V 1 A Schottky,Shandong Jingdao Microelectronics,DS16W,C116099,SOD-123F,Diode_SMD:D_SOD-123F,kicad-std
 D2,CAN surge protector 27 V,Nexperia,PESD2CANFD27V-TR,C552488,SOT23,Package_TO_SOT_SMD:SOT-23,kicad-std
-"D3,D4",4-line signal protector,Texas Instruments,TPD4E05U06DQAR,C138714,USON-10(1x2.5),sisyphus:TPD4E05U06DQAR_C138714,easyeda
+"D3,D4,D17,D18",4-line signal protector,Texas Instruments,TPD4E05U06DQAR,C138714,USON-10(1x2.5),sisyphus:TPD4E05U06DQAR_C138714,easyeda
 L1,15 uH,cjiang (Changjiang Microelectronics Tech),FNR4020S150MT,C167837,"SMD,4x4mm",sisyphus:FNR4020S150MT_C167837,easyeda
 F1,"1 A 125 V fuse, breaks 300 A at 32 V, connector battery pin only",Littelfuse,0451001.MRL,C3099,2410,sisyphus:0451001_MRL_C3099,easyeda
 J1,"Flight controller, 8-pin JST SH",JST,SM08B-SRSS-TB(LF)(SN),C160407,"SMD,P=1mm,Surface Mount，Right Angle",sisyphus:SM08B-SRSS-TB_C160407,easyeda
@@ -26,7 +26,7 @@ J3,"Debug, 10-pin JST GH, snap-off",JST,SM10B-GHS-TB,C2683602,"SMD,P=1.25mm,Surf
 "C57,C58",22uF 10V X7R,Murata Electronics,GRM21BZ71A226ME15L,C907991,0805,Capacitor_SMD:C_0805_2012Metric,kicad-std
 "C79,C80,C81,C82","4.7uF 6.3V X6S, processor 3.3 V",Samsung Electro-Mechanics,CL05X475MQ5NUWC,C16193117,0402,Capacitor_SMD:C_0402_1005Metric,kicad-std
 C103,"4.7nF 50V, CAN termination",YAGEO,CC0603KRX7R9BB472,C106218,0603,Capacitor_SMD:C_0603_1608Metric,kicad-std
-"C104,C105","10nF 50V, heatsink to ground",Samsung Electro-Mechanics,CL05B103KB5NNNC,C15195,0402,Capacitor_SMD:C_0402_1005Metric,kicad-std
+"C104,C105,C156,C157,C158,C159",10nF 50V,Samsung Electro-Mechanics,CL05B103KB5NNNC,C15195,0402,Capacitor_SMD:C_0402_1005Metric,kicad-std
 "R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R150,R151,R152,R153",4.7 ohm,FOJAN,FRC0402F4R70TS,C2909356,0402,Resistor_SMD:R_0402_1005Metric,kicad-std
 "R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24",0 ohm,UNI-ROYAL(Uniroyal Elec),0402WGF0000TCE,C17168,0402,Resistor_SMD:R_0402_1005Metric,kicad-std
 "R25,R26,R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R41,R42,R43,R44,R45,R46,R47,R48,R85,R86,R87,R88,R125",100k 1 %,UNI-ROYAL(Uniroyal Elec),0402WGF1003TCE,C25741,0402,Resistor_SMD:R_0402_1005Metric,kicad-std
@@ -38,7 +38,7 @@ C103,"4.7nF 50V, CAN termination",YAGEO,CC0603KRX7R9BB472,C106218,0603,Capacitor
 "R109,R110,R111,R112,R113,R114,R115,R116",1k 1 %,UNI-ROYAL(Uniroyal Elec),0402WGF1001TCE,C11702,0402,Resistor_SMD:R_0402_1005Metric,kicad-std
 R126,43.2k 1 %,UNI-ROYAL(Uniroyal Elec),0402WGF4322TCE,C25894,0402,Resistor_SMD:R_0402_1005Metric,kicad-std
 R127,2.2 ohm,FOJAN,FRC1206F2R20TS,C2907376,1206,Resistor_SMD:R_1206_3216Metric,kicad-std
-R128,120 ohm,UNI-ROYAL(Uniroyal Elec),0603WAF1200T5E,C22787,0603,Resistor_SMD:R_0603_1608Metric,kicad-std
+R128,220 ohm,UNI-ROYAL(Uniroyal Elec),0603WAF2200T5E,C22962,0603,Resistor_SMD:R_0603_1608Metric,kicad-std
 "R129,R130",60.4 ohm 1 %,UNI-ROYAL(Uniroyal Elec),0603WAF604JT5E,C23090,0603,Resistor_SMD:R_0603_1608Metric,kicad-std
 "R131,R132",1M,UNI-ROYAL(Uniroyal Elec),0402WGF1004TCE,C26083,0402,Resistor_SMD:R_0402_1005Metric,kicad-std
 "D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16","100 V 150 mA Schottky, bootstrap","Jiangsu Changjing Electronics Technology Co., Ltd.",BAT46WS,C2991954,SOD-323,Diode_SMD:D_SOD-323,kicad-std

@@ -4,11 +4,26 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
+| G1 | STALE | artifact:architecture |
+| G1 | STALE | approval:power-tree-approved |
+| G1 | STALE | check:footprint-source-decided |
+| G1 | STALE | check:footprint-pads |
+| G1 | STALE | check:diagrams |
+| G1 | STALE | checkpoint:sourcing-1 |
+| G2 | IN_PROGRESS | check:rail-sim |
 | G2 | IN_PROGRESS | check:circuit-sim |
+| G2 | IN_PROGRESS | check:erc-zero |
+| G2 | IN_PROGRESS | check:symbol-fields-complete |
+| G2 | IN_PROGRESS | check:fiducials-and-holes-in-schematic |
+| G2 | IN_PROGRESS | check:footprint-pads |
+| G2 | IN_PROGRESS | check:connector-polarity-decided |
+| G2 | IN_PROGRESS | check:diagrams |
 | G2 | IN_PROGRESS | agent:circuit-reviewer(full) |
 | G2 | IN_PROGRESS | agent:schematic-humanizer(full) |
 | G2 | IN_PROGRESS | check:humanization-closeout |
 | G2 | IN_PROGRESS | checkpoint:sourcing-2 |
+| G2 | IN_PROGRESS | checkpoint:FW1 |
+| G2 | IN_PROGRESS | checkpoint:SF2 |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |

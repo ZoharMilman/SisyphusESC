@@ -1,0 +1,864 @@
+{
+ "design_sha256": "01f29cd72d86dda2d6212a961500026ec52581c2af2709f5587697f4d0419b67",
+ "method": "AM32 on a circuit model of motor 1, then its gate pattern through the netlist in ngspice, no board inductance",
+ "layout_estimates": false,
+ "firmware": {
+  "name": "AM32, SITL target with this board's values and a motor current limit",
+  "commit": "c2e7fd7"
+ },
+ "assumptions": [
+  "No motor is chosen: 900 KV and 1300 KV with 14 magnets, and a 1750 KV racing model",
+  "Battery 20 mohm and 0.5 uH including its leads",
+  "Transistor and driver are behaviour models fitted to datasheet values",
+  "Motor 1 only: the drawing script makes the other three the same",
+  "AM32 with demagnetisation protection 3 and throttle slew 0.9 % per ms; as delivered it falls out of step (README)",
+  "NOT judged: a hard short passes 850 to 1730 A, over the transistor's 400 A pulse rating. Survival needs the prototype test (SAFE-6)"
+ ],
+ "files": {
+  "docs/design/motor-sim/build.py": "11b4bfebe3005c812f3d67ea2a6b8417b99205f361df81acb0c086949d9c0c96",
+  "docs/design/motor-sim/cases.py": "73a160c9cec1c72efafa53e031449f5e02202a07dd8c7c90d3e2371d5a6493d8",
+  "docs/design/motor-sim/channel.c": "a7c26bbe930da710514e331118d46a1536f82cd25deecc0348c1d6b7030cc702",
+  "docs/design/motor-sim/detail.py": "8515fc7924885fc37d58552acd3a808e212d22bf5f1ca8db5555335d39d7969f",
+  "docs/design/motor-sim/evidence.py": "63bee8e329d35d23c4f09aee2fb7d4c4db34f71e9915494b8fe99c9807efb181",
+  "docs/design/motor-sim/results/am32-bootstrap.txt": "c42750cf99db1f3ad76e2004da90f1897078481b4751b57ce7607c296be5abd3",
+  "docs/design/motor-sim/results/am32-events.txt": "33d21c807ae683b5193d8c9bbe853f3d276c8cc94ce86cbbdf62cfa64e11e62b",
+  "docs/design/motor-sim/results/am32-runs.txt": "7d9d068b52afeb4c9240089c56a8e0ca94b0f953d822a2334bf02ba8663f5298",
+  "docs/design/motor-sim/results/circuit-runs.txt": "1dc3b1460a9d44bf05201a64ed87b3448a4f4b0cd148b811b707e3bf2a7c59fc",
+  "docs/design/motor-sim/spice.py": "b0c270e749cd56c30afb744dc15dc3cd81a6b6e320cce416cc9737f492fdc984"
+ },
+ "cases": [
+  {
+   "id": "start_6s",
+   "kind": "running",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 32.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 25.49,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "lowest bootstrap voltage once running",
+     "value": 11.5,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "cruise_6s",
+   "kind": "running",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 46.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 25.76,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "lowest bootstrap voltage once running",
+     "value": 11.58,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "full_6s",
+   "kind": "running",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 70.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 25.86,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "lowest bootstrap voltage once running",
+     "value": 11.85,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "burst_6s",
+   "kind": "running",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 72.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 27.45,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "lowest bootstrap voltage once running",
+     "value": 10.45,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "full_4s_low",
+   "kind": "running",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 33.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 12.34,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "lowest bootstrap voltage once running",
+     "value": 10.56,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "fast_6s",
+   "kind": "running",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 64.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 25.83,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "lowest bootstrap voltage once running",
+     "value": 11.98,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "fast_4s_low",
+   "kind": "running",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 29.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 12.28,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "lowest bootstrap voltage once running",
+     "value": 10.79,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "punch_6s",
+   "kind": "transition",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 131.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 27.05,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "small_punch_6s",
+   "kind": "transition",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 98.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 26.84,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "punch_early_trip",
+   "kind": "transition",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 131.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 26.86,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "small_punch_early_trip",
+   "kind": "transition",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "peak phase current",
+     "value": 97.0,
+     "unit": "A",
+     "limit_source": "earliest trip of a hot, sensitive driver, motor-drive.md",
+     "max": 160
+    },
+    {
+     "quantity": "supply peak",
+     "value": 26.93,
+     "unit": "V",
+     "limit_source": "SAFE-5: 80 % of the transistors' 40 V",
+     "max": 32
+    },
+    {
+     "quantity": "both transistors on",
+     "value": 0.0,
+     "unit": "steps",
+     "limit_source": "never",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "circuit_cruise",
+   "kind": "running",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 11.56,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.776,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 12.09,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_full",
+   "kind": "running",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 11.48,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.789,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 12.13,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_punch",
+   "kind": "transition",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 11.55,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.819,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 12.06,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_low_battery",
+   "kind": "running",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 10.28,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.763,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 11.14,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_cruise_weak",
+   "kind": "corner",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 11.48,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.776,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 12.1,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_cruise_strong",
+   "kind": "corner",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 11.56,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.775,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 12.09,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_punch_weak",
+   "kind": "corner",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 11.47,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.819,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 12.07,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_punch_strong",
+   "kind": "corner",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 11.54,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.819,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 12.05,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "circuit_low_battery_weak",
+   "kind": "corner",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver input held low",
+     "value": 0.0,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input low 0.8 V",
+     "max": 0.8
+    },
+    {
+     "quantity": "driver input held high",
+     "value": 3.283,
+     "unit": "V",
+     "limit_source": "STDRIVE101 input high 2.0 V",
+     "min": 2.0
+    },
+    {
+     "quantity": "high gate while on",
+     "value": 10.31,
+     "unit": "V",
+     "limit_source": "motor-drive.md: 6 V or more",
+     "min": 6
+    },
+    {
+     "quantity": "driver OUT pin",
+     "value": -0.763,
+     "unit": "V",
+     "limit_source": "STDRIVE101 absolute minimum -2 V",
+     "min": -2
+    },
+    {
+     "quantity": "gate supply",
+     "value": 11.14,
+     "unit": "V",
+     "limit_source": "STDRIVE101 lockout 5.5 V",
+     "min": 5.5
+    }
+   ]
+  },
+  {
+   "id": "lost_6s",
+   "kind": "fault",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "outputs off after signal loss",
+     "value": 0.51,
+     "max": 0.6,
+     "unit": "s",
+     "limit_source": "SAFE-2: off after 0.5 s without a command, 0.1 s allowed for the timer"
+    }
+   ]
+  },
+  {
+   "id": "stuck_6s",
+   "kind": "fault",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "off after the motor is blocked",
+     "value": 0.545,
+     "max": 1.0,
+     "unit": "s",
+     "limit_source": "SAFE-7, chosen: 1 s"
+    }
+   ]
+  },
+  {
+   "id": "blocked_start_6s",
+   "kind": "fault",
+   "firmware": true,
+   "results": [
+    {
+     "quantity": "off after a blocked start",
+     "value": 0.457,
+     "max": 1.0,
+     "unit": "s",
+     "limit_source": "SAFE-7, chosen: 1 s"
+    }
+   ]
+  },
+  {
+   "id": "circuit_short_wires",
+   "kind": "fault",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver switches off after the short",
+     "value": 9.9,
+     "unit": "us",
+     "limit_source": "chosen: 50 us, before the capacitor bank is empty",
+     "max": 50
+    }
+   ]
+  },
+  {
+   "id": "circuit_short_wires_slow_cold",
+   "kind": "corner",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver switches off after the short",
+     "value": 39.67,
+     "unit": "us",
+     "limit_source": "chosen: 50 us, before the capacitor bank is empty",
+     "max": 50
+    }
+   ]
+  },
+  {
+   "id": "circuit_short_pads",
+   "kind": "fault",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver switches off after the short",
+     "value": 5.42,
+     "unit": "us",
+     "limit_source": "chosen: 50 us, before the capacitor bank is empty",
+     "max": 50
+    }
+   ]
+  },
+  {
+   "id": "circuit_short_ground",
+   "kind": "fault",
+   "firmware": false,
+   "results": [
+    {
+     "quantity": "driver switches off after the short",
+     "value": 9.83,
+     "unit": "us",
+     "limit_source": "chosen: 50 us, before the capacitor bank is empty",
+     "max": 50
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+case bootstrap_min_V_after_start from_s
+start_6s 11.50 2.6
+cruise_6s 11.58 3.0
+full_6s 11.85 3.0
+burst_6s 10.45 3.0
+full_4s_low 10.56 3.0
+fast_6s 11.98 3.0
+fast_4s_low 10.79 3.0
+punch_6s 10.50 3.0
+small_punch_6s 10.66 3.0

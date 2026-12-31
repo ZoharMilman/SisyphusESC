@@ -1,0 +1,20 @@
+== lost_6s
+0.0000000 AM32: running 0
+0.0000000 AM32: armed 0
+1.6353153 AM32: armed 1
+2.0000362 AM32: running 1
+4.0098252 AM32: armed 0
+== stuck_6s
+0.0000000 AM32: running 0
+0.0000000 AM32: armed 0
+1.6303170 AM32: armed 1
+2.0001006 AM32: running 1
+4.0451770 AM32: running 0
+5.0000000 end: rpm 0, trips 0, lost sync 0
+== blocked_start_6s
+0.0000021 AM32: running 0
+0.0000021 AM32: armed 0
+1.6258310 AM32: armed 1
+2.0001004 AM32: running 1
+2.4570389 AM32: running 0
+4.5000000 end: rpm 0, trips 0, lost sync 0

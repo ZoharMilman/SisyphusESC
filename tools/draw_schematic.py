@@ -230,8 +230,8 @@ def motor(n):
                                   18: "GHS_B", 19: "SH_B", 20: "GLS_B", 21: "BOOT_A", 22: "GHS_A", 23: "SH_A", 24: "GLS_A", 25: "GND"})
 
     s.box("Driver supply, trip level, fault", 108, 96, 200, 136, "Trip level 3.3 V x 1.5k / 13.5k = 0.37 V across a transistor: above the\ncurrent peaks of sudden full throttle, about 160 A at worst when hot")
-    s.row(116, 120, 13, [(f"C{41 + i}", "VM", "GND"), (f"C{37 + i}", "REG12", "GND"), (f"C{114 + i}", "REG12", "GND"),
-                         (f"R{93 + i}", "+3V3", "SCREF"), (f"R{97 + i}", "SCREF", "GND"), (f"R{101 + i}", "+3V3", "nFAULT")])
+    s.row(114, 120, 11.6, [(f"C{41 + i}", "VM", "GND"), (f"C{37 + i}", "REG12", "GND"), (f"C{114 + i}", "REG12", "GND"),
+                         (f"R{93 + i}", "+3V3", "SCREF"), (f"R{97 + i}", "SCREF", "GND"), (f"C{156 + i}", "SCREF", "GND"), (f"R{101 + i}", "+3V3", "nFAULT")])
     s.part(f"R{150 + i}", 194, 120, {1: "REG12", 2: "BOOT_SUPPLY"})
 
     s.box("Power stage", 204, 8, 412, 92, "Three half bridges on the heatsink side. SH returns the high gate current to the driver on its own path.")
@@ -334,12 +334,15 @@ def links():
     s.row(120, 140, 20, [("R129", "CANH", "TERM_H"), ("R130", "TERM_L", "CANL"), ("C103", "TERM_MID", "GND")])
     s.part("JP1", 200, 150, {1: "TERM_H", 2: "TERM_MID", 3: "TERM_L"}, lib_id="Jumper:SolderJumper_3_Open", value="CAN end resistor",
            footprint="Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm", bom=False)
-    s.box("Debug, on the snap-off section", 264, 8, 412, 200, "Only J3 sits beyond the break line. Pin 1 tells the ST-Link the voltage level.\nIt must not be used to power the board.")
+    s.box("Debug, on the snap-off section", 264, 8, 412, 200, "Only J3, D17 and D18 sit beyond the break line. Pin 1 tells the ST-Link the voltage level.\nIt must not be used to power the board.")
     dbg = ["DBG_VREF"] + [f"DBG_{k}{m}" for m in range(1, 5) for k in ("DIO", "CLK")] + ["GND", "GND", "GND"]
     s.part("J3", 300, 60, dict(enumerate(dbg, 1)))
     s.part("R128", 340, 45, {1: "+3V3", 2: "DBG_VREF"})
     for r, x, (a, b) in (("RN2", 300, (1, 2)), ("RN3", 360, (3, 4))):
         s.part(r, x, 130, {1: f"SWDIO{a}", 2: f"SWCLK{a}", 3: f"SWDIO{b}", 4: f"SWCLK{b}", 5: f"DBG_CLK{b}", 6: f"DBG_DIO{b}", 7: f"DBG_CLK{a}", 8: f"DBG_DIO{a}"})
+    for r, x, (a, b) in (("D17", 300, (1, 2)), ("D18", 360, (3, 4))):
+        w = [f"DBG_DIO{a}", f"DBG_CLK{a}", "GND", f"DBG_DIO{b}", f"DBG_CLK{b}"]
+        s.part(r, x, 92, dict(enumerate(w + w[::-1], 1)))
     s.part("TP13", 300, 180, {1: "+3V3"}, lib_id="Connector:TestPoint", value="3.3 V", footprint="TestPoint:TestPoint_Pad_D1.0mm", bom=False)
     s.part("TP14", 330, 180, {1: "GND"}, lib_id="Connector:TestPoint", value="GND", footprint="TestPoint:TestPoint_Pad_D1.0mm", bom=False)
     s.box("Mechanical", 8, 204, 260, 250)

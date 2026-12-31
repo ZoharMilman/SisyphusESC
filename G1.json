@@ -453,7 +453,7 @@
     "id": "dbg",
     "lines": [
      "Debug plug, level sense only",
-     "120 ohm in series"
+     "220 ohm in series"
     ],
     "kind": "connector",
     "column": 7,
@@ -810,7 +810,7 @@
    "footprint_source": "kicad-std"
   },
   {
-   "refs": "D3,D4",
+   "refs": "D3,D4,D17,D18",
    "value": "4-line signal protector",
    "manufacturer": "Texas Instruments",
    "mpn": "TPD4E05U06DQAR",
@@ -980,8 +980,8 @@
    "footprint_source": "kicad-std"
   },
   {
-   "refs": "C104,C105",
-   "value": "10nF 50V, heatsink to ground",
+   "refs": "C104,C105,C156,C157,C158,C159",
+   "value": "10nF 50V",
    "manufacturer": "Samsung Electro-Mechanics",
    "mpn": "CL05B103KB5NNNC",
    "lcsc": "C15195",
@@ -1101,10 +1101,10 @@
   },
   {
    "refs": "R128",
-   "value": "120 ohm",
+   "value": "220 ohm",
    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
-   "mpn": "0603WAF1200T5E",
-   "lcsc": "C22787",
+   "mpn": "0603WAF2200T5E",
+   "lcsc": "C22962",
    "package": "0603",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "footprint_source": "kicad-std"

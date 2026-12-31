@@ -234,3 +234,7 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:09:30+00:00", "event": "evidence", "id": "E-0176", "gate": "FW1", "item": "check:pinmap-from-netlist", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:09:37+00:00", "event": "status", "item": "SF2", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T07:09:37+00:00", "event": "evidence", "id": "E-0177", "gate": "SF2", "item": "check:ratings-vs-clamp-voltage", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:20:21+00:00", "event": "status", "item": "sourcing-1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:20:21+00:00", "event": "status", "item": "G1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:21:23+00:00", "event": "status", "item": "FW1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T07:21:23+00:00", "event": "status", "item": "SF2", "from": "PASS", "to": "STALE"}

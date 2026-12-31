@@ -201,7 +201,7 @@
       "id": "dbg",
       "lines": [
         "Debug plug, level sense only",
-        "120 ohm in series"
+        "220 ohm in series"
       ],
       "kind": "connector",
       "column": 7,
@@ -317,6 +317,6 @@
   ],
   "revision": "A0",
   "sources": {
-    "G1.json": "0bdc08e91edc0791d98e3390c615a44ee007ac6afa2fb9a984b5f6b9b47270ce"
+    "G1.json": "82bb461262d90a8c9d581c7480e040b261c5fa485162d03900f1e0bc6b5d4105"
   }
 }

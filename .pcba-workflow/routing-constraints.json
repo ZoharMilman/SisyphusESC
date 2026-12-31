@@ -1084,6 +1084,17 @@
  ],
  "part_groups": [
   {
+   "name": "Debug plug protectors",
+   "parts": [
+    "D17",
+    "D18"
+   ],
+   "anchor": "J3",
+   "max_dist_mm": 5,
+   "source": "full circuit review 2026-12-31, F-17: on the snap-off section; distance is a judgement",
+   "confidence": "estimated"
+  },
+  {
    "name": "Motor 1 bridge A edge capacitors",
    "parts": [
     "C1",
@@ -1237,7 +1248,8 @@
     "RN5",
     "RN6",
     "R93",
-    "R97"
+    "R97",
+    "C156"
    ],
    "anchor": "U5",
    "max_dist_mm": 5,
@@ -1456,7 +1468,8 @@
     "RN7",
     "RN8",
     "R94",
-    "R98"
+    "R98",
+    "C157"
    ],
    "anchor": "U6",
    "max_dist_mm": 5,
@@ -1675,7 +1688,8 @@
     "RN9",
     "RN10",
     "R95",
-    "R99"
+    "R99",
+    "C158"
    ],
    "anchor": "U7",
    "max_dist_mm": 5,
@@ -1894,7 +1908,8 @@
     "RN11",
     "RN12",
     "R96",
-    "R100"
+    "R100",
+    "C159"
    ],
    "anchor": "U8",
    "max_dist_mm": 5,

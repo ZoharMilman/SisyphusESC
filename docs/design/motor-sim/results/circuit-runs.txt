@@ -1,9 +1,9 @@
 == cruise 
    hs_on_min   11.56
    both_ns     0
-   lift        0.9992
+   lift        0.9987
    out_min     -0.7757
-   sw_max      25.44
+   sw_max      25.43
    vb_min      24.75
    vb_max      25.06
    reg_min     12.09
@@ -11,19 +11,19 @@
    boot_end    [12.04, 12.77, 12.37]
    ls_min      0
    ls_max      0
-   in_low_max  2.681e-29
+   in_low_max  2.682e-29
    in_high_min 3.283
    in_min      -0.0609
    i_max       36.17
    nfault_min  3.3
    fet_max     44.36
-   loss_w      9.216
+   loss_w      9.22
    comp_agree  0.8871
 == cruise_weak 
    hs_on_min   11.48
    both_ns     0
-   lift        0.8799
-   out_min     -0.7761
+   lift        0.8794
+   out_min     -0.776
    sw_max      25.42
    vb_min      24.74
    vb_max      25.06
@@ -38,12 +38,12 @@
    i_max       36.7
    nfault_min  3.3
    fet_max     44.55
-   loss_w      11.75
+   loss_w      11.76
    comp_agree  0.8978
 == cruise_strong 
    hs_on_min   11.56
    both_ns     68.63
-   lift        1.02
+   lift        1.019
    out_min     -0.7755
    sw_max      25.43
    vb_min      24.75
@@ -58,8 +58,8 @@
    in_min      -0.0609
    i_max       36.3
    nfault_min  3.3
-   fet_max     45.14
-   loss_w      9.804
+   fet_max     45.1
+   loss_w      9.802
    comp_agree  0.8871
 == punch_strong 
    hs_on_min   11.54
@@ -79,8 +79,8 @@
    in_min      -0.0609
    i_max       137.4
    nfault_min  3.3
-   fet_max     173.3
-   loss_w      64.34
+   fet_max     173.2
+   loss_w      64.35
    comp_agree  1
 == full 
    hs_on_min   11.48
@@ -95,7 +95,7 @@
    boot_end    [12.75, 12.36, 11.48]
    ls_min      0
    ls_max      0
-   in_low_max  7.501e-31
+   in_low_max  7.237e-31
    in_high_min 3.283
    in_min      -0.0609
    i_max       59.57
@@ -105,9 +105,9 @@
    comp_agree  0.9587
 == punch 
    hs_on_min   11.55
-   both_ns     28.58
-   lift        1.016
-   out_min     -0.8193
+   both_ns     28.59
+   lift        1.015
+   out_min     -0.8195
    sw_max      24.8
    vb_min      23.41
    vb_max      24.98
@@ -121,13 +121,13 @@
    in_min      -0.0609
    i_max       137.3
    nfault_min  3.3
-   fet_max     139.5
-   loss_w      64.06
+   fet_max     139.4
+   loss_w      64.07
    comp_agree  1
 == punch_weak 
    hs_on_min   11.47
    both_ns     0
-   lift        0.8936
+   lift        0.8931
    out_min     -0.8188
    sw_max      24.77
    vb_min      23.4
@@ -143,13 +143,13 @@
    i_max       137.3
    nfault_min  3.3
    fet_max     137.3
-   loss_w      83.77
+   loss_w      83.78
    comp_agree  1
 == low_battery 
    hs_on_min   10.28
    both_ns     0
    lift        0.1376
-   out_min     -0.7632
+   out_min     -0.7631
    sw_max      12.32
    vb_min      11.54
    vb_max      11.71
@@ -158,7 +158,7 @@
    boot_end    [11.31, 10.82, 11.76]
    ls_min      0
    ls_max      0
-   in_low_max  1.226e-30
+   in_low_max  1.225e-30
    in_high_min 3.283
    in_min      -0.0609
    i_max       24.5
@@ -188,51 +188,51 @@
    loss_w      3.19
    comp_agree  0.9988
 == wake 
-   hs_on_min   0.000832
-   both_ns     131.3
-   lift        0
-   out_min     0.0007754
-   sw_max      25.97
-   vb_min      25.16
-   vb_max      25.2
-   reg_min     0.01651
-   reg_end     12.29
-   boot_end    [1.72, 1.72, 1.72]
-   ls_min      0
-   ls_max      0
-   in_low_max  6.069e-13
-   in_high_min 3.283
-   in_min      -0.0609
-   i_max       0.1161
-   nfault_min  0.01553
-   fet_max     7.046
-   loss_w      0.01353
-   comp_agree  0.5333
-== wake_4s 
-   hs_on_min   0.0004812
+   hs_on_min   0.0008321
    both_ns     0
    lift        0
-   out_min     -0.1848
-   sw_max      12.82
-   vb_min      11.97
-   vb_max      12.01
-   reg_min     0.01715
-   reg_end     11.6
-   boot_end    [4.82, 4.82, 4.82]
+   out_min     -0.09284
+   sw_max      25.94
+   vb_min      25.19
+   vb_max      25.2
+   reg_min     0.01651
+   reg_end     12.3
+   boot_end    [12.13, 12.13, 12.13]
    ls_min      0
    ls_max      0
    in_low_max  6.069e-13
    in_high_min 3.283
    in_min      -0.0609
-   i_max       0.1138
-   nfault_min  0.01555
-   fet_max     6.814
-   loss_w      0.006678
-   comp_agree  0.5102
+   i_max       0.1624
+   nfault_min  3.3
+   fet_max     2.526
+   loss_w      0.00475
+   comp_agree  0.4847
+== wake_4s 
+   hs_on_min   0.0004814
+   both_ns     0
+   lift        0
+   out_min     -0.07621
+   sw_max      9.469
+   vb_min      12
+   vb_max      12
+   reg_min     0.01714
+   reg_end     11.6
+   boot_end    [11.43, 11.43, 11.43]
+   ls_min      0
+   ls_max      0
+   in_low_max  6.069e-13
+   in_high_min 3.283
+   in_min      -0.0609
+   i_max       0.1113
+   nfault_min  3.3
+   fet_max     1.014
+   loss_w      2.797e-05
+   comp_agree  0.417
 == short_wires 
    hs_on_min   -0.01379
    both_ns     0
-   lift        0.9875
+   lift        0.987
    out_min     -1.023
    sw_max      27.52
    vb_min      20.16
@@ -246,17 +246,17 @@
    in_high_min 3.283
    in_min      -0.0609
    i_max       29.43
-   nfault_min  0.01539
+   nfault_min  0.0154
    fet_max     878
    loss_w      448.1
    comp_agree  0.9279
    short_max   849.3
    trip_us     9.9
 == short_wires_slow_cold 
-   hs_on_min   -0.008215
-   both_ns     35.23
-   lift        1.004
-   out_min     -1.075
+   hs_on_min   -0.00794
+   both_ns     17.55
+   lift        1.002
+   out_min     -1.074
    sw_max      24.97
    vb_min      15.03
    vb_max      25.06
@@ -269,17 +269,17 @@
    in_high_min 3.283
    in_min      -0.0609
    i_max       29.91
-   nfault_min  0.01591
+   nfault_min  0.01392
    fet_max     1093
-   loss_w      2663
+   loss_w      2664
    comp_agree  0.9244
    short_max   1065
-   trip_us     39.67
+   trip_us     39.65
 == short_pads 
-   hs_on_min   -1.581
+   hs_on_min   -1.537
    both_ns     0
-   lift        1.253
-   out_min     -1.208
+   lift        1.113
+   out_min     -1.209
    sw_max      30.2
    vb_min      16.6
    vb_max      29.01
@@ -292,16 +292,16 @@
    in_high_min 3.283
    in_min      -0.0609
    i_max       29.43
-   nfault_min  0.01553
-   fet_max     1759
-   loss_w      462.2
-   comp_agree  0.9575
-   short_max   1732
-   trip_us     5.42
+   nfault_min  0.01207
+   fet_max     1760
+   loss_w      463.3
+   comp_agree  0.9577
+   short_max   1733
+   trip_us     5.41
 == short_ground 
-   hs_on_min   -0.06045
+   hs_on_min   -0.06052
    both_ns     0
-   lift        0.9875
+   lift        0.987
    out_min     -1.031
    sw_max      24.97
    vb_min      20.12
@@ -315,7 +315,7 @@
    in_high_min 3.283
    in_min      -0.0609
    i_max       29.43
-   nfault_min  0.01148
+   nfault_min  0.01172
    fet_max     887.9
    loss_w      875
    comp_agree  0.9449

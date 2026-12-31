@@ -1,0 +1,117 @@
+{
+ "design_sha256": "01f29cd72d86dda2d6212a961500026ec52581c2af2709f5587697f4d0419b67",
+ "files": {
+  "docs/design/motor-sim/results/layout-sweep.txt": "20ad10ba37dd7c61bdd6d43844852de41eb8511ac7cb3b8df8dba568b0595978",
+  "docs/design/motor-sim/sweep.py": "b08f9396cc17dfb937addbedee95f886933af63cfc14302b853e312d3bbe1204",
+  "docs/design/motor-sim/spice.py": "c08e8fbe616bcb195b47fb2caf84fac5faa78e8994401b5985844b6c566d69b7"
+ },
+ "note": "Motor 1. The same limits hold for the matching parts of motors 2 to 4.",
+ "budgets": [
+  {
+   "id": "LB-1",
+   "path": "edge capacitor, both transistors and back, transistor package included",
+   "refs": [
+    "C1",
+    "C13",
+    "Q1",
+    "C2",
+    "C14",
+    "Q2",
+    "C3",
+    "C15",
+    "Q3"
+   ],
+   "quantity": "inductance",
+   "unit": "nH",
+   "max": 0.7,
+   "estimate": 0.6,
+   "set_by": "driver OUT pin, -2 V in steady running",
+   "source": "docs/design/motor-sim/results/layout-sweep.txt",
+   "geometry": "C1 and C13 on the bridge side within 2 mm, pads facing VIN and PGND, ground return on the next layer directly below"
+  },
+  {
+   "id": "LB-2",
+   "path": "shared part of the transistor output and the driver's sense tap",
+   "refs": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "U5"
+   ],
+   "quantity": "inductance",
+   "unit": "nH",
+   "max": 0.1,
+   "estimate": 0.1,
+   "set_by": "driver OUT pin, -2 V in steady running",
+   "source": "docs/design/motor-sim/results/layout-sweep.txt",
+   "geometry": "OUT tapped at the SH pin only, never from the motor pad or the output copper"
+  },
+  {
+   "id": "LB-3",
+   "path": "mounting of each edge capacitor",
+   "refs": [
+    "C1",
+    "C13",
+    "C2",
+    "C14",
+    "C3",
+    "C15"
+   ],
+   "quantity": "inductance",
+   "unit": "nH",
+   "max": 1.0,
+   "estimate": 0.5,
+   "set_by": "ringing of the bridge supply",
+   "source": "docs/design/motor-sim/results/layout-sweep.txt",
+   "geometry": "two vias per ground pad, no track between pad and copper area"
+  },
+  {
+   "id": "LB-4",
+   "path": "shunt with its pads and vias",
+   "refs": [
+    "RS1"
+   ],
+   "quantity": "inductance",
+   "unit": "nH",
+   "max": 3.0,
+   "estimate": 2.0,
+   "set_by": "bridge supply and current reading",
+   "source": "docs/design/motor-sim/results/layout-sweep.txt",
+   "geometry": "+BATT and VM areas meet the shunt over its full width"
+  },
+  {
+   "id": "LB-5",
+   "path": "capacitor bank to the bridges",
+   "refs": [
+    "J16",
+    "RS1",
+    "Q1"
+   ],
+   "quantity": "inductance",
+   "unit": "nH",
+   "max": 15.0,
+   "estimate": 5.0,
+   "set_by": "supply peak 32 V in a sudden throttle",
+   "source": "docs/design/motor-sim/results/layout-sweep.txt",
+   "geometry": "+BATT and ground on neighbouring layers all the way"
+  },
+  {
+   "id": "LB-6",
+   "path": "driver to gate and back",
+   "refs": [
+    "U5",
+    "R1",
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "quantity": "inductance",
+   "unit": "nH",
+   "max": 6.0,
+   "estimate": 3.0,
+   "set_by": "low gate lifted, both transistors on",
+   "source": "docs/design/motor-sim/results/layout-sweep.txt",
+   "geometry": "gate track 15 mm or less with its return beside or below it"
+  }
+ ]
+}

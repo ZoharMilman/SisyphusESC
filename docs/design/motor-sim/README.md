@@ -66,6 +66,20 @@ The driver measures the voltage across a transistor that is on. A hot transistor
 | **0.37 V** | about 160 A | 822 A, off after 10 us | 1055 A, off after 41 us |
 | 0.47 V | about 220 A | 926 A, off after 12 us | 1062 A, **never switched off** |
 
+## Limits for the layout
+`sweep.py` raises one inductance at a time in steady running (46 A peak) and in a sudden throttle (131 to 146 A peak). `results/layout-sweep.txt` has every run.
+
+| Path | Limit | Estimate | What gives way first |
+|---|---|---|---|
+| Edge capacitor, through both transistors, and back, package included | 0.7 nH | 0.6 nH | Driver OUT pin, -2 V in steady running |
+| Shared part of the transistor output and the driver's sense pin | 0.1 nH | 0.1 nH | Same |
+| Mounting of each edge capacitor | 1 nH | 0.5 nH | Bridge supply ringing |
+| Shunt with its pads and vias | 3 nH | 2 nH | Current reading and bridge supply |
+| Capacitor bank to the bridges | 15 nH | 5 nH | Supply peak, 32 V |
+| Driver to gate | 6 nH | 3 nH | Low gate lifted, both transistors on |
+
+Only the first two are tight. In a sudden throttle the OUT pin reaches about -3 V for nanoseconds, **past its -2 V limit even in the best layout tried** (-2.5 V at 0.3 nH). A 10 ohm gate resistor gives -2.3 V, but then hot, weak parts use up the dead time in steady running. So 4.7 ohm stays, and the pin is measured on the prototype.
+
 ## Limits
 - **The motor is assumed**, none is chosen: 900 KV with a heavy propeller, 1300 KV, and ESCSim's 1750 KV racing model.
 - **Wire and pad inductances are estimates** (0.6 nH per bridge, 2 nH shunt): there is no layout yet. Repeat `detail.py` with the layout's values. They decide the driver's OUT pin, whose limit is -2 V: -1.8 V at 37 A, -2.0 V at 60 A, -3.3 V at 140 A, -8 to -11 V when a short is switched off. 10 ohm at the high gate is the first thing to try.
@@ -83,7 +97,7 @@ The driver measures the voltage across a transistor that is on. A hot transistor
 kicad-cli sch export netlist -o board.net sisyphus.kicad_sch      # then convert to JSON: components and nets
 python build.py netlist.json AM32_CHECKOUT WORK phase
 python cases.py WORK OUT                                          # about 8 minutes, table at the end
-python detail.py netlist.json OUT DETAIL                          # about 20 seconds, needs libngspice
+python detail.py netlist.json OUT DETAIL [circuit]                          # about 20 seconds, needs libngspice
 CHANGE="R97=2k,R1=10 ohm" python detail.py ...                    # what-if values
 ```
 `channel.c` is GPL-3.0-or-later, because it is linked with AM32. AM32 itself is not copied into this repository.

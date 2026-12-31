@@ -15,6 +15,7 @@
   "NOT judged: a hard short passes 850 to 1730 A, over the transistor's 400 A pulse rating. Survival needs the prototype test (SAFE-6)"
  ],
  "files": {
+  "docs/design/motor-sim/budget.py": "1a6464616bf72fcd948f9fa5d5b11b730afeb29fe969b7f3ce513e79f48ce7ac",
   "docs/design/motor-sim/build.py": "11b4bfebe3005c812f3d67ea2a6b8417b99205f361df81acb0c086949d9c0c96",
   "docs/design/motor-sim/cases.py": "73a160c9cec1c72efafa53e031449f5e02202a07dd8c7c90d3e2371d5a6493d8",
   "docs/design/motor-sim/channel.c": "a7c26bbe930da710514e331118d46a1536f82cd25deecc0348c1d6b7030cc702",
@@ -23,8 +24,10 @@
   "docs/design/motor-sim/results/am32-bootstrap.txt": "c42750cf99db1f3ad76e2004da90f1897078481b4751b57ce7607c296be5abd3",
   "docs/design/motor-sim/results/am32-events.txt": "33d21c807ae683b5193d8c9bbe853f3d276c8cc94ce86cbbdf62cfa64e11e62b",
   "docs/design/motor-sim/results/am32-runs.txt": "7d9d068b52afeb4c9240089c56a8e0ca94b0f953d822a2334bf02ba8663f5298",
-  "docs/design/motor-sim/results/circuit-runs.txt": "1dc3b1460a9d44bf05201a64ed87b3448a4f4b0cd148b811b707e3bf2a7c59fc",
-  "docs/design/motor-sim/spice.py": "b0c270e749cd56c30afb744dc15dc3cd81a6b6e320cce416cc9737f492fdc984"
+  "docs/design/motor-sim/results/circuit-runs.txt": "c13ae95c62519b34d89133cfa346c7f4d3128a364a87aae0e2b7a1eaa23ad39b",
+  "docs/design/motor-sim/results/layout-sweep.txt": "20ad10ba37dd7c61bdd6d43844852de41eb8511ac7cb3b8df8dba568b0595978",
+  "docs/design/motor-sim/spice.py": "c08e8fbe616bcb195b47fb2caf84fac5faa78e8994401b5985844b6c566d69b7",
+  "docs/design/motor-sim/sweep.py": "b08f9396cc17dfb937addbedee95f886933af63cfc14302b853e312d3bbe1204"
  },
  "cases": [
   {
@@ -496,7 +499,7 @@
     },
     {
      "quantity": "driver OUT pin",
-     "value": -0.819,
+     "value": -0.82,
      "unit": "V",
      "limit_source": "STDRIVE101 absolute minimum -2 V",
      "min": -2
@@ -825,7 +828,7 @@
    "results": [
     {
      "quantity": "driver switches off after the short",
-     "value": 39.67,
+     "value": 39.65,
      "unit": "us",
      "limit_source": "chosen: 50 us, before the capacitor bank is empty",
      "max": 50
@@ -839,7 +842,7 @@
    "results": [
     {
      "quantity": "driver switches off after the short",
-     "value": 5.42,
+     "value": 5.41,
      "unit": "us",
      "limit_source": "chosen: 50 us, before the capacitor bank is empty",
      "max": 50

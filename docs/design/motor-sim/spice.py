@@ -24,7 +24,7 @@ FET = ("VDMOS(nchan Vto={vto} Kp=400 Rd={rd} Rs=0.1m Rg={rg} Cgdmax=3n Cgdmin=0.
 DEFAULT = dict(
     vto=1.7, rds=0.68e-3, rg=1.0, i_src=0.6, i_snk=0.6, r_src=3.8, r_snk=1.8, t_prop=40e-9,
     reg_ilim=55e-3, reg_set=12.2, reg_drop=0.5, trip=0.0, t_deglitch=4.4e-6, uvlo_reg=5.4, uvlo_boot=4.9,
-    l_loop=0.6e-9, l_cap=0.5e-9, l_shunt=2e-9, l_src=0.1e-9, r_batt=0.02, l_batt=0.5e-6, l_bank=5e-9, esr_bank=3.5e-3,
+    l_loop=0.6e-9, l_cap=0.5e-9, l_shunt=2e-9, l_src=0.1e-9, l_gate=1e-12, r_batt=0.02, l_batt=0.5e-6, l_bank=5e-9, esr_bank=3.5e-3,
     derate_10u=0.35, derate_1u50=0.45, derate_boot=0.45, derate_reg=0.7, other_caps=1.0, rint=170)
 
 
@@ -114,13 +114,17 @@ class Deck:
         self.add(".model DLOG D(Is=1e-12 N=1 Rs=1)")
         self.add(f""".subckt HALFBRIDGE gh sh sw pg gl vin
 Lvin vin d1 {p['l_loop'] / 2} ic=0
-Mh d1 gh s1 FET
+Lgh gh g1 {p['l_gate']} ic=0
+Rlgh gh g1 1k
+Mh d1 g1 s1 FET
 Rkh sh s1 1m
 Ls1 s1 sw {p['l_src']} ic=0
 Rls1 s1 sw 0.2
 Lsw sw d2 {p['l_src']} ic=0
 Rlsw sw d2 0.2
-Ml d2 gl s2 FET
+Lgl gl g2 {p['l_gate']} ic=0
+Rlgl gl g2 1k
+Ml d2 g2 s2 FET
 Lpg s2 pg {p['l_loop'] / 2} ic=0
 Rpg s2 pg 0.5
 Rvin vin d1 0.5

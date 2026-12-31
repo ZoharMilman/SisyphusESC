@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "ef05c227cb87131eb765cc9b422fab3f2437cb4f",
+   "head": "f4071d98fbfd67ce31b4cbf364b46deddac1cc72",
    "dirty": false
   }
  },
@@ -179,13 +179,15 @@
     "E-0154",
     "E-0155",
     "E-0156",
-    "E-0157"
+    "E-0157",
+    "E-0158"
    ],
    "since": "2026-12-30T16:10:14+00:00",
    "approvals": [
     "A-0005",
     "A-0006",
-    "A-0007"
+    "A-0007",
+    "A-0008"
    ],
    "tag": "sisyphus-A0-G1",
    "inputs_digest": "b6f4276b3552f092fb34e62a4863902d87a52249a1cb2d2db3a49af64f7d39a2",
@@ -198,7 +200,10 @@
     }
    ],
    "blocked_by": [
+    "check:footprint-source-decided",
+    "check:footprint-pads",
     "agent:parts-importer(batch)",
+    "check:diagrams",
     "checkpoint:sourcing-1",
     "checkpoint:SF1"
    ]
@@ -6016,6 +6021,38 @@
     "name": "check",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0158",
+   "gate": "G1",
+   "item": "artifact:architecture",
+   "result": "PASS",
+   "inputs": [
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "0bdc08e91edc0791d98e3390c615a44ee007ac6afa2fb9a984b5f6b9b47270ce"
+    },
+    {
+     "path": "G2-handoff.md",
+     "view": "raw",
+     "sha256": "75a153212e9de2a8aec1698aac78355adcfc6acbdd0b08de98af71e9ee5582fa"
+    },
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "297aeb3d3b3a0165d8aa9748c359acccc7bc526520eb9290dc5c6b22374fb529"
+    }
+   ],
+   "command": "pcbp approve power-tree-approved --gate G1",
+   "commit": "f4071d98fbfd67ce31b4cbf364b46deddac1cc72",
+   "dirty": false,
+   "date": "2026-12-31T07:02:21+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -6287,6 +6324,19 @@
     "E-0097",
     "E-0153"
    ]
+  },
+  {
+   "id": "A-0008",
+   "what": "power-tree-approved",
+   "gate": "G1",
+   "by": "Krypton",
+   "date": "2026-12-31T07:02:20+00:00",
+   "statement": "Schematic approved onto the placement",
+   "corrections": "From the AM32 simulation: shunts RS1 to RS4 on the battery side of each bridge (net VM per motor), trip level 0.37 V with R97 to R100 at 1.5k (C25867), 100 nF C152 to C155 across the amplifier inputs (C307331), driver supply capacitors C41 to C44 at 1 uF (C559769). Regulators and rails unchanged.",
+   "evidence": [
+    "E-0097",
+    "E-0158"
+   ]
   }
  ],
  "waivers": [],
@@ -6551,18 +6601,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "fb8b682f7c825667df32f397f5071a42050fa0d18509a7e885ab002380771784",
-   "generated": "2026-12-30T23:01:18+00:00"
+   "sha256": "f7d5b67e9507b559b195d1d057abe199f8bb5b0ec793ae2a5303beba510daebe",
+   "generated": "2026-12-31T07:02:26+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "e78320712b8844664ae2defafe158e5deaef46a4fff71f9c4fdb680f843ed0d8",
-   "generated": "2026-12-30T23:01:18+00:00"
+   "generated": "2026-12-31T07:02:26+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "8a11c1dc0d998631b1643671219cb7c5e649f5b6a4f0a71df5e63eaa0d947852",
-   "generated": "2026-12-30T23:01:18+00:00"
+   "sha256": "6c9c858882ed224b846b45922eecff43ddc7aed6d6c63a73ad37641947426fe0",
+   "generated": "2026-12-31T07:02:26+00:00"
   }
  ],
  "archive": []

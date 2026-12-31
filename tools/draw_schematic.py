@@ -649,7 +649,8 @@ def links():
     s.to_gnd("C151.2")
     s.wire("D4.10", (188, 32), (188, 54), "J1.3")
     s.wire("D4.9", (184, 34), (184, 56), "J1.4")
-    s.net("CUR_AVG", (160, 32), "right")
+    for at in ((160, 32), (134, 20), (188, 42)):
+        s.net("CUR_AVG", at, "right")
     s.net("FC_TLM", (172, 34), "right")
     s.text("Four telemetry pins share one wire: the flight controller asks one motor at a time.", 60, 90)
 
@@ -662,6 +663,9 @@ def links():
     s.wire((166, 128), "D2.2")
     s.net("CANH", (64, 140), "left")
     s.net("CANL", (64, 128), "left")
+    for x in (112, 184):
+        s.net("CANH", (x, 140), "up")
+        s.net("CANL", (x, 128), "up")
     s.part("R129", 92, 150, {1: "CANH", 2: "TERM_H"})
     s.part("R130", 140, 150, {1: "TERM_L", 2: "CANL"}, rot=180, text=(8, -1))
     s.part("JP1", 116, 160, {1: "TERM_H", 2: "TERM_MID", 3: "TERM_L"}, lib_id="Jumper:SolderJumper_3_Open", value="CAN end resistor",

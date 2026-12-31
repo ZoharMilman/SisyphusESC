@@ -18,36 +18,49 @@ def blk(x,y,w,h,s,k): X,Y=rot(x,y,k); block.append((X,Y,h if k%2 else w,w if k%2
 for m in range(4):
     q=lambda i:f'Q{3*m+i}'; c=lambda i:f'C{3*m+i}'; d=lambda i:f'C{12+3*m+i}'; j=lambda i:f'J{3+3*m+i}'
     k=m
-    ax,ay=-3.8,-14.95-g*.6                      # A: phase up (3 quarter turns ccw)
+    ax,ay=-3.8,-e+4.13+3.0                      # A: phase up (3 quarter turns ccw)
     put(q(1),ax,ay,3,0,k); put(c(1),ax-3.54-.8,ay+1.3,3,0,k); put(d(1),ax-3.54-.8-1.6,ay-1.75,1,0,k)
-    bx,by=-14.95-g*.6,-5.5                       # B: phase left
+    bx,by=-e+4.13+3.0,-5.5                       # B: phase left
     put(q(2),bx,by,0,0,k); put(c(2),bx+1.3,by+3.54+.8,0,0,k)
     put(d(2),bx-1.75,by+3.54+.8,2,0,k)
-    cx,cy=-5.7,-5.3                          # C: phase up, inside
-    put(q(3),cx,cy,3,0,k); put(c(3),cx-3.54-.8,cy+1.3,3,0,k); put(d(3),cx-3.54-.8-1.57,cy+1.3,3,0,k)
-    put(j(1),-4.0,-e+2.05,0,0,k); put(j(3),-8.6,-e+2.05,0,0,k); put(j(2),-e+2.05,-5.5,0,0,k)
-    for x,y,w,h,pw,ph in((ax,ay+3.85,5.4,1.7,5.4,3.3),(bx+3.85,by,1.7,5.4,3.3,5.4),(cx,cy+3.85,5.4,1.7,5.4,3.3)):
+    cx,cy=-6.15,-5.1-g*.0                          # C: phase up, inside
+    put(q(3),cx,cy,0,0,k); put(c(3),cx+1.3,cy+3.54+.8,0,0,k); put(d(3),cx-1.75,cy+3.54+.8,2,0,k)
+    put(j(1),-4.0,-e+2.05,0,0,k); put(j(3),-e+2.05,-9.7,0,0,k); put(j(2),-e+2.05,-5.4,0,0,k); put(f'U{m+1}',-3.8,ay+3.85,0,1,k)
+    for x,y,w,h,pw,ph in((ax,ay+3.85,5.4,1.7,5.4,3.3),(bx+3.85,by,1.7,5.4,3.3,5.4),(cx+3.85,cy+.45,1.7,4.7,3.3,5.4)):
         blk(x,y,w,h,0,k); blk(x,y,w,h,'G',k)
-    for x,y,w,h in((ax,ay,5.4,3.3),(bx,by,3.3,5.4),(cx,cy,5.4,3.3)): blk(x,y,w,h,'V',k)
-    blk(cx,cy-3.0-.85,5,1.7,2,k)            # phase C vias
+    for x,y,w,h in((ax,ay,5.4,3.3),(bx,by,3.3,5.4),(cx,cy,3.3,5.4)):
+        blk(x,y,w,h,'V',k)
+        if x==ax: block[-1]+=('A',)
+    put(f'RS{m+1}',-e+4.7,-e+2.2,0,0,k)
+    blk(cx-3.85,cy+.45,1.7,4.9,2,k)            # phase C vias
 hs=[(-1,-1),(1,-1),(1,1),(-1,1)]
 for i,(a,b) in enumerate(hs): fix[f'H{i+1}']=(12.75*a,12.75*b,0,2)
+def edge(ref,x,y,o):                 # shared parts, control side; x mirrored courtyard handled by the packer
+    fix[ref]=(x,y,o,1)
+def half(ref): c=P[ref]['cy']; return (c[2]-c[0])/2,(c[3]-c[1])/2
+edge('J16',-e+3.6,-e+3.6,0)
+edge('J1',0,e-half('J1')[1]+.45,0); edge('J2',-e+half('J2')[1]-.25,0,3)
+block.append((e-1.0,0,2.0,19,1))       # tracks to the snap-off section leave here
+near=[(r,'TAB') for r in('RN2','RN3','R128') if r in P]
 def cls(r,x):
     f=x['fp']
     if r[0]=='H': return 'H'
     if r in('J1','J2','J16','J17'): return 'E'
+    if r in('J18','J19') or 'Fiducial' in f: return 'K'
     if '0402_1005' in f or '0603_1608' in f or 'Fiducial' in f or 'TestPoint' in f: return 'L'
     if any(t in f for t in('1206','SOD','SOT','Array','0805','TPD4','SX1M','Jumper','2512')): return 'T'
     return 'B'
+near_done=1
 R=json.load(open('/home/user/SisyphusESC/.pcba-workflow/routing-constraints.json'))
-refs=list(P); ix={r:i for i,r in enumerate(refs)}; L=[]
+refs=list(P); ix={r:i for i,r in enumerate(refs)}; L=[]; tab=len(refs)+[i for i,b in enumerate(block) if b[3]==19][0]
 for r in refs:
     c=P[r]['cy']; w,h=c[2]-c[0],c[3]-c[1]
-    if r[0]=='H': w=h=6.2
+    if r[0]=='H': w=h=0.01
+    else: w+=.02; h+=.02
     m={'motor1':1,'motor2':2,'motor3':3,'motor4':4}.get(P[r]['sheet'],0)
-    f=fix.get(r); L.append(f"{r} {cls(r,P[r])} {m} {w:.3f} {h:.3f} "+(f"1 {f[0]:.3f} {f[1]:.3f} {f[2]} {f[3]}" if f else "0 0 0 0 0"))
+    f=fix.get(r); L.append(f"{r} {cls(r,P[r])} {m} {w:.3f} {h:.3f} "+(f"{3 if r[0]=='U' else 1} {f[0]:.3f} {f[1]:.3f} {f[2]} {f[3]}" if f else "0 0 0 0 0"))
 for i,b in enumerate(block):
-    if b[4]=='V': L.append(f"_{i} V 0 3.0 1.4 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}")
+    if b[4]=='V': L.append(f"_{i} V 0 3.0 1.4 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}") if b[5:]!=('A',) else L.append(f"_{i} V 0 5.0 1.0 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}")
     elif b[4]=='G': L.append(f"_{i} G 0 {b[2]} {b[3]} 1 {b[0]:.3f} {b[1]:.3f} 0 3")
     else: L.append(f"_{i} X 0 {b[2]} {b[3]} 1 {b[0]:.3f} {b[1]:.3f} 0 {b[4]}")
 nets={}
@@ -57,4 +70,12 @@ for r in refs:
         if p[5]: nets.setdefault(p[5],[]).append((ix[r],p[1]-cx,p[2]-cy))
 sig=[q for n,q in nets.items() if len({a for a,_,_ in q})>1 and n not in('GND','+3V3','+BATT')]
 G=[(ix[a],ix[k['anchor']],k['max_dist_mm']) for k in R['part_groups'] for a in k['parts'] if a in ix and k['anchor'] in ix]
+N=lambda a,b,d:G.append((ix[a],ix[b],d)) if a in ix and b in ix else None
+for m in (1,2,3,4):
+    N(f'RT{m}',f'Q{3*m}',2.5); N(f'C{151+m}',f'U{8+m}',1); N(f'C{98+m}',f'U{8+m}',1); N(f'C{90+m}',f'Y{m}',1); N(f'R{108+2*m-1}',f'U{8+m}',2); N(f'R{108+2*m}',f'U{8+m}',2)
+for r in ('RN1','RN4','D3','D4','C151','F1'): N(r,'J1',5)
+for r in ('D2','R129','R130','JP1','C103'): N(r,'J2',6)
+G+=[(ix[r],tab,2) for r,_ in near]
+G+=[(ix['J17'],ix['J16'],1)]*3
+
 open(out,'w').write('\n'.join([str(len(L))]+L+[str(len(sig))]+[f"{len(q)} "+' '.join(f"{a} {b:.3f} {c:.3f}" for a,b,c in q) for q in sig]+[str(len(G))]+[f"{a} {b} {c}" for a,b,c in G])+'\n')

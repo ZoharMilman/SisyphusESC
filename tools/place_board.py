@@ -15,8 +15,7 @@ import pcbnew
 ROOT = Path(__file__).resolve().parents[1]
 PCB = ROOT / "sisyphus.kicad_pcb"
 CENTRE = (100.0, 100.0)
-SIDE, CORNER = 43.0, 3.0
-TAB = json.loads((ROOT / "tools/placement.json").read_text()).get("_tab")   # [x0, x1, height]: the snap-off section, above the top edge
+SIDE, CORNER = json.loads((ROOT / "tools/placement.json").read_text())["_side"], 1.5
 MM = pcbnew.FromMM
 
 
@@ -131,7 +130,7 @@ def main():
         f.SetPosition(at(x, y))
         if side == "B":
             f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-        f.SetOrientationDegrees(turn)
+        f.SetOrientationDegrees(turn + 180 * (side == "B"))   # KiCad's flip mirrors top to bottom; places are mirrored left to right
     outline(board)
     pcbnew.SaveBoard(str(PCB), board)
     print(f"{len(board.GetFootprints())} parts, {waiting} without a place")

@@ -1,0 +1,5 @@
+(version 1)
+# Pads of one 4 x 0402 resistor array are 0.15 mm apart by design
+(rule "resistor array pads"
+	(condition "A.memberOfFootprint('RN*') && B.memberOfFootprint('RN*') && A.Reference == B.Reference")
+	(constraint clearance (min 0.15mm)))

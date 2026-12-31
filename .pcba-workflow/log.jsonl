@@ -290,3 +290,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:54:09+00:00", "event": "review-save", "id": "RV-0029", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0211"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:54:33+00:00", "event": "evidence", "id": "E-0212", "gate": "G2", "item": "check:erc-zero", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:54:41+00:00", "event": "evidence", "id": "E-0213", "gate": "G2", "item": "check:humanization-closeout", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:55:13+00:00", "event": "evidence", "id": "E-0214", "gate": "G2", "item": "check:rail-sim", "result": "PASS"}

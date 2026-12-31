@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "79f38a9b9c86ef9034e04845009abf6c0386d180",
+   "head": "4a22299ac3b67bba2b564b3446ef9afa369537d5",
    "dirty": false
   }
  },
@@ -221,9 +221,6 @@
   },
   "G2": {
    "status": "IN_PROGRESS",
-   "blocked_by": [
-    "check:rail-sim"
-   ],
    "evidence": [
     "E-0132",
     "E-0133",
@@ -268,7 +265,8 @@
     "E-0210",
     "E-0211",
     "E-0212",
-    "E-0213"
+    "E-0213",
+    "E-0214"
    ],
    "since": "2026-12-30T16:00:55+00:00"
   },
@@ -10878,6 +10876,84 @@
     "path": ".pcba-workflow/reports/G2/E-0213.json",
     "sha256": "7e7276a29c2b0919aea4321de8a6ab3074db45c61725765170b4ab186426b107"
    }
+  },
+  {
+   "id": "E-0214",
+   "gate": "G2",
+   "item": "check:rail-sim",
+   "result": "PASS",
+   "command": "pcbp check rail-sim",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/rail-sim.json",
+     "view": "raw",
+     "sha256": "3ce63ec924dd343435b82e23c4a6ba9848562d8bdeb2508a6f035cdb53f95048"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "raw",
+     "sha256": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "raw",
+     "sha256": "cd9ae62d8af5915614bb2acbc4a3950d99ddb84ba1da778f30ec9fc425f14e5c"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "raw",
+     "sha256": "50ea5f8fefe050b68c7d3769ae537b4b572a519ac6c102685996e2ae07291075"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "raw",
+     "sha256": "4042ee2ca64c91e62c86b932e95fdf684d731e3f5918398dd06d3a710d3fe59e"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "raw",
+     "sha256": "e9c41cb3416fc1ee48cf2faa2f9e5b6f8e25272b7252928675c91e368204cb56"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "raw",
+     "sha256": "30e8525926ef880047f03dee7a00105cfa02888672a3f70d5755ab8dd236cb4a"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "raw",
+     "sha256": "71c48af5e2a740a532e5afaa2687a58590196751bf948663e905dc98f7655cca"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "01f29cd72d86dda2d6212a961500026ec52581c2af2709f5587697f4d0419b67"
+    }
+   ],
+   "tools": [
+    {
+     "name": "ngspice (KiCad bundle)",
+     "version": "sha256:e69c2f217188e6ec8537b48983492950022e85a4c4adbd72a4faf4060445e3a2"
+    }
+   ],
+   "commit": "4a22299ac3b67bba2b564b3446ef9afa369537d5",
+   "dirty": false,
+   "date": "2026-12-31T11:55:07+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/reports/G2/E-0214.json",
+    "sha256": "ec7602d94434b2cb23b4dc86adffab2d5bdd4a3dbf6a492f5bd3d692828e462f"
+   }
   }
  ],
  "reviews": [
@@ -11710,18 +11786,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "3cea04a2bda4ecaecb58a712b9fe9e009b92580c2408a83a8090db7cbf0170a1",
-   "generated": "2026-12-31T11:54:41+00:00"
+   "sha256": "067300336481a1d362f80f4cb50a9819bcb362521d59bccd6f88310679d2e484",
+   "generated": "2026-12-31T11:55:13+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "c0b23a877b2e6d2e4520c0e5fb1f1046b16705fc7f7bcf19a74aa05166736b09",
-   "generated": "2026-12-31T11:54:41+00:00"
+   "generated": "2026-12-31T11:55:13+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "e7918bd9c1c77b545fe7d0117396ce0477de8b9ceb720ce3dd7a56287404bca3",
-   "generated": "2026-12-31T11:54:41+00:00"
+   "sha256": "4095bcace5bb9e011093a1bbe8b344bdfab6bdc98ad1fdb591c9559e5ddf5de5",
+   "generated": "2026-12-31T11:55:13+00:00"
   }
  ],
  "archive": []

@@ -4,7 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | IN_PROGRESS | check:rail-sim |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |

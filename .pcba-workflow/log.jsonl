@@ -322,3 +322,5 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:51:36+00:00", "event": "evidence", "id": "E-0237", "gate": "G2", "item": "check:fiducials-and-holes-in-schematic", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:51:47+00:00", "event": "evidence", "id": "E-0238", "gate": "G2", "item": "check:connector-polarity-decided", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:51:53+00:00", "event": "evidence", "id": "E-0239", "gate": "G2", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:52:20+00:00", "event": "evidence", "id": "E-0240", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T16:52:26+00:00", "event": "evidence", "id": "E-0241", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}

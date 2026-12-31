@@ -332,3 +332,18 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:53:31+00:00", "event": "gate-pass", "gate": "G1", "tag": "sisyphus-A0-G1.4", "evidence": ["E-0090", "E-0093", "E-0099", "E-0109", "E-0110", "E-0113", "E-0117", "E-0119", "E-0120", "E-0121", "E-0122", "E-0123", "E-0124", "E-0149", "E-0150", "E-0151", "E-0152", "E-0153", "E-0154", "E-0155", "E-0156", "E-0157", "E-0158", "E-0159", "E-0160", "E-0161", "E-0162", "E-0166", "E-0178", "E-0179", "E-0180", "E-0181", "E-0182", "E-0230", "E-0231", "E-0232", "E-0240", "E-0241", "E-0242", "E-0243", "E-0244", "E-0245"]}
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:53:45+00:00", "event": "evidence", "id": "E-0246", "gate": "G2", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T16:53:52+00:00", "event": "evidence", "id": "E-0247", "gate": "G2", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:52:55+00:00", "event": "status", "item": "FW1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:52:55+00:00", "event": "status", "item": "SF2", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:52:55+00:00", "event": "evidence", "id": "E-0248", "gate": "G2", "item": "check:circuit-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:53:00+00:00", "event": "evidence", "id": "E-0249", "gate": "G2", "item": "check:erc-zero", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:53:06+00:00", "event": "evidence", "id": "E-0250", "gate": "G2", "item": "check:symbol-fields-complete", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:53:13+00:00", "event": "evidence", "id": "E-0251", "gate": "G2", "item": "check:fiducials-and-holes-in-schematic", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:53:24+00:00", "event": "evidence", "id": "E-0252", "gate": "G2", "item": "check:connector-polarity-decided", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:53:31+00:00", "event": "evidence", "id": "E-0253", "gate": "G2", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:53:45+00:00", "event": "evidence", "id": "E-0254", "gate": "G2", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:53:58+00:00", "event": "evidence", "id": "E-0255", "gate": "G2", "item": "check:circuit-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:54:03+00:00", "event": "evidence", "id": "E-0256", "gate": "G2", "item": "check:erc-zero", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:54:08+00:00", "event": "evidence", "id": "E-0257", "gate": "G2", "item": "check:symbol-fields-complete", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:54:15+00:00", "event": "evidence", "id": "E-0258", "gate": "G2", "item": "check:fiducials-and-holes-in-schematic", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:54:25+00:00", "event": "evidence", "id": "E-0259", "gate": "G2", "item": "check:connector-polarity-decided", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T17:54:32+00:00", "event": "evidence", "id": "E-0260", "gate": "G2", "item": "check:diagrams", "result": "PASS"}

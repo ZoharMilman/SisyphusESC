@@ -4,7 +4,12 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
+| G2 | STALE | check:rail-sim |
 | G2 | STALE | agent:circuit-reviewer(full) |
+| G2 | STALE | agent:schematic-humanizer(full) |
+| G2 | STALE | check:humanization-closeout |
+| G2 | STALE | checkpoint:FW1 |
+| G2 | STALE | checkpoint:SF2 |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |

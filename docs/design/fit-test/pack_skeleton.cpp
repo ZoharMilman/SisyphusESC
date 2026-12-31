@@ -20,6 +20,7 @@ F outc(int i){F e=S/2-(p[i].f==1?0.f:.07f),t=0;
 t+=max(0.f,-e-X0[i])+max(0.f,-e-Y0[i])+max(0.f,X1[i]-e)+max(0.f,Y1[i]-e);
  char c=p[i].c;F cx=p[i].x,cy=p[i].y;
 if(p[i].m){int m=p[i].m;F qx=(m==2||m==3?1:-1)*cx,qy=(m>=3?1:-1)*cy;t+=0.5f*(max(0.f,-qx-1)+max(0.f,-qy-1));}
+ if(c=='K'&&p[i].r[0]=='J')t+=2*(max(0.f,fabsf(cx)-15.8f)+max(0.f,fabsf(cy)-15.8f));
  if(c=='F')t+=max(0.f,max(max(-HS-X0[i],X1[i]-HS),max(-HS-Y0[i],Y1[i]-HS)));
  if(c=='T'&&p[i].s==0){F in=min(min(X1[i]+HS,HS-X0[i]),min(Y1[i]+HS,HS-Y0[i]));t+=max(0.f,in-0.2f);} 
  if(c=='E'||c=='M'){F q=min(min(X0[i]+e,e-X1[i]),min(Y0[i]+e,e-Y1[i]));t+=max(0.f,q)*0.7f;

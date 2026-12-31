@@ -75,7 +75,7 @@ The driver measures the voltage across a transistor that is on. A hot transistor
 | Shared part of the transistor output and the driver's sense pin | 0.1 nH | 0.1 nH | Same |
 | Mounting of each edge capacitor | 1 nH | 0.5 nH | Bridge supply ringing |
 | Shunt with its pads and vias | 3 nH | 2 nH | Current reading and bridge supply |
-| Capacitor bank to the bridges | 15 nH | 5 nH | Supply peak, 32 V |
+| Capacitor bank to the bridges | 15 nH | 11 nH | Supply peak, 32 V |
 | Driver to gate | 6 nH | 3 nH | Low gate lifted, both transistors on |
 
 **Gate tracks.** The limit stays at 6 nH: a repeat with 8 nH gives 13 to 20 ns with both transistors on in steady running, 6 nH gives none. The 47 mm placement has gate runs up to 22 mm (pad to pad). A track over ground 0.14 mm away has about 0.29 nH/mm at 0.3 mm wide and 0.23 nH/mm at 0.5 mm, plus about 1 nH for the layer change (formula, estimate). So runs over 15 mm need 0.5 mm wide tracks. The return of a high-side gate is its SH net, not ground: route each GH with its SH as a pair, and each GL over unbroken ground.

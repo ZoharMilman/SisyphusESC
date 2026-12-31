@@ -1,5 +1,5 @@
 {
- "design_sha256": "01f29cd72d86dda2d6212a961500026ec52581c2af2709f5587697f4d0419b67",
+ "design_sha256": "edcfbb5b07725ee6e94ba21ad5001b0788311aa6e0a04e6f4665e4bb1c681927",
  "files": {
   "docs/design/motor-sim/results/layout-sweep.txt": "20ad10ba37dd7c61bdd6d43844852de41eb8511ac7cb3b8df8dba568b0595978",
   "docs/design/motor-sim/sweep.py": "b08f9396cc17dfb937addbedee95f886933af63cfc14302b853e312d3bbe1204",
@@ -90,10 +90,10 @@
    "quantity": "inductance",
    "unit": "nH",
    "max": 15.0,
-   "estimate": 5.0,
+   "estimate": 11.0,
    "set_by": "supply peak 32 V in a sudden throttle",
    "source": "docs/design/motor-sim/results/layout-sweep.txt",
-   "geometry": "+BATT and ground on neighbouring layers all the way"
+   "geometry": "links to the bank 10 mm or less (docs/design/battery-end), then +BATT and ground on neighbouring layers all the way"
   },
   {
    "id": "LB-6",

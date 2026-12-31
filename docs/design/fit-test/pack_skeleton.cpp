@@ -15,7 +15,7 @@ F outc(int i){F e=S/2-(p[i].f==1?0.f:.07f),t=0;
  if(!RE.empty()&&p[i].f!=1){if(RE[i]>0){F q=S/2-RE[i];t+=.4f*(max(0.f,-q-X0[i])+max(0.f,-q-Y0[i])+max(0.f,X1[i]-q)+max(0.f,Y1[i]-q));}if(RS[i]>=0&&SD[i]!=RS[i])t+=1.5f;t+=quiet(i);}
  if(p[i].c!='V'){const F q=e-1.5f;for(int a=0;a<2;a++)for(int b=0;b<2;b++){F x=(a?X1[i]:-X0[i])-q,y=(b?Y1[i]:-Y0[i])-q;if(x>0&&y>0){F r=sqrtf(x*x+y*y)-1.5f;if(r>0)t+=r+.05f;}}}
 
- for(int a=-1;a<2;a+=2)for(int b=-1;b<2;b+=2){F hx=12.75f*a,hy=12.75f*b,dx=max(0.f,max(X0[i]-hx,hx-X1[i])),dy=max(0.f,max(Y0[i]-hy,hy-Y1[i])),r=dx*dx+dy*dy;const F HR=3.52f+(RH.empty()?0.f:RH[i]);if(r<HR*HR&&p[i].c!='V'&&p[i].c!='H')t+=(HR-sqrtf(r))*(r<12.39f?1.f:.4f)+(r<12.39f?.1f:0.f);}
+ for(int a=-1;a<2;a+=2)for(int b=-1;b<2;b+=2){F hx=12.75f*a,hy=12.75f*b,dx=max(0.f,max(X0[i]-hx,hx-X1[i])),dy=max(0.f,max(Y0[i]-hy,hy-Y1[i])),r=dx*dx+dy*dy;const F HR=3.47f+(RH.empty()?0.f:RH[i]);if(r<HR*HR&&p[i].c!='V'&&p[i].c!='H')t+=(HR-sqrtf(r))*(r<12.39f?1.f:.4f)+(r<12.39f?.1f:0.f);}
 
  if(p[i].c=='V'){auto&q=p[i];return 2*(max(0.f,q.hx-q.hw/2-X0[i])+max(0.f,X1[i]-q.hx-q.hw/2)+max(0.f,q.hy-q.hh/2-Y0[i])+max(0.f,Y1[i]-q.hy-q.hh/2));}
  if(SD[i]==1)for(int j:GB){F w=min(X1[i],X1[j])-max(X0[i],X0[j]),h=min(Y1[i],Y1[j])-max(Y0[i],Y0[j]);if(w>0&&h>0){if(p[i].w>8.3f&&p[i].h>8.3f&&p[i].w<8.5f){const F d=2.85f;F x=p[i].x,y=p[i].y;F o=max(0.f,x-d-X0[j])+max(0.f,X1[j]-x-d)+max(0.f,y-d-Y0[j])+max(0.f,Y1[j]-y-d);t+=min(o,0.12f*w*h+0.1f);}else t+=0.12f*w*h+0.05f*min(w,h);}}

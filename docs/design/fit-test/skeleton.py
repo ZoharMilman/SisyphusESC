@@ -73,7 +73,7 @@ for r in refs:
     if r[0]=='H': w=h=0.01
     elif r in('J16','J17'): w+=1.6; h+=1.6
     else: w+=.02; h+=.02
-    m={'motor1':1,'motor2':2,'motor3':3,'motor4':4}.get(P[r]['sheet'],0)
+    m={'motor1':1,'motor2':2,'motor3':3,'motor4':4}.get(P[r]['sheet'],0); m={'FID1':1,'FID2':2,'FID3':3,'FID4':1,'FID5':3,'FID6':4,'J18':1,'J19':3}.get(r,m)
     f=fix.get(r); L.append(f"{r} {cls(r,P[r])} {m} {w:.3f} {h:.3f} "+(f"{3 if r in('U1','U2','U3','U4') else 1} {f[0]:.3f} {f[1]:.3f} {f[2]} {f[3]}" if f else "0 0 0 0 0"))
 for i,b in enumerate(block):
     if b[4]=='V': L.append(f"_{i} V 0 3.0 1.4 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}") if b[5:]!=('A',) else L.append(f"_{i} V 0 5.0 1.0 2 {b[0]:.3f} {b[1]:.3f} {int(b[3]>b[2])} 1 {b[2]} {b[3]}")
@@ -106,14 +106,14 @@ for m in(1,2,3,4):
     for k,p in enumerate((48,35,23,1,20)): pull(f'C{54+5*m+k}',1,f'U{m}',p,14)
     pull(f'C{40+m}',1,f'U{4+m}',4,20)        # driver supply
     pull(f'C{40+m}',2,f'U{4+m}',2,6)
-    pull(f'C{90+m}',1,f'Y{m}',4,14); pull(f'C{94+m}',1,f'U{12+m}',3,10); pull(f'C{146+m}',1,f'U{12+m}',5,10); pull(f'C{98+m}',1,f'U{8+m}',3,10)
+    pull(f'C{90+m}',1,f'Y{m}',4,24); pull(f'C{94+m}',1,f'U{12+m}',3,10); pull(f'C{146+m}',1,f'U{12+m}',5,10); pull(f'C{98+m}',1,f'U{8+m}',3,10)
 
 pull('D2',1,'J2',2,16); pull('D4',2,'J1',6,18)
 G=[(ix[a],ix[k['anchor']],max(.3,k['max_dist_mm']-(1.6 if k['anchor'][0]=='U' and int(k['anchor'][1:])<5 else 1.1))) for k in R['part_groups'] for a in k['parts'] if a in ix and k['anchor'] in ix]
 N=lambda a,b,d:G.append((ix[a],ix[b],d)) if a in ix and b in ix else None
 for m in (1,2,3,4):
     N(f'RT{m}',f'Q{3*m}',2.5); N(f'C{151+m}',f'U{8+m}',1); N(f'C{98+m}',f'U{8+m}',1); N(f'C{90+m}',f'Y{m}',1); N(f'R{108+2*m-1}',f'U{8+m}',2); N(f'R{108+2*m}',f'U{8+m}',2)
-N('C49','Q8',5); N('C50','Q8',5); N('C57','L1',1)
+N('C57','L1',1); N('C58','L1',1.5)
 for r in ('RN1','RN4','D3','D4','C151','F1'): N(r,'J1',5)
 N('R127','C53',1.5); N('D1','R127',1.5)
 for r in ('D2','R129','R130','JP1','C103'): N(r,'J2',6)

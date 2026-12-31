@@ -18,7 +18,7 @@ for s in(0,1):
         for n,c,t,b in B:
             if (t==s or t==2 or(t==3 and s==1)) and min(x+w/2,b[2])-max(x-w/2,b[0])>.02 and min(y+h/2,b[3])-max(y-h/2,b[1])>.02:
                 hit.append((n,c)); 
-                if len(hit)>2 or c not in 'L': hit=None; break
+                if len(hit)>3 or c not in "LT": hit=None; break
         if hit is not None: R.append((len(hit),math.hypot(x-ax,y-ay),round(x,2),round(y,2),o,s,[n for n,_ in hit]))
 R.sort(key=lambda r:(r[0],r[1])); seen=set()
 for r in R:

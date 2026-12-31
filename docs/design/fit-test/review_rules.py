@@ -17,7 +17,8 @@ for r in names:
         sens=re.compile(r'(BEMF_[ABC]|NEUTRAL|TEMP|VBUS_SENSE|CUR_AVG|CUR_FILT|CANH|CANL|TERM_H)$')
         if r[0] in 'RC' and any(sens.search(x) for x in nets) and not any(noisy.search(x) for x in nets): side=1; ns=globals().get('ns',0)+1
         if r[0]=='Y': q=1
-    if re.match(r'RT[1-4]$',r): side=0
+    if re.match(r'(RT[1-4]|FID[1-3])$',r): side=0
+    if re.match(r'FID[4-6]$',r): side=1
     if re.match(r'(C4[1-4]|C9[1-4])$',r): side=1
     out.append(f'{e} {h} {side} {n} {q}')
 open('rules.txt','w').write('\n'.join(out)+'\n'); print(len(out),'sensitive forced',ns)

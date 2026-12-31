@@ -1658,14 +1658,23 @@
    "confidence": "estimated"
   },
   {
-   "name": "Motor 3 local bus capacitors",
+   "name": "Motor 3 local bus capacitor, bridge B",
    "parts": [
-    "C49",
-    "C50"
+    "C49"
    ],
    "anchor": "Q8",
    "max_dist_mm": 8,
-   "source": "emc.md N-08",
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 3 local bus capacitor, bridge A",
+   "parts": [
+    "C50"
+   ],
+   "anchor": "Q7",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
    "confidence": "estimated"
   },
   {
@@ -1878,14 +1887,23 @@
    "confidence": "estimated"
   },
   {
-   "name": "Motor 4 local bus capacitors",
+   "name": "Motor 4 local bus capacitor, bridge B",
    "parts": [
-    "C51",
-    "C52"
+    "C51"
    ],
    "anchor": "Q11",
    "max_dist_mm": 8,
-   "source": "emc.md N-08",
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
+   "confidence": "estimated"
+  },
+  {
+   "name": "Motor 4 local bus capacitor, bridge A",
+   "parts": [
+    "C52"
+   ],
+   "anchor": "Q10",
+   "max_dist_mm": 8,
+   "source": "emc.md N-08: distance to its bridges, one capacitor at bridge A and one at B",
    "confidence": "estimated"
   },
   {
@@ -2043,8 +2061,8 @@
     "C58"
    ],
    "anchor": "L1",
-   "max_dist_mm": 3,
-   "source": "TI SNVSBB6 layout section; distance is a judgement",
+   "max_dist_mm": 3.6,
+   "source": "TI SNVSBB6 layout section; distance is a judgement; the distance itself is a judgement. C57 within 3 mm, the second one (C58) up to 3.6 mm",
    "confidence": "estimated"
   },
   {

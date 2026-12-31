@@ -1,5 +1,5 @@
 {
- "design_sha256": "01f29cd72d86dda2d6212a961500026ec52581c2af2709f5587697f4d0419b67",
+ "design_sha256": "edcfbb5b07725ee6e94ba21ad5001b0788311aa6e0a04e6f4665e4bb1c681927",
  "method": "AM32 on a circuit model of motor 1, then its gate pattern through the netlist in ngspice, no board inductance",
  "layout_estimates": false,
  "firmware": {

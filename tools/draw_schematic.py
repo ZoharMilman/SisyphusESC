@@ -708,8 +708,8 @@ def links():
     s.box("Mechanical", 8, 190, 240, 232)
     for k in range(4):
         s.part(f"H{k + 1}", 24 + 24 * k, 212, {}, lib_id="Mechanical:MountingHole", value="M3", footprint="MountingHole:MountingHole_3.2mm_M3", bom=False)
-    for k in range(3):
-        s.part(f"FID{k + 1}", 136 + 26 * k, 212, {}, lib_id="Mechanical:Fiducial", value="Fiducial", footprint="Fiducial:Fiducial_1mm_Mask2mm", bom=False)
+    for k in range(6):                                # three on each side of the board: both sides carry fine-pitch parts
+        s.part(f"FID{k + 1}", 124 + 20 * k, 212, {}, lib_id="Mechanical:Fiducial", value="Fiducial", footprint="Fiducial:Fiducial_1mm_Mask2mm", bom=False)
     s.save()
     return s
 

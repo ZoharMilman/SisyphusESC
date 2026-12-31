@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "e005bcb4e1d2e213ba412c53dbca5453cdaa7dd1",
-   "dirty": true
+   "head": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false
   }
  },
  "pipeline": {
@@ -19,7 +19,7 @@
  },
  "gates": {
   "G0": {
-   "status": "STALE",
+   "status": "IN_PROGRESS",
    "evidence": [
     "E-0001",
     "E-0002",
@@ -126,14 +126,24 @@
     "E-0217",
     "E-0218",
     "E-0219",
-    "E-0220"
+    "E-0220",
+    "E-0221",
+    "E-0222",
+    "E-0223",
+    "E-0224",
+    "E-0225",
+    "E-0226",
+    "E-0227",
+    "E-0228",
+    "E-0229"
    ],
-   "since": "2026-12-31T16:48:28+00:00",
+   "since": "2026-12-31T16:50:09+00:00",
    "approvals": [
     "A-0001",
     "A-0002",
     "A-0003",
-    "A-0004"
+    "A-0004",
+    "A-0010"
    ],
    "tag": "sisyphus-A0-G0.5",
    "inputs_digest": "eb310375dccf0681c52a0306d7cf86263fad4500a671015d736338c0a4a8d5c3",
@@ -164,11 +174,6 @@
      "cause": "input views changed since the evidence",
      "from_commit": "e005bcb4e1d2e213ba412c53dbca5453cdaa7dd1"
     }
-   ],
-   "blocked_by": [
-    "artifact:prd-frozen",
-    "check:prd-structure",
-    "artifact:prd-review-doc"
    ]
   },
   "G1": {
@@ -237,8 +242,6 @@
     }
    ],
    "blocked_by": [
-    "artifact:architecture",
-    "approval:power-tree-approved",
     "check:footprint-pads",
     "check:diagrams"
    ]
@@ -11118,6 +11121,215 @@
     "name": "check",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0221",
+   "gate": "G0",
+   "item": "check:profile-valid",
+   "result": "PASS",
+   "command": "pcbp check profile",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+    }
+   ],
+   "tools": [],
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:49:27+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0222",
+   "gate": "G0",
+   "item": "check:open-questions-closed",
+   "result": "PASS",
+   "command": "pcbp check open-questions",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:49:33+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0223",
+   "gate": "G0",
+   "item": "check:fab-module-exists",
+   "result": "PASS",
+   "command": "pcbp check fab-module",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+    }
+   ],
+   "tools": [],
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:49:37+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0224",
+   "gate": "G0",
+   "item": "check:prd-structure",
+   "result": "PASS",
+   "command": "pcbp check prd-structure",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "d1cdc65f1dbfce0ea44c2a84b09d88e2bd210ad8aa2093a052032ebd3747e2a4"
+    }
+   ],
+   "tools": [],
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:49:42+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0225",
+   "gate": "G0",
+   "item": "check:project-rules-match-fab",
+   "result": "PASS",
+   "command": "pcbp check project-rules",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pro",
+     "view": "pro:rules",
+     "sha256": "4b45fea0f88790a38fa9a103602bb98d138b13d68c7ab3e851e3ccd05c396d74"
+    }
+   ],
+   "tools": [],
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:49:48+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0226",
+   "gate": "G0",
+   "item": "check:project-repo-initialised",
+   "result": "PASS",
+   "command": "pcbp check repo",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:49:53+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0227",
+   "gate": "G0",
+   "item": "check:review-comments-answered",
+   "result": "PASS",
+   "command": "pcbp check review-comments",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:49:58+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0228",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:50:04+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "item": "artifact:prd-frozen",
+   "inputs": [
+    {
+     "path": "PRD.md",
+     "view": "raw",
+     "sha256": "d1cdc65f1dbfce0ea44c2a84b09d88e2bd210ad8aa2093a052032ebd3747e2a4"
+    }
+   ]
+  },
+  {
+   "id": "E-0229",
+   "gate": "G0",
+   "result": "PASS",
+   "command": "pcbp approve prd-approved",
+   "commit": "5daf49a0c2103b31a8251c86228d2a7cd64767b5",
+   "dirty": false,
+   "date": "2026-12-31T16:50:04+00:00",
+   "by": {
+    "kind": "script",
+    "name": "pcbp",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "item": "artifact:prd-review-doc",
+   "inputs": [
+    {
+     "path": "docs/SISYPHUS-A0-PRD-v1.0.pdf",
+     "view": "raw",
+     "sha256": "c1d291cc397488055735f3afcd7f90d6948401cf9619d47145b4997173248864"
+    },
+    {
+     "path": "PRD.md",
+     "view": "md:requirements",
+     "sha256": "0d56d5a563f74876a467acd1bcf3fd70336e42591b9312ec3d050e642dfe0abc"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+    },
+    {
+     "path": "requirements.json",
+     "view": "raw",
+     "sha256": "7f4eb8b239f297b646ad1c8ec230752de4b881863b651efd78a23df790658222"
+    }
+   ]
   }
  ],
  "reviews": [
@@ -11542,6 +11754,19 @@
     "E-0097",
     "E-0178"
    ]
+  },
+  {
+   "id": "A-0010",
+   "what": "prd-approved",
+   "gate": "G0",
+   "by": "user",
+   "date": "2026-12-31T16:50:03+00:00",
+   "statement": "Chose 'Grow to 47 x 47 mm' on the decision card 'Let the board grow from 43 x 43 mm to 47 x 47 mm?' (2026-12-31)",
+   "corrections": "MECH-2 only: board outline at most 47 x 47 mm instead of 43 x 43 mm. Everything else stays as approved on 2026-12-30.",
+   "evidence": [
+    "E-0228",
+    "E-0229"
+   ]
   }
  ],
  "waivers": [],
@@ -11962,18 +12187,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "8c4ece3511fb20127c9d270d38fd099195996705d79d6048ae3a2692417d5b0b",
-   "generated": "2026-12-31T16:49:05+00:00"
+   "sha256": "3845eb3d3a30ee327b59bb5ffc92da28598599f6857e1d8f998504374fd775de",
+   "generated": "2026-12-31T16:50:09+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T16:49:05+00:00"
+   "generated": "2026-12-31T16:50:09+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "55410c9d5ae78afa527f8a7962fd6ee43ae830e20fcdc713f645de91e48003d8",
-   "generated": "2026-12-31T16:49:05+00:00"
+   "sha256": "e275a3d922886af5737ccb4b4db914f68733d6f131f611d0d4ae69a7d163b25d",
+   "generated": "2026-12-31T16:50:09+00:00"
   }
  ],
  "archive": []

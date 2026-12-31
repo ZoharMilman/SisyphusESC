@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "54e6f59f96ec5193b7b041d3645c118948178251",
+   "head": "48ef3a553c38ef59f26ec82168049da342b0db5e",
    "dirty": false
   }
  },
@@ -346,24 +346,30 @@
    ]
   },
   "G3": {
-   "status": "PENDING",
+   "status": "BLOCKED",
    "blocked_by": [
-    "check:layout-budget",
-    "check:keepouts-block-tracks-vias-pours",
-    "check:polarity-vs-silk",
-    "check:fiducials-and-holes-in-schematic",
-    "check:drc",
-    "check:diagrams",
-    "check:mcu-pin-swap-done",
     "check:render-3d",
     "check:test-access",
     "check:compactness",
-    "check:connector-pin-order",
-    "check:series-parts-on-pitch",
     "agent:regulator-designer(placement)",
     "agent:layout-reviewer(placement)",
     "checkpoint:FW2"
-   ]
+   ],
+   "evidence": [
+    "E-0275",
+    "E-0276",
+    "E-0277",
+    "E-0278",
+    "E-0279",
+    "E-0280",
+    "E-0281",
+    "E-0282",
+    "E-0283",
+    "E-0284",
+    "E-0286",
+    "E-0287"
+   ],
+   "since": "2026-12-31T18:06:11+00:00"
   },
   "G4": {
    "status": "PENDING",
@@ -565,13 +571,13 @@
    ]
   },
   "FW2": {
-   "status": "PENDING",
+   "status": "IN_PROGRESS",
    "gate": "G3",
    "track": "FW",
    "blocked_by": [
-    "check:pinmap-in-sync",
     "check:firmware-builds"
-   ]
+   ],
+   "since": "2026-12-31T18:06:38+00:00"
   },
   "FW3": {
    "status": "PENDING",
@@ -15736,6 +15742,421 @@
     "path": ".pcba-workflow/reports/G2/E-0274.json",
     "sha256": "38077b1e7eaa9b830f2503d12faeefc43fb024e554b786a18845f4283c01be14"
    }
+  },
+  {
+   "id": "E-0275",
+   "gate": "G3",
+   "item": "check:layout-budget",
+   "result": "PASS",
+   "command": "pcbp check layout-budget",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/layout-budget.json",
+     "view": "raw",
+     "sha256": "b984a16b9daa0326dae39ab791094427806d22b69131246d52853850b0d9ffac"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "edcfbb5b07725ee6e94ba21ad5001b0788311aa6e0a04e6f4665e4bb1c681927"
+    },
+    {
+     "path": "docs/design/motor-sim/results/layout-sweep.txt",
+     "view": "raw",
+     "sha256": "20ad10ba37dd7c61bdd6d43844852de41eb8511ac7cb3b8df8dba568b0595978"
+    },
+    {
+     "path": "docs/design/motor-sim/sweep.py",
+     "view": "raw",
+     "sha256": "b08f9396cc17dfb937addbedee95f886933af63cfc14302b853e312d3bbe1204"
+    },
+    {
+     "path": "docs/design/motor-sim/spice.py",
+     "view": "raw",
+     "sha256": "c08e8fbe616bcb195b47fb2caf84fac5faa78e8994401b5985844b6c566d69b7"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:05:12+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0276",
+   "gate": "G3",
+   "item": "check:keepouts-block-tracks-vias-pours",
+   "result": "PASS",
+   "command": "pcbp check keepouts",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:copper",
+     "sha256": "dc0e5f985af88954a856a60eb3a123ce452dba74d02315949540e2de415ab646"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:05:19+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0277",
+   "gate": "G3",
+   "item": "check:polarity-vs-silk",
+   "result": "PASS",
+   "command": "pcbp check polarity-silk",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:cosmetic",
+     "sha256": "9a2896a8d864a106424b15bb0bd614a99a0437ddf4eef0736d0bae7d7a76d52b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:copper",
+     "sha256": "dc0e5f985af88954a856a60eb3a123ce452dba74d02315949540e2de415ab646"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:05:26+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0278",
+   "gate": "G3",
+   "item": "check:drc",
+   "result": "PASS",
+   "command": "pcbp check drc",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:copper",
+     "sha256": "dc0e5f985af88954a856a60eb3a123ce452dba74d02315949540e2de415ab646"
+    },
+    {
+     "path": "sisyphus.kicad_pro",
+     "view": "pro:rules",
+     "sha256": "4b45fea0f88790a38fa9a103602bb98d138b13d68c7ab3e851e3ccd05c396d74"
+    }
+   ],
+   "tools": [
+    {
+     "name": "kicad-cli",
+     "version": "10.0.9"
+    }
+   ],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:05:41+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0279",
+   "gate": "G3",
+   "item": "check:diagrams",
+   "result": "PASS",
+   "command": "pcbp check diagrams",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "diagrams/block-diagram.spec.json",
+     "view": "raw",
+     "sha256": "cf1e299c66d57bb3e8fd8e6a7b780199625455210465875f223cb617ed5bde29"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8ba1407e5444e8ba16be14ec3df7e7442d680c7347967cd98ca094ce3db7c155"
+    },
+    {
+     "path": "diagrams/board-logic.spec.json",
+     "view": "raw",
+     "sha256": "c6df3d4acaf8c84361852366e1e16f1345393e026d3ae7ead3bf770458741411"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8ba1407e5444e8ba16be14ec3df7e7442d680c7347967cd98ca094ce3db7c155"
+    },
+    {
+     "path": "diagrams/power-architecture.spec.json",
+     "view": "raw",
+     "sha256": "f531be6f01426160cab059383ac3ea7b963159702c347bc71535b4d8448c874b"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "8ba1407e5444e8ba16be14ec3df7e7442d680c7347967cd98ca094ce3db7c155"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:05:48+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0280",
+   "gate": "G3",
+   "item": "check:mcu-pin-swap-done",
+   "result": "PASS",
+   "command": "pcbp check pin-swap",
+   "exit_code": 0,
+   "inputs": [],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:05:55+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0281",
+   "gate": "G3",
+   "item": "check:test-access",
+   "result": "FAIL",
+   "command": "pcbp check test-access",
+   "exit_code": 1,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:copper",
+     "sha256": "dc0e5f985af88954a856a60eb3a123ce452dba74d02315949540e2de415ab646"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:cosmetic",
+     "sha256": "9a2896a8d864a106424b15bb0bd614a99a0437ddf4eef0736d0bae7d7a76d52b"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:06:02+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0282",
+   "gate": "G3",
+   "item": "check:compactness",
+   "result": "FAIL",
+   "command": "pcbp check compactness",
+   "exit_code": 1,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:06:11+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0283",
+   "gate": "G3",
+   "item": "check:connector-pin-order",
+   "result": "PASS",
+   "command": "pcbp check pin-order",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:06:18+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0284",
+   "gate": "G3",
+   "item": "check:series-parts-on-pitch",
+   "result": "PASS",
+   "command": "pcbp check series-place",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:06:25+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0285",
+   "gate": "FW2",
+   "item": "check:pinmap-in-sync",
+   "result": "PASS",
+   "command": "pcbp check pinmap",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "firmware/pinmap.h",
+     "view": "raw",
+     "sha256": "3970b10dd1ba439d74ef50a050eae578b677fdf5ae9c3f9a05da00b3cb4f7f52"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:06:32+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0286",
+   "gate": "G3",
+   "item": "check:fiducials-and-holes-in-schematic",
+   "result": "PASS",
+   "command": "pcbp check fiducials-holes",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/state.json",
+     "view": "decision:fiducials",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    }
+   ],
+   "tools": [],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:06:57+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0287",
+   "gate": "G3",
+   "item": "check:render-3d",
+   "result": "FAIL",
+   "command": "pcbp render --3d",
+   "exit_code": 1,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "raw",
+     "sha256": "69deaa20b9b313f976a9fd6b0eca048f7266c234e3701a0dff6bffe4cbdd8a14"
+    }
+   ],
+   "tools": [
+    {
+     "name": "kicad-cli",
+     "version": "10.0.9"
+    }
+   ],
+   "commit": "48ef3a553c38ef59f26ec82168049da342b0db5e",
+   "dirty": false,
+   "date": "2026-12-31T18:07:13+00:00",
+   "by": {
+    "kind": "script",
+    "name": "render",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/renders/sisyphus-3d-top.png",
+    "sha256": "5418655fd75ae6dc4abb7e2ec8287276eddcefaf8d139d68d5a54b9138edc9c1"
+   }
   }
  ],
  "reviews": [
@@ -16658,18 +17079,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "d9ca33bc7ce1ce0757c660f78db3d4629f09fbfd15e5d0d800d6d279b86a7913",
-   "generated": "2026-12-31T18:05:00+00:00"
+   "sha256": "72cc90b7baf07221673c672e79095df129bdfe5b9c47e0fbcdb7b212c370f5b1",
+   "generated": "2026-12-31T18:07:18+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T18:05:00+00:00"
+   "generated": "2026-12-31T18:07:18+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "9fd221d2bc917f7d81f80990ca6658eb08d842c3ec139dd0efdb56123259ed37",
-   "generated": "2026-12-31T18:05:00+00:00"
+   "sha256": "a38f5c835940f71ba3b84e426821316a5d2f2a4297d837ded5a9c890a89504d6",
+   "generated": "2026-12-31T18:07:18+00:00"
   }
  ],
  "archive": []

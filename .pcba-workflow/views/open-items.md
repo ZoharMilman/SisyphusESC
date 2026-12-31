@@ -4,21 +4,12 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G3 | PENDING | check:layout-budget |
-| G3 | PENDING | check:keepouts-block-tracks-vias-pours |
-| G3 | PENDING | check:polarity-vs-silk |
-| G3 | PENDING | check:fiducials-and-holes-in-schematic |
-| G3 | PENDING | check:drc |
-| G3 | PENDING | check:diagrams |
-| G3 | PENDING | check:mcu-pin-swap-done |
-| G3 | PENDING | check:render-3d |
-| G3 | PENDING | check:test-access |
-| G3 | PENDING | check:compactness |
-| G3 | PENDING | check:connector-pin-order |
-| G3 | PENDING | check:series-parts-on-pitch |
-| G3 | PENDING | agent:regulator-designer(placement) |
-| G3 | PENDING | agent:layout-reviewer(placement) |
-| G3 | PENDING | checkpoint:FW2 |
+| G3 | BLOCKED | check:render-3d |
+| G3 | BLOCKED | check:test-access |
+| G3 | BLOCKED | check:compactness |
+| G3 | BLOCKED | agent:regulator-designer(placement) |
+| G3 | BLOCKED | agent:layout-reviewer(placement) |
+| G3 | BLOCKED | checkpoint:FW2 |
 | G4 | PENDING | agent:router(full) |
 | G4 | PENDING | agent:regulator-designer(verify) |
 | G4 | PENDING | check:drc-zero-fab-profile |

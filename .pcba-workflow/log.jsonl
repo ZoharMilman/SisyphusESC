@@ -259,3 +259,19 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:34:19+00:00", "event": "status", "item": "G1", "from": "STALE", "to": "IN_PROGRESS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:34:19+00:00", "event": "review-save", "id": "RV-0022", "kind": "sourcing", "gate": "sourcing-1", "verdict": "PASS", "evidence": "E-0186"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:34:28+00:00", "event": "gate-pass", "gate": "G1", "tag": "sisyphus-A0-G1.3", "evidence": ["E-0090", "E-0093", "E-0099", "E-0109", "E-0110", "E-0113", "E-0117", "E-0119", "E-0120", "E-0121", "E-0122", "E-0123", "E-0124", "E-0149", "E-0150", "E-0151", "E-0152", "E-0153", "E-0154", "E-0155", "E-0156", "E-0157", "E-0158", "E-0159", "E-0160", "E-0161", "E-0162", "E-0166", "E-0178", "E-0179", "E-0180", "E-0181", "E-0182"]}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:34:44+00:00", "event": "evidence", "id": "E-0187", "gate": "G2", "item": "check:rail-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:34:51+00:00", "event": "evidence", "id": "E-0188", "gate": "G2", "item": "check:circuit-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:05+00:00", "event": "evidence", "id": "E-0189", "gate": "G2", "item": "check:erc-zero", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:12+00:00", "event": "evidence", "id": "E-0190", "gate": "G2", "item": "check:symbol-fields-complete", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:19+00:00", "event": "evidence", "id": "E-0191", "gate": "G2", "item": "check:fiducials-and-holes-in-schematic", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:26+00:00", "event": "evidence", "id": "E-0192", "gate": "G2", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:32+00:00", "event": "evidence", "id": "E-0193", "gate": "G2", "item": "check:connector-polarity-decided", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:39+00:00", "event": "evidence", "id": "E-0194", "gate": "G2", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:46+00:00", "event": "evidence", "id": "E-0195", "gate": "FW1", "item": "check:mcu-pins-vs-datasheet", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:53+00:00", "event": "status", "item": "FW1", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:53+00:00", "event": "evidence", "id": "E-0196", "gate": "FW1", "item": "check:pinmap-from-netlist", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:59+00:00", "event": "status", "item": "SF2", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:35:59+00:00", "event": "evidence", "id": "E-0197", "gate": "SF2", "item": "check:ratings-vs-clamp-voltage", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:36:10+00:00", "event": "status", "item": "sourcing-2", "from": "PENDING", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:36:10+00:00", "event": "status", "item": "sourcing-3", "from": "PENDING", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:36:10+00:00", "event": "review-save", "id": "RV-0023", "kind": "sourcing", "gate": "sourcing-2", "verdict": "PASS", "evidence": "E-0198"}

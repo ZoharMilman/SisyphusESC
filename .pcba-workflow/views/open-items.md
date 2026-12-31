@@ -4,19 +4,8 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | IN_PROGRESS | check:rail-sim |
-| G2 | IN_PROGRESS | check:circuit-sim |
-| G2 | IN_PROGRESS | check:erc-zero |
-| G2 | IN_PROGRESS | check:symbol-fields-complete |
-| G2 | IN_PROGRESS | check:fiducials-and-holes-in-schematic |
-| G2 | IN_PROGRESS | check:footprint-pads |
-| G2 | IN_PROGRESS | check:connector-polarity-decided |
-| G2 | IN_PROGRESS | check:diagrams |
 | G2 | IN_PROGRESS | agent:schematic-humanizer(full) |
 | G2 | IN_PROGRESS | check:humanization-closeout |
-| G2 | IN_PROGRESS | checkpoint:sourcing-2 |
-| G2 | IN_PROGRESS | checkpoint:FW1 |
-| G2 | IN_PROGRESS | checkpoint:SF2 |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |
@@ -51,7 +40,6 @@ Generated.
 | G4 | PENDING | check:plane-breakup |
 | G4 | PENDING | agent:layout-reviewer(freeze) |
 | G4 | PENDING | agent:schematic-humanizer(recheck) |
-| G4 | PENDING | checkpoint:sourcing-3 |
 | G4 | PENDING | checkpoint:SF3 |
 | G5 | PENDING | check:release-from-tagged-commit |
 | G5 | PENDING | check:release-audit |
@@ -90,3 +78,4 @@ Generated.
 | sourcing-1 | PASS | RV-0020: 3 open finding(s) |
 | G2 | PASS | RV-0021: 5 open finding(s) |
 | sourcing-1 | PASS | RV-0022: 2 open finding(s) |
+| sourcing-2 | PASS | RV-0023: 2 open finding(s) |

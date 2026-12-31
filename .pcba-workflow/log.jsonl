@@ -284,3 +284,5 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:50:25+00:00", "event": "evidence", "id": "E-0205", "gate": "G2", "item": "check:fiducials-and-holes-in-schematic", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:50:33+00:00", "event": "evidence", "id": "E-0206", "gate": "G2", "item": "check:footprint-pads", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:50:43+00:00", "event": "evidence", "id": "E-0207", "gate": "G2", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:52:58+00:00", "event": "review-save", "id": "RV-0026", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0208"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:53:04+00:00", "event": "review-save", "id": "RV-0027", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0209"}

@@ -4,6 +4,8 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
+| G2 | IN_PROGRESS | check:rail-sim |
+| G2 | IN_PROGRESS | check:erc-zero |
 | G2 | IN_PROGRESS | check:humanization-closeout |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
@@ -79,3 +81,4 @@ Generated.
 | sourcing-1 | PASS | RV-0022: 2 open finding(s) |
 | sourcing-2 | PASS | RV-0023: 2 open finding(s) |
 | G2 | PASS | RV-0025: 4 open finding(s) |
+| G2 | PASS | RV-0026: 4 open finding(s) |

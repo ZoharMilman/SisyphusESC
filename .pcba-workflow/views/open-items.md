@@ -10,7 +10,6 @@ Generated.
 | G2 | IN_PROGRESS | check:fiducials-and-holes-in-schematic |
 | G2 | IN_PROGRESS | check:footprint-pads |
 | G2 | IN_PROGRESS | check:diagrams |
-| G2 | IN_PROGRESS | agent:circuit-reviewer(full) |
 | G2 | IN_PROGRESS | check:humanization-closeout |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
@@ -85,3 +84,4 @@ Generated.
 | G2 | PASS | RV-0021: 5 open finding(s) |
 | sourcing-1 | PASS | RV-0022: 2 open finding(s) |
 | sourcing-2 | PASS | RV-0023: 2 open finding(s) |
+| G2 | PASS | RV-0025: 4 open finding(s) |

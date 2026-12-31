@@ -4,7 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | STALE | check:diagrams |
 | G2 | STALE | agent:circuit-reviewer(full) |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |

@@ -4,12 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | IN_PROGRESS | check:rail-sim |
-| G2 | IN_PROGRESS | check:erc-zero |
-| G2 | IN_PROGRESS | check:symbol-fields-complete |
-| G2 | IN_PROGRESS | check:fiducials-and-holes-in-schematic |
-| G2 | IN_PROGRESS | check:footprint-pads |
-| G2 | IN_PROGRESS | check:diagrams |
 | G2 | IN_PROGRESS | check:humanization-closeout |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |

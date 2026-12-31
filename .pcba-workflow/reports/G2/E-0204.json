@@ -1,0 +1,530 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check fields",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "362 BOM symbols checked, 0 problem(s)",
+ "counts": {
+  "error": 0,
+  "warn": 43,
+  "info": 0
+ },
+ "findings": [
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J4: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J4"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R137: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R137"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C130: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C130"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J5: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J5"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R138: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R138"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C131: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C131"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J6: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J6"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R139: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R139"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C132: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C132"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J7: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J7"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R140: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R140"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C133: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C133"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J8: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J8"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R141: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R141"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C134: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C134"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J9: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J9"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R142: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R142"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C135: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C135"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J10: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J10"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R143: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R143"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C136: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C136"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J11: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J11"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R144: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R144"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C137: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C137"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J12: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J12"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R145: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R145"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C138: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C138"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J13: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J13"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R146: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R146"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C139: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C139"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J14: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J14"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R147: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R147"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C140: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C140"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J15: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J15"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R148: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R148"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C141: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C141"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J16: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J16"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J17: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J17"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "R149: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "R149"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "C142: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "C142"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J18: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J18"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "J19: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "J19"
+  },
+  {
+   "id": "fields.in-bom",
+   "severity": "warn",
+   "message": "JP1: on the board but not in the BOM (in_bom no); intended?",
+   "ref": "JP1"
+  }
+ ],
+ "data": {},
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/fp-lib-table",
+   "view": "raw",
+   "sha256": "5e177c0b721231184b8106d1c935c6a6158ef75b0bd86a6c03f1c96ef8ae2e4c"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STM32G431CBU6_C529356.kicad_mod",
+   "view": "raw",
+   "sha256": "3373c16d85f571ff79a030356c651d02d14553886c42d1025d31f30b0f598dc8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/STDRIVE101_C2969847.kicad_mod",
+   "view": "raw",
+   "sha256": "782d740b7e3598d12087f7e0f24eb2d9f52d83c74fcf0bb289fa1f5912f91f1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/CSD88584Q5DC_C2683056.kicad_mod",
+   "view": "raw",
+   "sha256": "910848d9008936645b4d4c18b50fcda474c73a7745f511a2f6d568cf67bbc106"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/HoLSX2512-6W-0_2mR_C19270873.kicad_mod",
+   "view": "raw",
+   "sha256": "598f00838fa6b632fa8aeaed61ca5788ba6a6e542c6c8cf22372e5a0ff564b0b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SX1M8_000M10F30TNN_C2901607.kicad_mod",
+   "view": "raw",
+   "sha256": "b5fea3abe659448cb9fb94f72c08c8dce2dc4a223ce45f1498947fc41e4c0e87"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TCAN3413DRBR_C22445415.kicad_mod",
+   "view": "raw",
+   "sha256": "04275957a06229aa1d32b13043096836adc364491d6a6aa3e0240b39af310522"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/LMR36506RRPER_C2870127.kicad_mod",
+   "view": "raw",
+   "sha256": "85e2e17562ebaa86d58c381b85760b09b5d969a7bb7490de74cc1a09ba96f70a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/FNR4020S150MT_C167837.kicad_mod",
+   "view": "raw",
+   "sha256": "bb08fc1bcd264565321f7604285725f7a0add7438ef58230ace745f24d44e3a6"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SM08B-SRSS-TB_C160407.kicad_mod",
+   "view": "raw",
+   "sha256": "1c963e3815e851a470cb4da79be527da66ede0380482ca59a49c15d24fda2c1f"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/0451001_MRL_C3099.kicad_mod",
+   "view": "raw",
+   "sha256": "7d103ccd937cc62b98c47fa77339771327079d98a14547503e78bab2dde69f0a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+   "view": "raw",
+   "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+   "view": "raw",
+   "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SM04B-GHS-TB_C189895.kicad_mod",
+   "view": "raw",
+   "sha256": "8047e979e3f712f2cb9b62ca463ebc93e97046450e3eede16810aba76e2dfc6c"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/SM10B-GHS-TB_C2683602.kicad_mod",
+   "view": "raw",
+   "sha256": "5b93a0d49911477701cfb2e91955ed9467c657638f2fda5726d517cf53417681"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+   "view": "raw",
+   "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.pretty/TPD4E05U06DQAR_C138714.kicad_mod",
+   "view": "raw",
+   "sha256": "fdcc0b1ee4465a5a9484bdcf35c887b853bb632cdf047649852886c9ba12bbed"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor1.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "067ad58aa6117f243c346fe30fc3d8609a60696ab99ca2d0c7a9c380a50c35b1"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor2.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "92d6b8a33fe8e96e10ccfd290f99ab3ee3469706715290b61f15e660a3703eaf"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor3.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "3e2496f9b610464c192cecb282322edd28fa014b08336b08553f190f62bbb2d7"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor4.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "6a61c2bb6196d66b398c280bd7d9e466ec912fbcbf3f3b4fd5de1b1eab73ecd3"
+  },
+  {
+   "path": "/home/user/SisyphusESC/power.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "68f49de8288d151fcb74b7d27e4be20c6c9b9c8f9c8239c9626ad7967b4a5cdf"
+  },
+  {
+   "path": "/home/user/SisyphusESC/links.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "6277f6c54636f0987f1574d5036f8daa7b0578a6327adc2bedee563326e689a9"
+  }
+ ],
+ "outputs": [],
+ "tools": [],
+ "started": "2026-12-31T11:50:07+00:00",
+ "duration_s": 1.04
+}

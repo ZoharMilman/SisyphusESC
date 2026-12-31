@@ -278,3 +278,9 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:36:35+00:00", "event": "evidence", "id": "E-0199", "gate": "G2", "item": "check:humanization-baseline", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:46:29+00:00", "event": "review-save", "id": "RV-0024", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0200"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T11:49:34+00:00", "event": "review-save", "id": "RV-0025", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0201"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:49:50+00:00", "event": "evidence", "id": "E-0202", "gate": "G2", "item": "check:rail-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:50:07+00:00", "event": "evidence", "id": "E-0203", "gate": "G2", "item": "check:erc-zero", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:50:17+00:00", "event": "evidence", "id": "E-0204", "gate": "G2", "item": "check:symbol-fields-complete", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:50:25+00:00", "event": "evidence", "id": "E-0205", "gate": "G2", "item": "check:fiducials-and-holes-in-schematic", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:50:33+00:00", "event": "evidence", "id": "E-0206", "gate": "G2", "item": "check:footprint-pads", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2026-12-31T11:50:43+00:00", "event": "evidence", "id": "E-0207", "gate": "G2", "item": "check:diagrams", "result": "PASS"}

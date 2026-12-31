@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "c37390efae559d00a5f1a8860c15a180d4d8a060",
-   "dirty": false
+   "head": "b306800fb4866f48cbb02e235f3d9cab57767b0c",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -323,7 +323,9 @@
     "E-0258",
     "E-0259",
     "E-0260",
-    "E-0261"
+    "E-0261",
+    "E-0265",
+    "E-0266"
    ],
    "since": "2026-12-31T16:48:28+00:00",
    "tag": "sisyphus-A0-G2",
@@ -338,9 +340,9 @@
     }
    ],
    "blocked_by": [
-    "agent:circuit-reviewer(full)",
-    "agent:schematic-humanizer(full)",
-    "check:humanization-closeout"
+    "check:circuit-sim",
+    "check:humanization-closeout",
+    "unverifiable:agent:circuit-reviewer(full)"
    ]
   },
   "G3": {
@@ -14769,6 +14771,180 @@
     "path": ".pcba-workflow/reports/SF2/E-0264.json",
     "sha256": "6dd788ce07999f397b8040b30015bb96430b279360bba6e5a927c6962d9c1961"
    }
+  },
+  {
+   "id": "E-0265",
+   "gate": "G2",
+   "item": "agent:circuit-reviewer(full)",
+   "result": "PASS",
+   "command": "pcbp review save circuit-full.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G2/2026-12-31-circuit-RV-0030.json",
+    "sha256": "ab6e7ea49709125ca86e79089adf3ed3614f892acee676e4c098605b23e57975"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/circuit-sim.json",
+     "view": "raw",
+     "sha256": "3a81b565f6a16076e2d5fff1e2477e87f8c60763de60b99c1102d6bc3b54bb94"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "profile:G2",
+     "sha256": "3d9634f6bade7f435a20bf45e25f18a4892004bb094744c28aa32ade6537eae7"
+    },
+    {
+     "path": ".pcba-workflow/rail-sim.json",
+     "view": "raw",
+     "sha256": "edd0136dd62484efe8033924a8f05e85d25fbfdc2d5a667501addeffeddb0472"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "a90f7d206a2cf1420093d89a46c34004a60828fe833d4b3016794105655f6323"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "68aa36b806fd90e8212ce4953ae92d08663bca60df445d626b8b6ec4e3201e3e"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "7f825cce2530d2182d264d89256bfcd384fc9220bada87ff1e4c0aafb49476b3"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "067ad58aa6117f243c346fe30fc3d8609a60696ab99ca2d0c7a9c380a50c35b1"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3843436e3b8aa8f2ad733508a222eae2ac0276ace0eb52702a2388362611b95a"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "92d6b8a33fe8e96e10ccfd290f99ab3ee3469706715290b61f15e660a3703eaf"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3392c742c4d63a7a0d7b84529843a469cb4e178678cff8e3ddfbd0ff5bb4bcad"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "3e2496f9b610464c192cecb282322edd28fa014b08336b08553f190f62bbb2d7"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "ab494ea2ea40dacf481d8d8f1bf8a19270c1bd433368679ccdfd72c06445c494"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "6a61c2bb6196d66b398c280bd7d9e466ec912fbcbf3f3b4fd5de1b1eab73ecd3"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3b64fe0010b011fddc8a8fd5c8e1d67fa55a0cbc2b4da13e027f7a0378a58824"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "68f49de8288d151fcb74b7d27e4be20c6c9b9c8f9c8239c9626ad7967b4a5cdf"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "1808cafd934516353b588916c00a5281e1f9e3b1984c32859a3a7c3d1372a0b9"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+    },
+    {
+     "path": "sisyphus.kicad_sym",
+     "view": "raw",
+     "sha256": "3c2b52fb92a3c62212bdf50be2fd64f916f9152659eff0d13359900ecf816581"
+    },
+    {
+     "path": "sisyphus.pretty/.gitkeep",
+     "view": "raw",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "edcfbb5b07725ee6e94ba21ad5001b0788311aa6e0a04e6f4665e4bb1c681927"
+    }
+   ],
+   "commit": "b306800fb4866f48cbb02e235f3d9cab57767b0c",
+   "dirty": false,
+   "date": "2026-12-31T17:56:11+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-circuit-reviewer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-sonnet-5-6"
+   },
+   "review": "RV-0030"
+  },
+  {
+   "id": "E-0266",
+   "gate": "G2",
+   "item": "agent:schematic-humanizer(full)",
+   "result": "PASS",
+   "command": "pcbp review save humanizer.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G2/2026-12-31-work-schematic-humanizer-RV-0031.json",
+    "sha256": "3d45fdfb28e841cf3d03c2ba594d426bff337f1cbeb3015b46c21ef642ac160f"
+   },
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_sch",
+     "sha256": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "sha256": "cd9ae62d8af5915614bb2acbc4a3950d99ddb84ba1da778f30ec9fc425f14e5c"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "sha256": "50ea5f8fefe050b68c7d3769ae537b4b572a519ac6c102685996e2ae07291075"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "sha256": "4042ee2ca64c91e62c86b932e95fdf684d731e3f5918398dd06d3a710d3fe59e"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "sha256": "e9c41cb3416fc1ee48cf2faa2f9e5b6f8e25272b7252928675c91e368204cb56"
+    },
+    {
+     "path": "power.kicad_sch",
+     "sha256": "30e8525926ef880047f03dee7a00105cfa02888672a3f70d5755ab8dd236cb4a"
+    },
+    {
+     "path": "links.kicad_sch",
+     "sha256": "cc2c7a57cba2f3e342e0706add202c1933bd2797c03499842611b4063da864e5"
+    }
+   ],
+   "date": "2026-12-31T17:56:30+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-schematic-humanizer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-sonnet-5-6"
+   },
+   "review": "RV-0031"
   }
  ],
  "reviews": [
@@ -15073,6 +15249,27 @@
    "date": "2026-12-31T11:52:37+00:00",
    "verdict": "PASS",
    "file": ".pcba-workflow/reviews/G2/2026-12-31-work-schematic-humanizer-RV-0029.json",
+   "open_findings": 0
+  },
+  {
+   "id": "RV-0030",
+   "kind": "circuit",
+   "gate": "G2",
+   "date": "2026-12-31T17:56:11+00:00",
+   "verdict": "PASS",
+   "agent": "circuit-reviewer",
+   "file": ".pcba-workflow/reviews/G2/2026-12-31-circuit-RV-0030.json",
+   "summary": ".pcba-workflow/reviews/G2/2026-12-31-circuit-RV-0030.md",
+   "open_findings": 5
+  },
+  {
+   "id": "RV-0031",
+   "kind": "other",
+   "agent": "schematic-humanizer",
+   "gate": "G2",
+   "date": "2026-12-31T17:56:30+00:00",
+   "verdict": "PASS",
+   "file": ".pcba-workflow/reviews/G2/2026-12-31-work-schematic-humanizer-RV-0031.json",
    "open_findings": 0
   }
  ],
@@ -15639,18 +15836,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "ee5774535bdba76ccef241fe344a15546c0a70d32e41f6e72d265fef2b908154",
-   "generated": "2026-12-31T17:55:16+00:00"
+   "sha256": "04f1ede79fc5b7bef1bf120b174bf5e3a59b88a25aa793031fbbfb5ce6f308f9",
+   "generated": "2026-12-31T17:59:27+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "a0213709451ba98e997ce3a161c77b2b88a63b829eb37e07b09e33e0c8bc983d",
-   "generated": "2026-12-31T17:55:16+00:00"
+   "generated": "2026-12-31T17:59:27+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "b8489adf77d6049cd61783958471f91dd720f5a44a5ad2f0d14afc0b5ebc5374",
-   "generated": "2026-12-31T17:55:16+00:00"
+   "sha256": "a73e136b28ad15bdfe9d15a45de81daf1f6aaf02080fa5536465f972db430a3c",
+   "generated": "2026-12-31T17:59:27+00:00"
   }
  ],
  "archive": []

@@ -91,7 +91,7 @@
    "unit": "nH",
    "max": 20.0,
    "estimate": 20.0,
-   "set_by": "supply peak 32 V in a sudden throttle",
+   "set_by": "supply peak 32 V in a sudden throttle (29 V at 20 nH)",
    "source": "docs/design/motor-sim/results/layout-sweep.txt",
    "geometry": "links to the bank 10 mm or less (docs/design/battery-end), then +BATT and ground on neighbouring layers all the way"
   },

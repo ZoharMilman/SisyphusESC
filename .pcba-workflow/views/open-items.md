@@ -4,9 +4,9 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | STALE | agent:circuit-reviewer(full) |
-| G2 | STALE | agent:schematic-humanizer(full) |
+| G2 | STALE | check:circuit-sim |
 | G2 | STALE | check:humanization-closeout |
+| G2 | STALE | unverifiable:agent:circuit-reviewer(full) |
 | G3 | PENDING | check:layout-budget |
 | G3 | PENDING | check:keepouts-block-tracks-vias-pours |
 | G3 | PENDING | check:polarity-vs-silk |
@@ -82,3 +82,4 @@ Generated.
 | sourcing-2 | PASS | RV-0023: 2 open finding(s) |
 | G2 | PASS | RV-0025: 4 open finding(s) |
 | G2 | PASS | RV-0026: 4 open finding(s) |
+| G2 | PASS | RV-0030: 5 open finding(s) |

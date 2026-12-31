@@ -42,7 +42,7 @@ The review of the 45 mm placement (2026-12-31) was blocked. The rules it asked f
 
 | Board | Heatsink side / control side filled | Real conflicts left after two passes |
 |---|---|---|
-| 45 x 45 mm | 84 % / 81 % | 7 to 10, two seeds |
+| 45 x 45 mm | 84 % / 81 % | 6 to 9, two seeds |
 | 47 x 47 mm | 77 % / 73 % | 1 (0.2 mm over a via area that can shift), three seeds |
 | 49 x 49 mm | 71 % / 66 % | first pass only, already near zero |
 

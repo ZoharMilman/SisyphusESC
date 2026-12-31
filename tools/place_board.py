@@ -184,9 +184,9 @@ def labels(board):
         elif val.startswith("Motor "):
             names[ref] = val[6] + val[8]
         elif ref in ("J16", "J17"):
-            names[ref] = "+" if ref == "J16" else "GND"
+            names[ref] = "+" if ref == "J16" else "-"
     h, missed = SIDE / 2 - 0.25, []
-    for ref in sorted(names, key=lambda r: (r[0] != "T", int(re.sub(r"\D", "", r)))):
+    for ref in sorted(names, key=lambda r: (r not in ("J16", "J17"), r[0] != "T", int(re.sub(r"\D", "", r)))):
         f = board.FindFootprintByReference(ref)
         layer = pcbnew.B_SilkS if f.IsFlipped() else pcbnew.F_SilkS
         c = f.Pads()[0].GetPosition()

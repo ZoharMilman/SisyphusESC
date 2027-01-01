@@ -6,6 +6,7 @@ Generated.
 |---|---|---|
 | G2 | STALE | agent:circuit-reviewer(full) |
 | G2 | STALE | check:humanization-closeout |
+| G2 | STALE | checkpoint:sourcing-2 |
 | G3 | BLOCKED | check:test-access |
 | G3 | BLOCKED | check:compactness |
 | G3 | BLOCKED | check:layout-budget |
@@ -33,6 +34,7 @@ Generated.
 | G4 | PENDING | check:plane-breakup |
 | G4 | PENDING | agent:layout-reviewer(freeze) |
 | G4 | PENDING | agent:schematic-humanizer(recheck) |
+| G4 | PENDING | checkpoint:sourcing-3 |
 | G4 | PENDING | checkpoint:SF3 |
 | G5 | PENDING | check:release-from-tagged-commit |
 | G5 | PENDING | check:release-audit |

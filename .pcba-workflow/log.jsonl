@@ -431,3 +431,5 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:45:29+00:00", "event": "decide", "id": "D-0033", "subject": "C50.part", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:45:30+00:00", "event": "decide", "id": "D-0034", "subject": "C51.part", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:45:30+00:00", "event": "decide", "id": "D-0035", "subject": "C53.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:43+00:00", "event": "status", "item": "sourcing-2", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:43+00:00", "event": "status", "item": "sourcing-3", "from": "PASS", "to": "STALE"}

@@ -4,7 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | STALE | checkpoint:sourcing-1 |
 | G2 | STALE | check:rail-sim |
 | G2 | STALE | check:circuit-sim |
 | G2 | STALE | check:erc-zero |
@@ -89,3 +88,4 @@ Generated.
 | G2 | PASS | RV-0026: 4 open finding(s) |
 | G2 | PASS | RV-0030: 5 open finding(s) |
 | G2 | PASS | RV-0032: 4 open finding(s) |
+| sourcing-1 | PASS | RV-0035: 1 open finding(s) |

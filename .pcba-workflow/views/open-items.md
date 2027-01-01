@@ -6,17 +6,9 @@ Generated.
 |---|---|---|
 | G2 | STALE | check:rail-sim |
 | G2 | STALE | check:circuit-sim |
-| G2 | STALE | check:erc-zero |
-| G2 | STALE | check:symbol-fields-complete |
-| G2 | STALE | check:fiducials-and-holes-in-schematic |
-| G2 | STALE | check:footprint-pads |
-| G2 | STALE | check:connector-polarity-decided |
-| G2 | STALE | check:diagrams |
 | G2 | STALE | agent:circuit-reviewer(full) |
 | G2 | STALE | check:humanization-closeout |
 | G2 | STALE | checkpoint:sourcing-2 |
-| G2 | STALE | checkpoint:FW1 |
-| G2 | STALE | checkpoint:SF2 |
 | G3 | BLOCKED | check:test-access |
 | G3 | BLOCKED | check:compactness |
 | G3 | BLOCKED | check:layout-budget |

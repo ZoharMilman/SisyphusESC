@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "cf9d5276ce8c2897e549732e7c15e45d03b8c5ae",
-   "dirty": true
+   "head": "30f75474279a2de1d19908012885f647f97d6dc2",
+   "dirty": false
   }
  },
  "pipeline": {
@@ -17966,6 +17966,18 @@
     "6 layers, 18 mm heatsink, test it"
    ],
    "consequence": "Heatsink height 18 mm instead of 12 mm; AM32 set to 32 kHz fixed"
+  },
+  {
+   "id": "D-0029",
+   "subject": "capacitor.edge-type",
+   "date": "2027-01-01T23:21:29+00:00",
+   "text": "C45, C46, C47, C50, C51 and C53 become soft-termination 10 uF 50 V X7R 1206, TDK CGA5L1X7R1H106KT0Y0S, C5159393. Same size and value. They sit near the board edge and a cracked one shorts the battery or burns R127. Owner 2027-01-02 (local): chose 'Swap all six per board' on the card 'Approve crack-resistant capacitors at the board edge, about 80 NIS more?'",
+   "by": "user",
+   "status": "active",
+   "gate": "G1",
+   "options": [
+    "Swap all six per board"
+   ]
   }
  ],
  "documents": [

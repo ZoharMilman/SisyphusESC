@@ -28,3 +28,4 @@ Generated. One active decision per subject.
 | D-0025 | C44.part | active | 2026-12-31 | G1 | 1 uF 50 V 0603 C559769 at the driver supply. Owner 2026-12-31: 'Schematic approved onto the placement' |
 | D-0026 | R128.part | active | 2026-12-31 | G1 | 220 ohm 0603 C22962 instead of 120 ohm. Owner 2026-12-31: chose 'Approve the small parts' |
 | D-0027 | board.outline | active | 2026-12-31 | G0 | One board, at most 47 x 47 mm, 25.5 mm holes. Owner 2026-12-31 chose 'Grow to 47 x 47 mm' on the decision card 'Let the board grow from 43 x 43 mm to 47 x 47 mm?' |
+| D-0028 | cooling.heat-margin | active | 2027-01-01 | G3 | 6 layers with 2 oz inner copper, removable 36 x 36 x 18 mm heatsink, 32 kHz motor switching. Calculated 30 A continuous and 45 A for 5 s at 5 m/s, nothing spare; prototypes will show whether 8 layers are worth it. Owner  |

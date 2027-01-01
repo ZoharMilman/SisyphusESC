@@ -1172,7 +1172,7 @@
  ],
  "constraints": [
   "Board at most 47 x 47 mm, four holes on 25.5 x 25.5 mm. Layers: L1 transistors, L2 ground, L3 battery, L4 ground fill and gate, L5 ground, L6 control. 2 oz outer; 2 oz inner wanted, 1 oz works with 10 m/s air; fab availability and price open.",
-  "Heatsink 36 x 36 x 12 mm touches the twelve Q packages only, insulated, 1.0 mm pad, solid stops. Parts under it at most 0.6 mm high (0402 resistors and capacitors). C104, C105, R131 and R132 tie it to ground.",
+  "Heatsink 36 x 36 x 18 mm touches the twelve Q packages only, insulated, 1.0 mm pad, solid stops. Parts under it at most 0.6 mm high (0402 resistors and capacitors). C104, C105, R131 and R132 tie it to ground.",
   "Pin map: .pcba-workflow/design/motor-drive.md, group G4_E on UFQFPN48. QFP48 numbers differ.",
   "J1 pins 1 to 8 (Betaflight order): battery through F1, GND, current, telemetry, M1, M2, M3, M4. Check against the flight controller before plugging in; the ARK order differs.",
   "J1 current pin: average of the four amplifier outputs through R121 to R124, 5 mV per ampere of total current.",
@@ -1188,7 +1188,7 @@
   "Phase dividers 20k over 2k give 2.9 V at 32 V. Battery divider 100k over 10k. Driver threshold (SCREF) 12k over 1.5k from 3.3 V gives 0.37 V.",
   "First values for resistors and capacitors around U5 to U8, U9 to U12 and U17 are checked against the datasheets at G2.",
   "Temperature: ceramics are X7R, X6S or C0G (105 C or more) because the board may reach 100 C; no X5R. Y1 to Y4 and U1 to U4 are listed for 85 C surroundings, J1 for 85 C: coolest places, measure there.",
-  "PWM at least 48 kHz at top speed: 24 kHz gives only 2.3 periods per step at 15000 rpm.",
+  "PWM fixed at 32 kHz (D-0028): about 3 periods per step at 15000 rpm. 48 kHz gives 4.6 but too much heat, 24 kHz only 2.3.",
   "AM32: own thermistor table for 10k B3380 with a 10k pull-up. None of the existing tables was made for this pair.",
   "AM32: own target with 0.2 mohm x 100 V/V, external 8 MHz clock, current limit on, input type automatic or DShot, temperature limit above normal operation.",
   "Counted part by part, the control side and spare room need about 1420 mm2 with the twelve snubber places. The first estimate of 82 mm2 spare at 43 x 43 mm was wrong: the placement test needs 47 x 47 mm, docs/design/fit-test. First things to drop: gate-source resistors R25 to R48 if ST documents a passive pull-down, then 0 ohm R13 to R24.",

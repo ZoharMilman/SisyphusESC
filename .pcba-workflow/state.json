@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "24af43182d34f9783ee49ee106cc4cec1dfd88be",
+   "head": "82d34dcf6fe81739ced01b3c54da4295133b971e",
    "dirty": false
   }
  },
@@ -19549,6 +19549,102 @@
    "options": [
     "Swap all six per board"
    ]
+  },
+  {
+   "id": "D-0030",
+   "subject": "C45.part",
+   "date": "2027-01-01T23:45:27+00:00",
+   "text": "TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029)",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C45",
+     "lcsc": "C5159393"
+    }
+   ]
+  },
+  {
+   "id": "D-0031",
+   "subject": "C46.part",
+   "date": "2027-01-01T23:45:28+00:00",
+   "text": "TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029)",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C46",
+     "lcsc": "C5159393"
+    }
+   ]
+  },
+  {
+   "id": "D-0032",
+   "subject": "C47.part",
+   "date": "2027-01-01T23:45:28+00:00",
+   "text": "TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029)",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C47",
+     "lcsc": "C5159393"
+    }
+   ]
+  },
+  {
+   "id": "D-0033",
+   "subject": "C50.part",
+   "date": "2027-01-01T23:45:29+00:00",
+   "text": "TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029)",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C50",
+     "lcsc": "C5159393"
+    }
+   ]
+  },
+  {
+   "id": "D-0034",
+   "subject": "C51.part",
+   "date": "2027-01-01T23:45:29+00:00",
+   "text": "TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029)",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C51",
+     "lcsc": "C5159393"
+    }
+   ]
+  },
+  {
+   "id": "D-0035",
+   "subject": "C53.part",
+   "date": "2027-01-01T23:45:30+00:00",
+   "text": "TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029)",
+   "by": "Krypton",
+   "status": "active",
+   "gate": "G1",
+   "assert": [
+    {
+     "kind": "bom-line",
+     "ref": "C53",
+     "lcsc": "C5159393"
+    }
+   ]
   }
  ],
  "documents": [
@@ -19596,17 +19692,17 @@
   {
    "path": ".pcba-workflow/views/gates.md",
    "sha256": "e2e5a1c87424a73ca3c0eed27dda483ffc3edfee6173f2699d190506631fb1a5",
-   "generated": "2027-01-01T23:44:25+00:00"
+   "generated": "2027-01-01T23:45:19+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "532351da3ce8a9dc30e89541204ae0a00f4173468fe3f2f75627d616b0e0e839",
-   "generated": "2027-01-01T23:44:25+00:00"
+   "generated": "2027-01-01T23:45:19+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "20035f08c5cae25a8e17768b559ee60b504e34eb7fe9ba8b8a88bcfdc008d100",
-   "generated": "2027-01-01T23:44:25+00:00"
+   "generated": "2027-01-01T23:45:19+00:00"
   }
  ],
  "archive": []

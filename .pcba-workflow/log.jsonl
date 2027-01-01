@@ -425,3 +425,9 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:44:25+00:00", "event": "status", "item": "sourcing-2", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:44:25+00:00", "event": "status", "item": "sourcing-3", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:44:26+00:00", "event": "review-save", "id": "RV-0036", "kind": "sourcing", "gate": "sourcing-2", "verdict": "PASS", "evidence": "E-0314"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:27+00:00", "event": "decide", "id": "D-0030", "subject": "C45.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:28+00:00", "event": "decide", "id": "D-0031", "subject": "C46.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:28+00:00", "event": "decide", "id": "D-0032", "subject": "C47.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:29+00:00", "event": "decide", "id": "D-0033", "subject": "C50.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:30+00:00", "event": "decide", "id": "D-0034", "subject": "C51.part", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:45:30+00:00", "event": "decide", "id": "D-0035", "subject": "C53.part", "status": "active", "supersedes": []}

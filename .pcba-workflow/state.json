@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "c9a482a98b40236ea9a7ca6b2964ec8dbb19a8cd",
+   "head": "23869d8ac240272565a161eb2547fd10c02d7b79",
    "dirty": false
   }
  },
@@ -355,7 +355,8 @@
     "E-0308",
     "E-0312",
     "E-0313",
-    "E-0315"
+    "E-0315",
+    "E-0317"
    ],
    "since": "2026-12-31T18:21:26+00:00",
    "tag": "sisyphus-A0-G2.2",
@@ -18783,6 +18784,69 @@
     "model": "claude-haiku-5-5"
    },
    "review": "RV-0038"
+  },
+  {
+   "id": "E-0317",
+   "gate": "G2",
+   "item": "check:humanization-baseline",
+   "result": "PASS",
+   "command": "pcbp gate humanize G2",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "links.kicad_sch",
+     "view": "raw",
+     "sha256": "cc2c7a57cba2f3e342e0706add202c1933bd2797c03499842611b4063da864e5"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "raw",
+     "sha256": "720ee9f7c61604617c961ef3abe71f7625ab09b6a3fb67403a7510edc0b53962"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "raw",
+     "sha256": "6adf8cc3423453edfd7d565a4bb066b65fa749a45690f9ee10f99aa225f08a1a"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "raw",
+     "sha256": "8ccce2ce72b606e0f04c35ca4d9de5f9b06790c4964c667389fcaf206eff7a32"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "raw",
+     "sha256": "b095da50c6a3dd93846bc889d10b9c78e0cabc89ab2fd3821e1b6c8fc5a42806"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "raw",
+     "sha256": "027911c37964d201e4c264d416188c4a9ae486a3c82fa467dce4ccea55fa3ccf"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "raw",
+     "sha256": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "824e85f0d1c1ca394ad85ee90858e2dba6e50875e749d68e8c63752263636baf"
+    }
+   ],
+   "tools": [],
+   "commit": "23869d8ac240272565a161eb2547fd10c02d7b79",
+   "dirty": false,
+   "date": "2027-01-01T23:46:51+00:00",
+   "by": {
+    "kind": "script",
+    "name": "gate",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/reports/G2/E-0317.json",
+    "sha256": "ce453630c0fbf25ac477d63d439cefd20559f230c240a37c661943ed4b8119ad"
+   }
   }
  ],
  "reviews": [
@@ -19883,18 +19947,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "ff9548e8887ab64b2bd12277024c40ef27240c379f49476bafeca505a3c2c599",
-   "generated": "2027-01-01T23:46:34+00:00"
+   "sha256": "eefa96828059892bd0acf61ef01cde51adfceebc54da293c4a0ccf61119e287a",
+   "generated": "2027-01-01T23:46:59+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "44eebe0ce39b4632d653290af08f470ba30806cc88d7e218e32e47aa51250cea",
-   "generated": "2027-01-01T23:46:34+00:00"
+   "generated": "2027-01-01T23:46:59+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "3260290de1d1df13a58c3c5340c6278cccf1c15f3fd44d578d33fad4d20af679",
-   "generated": "2027-01-01T23:46:34+00:00"
+   "generated": "2027-01-01T23:46:59+00:00"
   }
  ],
  "archive": []

@@ -461,3 +461,4 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:57:32+00:00", "event": "evidence", "id": "E-0331", "gate": "G3", "item": "check:render-3d", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:59:22+00:00", "event": "review-save", "id": "RV-0040", "kind": "work", "agent": "regulator-designer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0332"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:59:33+00:00", "event": "review-save", "id": "RV-0041", "kind": "layout", "gate": "G3", "verdict": "PASS", "evidence": "E-0333"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:59:43+00:00", "event": "gate-pass", "gate": "G3", "tag": "sisyphus-A0-G3", "evidence": ["E-0275", "E-0276", "E-0277", "E-0278", "E-0279", "E-0280", "E-0283", "E-0284", "E-0286", "E-0290", "E-0321", "E-0322", "E-0323", "E-0324", "E-0325", "E-0326", "E-0327", "E-0328", "E-0329", "E-0330", "E-0331", "E-0332", "E-0333"]}

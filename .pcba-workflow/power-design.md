@@ -145,7 +145,7 @@ The oscillators stay separate, as in wired.md: sharing them would add a common f
 ## 6. Battery input
 
 ### Ripple current
-Agreed with motor-drive.md: 11.6 A per motor in the propeller estimate at 83 % duty, 23 A for four unsynchronised motors. At 45 A and half duty it is 45 A.
+Agreed with motor-drive.md: 11.6 A per motor in the propeller estimate at 83 % duty, 23 A for four unsynchronised motors. At 45 A and half duty it is 45 A. If the four PWM clocks happen to line up it is 90 A. Each processor has its own oscillator, so they drift through that point and do not stay there: the cans heat with the 45 A average, and the bus ripple then reaches about 0.7 V peak to peak with six cans at 24 kHz, inside the 1 V limit (`calc`).
 
 **Disagreement:** motor-drive.md and emc.md let the on-board 10 uF ceramics carry part of the PWM ripple. They cannot. At 24 kHz eight of them are about 0.2 ohm (30 uF real, `est`), one polymer can is about 0.02 ohm. The bank takes practically all of the fundamental. The ceramics carry 7-11 A of the faster content. That is still 1-1.4 A each: check their heating.
 

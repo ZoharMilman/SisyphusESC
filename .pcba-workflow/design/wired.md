@@ -115,7 +115,7 @@ A custom AM32 target and a matching bootloader build are needed: `USE_HSE`, `HSE
 ## 5. DShot and flight controller connector
 
 - **Path:** connector, protector, 100 ohm, PB4. Nothing else. The wire is used in both directions.
-- **Timing:** 100 ohm x 50 pF [est] = 5 ns. Shortest DShot600 pulse is 625 ns.
+- **Timing:** 100 ohm x 50 pF [est] = 5 ns. Shortest DShot600 pulse is 420 ns (the low part of a one), so the limit for the time constant is about 42 ns. Corrected 2027-01-01 from 625 ns.
 - **Pulls:** none on the board. The AM32 application enables the internal pull-up [src 1]. Its bootloader tests the line with a pull-down first, and an external pull-up can keep it in the bootloader.
 - **Levels:** 3.3 V only. ArduPilot's ARK FPV page lists its outputs at 3.3 V and motors 1-4 as bidirectional DShot. MicoAir743v2 has bidirectional DShot on channels 1-8 [src 10].
 

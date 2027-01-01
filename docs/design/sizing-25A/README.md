@@ -71,3 +71,6 @@ So 2 oz inner copper is required, and the heatsink grows from 12 to 18 mm high (
 - MECH-2: at most 43 x 43 mm (since 2026-12-31: 47 x 47 mm, see ../fit-test/README.md)
 
 The battery plug gets easier but not solved: AS150U is listed at 70 A continuous and 140 A peak, against 100 A and 180 A with all motors at the limit.
+
+## Are both transistors of a package equally hot? (2027-01-01)
+No. Over a turn the lower one conducts (2-D)/3 and the upper one D/3 of the time, where D is the duty cycle. The sum is the same at any duty, so the package heat above stays right. `hot_die.py` puts all switching loss on the upper one as the worst case: the hotter one is 1.3 °C or less above the calculated junction (estimate), at 90 °C against a limit of 125 °C. The board copper reaches its 100 °C limit first, so no rating changes.

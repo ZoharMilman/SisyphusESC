@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G1 | STALE | artifact:architecture |
-| G1 | STALE | approval:power-tree-approved |
 | G1 | STALE | checkpoint:sourcing-1 |
 | G2 | STALE | check:rail-sim |
 | G2 | STALE | check:circuit-sim |

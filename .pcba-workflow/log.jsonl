@@ -401,3 +401,4 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:21:10+00:00", "event": "evidence", "id": "E-0296", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:21:17+00:00", "event": "evidence", "id": "E-0297", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:21:29+00:00", "event": "decide", "id": "D-0029", "subject": "capacitor.edge-type", "status": "active", "supersedes": []}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:21:53+00:00", "event": "approve", "id": "A-0012", "what": "power-tree-approved", "gate": "G1"}

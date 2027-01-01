@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "30f75474279a2de1d19908012885f647f97d6dc2",
+   "head": "a3e50a143efb3ae290182a88241c7ba0885f9e75",
    "dirty": false
   }
  },
@@ -227,7 +227,8 @@
     "E-0294",
     "E-0295",
     "E-0296",
-    "E-0297"
+    "E-0297",
+    "E-0298"
    ],
    "since": "2026-12-31T18:21:26+00:00",
    "approvals": [
@@ -236,7 +237,8 @@
     "A-0007",
     "A-0008",
     "A-0009",
-    "A-0011"
+    "A-0011",
+    "A-0012"
    ],
    "tag": "sisyphus-A0-G1.4",
    "inputs_digest": "04e47fef3edbd4e81ffc080a708951eb77c5d1fadd489b1115a9e62dc208755e",
@@ -264,8 +266,6 @@
     }
    ],
    "blocked_by": [
-    "artifact:architecture",
-    "approval:power-tree-approved",
     "checkpoint:sourcing-1"
    ]
   },
@@ -17077,6 +17077,38 @@
     "name": "check",
     "pipeline_version": "2.2.0rc101"
    }
+  },
+  {
+   "id": "E-0298",
+   "gate": "G1",
+   "item": "artifact:architecture",
+   "result": "PASS",
+   "inputs": [
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5566f38c58b39494488e6bf64ffe238a8f387adf5650c8562e0224cceec26cce"
+    },
+    {
+     "path": "G2-handoff.md",
+     "view": "raw",
+     "sha256": "8950ecf2a0d98f42848c0c7f740cf271e847ec72a3f0554ee68c36c3f1353fc6"
+    },
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "e4b738363b3b4369bb52e020146c4229c997dcfdfad61f783006e9244cb90f06"
+    }
+   ],
+   "command": "pcbp approve power-tree-approved --gate G1",
+   "commit": "a3e50a143efb3ae290182a88241c7ba0885f9e75",
+   "dirty": false,
+   "date": "2027-01-01T23:21:47+00:00",
+   "by": {
+    "kind": "main-session",
+    "name": "claude",
+    "pipeline_version": "2.2.0rc101"
+   }
   }
  ],
  "reviews": [
@@ -17579,6 +17611,19 @@
     "E-0097",
     "E-0242"
    ]
+  },
+  {
+   "id": "A-0012",
+   "what": "power-tree-approved",
+   "gate": "G1",
+   "by": "user",
+   "date": "2027-01-01T23:21:47+00:00",
+   "statement": "Chose 'Swap all six per board' on the decision card 'Approve crack-resistant capacitors at the board edge, about 80 NIS more?' and '6 layers, 18 mm heatsink, test it' on the heat margin card",
+   "corrections": "C45, C46, C47, C50, C51 and C53 change to the soft-termination type C5159393, same size and value. Heatsink 18 mm instead of 12 mm high, motor switching fixed at 32 kHz. Nothing else changes.",
+   "evidence": [
+    "E-0097",
+    "E-0298"
+   ]
   }
  ],
  "waivers": [],
@@ -18024,18 +18069,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "f96c9aa6210cd456fce82df0e4fe93dbc480be24c80dfeee3a70f7c2707d4398",
-   "generated": "2027-01-01T23:21:17+00:00"
+   "sha256": "c5269d98e8fe579cfa8a298b88ccd5e8eb42c2f4d3606cfd858ca360f51c41f9",
+   "generated": "2027-01-01T23:21:53+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
-   "sha256": "98004bc314bf2f6926f1bfec288c16897a93852ed38a7b6cf0557bceb2bf5249",
-   "generated": "2027-01-01T23:21:17+00:00"
+   "sha256": "532351da3ce8a9dc30e89541204ae0a00f4173468fe3f2f75627d616b0e0e839",
+   "generated": "2027-01-01T23:21:53+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "11d4bd85ce29ec3e2af084da273cb3864c1c6162e1fabbeef48797116b03b686",
-   "generated": "2027-01-01T23:21:17+00:00"
+   "sha256": "ff75daa76b597e8f7a2e28d64bc26b2bf7daca10181d9a24232db3380e91660f",
+   "generated": "2027-01-01T23:21:53+00:00"
   }
  ],
  "archive": []

@@ -420,3 +420,8 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:43:29+00:00", "event": "evidence", "id": "E-0310", "gate": "FW1", "item": "check:pinmap-from-netlist", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:43:34+00:00", "event": "status", "item": "SF2", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:43:35+00:00", "event": "evidence", "id": "E-0311", "gate": "SF2", "item": "check:ratings-vs-clamp-voltage", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:44:07+00:00", "event": "evidence", "id": "E-0312", "gate": "G2", "item": "check:rail-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:44:14+00:00", "event": "evidence", "id": "E-0313", "gate": "G2", "item": "check:circuit-sim", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:44:25+00:00", "event": "status", "item": "sourcing-2", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:44:25+00:00", "event": "status", "item": "sourcing-3", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:44:26+00:00", "event": "review-save", "id": "RV-0036", "kind": "sourcing", "gate": "sourcing-2", "verdict": "PASS", "evidence": "E-0314"}

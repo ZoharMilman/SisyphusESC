@@ -1,5 +1,5 @@
 {
- "design_sha256": "edcfbb5b07725ee6e94ba21ad5001b0788311aa6e0a04e6f4665e4bb1c681927",
+ "design_sha256": "824e85f0d1c1ca394ad85ee90858e2dba6e50875e749d68e8c63752263636baf",
  "files": {
   "docs/design/motor-sim/results/layout-sweep.txt": "20ad10ba37dd7c61bdd6d43844852de41eb8511ac7cb3b8df8dba568b0595978",
   "docs/design/motor-sim/sweep.py": "b08f9396cc17dfb937addbedee95f886933af63cfc14302b853e312d3bbe1204",

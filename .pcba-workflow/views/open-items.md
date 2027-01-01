@@ -4,14 +4,12 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G3 | BLOCKED | check:test-access |
-| G3 | BLOCKED | check:compactness |
-| G3 | BLOCKED | check:layout-budget |
-| G3 | BLOCKED | check:polarity-vs-silk |
-| G3 | BLOCKED | check:diagrams |
-| G3 | BLOCKED | check:render-3d |
-| G3 | BLOCKED | agent:regulator-designer(placement) |
-| G3 | BLOCKED | agent:layout-reviewer(placement) |
+| G3 | IN_PROGRESS | check:layout-budget |
+| G3 | IN_PROGRESS | check:polarity-vs-silk |
+| G3 | IN_PROGRESS | check:diagrams |
+| G3 | IN_PROGRESS | check:render-3d |
+| G3 | IN_PROGRESS | agent:regulator-designer(placement) |
+| G3 | IN_PROGRESS | agent:layout-reviewer(placement) |
 | G4 | PENDING | agent:router(full) |
 | G4 | PENDING | agent:regulator-designer(verify) |
 | G4 | PENDING | check:drc-zero-fab-profile |

@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "60665a13eb77af6a3a2655570a76a847a457cee0",
+   "head": "6c49c0edb58cf15cc140d87b661d02850e185f72",
    "dirty": false
   }
  },
@@ -380,10 +380,8 @@
    ]
   },
   "G3": {
-   "status": "BLOCKED",
+   "status": "IN_PROGRESS",
    "blocked_by": [
-    "check:test-access",
-    "check:compactness",
     "check:layout-budget",
     "check:polarity-vs-silk",
     "check:diagrams",
@@ -408,7 +406,11 @@
     "E-0289",
     "E-0290"
    ],
-   "since": "2026-12-31T18:06:11+00:00"
+   "since": "2027-01-01T23:49:20+00:00",
+   "waivers": [
+    "W-0001",
+    "W-0002"
+   ]
   },
   "G4": {
    "status": "PENDING",
@@ -19600,7 +19602,26 @@
    ]
   }
  ],
- "waivers": [],
+ "waivers": [
+  {
+   "id": "W-0001",
+   "item": "check:test-access",
+   "gate": "G3",
+   "reason": "Owner 2027-01-02 (local): chose 'Allow all four' on the card 'Allow this board to break four size rules for prototypes?': 0402 parts, chip gaps under 0.5 mm, 1 mm test pads, some names only on the assembly drawing, and the snap-off shape",
+   "by": "Krypton",
+   "date": "2027-01-01T23:49:05+00:00",
+   "risk_class": "prototype"
+  },
+  {
+   "id": "W-0002",
+   "item": "check:compactness",
+   "gate": "G3",
+   "reason": "Owner 2027-01-02 (local): chose 'Allow all four' on the card 'Allow this board to break four size rules for prototypes?': 0402 parts, chip gaps under 0.5 mm, 1 mm test pads, some names only on the assembly drawing, and the snap-off shape",
+   "by": "Krypton",
+   "date": "2027-01-01T23:49:14+00:00",
+   "risk_class": "prototype"
+  }
+ ],
  "decisions": [
   {
    "id": "D-0001",
@@ -20139,18 +20160,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "024822e7104188720bf8fbf75dd01e48ef321d1584d445acf50593a86b35475e",
-   "generated": "2027-01-01T23:48:58+00:00"
+   "sha256": "a8887287fb01ad88f941bcaf736f36d61921aee0353db6587839c2ab53cdb39d",
+   "generated": "2027-01-01T23:49:20+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "44eebe0ce39b4632d653290af08f470ba30806cc88d7e218e32e47aa51250cea",
-   "generated": "2027-01-01T23:48:58+00:00"
+   "generated": "2027-01-01T23:49:20+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "9830ae5eed7747a57a0d11023ad3d578054c9a33f3e40eeebe4c56c3ad5becfb",
-   "generated": "2027-01-01T23:48:58+00:00"
+   "sha256": "abcc956e39d148802715d6dca1bef42aafe234e427e6ea270639bc3fd9a189eb",
+   "generated": "2027-01-01T23:49:20+00:00"
   }
  ],
  "archive": []

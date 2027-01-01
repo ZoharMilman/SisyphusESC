@@ -36,3 +36,4 @@ Generated. One active decision per subject.
 | D-0033 | C50.part | active | 2027-01-01 | G1 | TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029) |
 | D-0034 | C51.part | active | 2027-01-01 | G1 | TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029) |
 | D-0035 | C53.part | active | 2027-01-01 | G1 | TDK CGA5L1X7R1H106KT0Y0S, 10 uF 50 V X7R 1206 soft termination, C5159393 instead of C5449000. Owner 2027-01-02 (local): chose 'Swap all six per board' (D-0029) |
+| D-0036 | via.in-pad | active | 2027-01-01 | G3 | 0.45 mm pad on a 0.3 mm hole, resin filled and plated over. JLCPCB does this by default and free on 6 layers or more (capabilities page read 2027-01-02). No cost, so no owner choice was needed. |

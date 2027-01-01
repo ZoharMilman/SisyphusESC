@@ -4,7 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | STALE | check:humanization-closeout |
 | G3 | BLOCKED | check:test-access |
 | G3 | BLOCKED | check:compactness |
 | G3 | BLOCKED | check:layout-budget |

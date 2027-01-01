@@ -1,0 +1,81 @@
+{
+ "schema": "pcbp-result-1",
+ "pcbp": "2.2.0rc101",
+ "command": "pcbp check erc",
+ "status": "PASS",
+ "exit_code": 0,
+ "summary": "ERC: 0 error(s), 0 warning(s)",
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 0
+ },
+ "findings": [],
+ "data": {},
+ "inputs": [
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sch",
+   "view": "raw",
+   "sha256": "a3dad3ca929e2664626f8a39ec0ad6ba3458c33409906b7c01aa4fcca8f1f97b"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor1.kicad_sch",
+   "view": "raw",
+   "sha256": "720ee9f7c61604617c961ef3abe71f7625ab09b6a3fb67403a7510edc0b53962"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor2.kicad_sch",
+   "view": "raw",
+   "sha256": "6adf8cc3423453edfd7d565a4bb066b65fa749a45690f9ee10f99aa225f08a1a"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor3.kicad_sch",
+   "view": "raw",
+   "sha256": "8ccce2ce72b606e0f04c35ca4d9de5f9b06790c4964c667389fcaf206eff7a32"
+  },
+  {
+   "path": "/home/user/SisyphusESC/motor4.kicad_sch",
+   "view": "raw",
+   "sha256": "b095da50c6a3dd93846bc889d10b9c78e0cabc89ab2fd3821e1b6c8fc5a42806"
+  },
+  {
+   "path": "/home/user/SisyphusESC/power.kicad_sch",
+   "view": "raw",
+   "sha256": "027911c37964d201e4c264d416188c4a9ae486a3c82fa467dce4ccea55fa3ccf"
+  },
+  {
+   "path": "/home/user/SisyphusESC/links.kicad_sch",
+   "view": "raw",
+   "sha256": "cc2c7a57cba2f3e342e0706add202c1933bd2797c03499842611b4063da864e5"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_pro",
+   "view": "raw",
+   "sha256": "188cd193cd8b04a5a2380f0bcfc249c4b44a45c68e608e3fe709314ae345c063"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sym-lib-table",
+   "view": "raw",
+   "sha256": "0d8bb85eb61b6b8c4b177b7ab527266aa03984eda388c321fc614720c063eeb8"
+  },
+  {
+   "path": "/home/user/SisyphusESC/fp-lib-table",
+   "view": "raw",
+   "sha256": "5e177c0b721231184b8106d1c935c6a6158ef75b0bd86a6c03f1c96ef8ae2e4c"
+  },
+  {
+   "path": "/home/user/SisyphusESC/sisyphus.kicad_sym",
+   "view": "raw",
+   "sha256": "3c2b52fb92a3c62212bdf50be2fd64f916f9152659eff0d13359900ecf816581"
+  }
+ ],
+ "outputs": [],
+ "tools": [
+  {
+   "name": "kicad-cli",
+   "version": "10.0.9"
+  }
+ ],
+ "started": "2027-01-01T23:48:21+00:00",
+ "duration_s": 6.55
+}

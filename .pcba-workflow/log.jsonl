@@ -439,3 +439,7 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:46:34+00:00", "event": "status", "item": "sourcing-3", "from": "STALE", "to": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:46:34+00:00", "event": "review-save", "id": "RV-0038", "kind": "sourcing", "gate": "sourcing-2", "verdict": "PASS", "evidence": "E-0316"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:46:59+00:00", "event": "evidence", "id": "E-0317", "gate": "G2", "item": "check:humanization-baseline", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:48:13+00:00", "event": "review-save", "id": "RV-0039", "kind": "work", "agent": "schematic-humanizer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0318"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:48:36+00:00", "event": "evidence", "id": "E-0319", "gate": "G2", "item": "check:erc-zero", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:48:46+00:00", "event": "status", "item": "G2", "from": "STALE", "to": "IN_PROGRESS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:48:47+00:00", "event": "evidence", "id": "E-0320", "gate": "G2", "item": "check:humanization-closeout", "result": "PASS"}

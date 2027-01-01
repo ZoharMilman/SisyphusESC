@@ -451,3 +451,4 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:49:48+00:00", "event": "evidence", "id": "E-0322", "gate": "G3", "item": "check:polarity-vs-silk", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:49:57+00:00", "event": "evidence", "id": "E-0323", "gate": "G3", "item": "check:diagrams", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:50:16+00:00", "event": "evidence", "id": "E-0324", "gate": "G3", "item": "check:render-3d", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:56:12+00:00", "event": "decide", "id": "D-0036", "subject": "via.in-pad", "status": "active", "supersedes": []}

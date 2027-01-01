@@ -5,8 +5,8 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "ae875493703609927226894ff4e53a0fc494284d",
-   "dirty": false
+   "head": "13540d5bb4e4aa432fd58db7bd34ee9de71132b8",
+   "dirty": true
   }
  },
  "pipeline": {
@@ -20279,6 +20279,18 @@
      "lcsc": "C5159393"
     }
    ]
+  },
+  {
+   "id": "D-0036",
+   "subject": "via.in-pad",
+   "date": "2027-01-01T23:56:11+00:00",
+   "text": "0.45 mm pad on a 0.3 mm hole, resin filled and plated over. JLCPCB does this by default and free on 6 layers or more (capabilities page read 2027-01-02). No cost, so no owner choice was needed.",
+   "by": "claude",
+   "status": "active",
+   "gate": "G3",
+   "options": [
+    "Filled and capped vias in solder pads"
+   ]
   }
  ],
  "documents": [
@@ -20326,17 +20338,17 @@
   {
    "path": ".pcba-workflow/views/gates.md",
    "sha256": "537838fe598246e005012ec3e8ddcfd3a17c959166340c16e2a4fc52f1ed301b",
-   "generated": "2027-01-01T23:50:16+00:00"
+   "generated": "2027-01-01T23:50:29+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "44eebe0ce39b4632d653290af08f470ba30806cc88d7e218e32e47aa51250cea",
-   "generated": "2027-01-01T23:50:16+00:00"
+   "generated": "2027-01-01T23:50:29+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
    "sha256": "8b74289d839554e80efbc22d8f2e6fc13f49f7dc4a43f8201fdde874893bf29f",
-   "generated": "2027-01-01T23:50:16+00:00"
+   "generated": "2027-01-01T23:50:29+00:00"
   }
  ],
  "archive": []

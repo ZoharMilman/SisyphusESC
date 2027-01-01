@@ -107,7 +107,7 @@ Calculated, nothing measured. Full record: review folder G2.
 
 ## Simulated with AM32 (G2, 2026-12-30)
 Real AM32 code against this schematic: `docs/design/motor-sim/README.md`. Not a measurement.
-- **Settings the board needs:** demagnetisation protection on (`demag_comp` 3, AM32 ships with 0), `max_ramp` 9 (0.9 % per ms) or lower, phase current limit.
+- **Settings the board needs:** demagnetisation protection on (`demag_comp` 3, AM32 ships with 0), `max_ramp` 9 (0.9 % per ms) or lower, phase current limit, and since 2027-01-02 a fixed 32 kHz (`variable_pwm` 0, `pwm_frequency` 32, D-0028; simulated in `docs/design/pwm-32khz`).
 - **Phase current limit:** AM32 limits battery current. With a blocked motor at 62 % throttle that let 120 A RMS flow and 100 W heat for as long as the run lasted. Dividing the reading by the duty cycle stops the motor in about 0.5 s. This change is a condition for the first run with a propeller.
 - **Current reading:** 100 nF across the amplifier inputs, C152 to C155. Without it edges read as current: 48 A shown for 16 A.
 - [TBD-LAYOUT] Repeat `detail.py` with the inductances of the finished layout. OUT pins reach -1.8 V at 37 A, -2.0 V at 60 A and -3.3 V at 140 A against a limit of -2 V, with estimated inductances: if the layout is no better, use 10 ohm at the high gate.

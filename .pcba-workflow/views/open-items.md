@@ -4,10 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G3 | IN_PROGRESS | check:layout-budget |
-| G3 | IN_PROGRESS | check:polarity-vs-silk |
-| G3 | IN_PROGRESS | check:diagrams |
-| G3 | IN_PROGRESS | check:render-3d |
 | G3 | IN_PROGRESS | agent:regulator-designer(placement) |
 | G3 | IN_PROGRESS | agent:layout-reviewer(placement) |
 | G4 | PENDING | agent:router(full) |

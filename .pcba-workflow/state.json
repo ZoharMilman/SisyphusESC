@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "6c49c0edb58cf15cc140d87b661d02850e185f72",
+   "head": "ae875493703609927226894ff4e53a0fc494284d",
    "dirty": false
   }
  },
@@ -382,10 +382,6 @@
   "G3": {
    "status": "IN_PROGRESS",
    "blocked_by": [
-    "check:layout-budget",
-    "check:polarity-vs-silk",
-    "check:diagrams",
-    "check:render-3d",
     "agent:regulator-designer(placement)",
     "agent:layout-reviewer(placement)"
    ],
@@ -404,7 +400,11 @@
     "E-0287",
     "E-0288",
     "E-0289",
-    "E-0290"
+    "E-0290",
+    "E-0321",
+    "E-0322",
+    "E-0323",
+    "E-0324"
    ],
    "since": "2027-01-01T23:49:20+00:00",
    "waivers": [
@@ -19031,6 +19031,171 @@
     "path": ".pcba-workflow/reports/G2/E-0320.json",
     "sha256": "ab3ce0cf6aa19769ca57856c2ec073fdf3ef2ac0f4366086e20af9c84a474056"
    }
+  },
+  {
+   "id": "E-0321",
+   "gate": "G3",
+   "item": "check:layout-budget",
+   "result": "PASS",
+   "command": "pcbp check layout-budget",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": ".pcba-workflow/layout-budget.json",
+     "view": "raw",
+     "sha256": "e0846f7750601944d94eb0585ecf5248aedf5769aa4859ab0cb875c1ea937a46"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "824e85f0d1c1ca394ad85ee90858e2dba6e50875e749d68e8c63752263636baf"
+    },
+    {
+     "path": "docs/design/motor-sim/results/layout-sweep.txt",
+     "view": "raw",
+     "sha256": "20ad10ba37dd7c61bdd6d43844852de41eb8511ac7cb3b8df8dba568b0595978"
+    },
+    {
+     "path": "docs/design/motor-sim/sweep.py",
+     "view": "raw",
+     "sha256": "b08f9396cc17dfb937addbedee95f886933af63cfc14302b853e312d3bbe1204"
+    },
+    {
+     "path": "docs/design/motor-sim/spice.py",
+     "view": "raw",
+     "sha256": "c08e8fbe616bcb195b47fb2caf84fac5faa78e8994401b5985844b6c566d69b7"
+    }
+   ],
+   "tools": [],
+   "commit": "ae875493703609927226894ff4e53a0fc494284d",
+   "dirty": false,
+   "date": "2027-01-01T23:49:34+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0322",
+   "gate": "G3",
+   "item": "check:polarity-vs-silk",
+   "result": "PASS",
+   "command": "pcbp check polarity-vs-silk",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:cosmetic",
+     "sha256": "c2d0632f5b74758befa1177adcb5b61cf4ebf1f13c4847a2c4a8577f28d3b150"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:copper",
+     "sha256": "dc0e5f985af88954a856a60eb3a123ce452dba74d02315949540e2de415ab646"
+    }
+   ],
+   "tools": [],
+   "commit": "ae875493703609927226894ff4e53a0fc494284d",
+   "dirty": false,
+   "date": "2027-01-01T23:49:42+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0323",
+   "gate": "G3",
+   "item": "check:diagrams",
+   "result": "PASS",
+   "command": "pcbp check diagrams",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "diagrams/block-diagram.spec.json",
+     "view": "raw",
+     "sha256": "aa8cfe82024d9da75f388f0627b4bb801424d62929f77ca5b8afacf0cdba2663"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5566f38c58b39494488e6bf64ffe238a8f387adf5650c8562e0224cceec26cce"
+    },
+    {
+     "path": "diagrams/board-logic.spec.json",
+     "view": "raw",
+     "sha256": "705422e5277cf46492d6c3274ca03832336437dd2c449e66f7e6eceaaa2e5968"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5566f38c58b39494488e6bf64ffe238a8f387adf5650c8562e0224cceec26cce"
+    },
+    {
+     "path": "diagrams/power-architecture.spec.json",
+     "view": "raw",
+     "sha256": "e430fa169c5d2a7bc3920e179a2cbe3f37250bf7bd5e005d65340eff9c61d23e"
+    },
+    {
+     "path": "G1.json",
+     "view": "raw",
+     "sha256": "5566f38c58b39494488e6bf64ffe238a8f387adf5650c8562e0224cceec26cce"
+    }
+   ],
+   "tools": [],
+   "commit": "ae875493703609927226894ff4e53a0fc494284d",
+   "dirty": false,
+   "date": "2027-01-01T23:49:49+00:00",
+   "by": {
+    "kind": "script",
+    "name": "check",
+    "pipeline_version": "2.2.0rc101"
+   }
+  },
+  {
+   "id": "E-0324",
+   "gate": "G3",
+   "item": "check:render-3d",
+   "result": "PASS",
+   "command": "pcbp render --3d",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "fdfcaf2b989e0986320636a2f20c2e8517903205710442ca0f538326b6882f4b"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "raw",
+     "sha256": "ed0738b590575cf5d5d147e45e5be223d87244a38012ab2912bc18e2dadcc4ca"
+    }
+   ],
+   "tools": [
+    {
+     "name": "kicad-cli",
+     "version": "10.0.9"
+    }
+   ],
+   "commit": "ae875493703609927226894ff4e53a0fc494284d",
+   "dirty": false,
+   "date": "2027-01-01T23:50:10+00:00",
+   "by": {
+    "kind": "script",
+    "name": "render",
+    "pipeline_version": "2.2.0rc101"
+   },
+   "output": {
+    "path": ".pcba-workflow/renders/sisyphus-3d-top.png",
+    "sha256": "9256fc0674290f197ad45bb4026297dad1f4e0409e37e79cedef6984ac6ffd14"
+   }
   }
  ],
  "reviews": [
@@ -20160,18 +20325,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "a8887287fb01ad88f941bcaf736f36d61921aee0353db6587839c2ab53cdb39d",
-   "generated": "2027-01-01T23:49:20+00:00"
+   "sha256": "537838fe598246e005012ec3e8ddcfd3a17c959166340c16e2a4fc52f1ed301b",
+   "generated": "2027-01-01T23:50:16+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "44eebe0ce39b4632d653290af08f470ba30806cc88d7e218e32e47aa51250cea",
-   "generated": "2027-01-01T23:49:20+00:00"
+   "generated": "2027-01-01T23:50:16+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "abcc956e39d148802715d6dca1bef42aafe234e427e6ea270639bc3fd9a189eb",
-   "generated": "2027-01-01T23:49:20+00:00"
+   "sha256": "8b74289d839554e80efbc22d8f2e6fc13f49f7dc4a43f8201fdde874893bf29f",
+   "generated": "2027-01-01T23:50:16+00:00"
   }
  ],
  "archive": []

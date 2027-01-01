@@ -447,3 +447,7 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:49:13+00:00", "event": "waive", "id": "W-0001", "item": "check:test-access", "gate": "G3"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:49:20+00:00", "event": "status", "item": "G3", "from": "BLOCKED", "to": "IN_PROGRESS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:49:20+00:00", "event": "waive", "id": "W-0002", "item": "check:compactness", "gate": "G3"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:49:40+00:00", "event": "evidence", "id": "E-0321", "gate": "G3", "item": "check:layout-budget", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:49:48+00:00", "event": "evidence", "id": "E-0322", "gate": "G3", "item": "check:polarity-vs-silk", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:49:57+00:00", "event": "evidence", "id": "E-0323", "gate": "G3", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:50:16+00:00", "event": "evidence", "id": "E-0324", "gate": "G3", "item": "check:render-3d", "result": "PASS"}

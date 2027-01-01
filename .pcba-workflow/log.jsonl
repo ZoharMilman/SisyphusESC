@@ -433,3 +433,8 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:45:30+00:00", "event": "decide", "id": "D-0035", "subject": "C53.part", "status": "active", "supersedes": []}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:45:43+00:00", "event": "status", "item": "sourcing-2", "from": "PASS", "to": "STALE"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:45:43+00:00", "event": "status", "item": "sourcing-3", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:46:27+00:00", "event": "status", "item": "sourcing-1", "from": "PASS", "to": "STALE"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:46:27+00:00", "event": "review-save", "id": "RV-0037", "kind": "circuit", "gate": "G2", "verdict": "PASS", "evidence": "E-0315"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:46:34+00:00", "event": "status", "item": "sourcing-2", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:46:34+00:00", "event": "status", "item": "sourcing-3", "from": "STALE", "to": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:46:34+00:00", "event": "review-save", "id": "RV-0038", "kind": "sourcing", "gate": "sourcing-2", "verdict": "PASS", "evidence": "E-0316"}

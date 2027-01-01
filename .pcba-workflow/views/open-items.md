@@ -4,9 +4,7 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G2 | STALE | agent:circuit-reviewer(full) |
 | G2 | STALE | check:humanization-closeout |
-| G2 | STALE | checkpoint:sourcing-2 |
 | G3 | BLOCKED | check:test-access |
 | G3 | BLOCKED | check:compactness |
 | G3 | BLOCKED | check:layout-budget |
@@ -34,7 +32,6 @@ Generated.
 | G4 | PENDING | check:plane-breakup |
 | G4 | PENDING | agent:layout-reviewer(freeze) |
 | G4 | PENDING | agent:schematic-humanizer(recheck) |
-| G4 | PENDING | checkpoint:sourcing-3 |
 | G4 | PENDING | checkpoint:SF3 |
 | G5 | PENDING | check:release-from-tagged-commit |
 | G5 | PENDING | check:release-audit |
@@ -80,3 +77,5 @@ Generated.
 | G2 | PASS | RV-0032: 4 open finding(s) |
 | sourcing-1 | PASS | RV-0035: 1 open finding(s) |
 | sourcing-2 | PASS | RV-0036: 3 open finding(s) |
+| G2 | PASS | RV-0037: 5 open finding(s) |
+| sourcing-2 | PASS | RV-0038: 3 open finding(s) |

@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "ee591e39eacf627675cb9971e93f3a71519ace97",
+   "head": "c9a482a98b40236ea9a7ca6b2964ec8dbb19a8cd",
    "dirty": false
   }
  },
@@ -354,7 +354,8 @@
     "E-0307",
     "E-0308",
     "E-0312",
-    "E-0313"
+    "E-0313",
+    "E-0315"
    ],
    "since": "2026-12-31T18:21:26+00:00",
    "tag": "sisyphus-A0-G2.2",
@@ -374,9 +375,7 @@
     }
    ],
    "blocked_by": [
-    "agent:circuit-reviewer(full)",
-    "check:humanization-closeout",
-    "checkpoint:sourcing-2"
+    "check:humanization-closeout"
    ]
   },
   "G3": {
@@ -432,7 +431,6 @@
     "check:plane-breakup",
     "agent:layout-reviewer(freeze)",
     "agent:schematic-humanizer(recheck)",
-    "checkpoint:sourcing-3",
     "checkpoint:SF3"
    ]
   },
@@ -545,11 +543,13 @@
    ]
   },
   "sourcing-1": {
-   "status": "PASS",
+   "status": "STALE",
    "gate": "G1",
    "track": "fab",
-   "blocked_by": [],
-   "since": "2027-01-01T23:26:21+00:00",
+   "blocked_by": [
+    "review:sourcing"
+   ],
+   "since": "2027-01-01T23:46:26+00:00",
    "reopened": [
     {
      "date": "2026-12-30T14:37:58+00:00",
@@ -570,17 +570,20 @@
      "date": "2026-12-31T18:21:26+00:00",
      "cause": "input views changed since the evidence",
      "from_commit": "d6efacccb6a1311dc374a0513f5d3f0f84183414"
+    },
+    {
+     "date": "2027-01-01T23:46:26+00:00",
+     "cause": "input views changed since the evidence",
+     "from_commit": "c9a482a98b40236ea9a7ca6b2964ec8dbb19a8cd"
     }
    ]
   },
   "sourcing-2": {
-   "status": "STALE",
+   "status": "PASS",
    "gate": "G2",
    "track": "fab",
-   "blocked_by": [
-    "review:sourcing"
-   ],
-   "since": "2027-01-01T23:45:43+00:00",
+   "blocked_by": [],
+   "since": "2027-01-01T23:46:34+00:00",
    "reopened": [
     {
      "date": "2026-12-31T18:21:26+00:00",
@@ -595,13 +598,11 @@
    ]
   },
   "sourcing-3": {
-   "status": "STALE",
+   "status": "PASS",
    "gate": "G4",
    "track": "fab",
-   "blocked_by": [
-    "review:sourcing"
-   ],
-   "since": "2027-01-01T23:45:43+00:00",
+   "blocked_by": [],
+   "since": "2027-01-01T23:46:34+00:00",
    "reopened": [
     {
      "date": "2026-12-31T18:21:26+00:00",
@@ -613,7 +614,8 @@
      "cause": "input views changed since the evidence",
      "from_commit": "ee591e39eacf627675cb9971e93f3a71519ace97"
     }
-   ]
+   ],
+   "carried_from": "sourcing-2"
   },
   "sourcing-4": {
    "status": "PENDING",
@@ -18628,6 +18630,159 @@
     "model": "claude-haiku-5-5"
    },
    "review": "RV-0036"
+  },
+  {
+   "id": "E-0315",
+   "gate": "G2",
+   "item": "agent:circuit-reviewer(full)",
+   "result": "PASS",
+   "command": "pcbp review save cr8.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G2/2027-01-01-circuit-RV-0037.json",
+    "sha256": "075ab59c0270faa5fdcb3965a344ff8bbeba574f26bd18ececbf1bdecc62a204"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/circuit-sim.json",
+     "view": "raw",
+     "sha256": "8eda7a2103834e44081d29bea6eb62eb73842281fce53392b57d9a1a2d0cbc64"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+    },
+    {
+     "path": ".pcba-workflow/rail-sim.json",
+     "view": "raw",
+     "sha256": "33d90d3c86494c89907f6121c05bc2a5c14ccef5b62948b31dc31a39bbbed126"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "a90f7d206a2cf1420093d89a46c34004a60828fe833d4b3016794105655f6323"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "68aa36b806fd90e8212ce4953ae92d08663bca60df445d626b8b6ec4e3201e3e"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "7f825cce2530d2182d264d89256bfcd384fc9220bada87ff1e4c0aafb49476b3"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "75401ea49ee596d0dba458a863083cff7149a613ade215136dd8277edc26c96f"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3843436e3b8aa8f2ad733508a222eae2ac0276ace0eb52702a2388362611b95a"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "94cc5acfdfe796f79a5b8ae23cc432d6a150eeab67a1dbf30e05e98e320d1447"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3392c742c4d63a7a0d7b84529843a469cb4e178678cff8e3ddfbd0ff5bb4bcad"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "aa0cb68f14a3aeaddfb321031c4c3f2d76a2253584552bc81b3bce6e274f08b3"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "ab494ea2ea40dacf481d8d8f1bf8a19270c1bd433368679ccdfd72c06445c494"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "30f7c9a05b5a124490a13c634732b1583e5c1918d50e994fff9c882fa13db41c"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3b64fe0010b011fddc8a8fd5c8e1d67fa55a0cbc2b4da13e027f7a0378a58824"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "9de8ff9ab6833c0a96287d0f569ee1db12c37c54403cad898d8e360e513ed1bc"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "1808cafd934516353b588916c00a5281e1f9e3b1984c32859a3a7c3d1372a0b9"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+    },
+    {
+     "path": "sisyphus.kicad_sym",
+     "view": "raw",
+     "sha256": "3c2b52fb92a3c62212bdf50be2fd64f916f9152659eff0d13359900ecf816581"
+    },
+    {
+     "path": "sisyphus.pretty/.gitkeep",
+     "view": "raw",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:interface",
+     "sha256": "824e85f0d1c1ca394ad85ee90858e2dba6e50875e749d68e8c63752263636baf"
+    }
+   ],
+   "commit": "c9a482a98b40236ea9a7ca6b2964ec8dbb19a8cd",
+   "dirty": false,
+   "date": "2027-01-01T23:46:05+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "pcb-circuit-reviewer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-sonnet-5-6"
+   },
+   "review": "RV-0037"
+  },
+  {
+   "id": "E-0316",
+   "gate": "sourcing-2",
+   "item": "review:sourcing",
+   "result": "PASS",
+   "command": "pcbp review save src3.json",
+   "exit_code": 0,
+   "output": {
+    "path": ".pcba-workflow/reviews/G2/2027-01-01-sourcing-RV-0038.json",
+    "sha256": "b782696ecbd3556b7d2c67ac1fec8df2b8accda618e20228def81c189381c92f"
+   },
+   "inputs": [
+    {
+     "path": ".pcba-workflow/sourcing-lock.csv",
+     "view": "raw",
+     "sha256": "e4b738363b3b4369bb52e020146c4229c997dcfdfad61f783006e9244cb90f06"
+    }
+   ],
+   "commit": "c9a482a98b40236ea9a7ca6b2964ec8dbb19a8cd",
+   "dirty": false,
+   "date": "2027-01-01T12:00:00+00:00",
+   "by": {
+    "kind": "agent",
+    "name": "jlcpcb-sourcing-reviewer",
+    "pipeline_version": "2.2.0rc101",
+    "model": "claude-haiku-5-5"
+   },
+   "review": "RV-0038"
   }
  ],
  "reviews": [
@@ -19006,6 +19161,28 @@
    "agent": "sourcing-reviewer",
    "file": ".pcba-workflow/reviews/G2/2027-01-01-sourcing-RV-0036.json",
    "summary": ".pcba-workflow/reviews/G2/2027-01-01-sourcing-RV-0036.md",
+   "open_findings": 3
+  },
+  {
+   "id": "RV-0037",
+   "kind": "circuit",
+   "gate": "G2",
+   "date": "2027-01-01T23:46:05+00:00",
+   "verdict": "PASS",
+   "agent": "circuit-reviewer",
+   "file": ".pcba-workflow/reviews/G2/2027-01-01-circuit-RV-0037.json",
+   "summary": ".pcba-workflow/reviews/G2/2027-01-01-circuit-RV-0037.md",
+   "open_findings": 5
+  },
+  {
+   "id": "RV-0038",
+   "kind": "sourcing",
+   "gate": "sourcing-2",
+   "date": "2027-01-01T12:00:00+00:00",
+   "verdict": "PASS",
+   "agent": "sourcing-reviewer",
+   "file": ".pcba-workflow/reviews/G2/2027-01-01-sourcing-RV-0038.json",
+   "summary": ".pcba-workflow/reviews/G2/2027-01-01-sourcing-RV-0038.md",
    "open_findings": 3
   }
  ],
@@ -19706,18 +19883,18 @@
  "views": [
   {
    "path": ".pcba-workflow/views/gates.md",
-   "sha256": "de6e4bf2173bfb42f8b23dabb471d78c156eff118ad0494eaf7f1896ffca4899",
-   "generated": "2027-01-01T23:45:43+00:00"
+   "sha256": "ff9548e8887ab64b2bd12277024c40ef27240c379f49476bafeca505a3c2c599",
+   "generated": "2027-01-01T23:46:34+00:00"
   },
   {
    "path": ".pcba-workflow/views/decisions.md",
    "sha256": "44eebe0ce39b4632d653290af08f470ba30806cc88d7e218e32e47aa51250cea",
-   "generated": "2027-01-01T23:45:43+00:00"
+   "generated": "2027-01-01T23:46:34+00:00"
   },
   {
    "path": ".pcba-workflow/views/open-items.md",
-   "sha256": "172ec9c17b6a2e20559ba97c8236ce9e94ff5fb4d6f770dd7379a2c45be82baa",
-   "generated": "2027-01-01T23:45:43+00:00"
+   "sha256": "3260290de1d1df13a58c3c5340c6278cccf1c15f3fd44d578d33fad4d20af679",
+   "generated": "2027-01-01T23:46:34+00:00"
   }
  ],
  "archive": []

@@ -459,3 +459,5 @@
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:57:09+00:00", "event": "evidence", "id": "E-0329", "gate": "G3", "item": "check:connector-pin-order", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:57:16+00:00", "event": "evidence", "id": "E-0330", "gate": "G3", "item": "check:series-parts-on-pitch", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2027-01-01T23:57:32+00:00", "event": "evidence", "id": "E-0331", "gate": "G3", "item": "check:render-3d", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:59:22+00:00", "event": "review-save", "id": "RV-0040", "kind": "work", "agent": "regulator-designer", "verdict": "READY_FOR_REVIEW", "evidence": "E-0332"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:59:33+00:00", "event": "review-save", "id": "RV-0041", "kind": "layout", "gate": "G3", "verdict": "PASS", "evidence": "E-0333"}

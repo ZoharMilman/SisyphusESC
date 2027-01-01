@@ -4,8 +4,6 @@ Generated.
 
 | Where | Status | What |
 |---|---|---|
-| G3 | IN_PROGRESS | agent:regulator-designer(placement) |
-| G3 | IN_PROGRESS | agent:layout-reviewer(placement) |
 | G4 | PENDING | agent:router(full) |
 | G4 | PENDING | agent:regulator-designer(verify) |
 | G4 | PENDING | check:drc-zero-fab-profile |
@@ -72,3 +70,4 @@ Generated.
 | sourcing-2 | PASS | RV-0036: 3 open finding(s) |
 | G2 | PASS | RV-0037: 5 open finding(s) |
 | sourcing-2 | PASS | RV-0038: 3 open finding(s) |
+| G3 | PASS | RV-0041: 12 open finding(s) |

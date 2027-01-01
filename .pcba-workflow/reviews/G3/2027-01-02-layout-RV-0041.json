@@ -1,0 +1,744 @@
+{
+ "schema": "pcbp-review-1",
+ "id": "RV-0041",
+ "kind": "layout",
+ "gate": "G3",
+ "scope": "placement",
+ "date": "2027-01-02T00:30:00+00:00",
+ "by": {
+  "kind": "agent",
+  "name": "pcb-layout-reviewer",
+  "model": "claude-sonnet-5-6"
+ },
+ "inputs": [
+  {
+   "path": ".pcba-workflow/layout-budget.json",
+   "view": "raw",
+   "sha256": "e0846f7750601944d94eb0585ecf5248aedf5769aa4859ab0cb875c1ea937a46"
+  },
+  {
+   "path": ".pcba-workflow/profile.json",
+   "view": "raw",
+   "sha256": "108e6b86c533c0c4222bd5bce3f1e7fb334f7b0a408a62e21e658a770d0f935b"
+  },
+  {
+   "path": "links.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "a90f7d206a2cf1420093d89a46c34004a60828fe833d4b3016794105655f6323"
+  },
+  {
+   "path": "links.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "68aa36b806fd90e8212ce4953ae92d08663bca60df445d626b8b6ec4e3201e3e"
+  },
+  {
+   "path": "links.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "a90f7d206a2cf1420093d89a46c34004a60828fe833d4b3016794105655f6323"
+  },
+  {
+   "path": "links.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "68aa36b806fd90e8212ce4953ae92d08663bca60df445d626b8b6ec4e3201e3e"
+  },
+  {
+   "path": "motor1.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "7f825cce2530d2182d264d89256bfcd384fc9220bada87ff1e4c0aafb49476b3"
+  },
+  {
+   "path": "motor1.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "75401ea49ee596d0dba458a863083cff7149a613ade215136dd8277edc26c96f"
+  },
+  {
+   "path": "motor1.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "7f825cce2530d2182d264d89256bfcd384fc9220bada87ff1e4c0aafb49476b3"
+  },
+  {
+   "path": "motor1.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "75401ea49ee596d0dba458a863083cff7149a613ade215136dd8277edc26c96f"
+  },
+  {
+   "path": "motor2.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "3843436e3b8aa8f2ad733508a222eae2ac0276ace0eb52702a2388362611b95a"
+  },
+  {
+   "path": "motor2.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "94cc5acfdfe796f79a5b8ae23cc432d6a150eeab67a1dbf30e05e98e320d1447"
+  },
+  {
+   "path": "motor2.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "3843436e3b8aa8f2ad733508a222eae2ac0276ace0eb52702a2388362611b95a"
+  },
+  {
+   "path": "motor2.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "94cc5acfdfe796f79a5b8ae23cc432d6a150eeab67a1dbf30e05e98e320d1447"
+  },
+  {
+   "path": "motor3.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "3392c742c4d63a7a0d7b84529843a469cb4e178678cff8e3ddfbd0ff5bb4bcad"
+  },
+  {
+   "path": "motor3.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "aa0cb68f14a3aeaddfb321031c4c3f2d76a2253584552bc81b3bce6e274f08b3"
+  },
+  {
+   "path": "motor3.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "3392c742c4d63a7a0d7b84529843a469cb4e178678cff8e3ddfbd0ff5bb4bcad"
+  },
+  {
+   "path": "motor3.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "aa0cb68f14a3aeaddfb321031c4c3f2d76a2253584552bc81b3bce6e274f08b3"
+  },
+  {
+   "path": "motor4.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "ab494ea2ea40dacf481d8d8f1bf8a19270c1bd433368679ccdfd72c06445c494"
+  },
+  {
+   "path": "motor4.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "30f7c9a05b5a124490a13c634732b1583e5c1918d50e994fff9c882fa13db41c"
+  },
+  {
+   "path": "motor4.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "ab494ea2ea40dacf481d8d8f1bf8a19270c1bd433368679ccdfd72c06445c494"
+  },
+  {
+   "path": "motor4.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "30f7c9a05b5a124490a13c634732b1583e5c1918d50e994fff9c882fa13db41c"
+  },
+  {
+   "path": "power.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "3b64fe0010b011fddc8a8fd5c8e1d67fa55a0cbc2b4da13e027f7a0378a58824"
+  },
+  {
+   "path": "power.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "9de8ff9ab6833c0a96287d0f569ee1db12c37c54403cad898d8e360e513ed1bc"
+  },
+  {
+   "path": "power.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "3b64fe0010b011fddc8a8fd5c8e1d67fa55a0cbc2b4da13e027f7a0378a58824"
+  },
+  {
+   "path": "power.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "9de8ff9ab6833c0a96287d0f569ee1db12c37c54403cad898d8e360e513ed1bc"
+  },
+  {
+   "path": "sisyphus.kicad_pcb",
+   "view": "pcb:placement",
+   "sha256": "9cbc0860733af465c7034c24b60f2b9cac7086c52050de49f8e511d535c3ea4f"
+  },
+  {
+   "path": "sisyphus.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "1808cafd934516353b588916c00a5281e1f9e3b1984c32859a3a7c3d1372a0b9"
+  },
+  {
+   "path": "sisyphus.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+  },
+  {
+   "path": "sisyphus.kicad_sch",
+   "view": "sch:netlist",
+   "sha256": "1808cafd934516353b588916c00a5281e1f9e3b1984c32859a3a7c3d1372a0b9"
+  },
+  {
+   "path": "sisyphus.kicad_sch",
+   "view": "sch:fields",
+   "sha256": "27b301d02e427623d71e5a5bb772cc7b1be0c82388858b4dc2b09168d01dd2ff"
+  }
+ ],
+ "verdict": "PASS",
+ "counts": {
+  "checked": 30,
+  "pass": 17,
+  "blocked": 0,
+  "warn": 11,
+  "info": 1
+ },
+ "findings": [
+  {
+   "id": "F-01",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "J6",
+    "J9",
+    "J12",
+    "J15",
+    "Q3",
+    "Q6",
+    "Q9",
+    "Q12",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "R3",
+    "R18",
+    "R9",
+    "R12",
+    "F1"
+   ],
+   "text": "Still holds on the new places: copper_plan.py gives 1.49 mohm per motor, L3 4.40 W, VM 1.92 W; free via sites in motor pad C 20, 24, 26, 24.",
+   "fix": "None.",
+   "source": "copper_plan.py rerun; via4.py"
+  },
+  {
+   "id": "F-02",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "RS1",
+    "RS2",
+    "RS3",
+    "RS4",
+    "J16",
+    "J17",
+    "U6",
+    "U7",
+    "U8",
+    "FID1",
+    "FID2",
+    "/Motor 1/VM"
+   ],
+   "text": "Still holds: free via sites VM 36, 35, 33, 33; shunt battery pad 32, 30, 32, 30; battery-minus rows 56 (40 wanted).",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/via4.py"
+  },
+  {
+   "id": "F-03",
+   "severity": "minor",
+   "status": "open",
+   "refs": [
+    "R50",
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R57",
+    "R58",
+    "R59",
+    "C110",
+    "C111",
+    "C113",
+    "RN1",
+    "RN2"
+   ],
+   "text": "Sensitive parts still near switching pads (30 parts on F, 80 on B within 3 mm; closest 0.41 mm). Eight of the twelve top divider resistors are now on B (R50, R53-R59), phase pads up to 9.6 mm from the edge (N-03: 8). The N-04 exception text now admits this. Coupling of short pad adjacencies into filtered nodes is small (estimate).",
+   "fix": "Routing condition: short phase stubs on those eight, filtered BEMF, NEUTRAL and current tracks away from them; scope check at G7.",
+   "source": "measured on the current board, /tmp/w/r/lr4/sens.py, n.py; coupling is an estimate"
+  },
+  {
+   "id": "F-04",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4"
+   ],
+   "text": "Oscillators 6.5 to 7.9 mm from switching pads.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/measure.py"
+  },
+  {
+   "id": "F-05",
+   "severity": "minor",
+   "status": "open",
+   "refs": [
+    "R24",
+    "R16",
+    "R4",
+    "R15",
+    "R22",
+    "U5",
+    "U6",
+    "U7",
+    "U8",
+    "LB-6"
+   ],
+   "text": "Gate runs: at most 20.9 mm by 45-degree estimate, 23.6 mm Manhattan (22.4 for M2 LA); LB-6 allows 22 mm at 0.5 mm.",
+   "fix": "Routing condition: 0.5 mm class, GH with SH as a pair, extract the longest loops, rerun sweep.py.",
+   "source": "measured on the current board, /tmp/w/r/lr4/gate.py, measure.py; layout-budget.json LB-6"
+  },
+  {
+   "id": "F-06",
+   "severity": "minor",
+   "status": "open",
+   "refs": [
+    "C35",
+    "C27"
+   ],
+   "text": "C27 (5.4 mm) and C35 (4.4 mm) stay farther from their driver pins than the others. For C27 I agree no free place exists outside the via areas. For C35 the recorded 'no nearer free place' does not hold in my courtyard search: on F, vertical at about (-20.2, 7.1) mm is free and 1.6 mm from the pin in plan.",
+   "fix": "Routing condition: try C35 at (-20.2, 7.1) on F, then rerun DRC and design-rules (not DRC-checked by me); otherwise record why not. C27 accepted as recorded.",
+   "source": "measured on the current board, /tmp/w/r/lr5/c27b.py (courtyards, screw circles and via areas as obstacles)"
+  },
+  {
+   "id": "F-07",
+   "severity": "minor",
+   "status": "open",
+   "refs": [
+    "J16",
+    "J17",
+    "U5",
+    "U1",
+    "C118",
+    "R85"
+   ],
+   "text": "Courtyards 0.64 mm (J17-U1) and 0.84 mm (J16-U5) from battery pads, and each pad now takes a 10 AWG and a 14 AWG wire. Tight to solder, not a function fault.",
+   "fix": "Assembly note: solder the battery pads with care for U1 and U5; move 0.5 mm if free.",
+   "source": "measured on the current board, /tmp/w/r/lr4/"
+  },
+  {
+   "id": "F-08",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "C53",
+    "C36",
+    "C31",
+    "C47",
+    "C29",
+    "C46"
+   ],
+   "text": "C45, C46, C47, C50, C51, C53 are soft-termination (D-0029, C5159393) and 0.66 to 1.89 mm from the edge. The one standard battery-side case is F-28; bootstrap C26 (0.39 mm) is not on the battery.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/n.py; decisions.md D-0029"
+  },
+  {
+   "id": "F-09",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "C93",
+    "C58",
+    "C101"
+   ],
+   "text": "No 3.3 V ceramic fails the edge or screw limits, with the split rule for C57 (3 mm) and C58 (8 mm).",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/measure.py; pcbp check design-rules"
+  },
+  {
+   "id": "F-10",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "C48"
+   ],
+   "text": "No supply ceramic within 4 mm of a break hole.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/n.py"
+  },
+  {
+   "id": "F-11",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "J4",
+    "J6",
+    "C52",
+    "D6",
+    "D14"
+   ],
+   "text": "Heatsink 36 x 36 x 18 mm is recorded (D-0028). Motor pads clear by 1.95 mm. The capacitor beside the edge is F-29.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/"
+  },
+  {
+   "id": "F-12",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "U4",
+    "C78"
+   ],
+   "text": "Every 3.3 V pin has a capacitor within 1.1 mm.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/measure.py"
+  },
+  {
+   "id": "F-13",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "D2",
+    "J2"
+   ],
+   "text": "D2 4.1 mm, D4 1.4 mm, D3 4.0 mm.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/measure.py"
+  },
+  {
+   "id": "F-14",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "RT1",
+    "RT2",
+    "RT3",
+    "RT4"
+   ],
+   "text": "All four NTCs on F.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/measure.py"
+  },
+  {
+   "id": "F-15",
+   "severity": "minor",
+   "status": "open",
+   "refs": [
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C24"
+   ],
+   "text": "Unchanged: the twelve 1 uF have the ground pad 4.3 mm from PGND.",
+   "fix": "Include the real loop in the detail.py rerun at G4.",
+   "source": "measured on the current board, /tmp/w/r/lr4/n.py; LB-1"
+  },
+  {
+   "id": "F-16",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "TH-04"
+   ],
+   "text": "TH-04 dropped.",
+   "fix": "None.",
+   "source": "thermal.md"
+  },
+  {
+   "id": "F-17",
+   "severity": "minor",
+   "status": "open",
+   "refs": [
+    "J3",
+    "RN2",
+    "RN3",
+    "R128",
+    "MB1"
+   ],
+   "text": "Debug webs unchanged; ten nets do not fit at 0.2 mm on two outer layers.",
+   "fix": "Routing condition: 0.15 mm net class if the fab allows it at 2 oz, or use an inner layer.",
+   "source": "place_board.py; earlier calculation, not recalculated"
+  },
+  {
+   "id": "F-18",
+   "severity": "info",
+   "status": "open",
+   "refs": [],
+   "text": "Passed: parity 0; 10 rule areas, 0 intrusions; polarity 18/18; 244 distance rules; DRC 0 errors (28 warnings). With the fab profile (--fab) 22 errors: 20 the 0.8 mm silk text, 2 silk clipped by the edge at x -23.5, y 22 (cosmetic). Only C43 and D13 changed since RV-0004. Free via sites unchanged or within 1 (VM 36, 35, 33, 33; shunt battery pad 32, 30, 32, 30; phase C pad 20, 24, 26, 24). Not run: via-in-pad and clearance by voltage (no routing), ir-drop, 3D, the regulator designer's verify result.",
+   "fix": "Trim the two silk lines when convenient.",
+   "source": "pcbp checks on a copy; measured on the current board, /tmp/w/r/lr5/"
+  },
+  {
+   "id": "F-19",
+   "severity": "major",
+   "status": "open",
+   "refs": [
+    "/Motor 1/GH_A",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu"
+   ],
+   "text": "Routability not shown: 254 signal and 3.3 V nets, about 3250 mm Manhattan, F 80 % and B 63 % courtyard fill, now 163 nets change side (140 at the last review).",
+   "fix": "Routing condition: trial-route motor 1 with zones and via fields first; if it fails, placement reopens.",
+   "source": "estimate from route.py"
+  },
+  {
+   "id": "F-20",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "J16",
+    "J17"
+   ],
+   "text": "docs/design/battery-end shows two wires per 6 x 6 mm pad, no new holes, bank off board, cable tie as strain relief. Closed for placement; inductance is F-30.",
+   "fix": "None.",
+   "source": "docs/design/battery-end/README.md"
+  },
+  {
+   "id": "F-21",
+   "severity": "major",
+   "status": "open",
+   "refs": [
+    "sisyphus.kicad_pcb",
+    "sisyphus.kicad_pro",
+    "sisyphus.kicad_dru"
+   ],
+   "text": "Still no stackup in the board file (2 oz inner is decided in D-0028), only the Default net class, no layer rules.",
+   "fix": "Routing condition and its first step; moves no part.",
+   "source": "grep of sisyphus.kicad_pcb and .kicad_pro"
+  },
+  {
+   "id": "F-22",
+   "severity": "info",
+   "status": "closed",
+   "refs": [
+    "FID1",
+    "FID2",
+    "FID3"
+   ],
+   "text": "FID4, FID5, FID6 are on B, nearest pad 1.5 mm or more. FID2 sits 1.7 mm from the board edge beside the snap-off slot: check the assembler's edge distance at order time.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/n.py"
+  },
+  {
+   "id": "F-23",
+   "severity": "minor",
+   "status": "open",
+   "refs": [
+    "Q3",
+    "Q7",
+    "Q9",
+    "Q10",
+    "Q12",
+    "C45",
+    "C49",
+    "C51",
+    "C52"
+   ],
+   "text": "N-08 text is still inexact: only Q3 (inner, 12.2 mm) and Q10 (outer, 10.5 mm) exceed 8 mm; Q6 and Q12 have a 10 uF at 0 mm.",
+   "fix": "Correct the text; check ripple on Q3 and Q10 at G7.",
+   "source": "measured on the current board, /tmp/w/r/lr4/via4.py; emc.md N-08"
+  },
+  {
+   "id": "F-24",
+   "refs": [
+    "J16",
+    "J17",
+    "RS1",
+    "J6",
+    "J9",
+    "J12",
+    "J15"
+   ],
+   "status": "closed",
+   "severity": "info",
+   "text": "Filled and capped vias are free on 6 layers or more (via-covering page) and the default there, 0.15 to 0.55 mm (capabilities page). Recorded as D-0036; no owner cost choice.",
+   "fix": "At order time, mark the in-pad vias as filled in the order remarks, as the via-covering page asks.",
+   "source": "jlcpcb.com/help/article/pcb-via-covering fetched 2027-01-01; /tmp/w/cap.txt"
+  },
+  {
+   "id": "F-25",
+   "refs": [
+    "Q3",
+    "Q6",
+    "Q9",
+    "Q12",
+    "PWR-7",
+    "TH-08"
+   ],
+   "status": "accepted",
+   "severity": "major",
+   "text": "No thermal margin. The current requirement holds only with 32 kHz and an 18 mm sink, exactly 5 s for PWR-7 (expected case), and 25 A is missed in the unfavourable case. Phase C is 1.49 mohm against TH-08's 1.5 (raised from 1.2), before any signal via in the strip; the strip is 3.1 mm, not 3.3, at the screw (4.0 mm circle). The owner accepted the zero margin.",
+   "fix": "Measure on the prototype.",
+   "source": "D-0028; copper_plan.py rerun",
+   "decision": "D-0028"
+  },
+  {
+   "id": "F-26",
+   "refs": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "+BATT"
+   ],
+   "status": "open",
+   "severity": "minor",
+   "text": "Inner copper, including the unfused battery plane on L3, now comes 0.4 mm from the NPTH screw holes with a metal M3 screw in them.",
+   "fix": "Use a 4.6 mm circle on L3 (0.7 mm) if the rerun loss allows, else record 0.4 mm. Zone setting only, routing condition.",
+   "source": "place_board.py keepouts(); estimate"
+  },
+  {
+   "id": "F-27",
+   "refs": [
+    "J18",
+    "J19"
+   ],
+   "status": "closed",
+   "severity": "info",
+   "text": "J18 (0.6, -11.3) and J19 (7.9, 10.2) are now on opposite halves, 23 mm apart.",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr4/"
+  },
+  {
+   "id": "F-28",
+   "refs": [
+    "C43",
+    "U7"
+   ],
+   "status": "closed",
+   "severity": "info",
+   "text": "C43 is horizontal at (18.40, 20.16): pads 2.86 mm from the edge, 0.65 mm from U7 pin 4, clear of the RS3 via area. D13 below it is 1.3 mm from the edge (a diode, fine).",
+   "fix": "None.",
+   "source": "measured on the current board, /tmp/w/r/lr5/n.py, via4.py"
+  },
+  {
+   "id": "F-29",
+   "refs": [
+    "C47"
+   ],
+   "status": "closed",
+   "severity": "info",
+   "text": "thermal.md now requires the sink base 36.0 +0/-0.2 mm or a 1 x 1 mm chamfer at C47.",
+   "fix": "Carry it onto the sink drawing at order.",
+   "source": ".pcba-workflow/design/thermal.md"
+  },
+  {
+   "id": "F-30",
+   "refs": [
+    "J16",
+    "J17",
+    "LB-5"
+   ],
+   "status": "open",
+   "severity": "minor",
+   "text": "Capacitor-bank inductance is estimated at 15 to 25 nH (battery-end) against LB-5 20 nH, and LB-5's own estimate is now 20: no spare on the 32 V bus limit.",
+   "fix": "Keep links and legs short; measure the peak at first power-up (G7).",
+   "source": "battery-end/README.md; layout-budget.json LB-5; sim not rerun"
+  }
+ ],
+ "data": {
+  "review_target": [
+   {
+    "path": ".pcba-workflow/layout-budget.json",
+    "view": "raw",
+    "sha256": "e0846f775060"
+   },
+   {
+    "path": ".pcba-workflow/profile.json",
+    "view": "profile:G3",
+    "sha256": "20dc0765d81a"
+   },
+   {
+    "path": "links.kicad_sch",
+    "view": "sch:netlist",
+    "sha256": "a90f7d206a2c"
+   },
+   {
+    "path": "links.kicad_sch",
+    "view": "sch:fields",
+    "sha256": "68aa36b806fd"
+   },
+   {
+    "path": "motor1.kicad_sch",
+    "view": "sch:netlist",
+    "sha256": "7f825cce2530"
+   },
+   {
+    "path": "motor1.kicad_sch",
+    "view": "sch:fields",
+    "sha256": "75401ea49ee5"
+   },
+   {
+    "path": "motor2.kicad_sch",
+    "view": "sch:netlist",
+    "sha256": "3843436e3b8a"
+   },
+   {
+    "path": "motor2.kicad_sch",
+    "view": "sch:fields",
+    "sha256": "94cc5acfdfe7"
+   },
+   {
+    "path": "motor3.kicad_sch",
+    "view": "sch:netlist",
+    "sha256": "3392c742c4d6"
+   },
+   {
+    "path": "motor3.kicad_sch",
+    "view": "sch:fields",
+    "sha256": "aa0cb68f14a3"
+   },
+   {
+    "path": "motor4.kicad_sch",
+    "view": "sch:netlist",
+    "sha256": "ab494ea2ea40"
+   },
+   {
+    "path": "motor4.kicad_sch",
+    "view": "sch:fields",
+    "sha256": "30f7c9a05b5a"
+   },
+   {
+    "path": "power.kicad_sch",
+    "view": "sch:netlist",
+    "sha256": "3b64fe0010b0"
+   },
+   {
+    "path": "power.kicad_sch",
+    "view": "sch:fields",
+    "sha256": "9de8ff9ab683"
+   },
+   {
+    "path": "sisyphus.kicad_pcb",
+    "view": "pcb:placement",
+    "sha256": "9cbc0860733a"
+   },
+   {
+    "path": "sisyphus.kicad_sch",
+    "view": "sch:netlist",
+    "sha256": "1808cafd9345"
+   },
+   {
+    "path": "sisyphus.kicad_sch",
+    "view": "sch:fields",
+    "sha256": "27b301d02e42"
+   }
+  ],
+  "brief_run_id": "e087fe474f35",
+  "changed_since_RV-0004": [
+   "C43",
+   "D13"
+  ],
+  "drc": {
+   "errors": 0,
+   "warnings": 28,
+   "fab_profile_errors": 22
+  },
+  "blocks_G3": [],
+  "conditions_routing": [
+   "F-21 (first)",
+   "F-19",
+   "F-05",
+   "F-06",
+   "F-03",
+   "F-15",
+   "F-17",
+   "F-26"
+  ],
+  "later": [
+   "F-07 assembly",
+   "F-23 and F-30 at G7"
+  ]
+ },
+ "knowledge_read": [],
+ "knowledge_gaps": [
+  "knowledge files not reopened in this second review"
+ ]
+}

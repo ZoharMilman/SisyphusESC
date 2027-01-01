@@ -1,0 +1,256 @@
+{
+ "schema": "pcbp-work-1",
+ "agent": "regulator-designer",
+ "gate": "G3",
+ "scope": "placement",
+ "date": "2027-01-01T10:00:00+00:00",
+ "by": {
+  "name": "pcb-dc-regulator-designer",
+  "model": "claude-sonnet-5-6"
+ },
+ "verdict": "READY_FOR_REVIEW",
+ "summary": "Re-issue after C43 and D13 moved at motor 3: the 3.3 V block is untouched; hotloop, design-rules and DRC pass. Earlier findings and routing constraints for G4 stand. No open decision.",
+ "files_changed": [],
+ "commands": [
+  "pcbp check hotloop",
+  "pcbp check design-rules",
+  "pcbp check drc (all on an identical copy, /tmp/w/r/reg5/proj)"
+ ],
+ "checks": [
+  {
+   "check": "brief (target: null)",
+   "result": "input hashes; profile.json given as raw",
+   "inputs": [
+    {
+     "path": ".pcba-workflow/layout-budget.json",
+     "view": "raw",
+     "sha256": "e0846f775060"
+    },
+    {
+     "path": ".pcba-workflow/profile.json",
+     "view": "raw",
+     "sha256": "108e6b86c533"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "a90f7d206a2c"
+    },
+    {
+     "path": "links.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "68aa36b806fd"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "7f825cce2530"
+    },
+    {
+     "path": "motor1.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "75401ea49ee5"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3843436e3b8a"
+    },
+    {
+     "path": "motor2.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "94cc5acfdfe7"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3392c742c4d6"
+    },
+    {
+     "path": "motor3.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "aa0cb68f14a3"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "ab494ea2ea40"
+    },
+    {
+     "path": "motor4.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "30f7c9a05b5a"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "3b64fe0010b0"
+    },
+    {
+     "path": "power.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "9de8ff9ab683"
+    },
+    {
+     "path": "sisyphus.kicad_pcb",
+     "view": "pcb:placement",
+     "sha256": "9cbc0860733a"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:netlist",
+     "sha256": "1808cafd9345"
+    },
+    {
+     "path": "sisyphus.kicad_sch",
+     "view": "sch:fields",
+     "sha256": "27b301d02e42"
+    },
+    {
+     "path": ".pcba-workflow/routing-constraints.json",
+     "view": "raw",
+     "sha256": "d2314cc0eec4"
+    },
+    {
+     "path": ".pcba-workflow/power-design.md",
+     "view": "raw",
+     "sha256": "a6735e929c4a"
+    }
+   ]
+  },
+  {
+   "check": "U17 block footprint and pad positions against the previous check",
+   "result": "identical (14 parts)"
+  },
+  {
+   "check": "C53 on board and netlist",
+   "result": "C_1206_3216Metric, MPN CGA5L1X7R1H106KT0Y0S, LCSC C5159393"
+  },
+  {
+   "check": "hotloop",
+   "result": "PASS, U17 7.58 mm, limit 8"
+  },
+  {
+   "check": "design-rules",
+   "result": "PASS, 244 distances, 0 too far"
+  },
+  {
+   "check": "drc",
+   "result": "PASS, 0 errors, 28 warnings"
+  }
+ ],
+ "decisions_needed": [],
+ "constraints": [
+  "Positions as placed; no change to routing-constraints.json needed.",
+  "P-06 exception: measure U17, L1 and the board beside Q5 at G7 (estimate about 120 C in U17 at a 100 C board, limit 150 C).",
+  "P-07: C53 soft-termination; no panel tab on the top edge beside it (check at the fab order).",
+  "C58: join +3V3 from L1 pad 2 through C57 to C58 pad 1 with copper 1 mm or wider over solid ground on L5; FB sense from the C58 pad; keep this path clear of motor 2's via field."
+ ],
+ "routing_constraints": [
+  {
+   "id": "REG-U17-GNDVIA",
+   "kind": "via-array",
+   "applies_to": [
+    "U17",
+    "C53",
+    "C54",
+    "C57",
+    "C58",
+    "C56",
+    "R126"
+   ],
+   "rule": "Through vias meet top-side copper here: J8 (PHASE_B pad) over C53 pad 2, Q5 pad 27 (VM, x 2.8 to 8.2) over part of U17 pad 9 and C56. Keep GND vias clear of both: C53 3 vias left of its pad 2 near x 2.85, y -22.6 to -21.2; U17 ground at about x 2.4, y -16.1 (strip left of Q5 pad 27); C56, C57, C58 vias beside their pads where F copper is free. Coordinates mm from board centre, to be confirmed by DRC. C58 pad 2 lies under the J18 pad (HEATSINK net): put its ground vias to the right, about x 2.8, y -12.3",
+   "source": "measured pad boxes on the board; SNVSBB6 8.5.1; via positions are a judgement",
+   "confidence": "estimated",
+   "owner": "regulator-designer"
+  },
+  {
+   "id": "REG-U17-VCC",
+   "kind": "other",
+   "applies_to": [
+    "/Battery input and 3.3 V supply/VCC"
+   ],
+   "rule": "C56 short to U17.7 and ground; RT (U17.1) joins VCC without crossing SW",
+   "source": "SNVSBB6 8.5.1 item 2 (read in the earlier run, not reopened)",
+   "confidence": "estimated",
+   "owner": "regulator-designer"
+  },
+  {
+   "id": "REG-U17-FB",
+   "kind": "keep-away",
+   "applies_to": [
+    "/Battery input and 3.3 V supply/FB"
+   ],
+   "rule": "FB only on B between U17.8, R126.1, R125.2; +3V3 sense track from C58 pad 1 to R125.1, not under L1",
+   "source": "power-design.md P-04",
+   "confidence": "estimated",
+   "owner": "regulator-designer"
+  },
+  {
+   "id": "REG-U17-SW",
+   "kind": "sw-node",
+   "applies_to": [
+    "/Battery input and 3.3 V supply/SW",
+    "U17",
+    "C55",
+    "L1",
+    "R149"
+   ],
+   "rule": "B only; U17.5 to C55.2 to L1.1; thin stub (0.3 mm) to R149.1, about 3 mm; total 12 mm2 or less",
+   "source": "P-02; area estimate about 10 mm2",
+   "confidence": "estimated",
+   "owner": "regulator-designer",
+   "value": {
+    "max_area_mm2": 12,
+    "keepaway_mm": 1.0
+   }
+  },
+  {
+   "id": "REG-BUCKIN-I",
+   "kind": "width-current",
+   "applies_to": [
+    "/Battery input and 3.3 V supply/BUCK_IN",
+    "/Battery input and 3.3 V supply/V_HOLD"
+   ],
+   "rule": "R127 is on the top side over D1 and C53: each net changes layer with 2 vias, outside the pads",
+   "source": "power-design.md sections 1 to 3; via count is a judgement",
+   "confidence": "estimated",
+   "owner": "regulator-designer",
+   "value": {
+    "current_A": 0.3
+   }
+  },
+  {
+   "id": "REG-3V3-COUT",
+   "kind": "width-current",
+   "applies_to": [
+    "+3V3",
+    "C57",
+    "C58",
+    "L1"
+   ],
+   "rule": "1 mm or wider from L1 pad 2 to C57 pad 1 and to C58 pad 1, over unbroken L5 ground",
+   "value": {
+    "current_A": 0.39,
+    "max_drop_mV": 30
+   },
+   "source": "power-design.md P-05; C58 rule in routing-constraints.json",
+   "confidence": "estimated",
+   "owner": "regulator-designer"
+  }
+ ],
+ "tbd_measure": [
+  "SW ringing and 3.3 V ripple with four motors",
+  "U17, L1 and local board temperature under Q5 at full load"
+ ],
+ "unverified": [
+  "TI SNVSBB6 not reopened; layout judgement rests on the earlier text-only reading",
+  "TDK CGA5L1X7R1H106KT0Y0S datasheet and stock not opened here (sourcing review RV-0038 exists, not read)",
+  "U17 temperature rise is power-design.md's estimate",
+  "R127 pulse rating and D1 failure mode not checked",
+  "3.3 V path search ignores vias not yet drawn"
+ ],
+ "reviews_requested": [],
+ "knowledge_read": [],
+ "knowledge_gaps": []
+}

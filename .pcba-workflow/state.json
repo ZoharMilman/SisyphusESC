@@ -5,7 +5,7 @@
   "rev": "A0",
   "repo": {
    "kind": "git",
-   "head": "d8357e73d09ad3d9f1c80524fc8eba306404a434",
+   "head": "e28bdcc8d62659a45015485f8c326886f77e9833",
    "dirty": false
   }
  },
@@ -17603,6 +17603,19 @@
    "supersedes": [
     "D-0004"
    ]
+  },
+  {
+   "id": "D-0028",
+   "subject": "cooling.heat-margin",
+   "date": "2027-01-01T23:20:43+00:00",
+   "text": "6 layers with 2 oz inner copper, removable 36 x 36 x 18 mm heatsink, 32 kHz motor switching. Calculated 30 A continuous and 45 A for 5 s at 5 m/s, nothing spare; prototypes will show whether 8 layers are worth it. Owner 2027-01-02 (local): chose '6 layers, 18 mm heatsink, test it' on the card 'How much heat margin should the board have for 25 A and 45 A bursts?'",
+   "by": "user",
+   "status": "active",
+   "gate": "G3",
+   "options": [
+    "6 layers, 18 mm heatsink, test it"
+   ],
+   "consequence": "Heatsink height 18 mm instead of 12 mm; AM32 set to 32 kHz fixed"
   }
  ],
  "documents": [

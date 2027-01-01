@@ -396,3 +396,4 @@
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:22:12+00:00", "event": "evidence", "id": "E-0292", "gate": "G1", "item": "check:footprint-source-decided", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:22:18+00:00", "event": "evidence", "id": "E-0293", "gate": "G1", "item": "check:footprint-pads", "result": "PASS"}
 {"schema": "pcbp-log-1", "date": "2026-12-31T18:22:25+00:00", "event": "evidence", "id": "E-0294", "gate": "G1", "item": "check:diagrams", "result": "PASS"}
+{"schema": "pcbp-log-1", "date": "2027-01-01T23:20:43+00:00", "event": "decide", "id": "D-0028", "subject": "cooling.heat-margin", "status": "active", "supersedes": []}

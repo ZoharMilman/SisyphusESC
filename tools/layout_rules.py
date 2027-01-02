@@ -48,7 +48,7 @@ def project():
     p = ROOT / "sisyphus.kicad_pro"
     d = json.loads(p.read_text())
     ns = d["net_settings"]
-    base = {**next(c for c in ns["classes"] if c["name"] == "Default"), "clearance": 0.15, "track_width": 0.2, "via_diameter": 0.45, "via_drill": 0.3}
+    base = {**next(c for c in ns["classes"] if c["name"] == "Default"), "clearance": 0.15, "track_width": 0.2, "via_diameter": 0.45, "via_drill": 0.3, "wire_width": 6, "bus_width": 12, "line_style": 0}
     ns["classes"] = [base] + [{**base, "name": n, "priority": i, "clearance": c, "track_width": w} for i, (n, c, w, _) in enumerate(CLASSES)]
     ns["netclass_patterns"] = [{"netclass": n, "pattern": x} for n, _, _, nets in CLASSES for x in nets]
     p.write_text(json.dumps(d, indent=2) + "\n")

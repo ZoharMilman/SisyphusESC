@@ -273,14 +273,69 @@
   "net_settings": {
     "classes": [
       {
-        "clearance": 0.2,
+        "clearance": 0.15,
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.6,
+        "via_diameter": 0.45,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.2,
+        "name": "Battery",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.15,
+        "name": "Gate",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.15,
+        "name": "Boot",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.15,
+        "name": "Supply",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.15,
+        "name": "Fine",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
         "via_drill": 0.3
       }
     ],
@@ -289,7 +344,76 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Battery",
+        "pattern": "+BATT"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "*/VM"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "*/PHASE_*"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "*/GH_*"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "*/GL_*"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "*/GHS_*"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "*/GLS_*"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "*/SH_*"
+      },
+      {
+        "netclass": "Boot",
+        "pattern": "*/BOOT_?"
+      },
+      {
+        "netclass": "Boot",
+        "pattern": "*/BOOT_SUPPLY"
+      },
+      {
+        "netclass": "Boot",
+        "pattern": "*/REG12"
+      },
+      {
+        "netclass": "Boot",
+        "pattern": "*/DAMP_*"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "*/V_HOLD"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "*/BUCK_IN"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "*/SW"
+      },
+      {
+        "netclass": "Fine",
+        "pattern": "*/DBG_*"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

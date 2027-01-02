@@ -15,15 +15,19 @@
 | Approved placement (pads J5, J6 and some vias moved) | 50 of 64 | about 4300 | 84 s |
 | + 0.4/0.2 mm vias, 0.15 mm signals | 41 | 2261 | 300 s |
 | + one more signal layer | 39 | 1585 | 75 s |
-| + two more signal layers, optional parts removed | 42 | 1657 | 75 s |
+| + two more signal layers | 42 | 1657 | 75 s |
+| 6 layers, small vias, gate-source resistors and damper places of motor 1 removed | 41 | 1681 | 80 s |
 | Without the 9 nets at the processor's crowded side, small vias | 33 | 1123 | 55 s |
 | Processor turned, parts placed again (3 directions) | 56 to 59 | 6400 to 7200 | 60 s |
 | 32-pin 5 x 5 mm processor, parts placed again | 52 to 57 | 2700 to 5300 | 60 s |
-| The same, no CAN, no optional parts, small vias, one more signal layer | 42 | 2071 | 71 s |
+| The same, no CAN, no optional parts, small vias, parts placed again | 42 to 43 | 2289 to 2333 | 80 s |
+| The same with one more signal layer | 39 | 1590 | 80 s |
 
 Freerouting 2.1.0 had 86 of 220 connections open after two passes and was then stopped.
 
 **Limits.** The runs are short, and the new placements got one to two minutes of computing each, far less than the approved one. They show that no easy fix exists, not that 47 mm is impossible. Routed inductances were not measured, because there is no valid routing. The simulation was therefore not repeated.
+
+**If the board grows.** Parts cover about 80 % of each side now. At 55 to 60 %, which is an assumption for a board like this, the same parts need a side of about 55 mm. This is an estimate: route motor 1 at the new size before anything else is redone.
 
 The 32-pin processor would need the driver's EN/IN input mode (STDRIVE101 makes the dead time itself, 480 to 650 ns with 50 kohm), because its pin PF0 is taken by the clock. That is a circuit change and a small change in AM32.
 
